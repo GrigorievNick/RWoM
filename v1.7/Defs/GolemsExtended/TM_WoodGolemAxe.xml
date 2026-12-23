@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Woodcutter's axe: optional wood golem upgrade that enables Plant cutting. Wiring: Patches/GolemsExtended/TM_WoodGolemAxe.xml -->
+
+  <HediffDef>
+    <defName>TM_WoodGolemAxeHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>woodcutter's axe</label>
+    <description>A rune-bound axe head fitted to the golem's arm. The golem chops trees and clears plants (plants skill 8).</description>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <makesSickThought>false</makesSickThought>
+    <tendable>false</tendable>
+    <makesAlert>false</makesAlert>
+    <maxSeverity>1</maxSeverity>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <stages>
+      <li>
+        <minSeverity>0.001</minSeverity>
+        <becomeVisible>true</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Golem_WoodAxe</defName>
+    <label>woodcutter's axe</label>
+    <description>Fits a rune-bound axe head to the golem's arm.
+- Plant cutting work enabled at plants skill 8 (chop trees, cut designated plants).</description>
+    <maxLevel>1</maxLevel>
+    <recipe>TM_WoodGolem_Axe</recipe>
+    <bodypart>TM_Wood_Manipulator</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <hediff>TM_WoodGolemAxeHD</hediff>
+    <hediffSeverityPerLevel>1</hediffSeverityPerLevel>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <RecipeDef ParentName="WoodGolem_Recipe_Base">
+    <defName>TM_WoodGolem_Axe</defName>
+    <label>woodcutter's axe</label>
+    <description>Fits a rune-bound axe head to the wood golem's arm. It can then chop trees and cut plants at plants skill 8.</description>
+    <jobString>fitting woodcutter's axe</jobString>
+    <skillRequirements>
+      <Construction>5</Construction>
+    </skillRequirements>
+    <workAmount>3000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+</Defs>

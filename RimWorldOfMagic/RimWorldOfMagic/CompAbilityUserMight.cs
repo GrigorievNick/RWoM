@@ -1287,20 +1287,18 @@ namespace TorannMagic
             }
             if (this.customClass != null)
             {
-                //for (int j = 0; j < this.MightData.AllMightPowersWithSkills.Count; j++)
-                //{
-                //    if (this.MightData.AllMightPowersWithSkills[j].learned && !this.customClass.classFighterAbilities.Contains(this.MightData.AllMightPowersWithSkills[j].abilityDef))
-                //    {
-                //        this.MightData.AllMightPowersWithSkills[j].learned = false;
-                //        this.RemovePawnAbility(this.MightData.AllMightPowersWithSkills[j].abilityDef);
-                //    }
-                //}
-                for (int j = 0; j< this.MightData.AllMightPowers.Count; j++)
-                {                    
-                    if (this.MightData.AllMightPowers[j].learned && !this.customClass.classFighterAbilities.Contains(this.MightData.AllMightPowers[j].abilityDef))
+                var powers = this.MightData?.AllMightPowers;
+                var fighterAbilities = this.customClass.classFighterAbilities;
+                if (powers != null)
+                {
+                    for (int j = 0; j < powers.Count; j++)
                     {
-                        this.RemovePawnAbility(this.MightData.AllMightPowers[j].abilityDef);
-                        this.AddPawnAbility(this.MightData.AllMightPowers[j].abilityDef);
+                        var power = powers[j];
+                        if (power != null && power.learned && (fighterAbilities == null || !fighterAbilities.Contains(power.abilityDef)))
+                        {
+                            this.RemovePawnAbility(power.abilityDef);
+                            this.AddPawnAbility(power.abilityDef);
+                        }
                     }
                 }
             }
@@ -4670,7 +4668,6 @@ namespace TorannMagic
             for (int i = 0; i < globStrength.Count; i++)
                 if (globStrength[i].label == "TM_global_strength_pwr") { _arcaneDmg += (.05f * globStrength[i].level); break; }
             float psychicSens = this.Pawn.GetStatValue(StatDefOf.PsychicSensitivity, false);
-            _arcaneRes += ((1f - psychicSens) / 2f);
             _arcaneDmg += ((psychicSens - 1f) / 4f);
             if (physicalBody)
             {
@@ -4709,7 +4706,7 @@ namespace TorannMagic
             this.coolDown = Mathf.Clamp(1f + _coolDown, .25f, 10f);
             this.xpGain = Mathf.Clamp(1f + _xpGain, 0.01f, 5f);
             this.spCost = Mathf.Clamp(1f + _spCost, 0.1f, 5f);
-            this.arcaneRes = 1 + _arcaneRes;
+            this.arcaneRes = DefenseResolution.ClampArcaneResMultiplier(1f + _arcaneRes);
             this.mightPwr = 1 + _arcaneDmg;
 
             if (physicalBody && this.IsMightUser && !TM_Calc.IsCrossClass(this.Pawn, false))

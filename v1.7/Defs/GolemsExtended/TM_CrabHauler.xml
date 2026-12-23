@@ -294,6 +294,7 @@
       <tagToGive>Misc</tagToGive>
       <subNodes>
         <li Class="TorannMagic.Golems.JobGiver_GolemGetEnergy"/>
+        <li Class="TorannMagic.Golems.Extended.JobGiver_CrabSalvage"/>
         <li Class="TorannMagic.Golems.Extended.ThinkNode_ConditionalCrabPylon">
           <invert>true</invert>
           <subNodes>
@@ -389,6 +390,8 @@
         <transferPerPulse>20</transferPerPulse>
         <reserveFraction>0.25</reserveFraction>
       </li>
+      <li Class="TorannMagic.Golems.Extended.CompProperties_CrabCarrier" />
+      <li Class="TorannMagic.Golems.Extended.CompProperties_CrabManaWell" />
     </comps>
     <modExtensions>
       <li Class="TorannMagic.Golems.Extended.CarrierExtension">
@@ -586,6 +589,9 @@ While dormant, the crab may be modified or upgraded. It recharges energy slowly 
       <li>TM_Crab_LegTier</li>
       <li>TM_Crab_JointRunes</li>
       <li>TM_Crab_Pylon</li>
+      <li>TM_Crab_Carrier</li>
+      <li>TM_Crab_WingRunes</li>
+      <li>TM_Crab_ManaWell</li>
     </upgrades>
     <golemWorkTypes>
       <li>
@@ -703,6 +709,51 @@ Movement:	+[0.4/0.8/1.2] cells per second</description>
     <drawOnlyWhenActive>false</drawOnlyWhenActive>
   </TorannMagic.TMDefs.TM_GolemUpgradeDef>
 
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Crab_Carrier</defName>
+    <label>carrier carapace</label>
+    <description>Hollows the carapace into a hangar for sphere golems (magic, ward, mana).
+Capacity:	[2/3/4/5] spheres
+- Assign spheres with the crab's "Assign sphere" button.
+- Docked spheres ride inside the crab (caravans too), recharge from its energy and heal.
+- Auto: hostiles within 28 cells launch the wing; after 10 calm seconds it docks again.
+- Launched spheres guard the crab instead of the golemancer.
+- Dead wing spheres are picked up and rebuilt for 25 stone blocks + 25 silver each.
+- "Assemble sphere": the crab gathers the art-bench materials and builds a dormant sphere beside itself while its golemancer (with the bench's Crafting skill) stays within 5 cells. Activate it as usual; it joins the wing. Uses a free wing slot.
+Uses the carapace: replaces the pylon carapace or mana well.</description>
+    <maxLevel>4</maxLevel>
+    <recipe>TM_Crab_Carrier</recipe>
+    <bodypart>TM_Crab_Carapace</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Crab_WingRunes</defName>
+    <label>wing runes</label>
+    <description>Signal runes on the eye stalks drive the crab's wing harder. Needs the carrier carapace.
+Wing sphere damage:	+[15%/30%/45%]
+Wing sphere attack speed:	+[15%/30%/45%] (ward sphere: faster intercepts, mana sphere: faster flow)</description>
+    <maxLevel>3</maxLevel>
+    <recipe>TM_Crab_WingRunes</recipe>
+    <bodypart>TM_Crab_EyeStalk</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Crab_ManaWell</defName>
+    <label>mana well</label>
+    <description>Sinks a magicyte well into the carapace: an arcane capacitor on legs.
+Stores:	[150%/300%/450%] of a full mana bar
+- Follows its golemancer and stops hauling.
+- Every 2 seconds takes 5% mana from each idle mage within 9 cells who is at 90% or more.
+- Every 2 seconds gives 5% mana to each drafted mage below 90% and each idle mage below 40% within 9 cells (80% efficiency).
+Uses the carapace: replaces the pylon carapace or carrier carapace.</description>
+    <maxLevel>3</maxLevel>
+    <recipe>TM_Crab_ManaWell</recipe>
+    <bodypart>TM_Crab_Carapace</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
   <!-- ================= Bills on the dormant crab ================= -->
 
   <RecipeDef Name="TM_Crab_Recipe_Base" ParentName="Golem_Recipe_Base" Abstract="True">
@@ -809,6 +860,50 @@ Movement:	+[0.4/0.8/1.2] cells per second</description>
       <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>30</count></li>
     </ingredients>
     <fixedIngredientFilter><thingDefs><li>RawMagicyte</li><li>Silver</li><li>Gold</li><li>Steel</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Crab_Recipe_Base">
+    <defName>TM_Crab_Carrier</defName>
+    <label>carrier carapace</label>
+    <description>Hollows the crab's carapace into a hangar for sphere golems. Each level holds one more sphere (2 to 5). Replaces the pylon carapace or mana well.</description>
+    <jobString>hollowing carrier carapace</jobString>
+    <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    <workAmount>4000</workAmount>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>20</count></li>
+      <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>80</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>40</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li><li>RawMagicyte</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Crab_Recipe_Base">
+    <defName>TM_Crab_WingRunes</defName>
+    <label>wing runes</label>
+    <description>Carves signal runes into the eye stalks: the crab's wing spheres deal 15% more damage and attack 15% faster per level. Needs the carrier carapace.</description>
+    <jobString>carving wing runes</jobString>
+    <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    <workAmount>3000</workAmount>
+    <ingredients>
+      <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>60</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>30</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RawMagicyte</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Crab_Recipe_Base">
+    <defName>TM_Crab_ManaWell</defName>
+    <label>mana well</label>
+    <description>Sinks a magicyte mana well into the crab's carapace. Each level stores another 150% of a mana bar. The crab follows its golemancer and stops hauling. Replaces the pylon carapace or carrier carapace.</description>
+    <jobString>sinking mana well</jobString>
+    <skillRequirements><Crafting>6</Crafting></skillRequirements>
+    <workAmount>5000</workAmount>
+    <ingredients>
+      <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>120</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>30</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>10</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RawMagicyte</li><li>Silver</li><li>Gold</li></thingDefs></fixedIngredientFilter>
   </RecipeDef>
 
 </Defs>

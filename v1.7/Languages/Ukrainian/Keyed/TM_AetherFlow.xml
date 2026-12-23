@@ -324,4 +324,6 @@
   <TM_NecroObelisk_InspectOffline>Неактивний: вимкнений</TM_NecroObelisk_InspectOffline>
   <TM_NecroObelisk_InspectNeedsOwner>Неактивний: прив'яжіть некроманта</TM_NecroObelisk_InspectNeedsOwner>
   <TM_NecroObelisk_InspectOffMap>Неактивний: прив'язаний некромант на іншій мапі</TM_NecroObelisk_InspectOffMap>
+  <TM_MedievalAtlasRecipes>Середньовічні рецепти Атласу колонії</TM_MedievalAtlasRecipes>
+  <TM_MedievalAtlasRecipesDesc>Замінює пласталь та промислові/космічні компоненти у вартості Серця колонії та Під’ядер Атласу на додаткову сталь (або залізні злитки з Medieval Overhaul), золото, Дерево Знань, сирий магіцит і чисті кристали мани.</TM_MedievalAtlasRecipesDesc>
 </LanguageData>

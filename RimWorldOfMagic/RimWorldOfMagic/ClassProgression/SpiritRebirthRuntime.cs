@@ -186,8 +186,9 @@ namespace TorannMagic.ClassProgression
         }
 
         internal static bool TickMagic(CompAbilityUserMagic comp, SpiritRuntimeClock clock)
-        {            var pawn = comp.Pawn;
-            if (!SpiritRebirthEnergy.Marked(pawn)) return false;
+        {
+            var pawn = comp.Pawn;
+            if (!SpiritRebirthIndex.IsMaybeMarked(pawn) || !SpiritRebirthEnergy.Marked(pawn)) return false;
             if (comp.sigilSurging || comp.sigilDraining)
             {
                 var body = GolemancerLifecycle.MasterBody(pawn);
@@ -256,7 +257,7 @@ namespace TorannMagic.ClassProgression
 
         internal static bool TickMight(CompAbilityUserMight comp, SpiritRuntimeClock clock)
         {
-            if (!SpiritRebirthEnergy.Marked(comp.Pawn)) return false;
+            if (!SpiritRebirthIndex.IsMaybeMarked(comp.Pawn) || !SpiritRebirthEnergy.Marked(comp.Pawn)) return false;
             int now = Find.TickManager.TicksGame;
             if (!SpiritRebirthBody.RetainsNeeds(comp.Pawn) || !clock.Observe(now)) return true;
             if (!comp.Pawn.Spawned && comp.Pawn.IsHashIntervalTick(250)) InfiniteProgression.NotifyUnlock(comp.Pawn);

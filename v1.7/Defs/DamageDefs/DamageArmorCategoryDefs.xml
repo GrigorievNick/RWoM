@@ -19,8 +19,11 @@
   <StatDef ParentName="ArmorRatingBase">
     <defName>ArmorRating_Alignment</defName>
     <label>Armor - Harmony</label>
-    <description>Protection from alignment based attacks such as holy, shadow, or death magic.</description>
-	<displayPriorityInCategory>40</displayPriorityInCategory>
+    <description>Armor protection against Light and Dark alignment damage such as holy, shadow, spirit, death, arcane, poison, and decay magic. Uses standard RimWorld armor rolls on pawns, creatures, and worn apparel.</description>
+    <showOnAnimals>true</showOnAnimals>
+    <showOnMechanoids>true</showOnMechanoids>
+    <showOnHumanlikes>true</showOnHumanlikes>
+    <displayPriorityInCategory>40</displayPriorityInCategory>
     <parts>
       <li Class="StatPart_Stuff">
         <priority>110</priority>
@@ -33,12 +36,44 @@
   <StatDef>
     <defName>StuffPower_Armor_Harmony</defName>
     <label>Armor - Harmony</label>
-    <description>Protection from alignment based attacks such as holy, shadow, or death magic.</description>
+    <description>Armor protection against Light and Dark alignment damage such as holy, shadow, spirit, death, arcane, poison, and decay magic.</description>
     <category>StuffStatFactors</category>
     <defaultBaseValue>0</defaultBaseValue>
     <minValue>0</minValue>
     <toStringStyle>PercentZero</toStringStyle>
     <showIfUndefined>false</showIfUndefined>
     <displayPriorityInCategory>100</displayPriorityInCategory>
+  </StatDef>
+
+  <StatDef>
+    <defName>TM_StuffPower_ArcaneResistance</defName>
+    <label>arcane resistance (material)</label>
+    <description>Arcane resistance granted by apparel crafted from this material, scaled by the item's body coverage (capped from -50% to +60% total per pawn). Patch this onto any leather, fabric, metal, or stone ThingDef statBases.</description>
+    <category>StuffStatFactors</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>-0.5</minValue>
+    <maxValue>0.9</maxValue>
+    <toStringStyle>PercentZero</toStringStyle>
+    <showIfUndefined>false</showIfUndefined>
+    <displayPriorityInCategory>102</displayPriorityInCategory>
+  </StatDef>
+
+  <StatDef>
+    <defName>TM_ArcaneResistance</defName>
+    <label>arcane resistance</label>
+    <description>Innate resistance to magical spells, effects, and spell damage on pawns, creatures, animals, and equipment. Reduces the chance for magical debuffs, curses, and mind effects to succeed, and directly reduces incoming damage from arcane, elemental, holy, shadow, and spirit magic. Can be patched directly onto any ThingDef race, apparel, hediff, trait, or gene via statBases or statOffsets, and onto leathers/materials via TM_StuffPower_ArcaneResistance.</description>
+    <category>PawnCombat</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>-0.5</minValue>
+    <maxValue>0.9</maxValue>
+    <toStringStyle>PercentZero</toStringStyle>
+    <showOnAnimals>true</showOnAnimals>
+    <showOnMechanoids>true</showOnMechanoids>
+    <showOnHumanlikes>true</showOnHumanlikes>
+    <showIfUndefined>false</showIfUndefined>
+    <displayPriorityInCategory>42</displayPriorityInCategory>
+    <parts>
+      <li Class="TorannMagic.StatPart_ArcaneResistanceFromStuff" />
+    </parts>
   </StatDef>
 </Defs>

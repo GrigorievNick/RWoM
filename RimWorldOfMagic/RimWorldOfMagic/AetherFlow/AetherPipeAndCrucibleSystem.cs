@@ -543,6 +543,13 @@ namespace TorannMagic.AetherFlow
             }
         }
 
+        public override void PostDrawExtraSelectionOverlays()
+        {
+            base.PostDrawExtraSelectionOverlays();
+            if (parent?.Map != null)
+                MapComponent_AetherFlow.For(parent.Map)?.DrawPipeConduitHighlights();
+        }
+
         public override string CompInspectStringExtra()
         {
             if (!IsValveOpen)
@@ -779,6 +786,13 @@ namespace TorannMagic.AetherFlow
                     action = PurgeChamber
                 };
             }
+        }
+
+        public override void PostDrawExtraSelectionOverlays()
+        {
+            base.PostDrawExtraSelectionOverlays();
+            if (parent?.Map != null)
+                MapComponent_AetherFlow.For(parent.Map)?.DrawPipeConduitHighlights();
         }
 
         public override string CompInspectStringExtra()

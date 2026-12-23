@@ -56,4 +56,37 @@
   <TM_GolemEnchantEffect_arcaneRes>тайное сопротивление (-получаемый урон)</TM_GolemEnchantEffect_arcaneRes>
   <TM_GolemEnchantEffect_xpGain>мудрость (+длительность способностей)</TM_GolemEnchantEffect_xpGain>
   <TM_ArcaneBrandBonus>+{0} магии</TM_ArcaneBrandBonus>
+  <TM_CarrierNoUpgrade>У краба нет панциря-носителя.</TM_CarrierNoUpgrade>
+  <TM_CarrierNotSphere>В звено можно добавить только ваших живых големов-сфер.</TM_CarrierNotSphere>
+  <TM_CarrierAlready>Уже в звене этого краба.</TM_CarrierAlready>
+  <TM_CarrierOther>Уже в звене другого краба.</TM_CarrierOther>
+  <TM_CarrierFull>Звено заполнено ({0} сфер).</TM_CarrierFull>
+  <TM_CarrierAssign>Назначить сферу</TM_CarrierAssign>
+  <TM_CarrierAssignDesc>Выберите голема-сферу (магическую, защитную или маны), чтобы добавить в звено этого краба. До {0} сфер.</TM_CarrierAssignDesc>
+  <TM_CarrierMode_Auto>Звено: авто</TM_CarrierMode_Auto>
+  <TM_CarrierMode_Docked>Звено: в доке</TM_CarrierMode_Docked>
+  <TM_CarrierMode_Launched>Звено: снаружи</TM_CarrierMode_Launched>
+  <TM_CarrierModeDesc>Нажмите для переключения. Авто: выпуск при врагах в 28 кл. или уроне по крабу, возврат через 10 сек. спокойствия. В доке: не выпускать (кроме потери сознания). Снаружи: держать выпущенными.</TM_CarrierModeDesc>
+  <TM_CarrierRelease>Распустить звено</TM_CarrierRelease>
+  <TM_CarrierReleaseDesc>Выпустить все сферы из дока и вернуть всё звено големанту.</TM_CarrierReleaseDesc>
+  <TM_CarrierInspect>Носитель: {0} в доке, звено {1}/{2} ({3})</TM_CarrierInspect>
+  <TM_CarrierWrecks>Обломки сфер: {0} (сборка: {1} кам. блоков + {2} серебра за шт.)</TM_CarrierWrecks>
+  <TM_CarrierRunes>Руны звена: +{0} к урону и скорости атаки сфер</TM_CarrierRunes>
+  <TM_CarrierRebuilt>Краб восстановил {0}.</TM_CarrierRebuilt>
+  <TM_CarrierBuild>Собрать сферу</TM_CarrierBuild>
+  <TM_CarrierBuildDesc>Выберите сферу для сборки крабом. Он соберёт материалы с верстака в инвентарь; работа идёт, пока големант с нужным навыком Ремесла стоит в {0} кл. Спящая сфера появится рядом и войдёт в звено после активации.</TM_CarrierBuildDesc>
+  <TM_CarrierBuildBusy>Краб уже собирает сферу.</TM_CarrierBuildBusy>
+  <TM_CarrierBuildResearch>Исследование не завершено.</TM_CarrierBuildResearch>
+  <TM_CarrierBuildCancel>Отменить сборку</TM_CarrierBuildCancel>
+  <TM_CarrierBuildCancelDesc>Прекратить сборку {0}. Собранные материалы останутся в инвентаре краба.</TM_CarrierBuildCancelDesc>
+  <TM_CarrierBuildCancelled>Сборка сферы отменена; материалы остались у краба.</TM_CarrierBuildCancelled>
+  <TM_CarrierBuilt>Краб собрал {0} с помощью {1}.</TM_CarrierBuilt>
+  <TM_CarrierBuildInspect>Сборка {0}: {1} ({2})</TM_CarrierBuildInspect>
+  <TM_CarrierBuildNeeds>нужно: {0}</TM_CarrierBuildNeeds>
+  <TM_CarrierBuildNeedMaster>големант должен быть в {0} кл.</TM_CarrierBuildNeedMaster>
+  <TM_CarrierBuildNeedSkill>големанту не хватает навыка Ремесла</TM_CarrierBuildNeedSkill>
+  <TM_CarrierBuildWorking>в работе</TM_CarrierBuildWorking>
+  <TM_CarrierPending>Спящие сферы ожидают активации: {0}</TM_CarrierPending>
+  <TM_ManaWellInspect>Колодец маны: {0}% / {1}%, радиус {2} кл.</TM_ManaWellInspect>
+  <TM_GolemPortalWoke>Проснулось спящих големов для входа в портал: {0}. Тех, кого вы не возьмёте, отправятся спать обратно.</TM_GolemPortalWoke>
 </LanguageData>

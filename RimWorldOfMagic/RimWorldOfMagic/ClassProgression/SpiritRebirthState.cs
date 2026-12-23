@@ -148,6 +148,7 @@ namespace TorannMagic.ClassProgression
             version = CurrentVersion;
             form = SpiritRebirthForm.Ethereal;
             MarkHealthFormDirty();
+            SpiritRebirthIndex.Register(original);
         }
         internal static SpiritRebirthState CreateRitualPending(Pawn original)
             => new SpiritRebirthState(original) { form = SpiritRebirthForm.Dormant };
@@ -163,8 +164,9 @@ namespace TorannMagic.ClassProgression
 
         // A disabled feature still owns the saved pawn. Classic possession must never
         // tick, release or destroy that pawn as though it were a classic spirit.
-        internal static bool IsPaused(Pawn original) => !ClassProgressionFeature.Enabled &&
-            ClassIdentity.StoredComponent(original)?.SpiritRebirth != null;
+        internal static bool IsPaused(Pawn original) => !ClassProgressionFeature.Enabled
+            && SpiritRebirthIndex.IsMaybeMarked(original)
+            && ClassIdentity.StoredComponent(original)?.SpiritRebirth != null;
 
         public static bool TryGet(Pawn pawn, out SpiritRebirthState state)
         {
@@ -175,6 +177,11 @@ namespace TorannMagic.ClassProgression
 
         internal static bool TryGetStored(Pawn pawn, out SpiritRebirthState state)
         {
+            if (!SpiritRebirthIndex.IsMaybeMarked(pawn))
+            {
+                state = null;
+                return false;
+            }
             state = ClassIdentity.StoredComponent(pawn)?.SpiritRebirth;
             if (state != null && state.version == CurrentVersion && ReferenceEquals(state.original, pawn)
                 && pawn != null && !pawn.Destroyed && Enum.IsDefined(typeof(SpiritRebirthForm), state.form)) return true;
@@ -359,6 +366,7 @@ namespace TorannMagic.ClassProgression
             }
             if (Scribe.mode == LoadSaveMode.PostLoadInit && version == CurrentVersion)
             {
+                SpiritRebirthIndex.Register(original);
                 MarkHealthFormDirty(); // Rebuild native caches lazily, after ownership resolves.
                 // Repair malformed counters conservatively, without awarding time.
                 // A valid ongoing recovery keeps both progress and tick baseline.

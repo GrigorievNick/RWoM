@@ -195,4 +195,59 @@ Reserva 50%/100%: com o Fluxo de Éter ativo, os mortos-vivos recarregam o seu t
 Imposto progressivo: limite base de 5 vagas (monstros com tamanho &gt;=1.5 ocupam 2). A cada 5 vagas extra, o custo de mana pessoal sobe: x1, x2, x2.5, x3, x3.5…
 
 Obelisco de Controlo Necromântico: requer Coração da Colónia (máx. 4 por Necromante/mapa, a 8.9 células do Coração). Consome 1 Cristal Necrótico a cada 2 dias (máx. 5). Cada obelisco dá +5 vagas (até 25).</TM_WikiMech_NecroControl_Body>
+  <TM_WikiMech_AetherAppliances_Title>Addon: RWoM — Aparelhos de Éter</TM_WikiMech_AetherAppliances_Title>
+  <TM_WikiMech_AetherAppliances_Body>Substitutos movidos a Éter, imunes a erupções solares e PEM, para bancadas de trabalho elétricas base, iluminação, climatização, scanners, perfuradora profunda, orbe de contemplação, baliza de aterragem de nave e um Gerador de Éter (1200 W base em Mana Puro).
+
+Rede e Compatibilidade: Todos os 21 aparelhos ligam-se diretamente a condutas de Éter pressurizado de RWoM (ou absorvem suavemente mana ambiente quando sem tubos) e espelham as listas completas de receitas base das bancadas, incluindo receitas de outros mods destinadas a bancadas elétricas comuns. Respeita a definição enableAetherFlow.
+
+Reações a Impurezas: Impurezas de aspeto dissolvidas modificam a eficiência, o consumo, a cor do brilho e os efeitos secundários — consulta a tabela abaixo.</TM_WikiMech_AetherAppliances_Body>
+  <TM_WikiAA_ImpTableCaption>Modificadores de Impureza de Aspeto (Aparelhos de Éter)</TM_WikiAA_ImpTableCaption>
+  <TM_WikiAA_ColAspect>Aspeto</TM_WikiAA_ColAspect>
+  <TM_WikiAA_ColEff>Eficiência</TM_WikiAA_ColEff>
+  <TM_WikiAA_ColCrem>Crematório</TM_WikiAA_ColCrem>
+  <TM_WikiAA_ColDrain>Consumo</TM_WikiAA_ColDrain>
+  <TM_WikiAA_ColSpecial>Efeitos Secundários</TM_WikiAA_ColSpecial>
+  <TM_WikiAA_Eff_Pure>Base (gerador de 1200 W), sem emissões nem risco de sobrecarga</TM_WikiAA_Eff_Pure>
+  <TM_WikiAA_Eff_Anima>Eficiência superior e menor consumo; emissão suave de Anima (0.02/pulso)</TM_WikiAA_Eff_Anima>
+  <TM_WikiAA_Eff_Wild>Impulso máximo; 8% de probabilidade de sobrecarga por pulso e emissão Selvagem (0.025/pulso)</TM_WikiAA_Eff_Wild>
+  <TM_WikiAA_Eff_Necrotic>Bancadas padrão mais lentas, crematório mais rápido (+40%); liberta miasma (0.035/pulso)</TM_WikiAA_Eff_Necrotic>
+  <TM_WikiAA_Eff_Void>Alto rendimento e consumo; liberta Névoa do Vazio (0.035/pulso)</TM_WikiAA_Eff_Void>
+  <TM_WikiMech_AetherRealms_Title>Addon: RWoM — Reinos de Éter e Tabela de Espólio</TM_WikiMech_AetherRealms_Title>
+  <TM_WikiMech_AetherRealms_Body>Expedições a dimensões de bolso construídas sobre o MapPortal nativo de RimWorld 1.7 e condutas de Éter pressurizado de RWoM.
+
+Regras do Portal da Fenda: Máx. 1 portal por mapa de superfície (proibido em órbita). Carrega 2,000 Éter (reserva de 2,500) através de condutas ou Cristais de Mana do aspeto correspondente (+375 cada, 25% abaixo do custo de fabrico de 500). A abertura inicia um ritual de estabilização de 24h (cancelável com reembolso de 50% = +1,000 Éter). Fendas abertas sem entrada colapsam após 2 dias com 0% de reembolso e geram outra vaga de invasão.
+
+IA de Invasão e Criaturas: Quando uma fenda abre, criaturas nativas mutadas (escaladas pelos pontos base de ameaça de assalto × multiplicador nas Definições do Mod 0.5x–5.0x; sem chefe) emergem num raio de 15–30 células além das muralhas delimitadoras, evitando lava. Os invasores não veem através de paredes, recordam-se de peões avistados, derrubam portas para os perseguir e marcham sobre o Coração da Colónia quando sem alvos visíveis (ou vagueiam junto ao portal). Todos os mutantes e chefes dos reinos têm necessidades desativadas e imunidade ao frio (-200 °C).
+
+Dentro do Reino 200×200: Os colonos chegam mobilizados dentro de uma Zona Segura do Portal de 5 células que bloqueia hostilidade e dano até qualquer colono sair; regressa com TODOS os colonos e aguenta 30 minutos de jogo sem dano para a restaurar. Elimina 85% das criaturas iniciais para despertar 1–2 Chefes do Reino e Relicários Selados (5% de Fenda Gémea Aprimorada gera 2 chefes + 2 relicários). Os restantes retardatários caçam o teu esquadrão.
+
+Ponto Sem Retorno e Extração Automática: Sair, colapsar e desmontar ficam bloqueados até TODOS os chefes caírem. Ao sair ou colapsar, TODOS os itens e cadáveres (magicita minerada, cristais de aspeto, espólio do relicário, cadáveres de animais, chefes e colonos caídos) são ejetados automaticamente em redor do portal doméstico — monstros vivos nunca são transferidos.</TM_WikiMech_AetherRealms_Body>
+  <TM_WikiAR_LootTableCaption>Tabela de Espólio por Reino (Quedas de Relicário e Chefe)</TM_WikiAR_LootTableCaption>
+  <TM_WikiAR_ColRealm>Reino (Aspeto)</TM_WikiAR_ColRealm>
+  <TM_WikiAR_ColReliquary>Relicário (100%)</TM_WikiAR_ColReliquary>
+  <TM_WikiAR_ColBooks>Livro de Feitiços Raro (45%)</TM_WikiAR_ColBooks>
+  <TM_WikiAR_ColBoss>Queda do Chefe (100%)</TM_WikiAR_ColBoss>
+  <TM_WikiAR_Realm_Pure>Santuário Lazúli (Puro)</TM_WikiAR_Realm_Pure>
+  <TM_WikiAR_Realm_Anima>Bosque Verdejante (Anima)</TM_WikiAR_Realm_Anima>
+  <TM_WikiAR_Realm_Wild>Fragmento da Tempestade (Selvagem)</TM_WikiAR_Realm_Wild>
+  <TM_WikiAR_Realm_Necrotic>Relicário Cinzento (Necrótico)</TM_WikiAR_Realm_Necrotic>
+  <TM_WikiAR_Realm_Void>Dobra Abissal (Vazio)</TM_WikiAR_Realm_Void>
+  <TM_WikiAR_DropRatesCaption>Todas as Fontes de Queda e Probabilidades Especiais</TM_WikiAR_DropRatesCaption>
+  <TM_WikiAR_ColSource>Fonte / Evento</TM_WikiAR_ColSource>
+  <TM_WikiAR_ColChance>Probabilidade</TM_WikiAR_ColChance>
+  <TM_WikiAR_ColDrop>Resultado / Rendimento</TM_WikiAR_ColDrop>
+  <TM_WikiAR_Src_TwinRift>Fenda Gémea Aprimorada (ao abrir)</TM_WikiAR_Src_TwinRift>
+  <TM_WikiAR_Drop_TwinRift>2 Chefes do Reino + 2 Relicários Selados (espólio duplo de chefe e cofre; ambos os chefes devem morrer)</TM_WikiAR_Drop_TwinRift>
+  <TM_WikiAR_Src_ReliquaryBook>Livro de feitiços bónus do relicário</TM_WikiAR_Src_ReliquaryBook>
+  <TM_WikiAR_Drop_ReliquaryBook>1 tomo temático aleatório BookOf* (15% cada em reinos de 3 livros; 11.25% cada no Vazio)</TM_WikiAR_Drop_ReliquaryBook>
+  <TM_WikiAR_Src_Outcrop>Afloramento Cristalino Luminoso (minerado)</TM_WikiAR_Src_Outcrop>
+  <TM_WikiAR_Drop_Outcrop>20x Magicita Bruta + 1x Cristal de Mana do aspeto correspondente (brilho de 5 células)</TM_WikiAR_Drop_Outcrop>
+  <TM_WikiAR_Src_Magicyte>Veio de Minério de Magicita (minerado)</TM_WikiAR_Src_Magicyte>
+  <TM_WikiAR_Drop_Magicyte>15–100x Magicita Bruta (100%) + Gema de Encantamento (1%)</TM_WikiAR_Drop_Magicyte>
+  <TM_WikiAR_Src_Bloom>Evento Dinâmico do Reino</TM_WikiAR_Src_Bloom>
+  <TM_WikiAR_Drop_Bloom>50%: Florescimento Cristalino Instável (2–4x cristais de aspeto) / 50%: Surto de Éter (+25% densidade, +12% impureza)</TM_WikiAR_Drop_Bloom>
+  <TM_WikiAR_Src_Cancel>Cancelar estabilização de 24h</TM_WikiAR_Src_Cancel>
+  <TM_WikiAR_Drop_Cancel>Devolve 1,000 Éter para a reserva do portal</TM_WikiAR_Drop_Cancel>
+  <TM_WikiAR_Src_Expire>Colapso sem entrada (2 dias)</TM_WikiAR_Src_Expire>
+  <TM_WikiAR_Drop_Expire>Sem reembolso de Éter + vaga adicional de invasão junto ao portal</TM_WikiAR_Drop_Expire>
 </LanguageData>

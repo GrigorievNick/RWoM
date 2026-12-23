@@ -14,34 +14,18 @@ namespace TorannMagic.Golems
 {
     public class JobGiver_GolemJobs : ThinkNode_JobGiver
     {
-        private List<TM_GolemAbilityDef> jobAbilities = null;
-        IEnumerable<Thing> workThings;
-        IEnumerable<LocalTargetInfo> workTargets;
-
-        public override ThinkNode DeepCopy(bool resolve = true)
-        {
-            JobGiver_GolemJobs obj = (JobGiver_GolemJobs)base.DeepCopy(resolve);
-            obj.jobAbilities = jobAbilities;
-            obj.workThings = workThings;
-            return obj;
-        }
-
         public override float GetPriority(Pawn pawn)
         {
             if (pawn is not TMPawnGolem || pawn.needs == null)
             {
                 return 0f;
             }
-            jobAbilities = GolemAbilityWorker.JobAbilities(pawn);            
+            List<TM_GolemAbilityDef> jobAbilities = GolemAbilityWorker.JobAbilities(pawn);
             Need_GolemEnergy energy = pawn.needs.TryGetNeed(TorannMagicDefOf.TM_GolemEnergy) as Need_GolemEnergy;
-            if (energy == null || jobAbilities == null)
+            if (energy == null || jobAbilities == null || jobAbilities.Count < 1)
             {
                 return 0f;
             }
-            if (jobAbilities.Count < 1)
-            {
-                return 0f;
-            }            
             if (energy.CurLevel < energy.ActualNeedCost(jobAbilities[0].needCost))
             {
                 return 0f;
@@ -50,19 +34,14 @@ namespace TorannMagic.Golems
             {
                 return 0f;
             }
-            return 4f;        
-            throw new NotImplementedException();
+            return 4f;
         }
 
         protected override Job TryGiveJob(Pawn pawn)
         {
             CompGolem Golem = pawn.TryGetComp<CompGolem>();
-            Need_GolemEnergy energy = pawn.needs.TryGetNeed(TorannMagicDefOf.TM_GolemEnergy) as Need_GolemEnergy;
-            if(Golem.shouldDespawn)
-            {
-                return null;
-            }
-            if (energy == null || Golem == null)
+            Need_GolemEnergy energy = pawn.needs?.TryGetNeed(TorannMagicDefOf.TM_GolemEnergy) as Need_GolemEnergy;
+            if (energy == null || Golem == null || Golem.shouldDespawn)
             {
                 return null;
             }
@@ -70,25 +49,21 @@ namespace TorannMagic.Golems
             {
                 return null;
             }
-            jobAbilities = GolemAbilityWorker.JobAbilities(pawn);
-            if (jobAbilities == null)
+            List<TM_GolemAbilityDef> jobAbilities = GolemAbilityWorker.JobAbilities(pawn);
+            if (jobAbilities == null || jobAbilities.Count < 1)
             {
                 return null;
             }
-            if (jobAbilities.Count < 1)
+            if (energy.CurLevel < energy.ActualNeedCost(jobAbilities[0].needCost))
             {
                 return null;
             }
-            if(energy.CurLevel < energy.ActualNeedCost(jobAbilities[0].needCost))
-            {
-                return null;
-            }
-            workThings = GolemAbilityWorker.PotentialAvailableWorkThingsForJob(pawn, jobAbilities[0].jobDef);
+            IEnumerable<Thing> workThings = GolemAbilityWorker.PotentialAvailableWorkThingsForJob(pawn, jobAbilities[0].jobDef);
             if (workThings == null)
             {
                 return null;
             }
-            if (workThings.Count() < 1)
+            if (workThings is ICollection<Thing> col && col.Count == 0)
             {
                 return null;
             }

@@ -239,4 +239,13 @@
   <TM_GrimoirePanel_Notes>Нотатки та варіанти</TM_GrimoirePanel_Notes>
   <TM_GrimoirePanel_SpiritRebirth>Переродження духа</TM_GrimoirePanel_SpiritRebirth>
   <TM_GrimoirePanel_SoulStone>Дух / Камінь душі</TM_GrimoirePanel_SoulStone>
+  <TM_ClassTomeRiftOpenedTitle>Відкрився стихійний розлом</TM_ClassTomeRiftOpenedTitle>
+  <TM_ClassTomeRiftOpenedText>Нестабільний стихійний розлом відкрився заради {0}. Вартові з'являться за одну ігрову годину.</TM_ClassTomeRiftOpenedText>
+  <TM_ClassTomeRaidArrivedTitle>Напад за том майстерності</TM_ClassTomeRaidArrivedTitle>
+  <TM_ClassTomeRaidArrivedText>{1} нападників із {0} прибули, щоб оскаржити {2}.</TM_ClassTomeRaidArrivedText>
+  <TM_ClassTomeRiftArrivedText>Із розлому вийшли стихійні вартові ({0}) заради {1}.</TM_ClassTomeRiftArrivedText>
+  <TM_ClassTomeReadyTitle>Том майстерності готовий</TM_ClassTomeReadyTitle>
+  <TM_ClassTomeReadyText>Загрозу відбито. Виберіть будь-якого колоніста і скористайтеся «Забрати том майстерності», щоб доставити {0}.</TM_ClassTomeReadyText>
+  <TM_ClassTomeDeliveredTitle>Том майстерності доставлено</TM_ClassTomeDeliveredTitle>
+  <TM_ClassTomeDeliveredText>{0} доставлено в {1}.</TM_ClassTomeDeliveredText>
 </LanguageData>

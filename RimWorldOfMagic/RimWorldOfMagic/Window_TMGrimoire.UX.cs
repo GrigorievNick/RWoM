@@ -340,8 +340,9 @@ namespace TorannMagic
             bool canSwitch = eligible != null && eligible.Count > 1;
 
             float switcherW = canSwitch ? 92f : 30f;
+            float brandsW = Brands.BrandsWindow.HeaderButton(rowRect, switcherW, pawn);
             Text.Font = GameFont.Medium;
-            Label(new Rect(rowRect.x, rowRect.y, rowRect.width - switcherW, rowRect.height),
+            Label(new Rect(rowRect.x, rowRect.y, rowRect.width - switcherW - brandsW, rowRect.height),
                 "Grimoire", TextAnchor.MiddleLeft, Utils.TMIsekaiUI.HeaderGold);
             Text.Font = GameFont.Small;
 

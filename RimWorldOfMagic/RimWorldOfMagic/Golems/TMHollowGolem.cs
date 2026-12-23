@@ -98,21 +98,44 @@ namespace TorannMagic.Golems
                     TM_MoteMaker.ThrowGenericMote(rndMote, MoteDrawPos, this.Map, Rand.Range(.2f, .4f), .1f, 0f, Rand.Range(.1f, .2f), Rand.Range(-40, 40), Rand.Range(.2f, .3f), Rand.Range(180, 210), Rand.Range(0, 360));
                 }
             }
-            if(Find.TickManager.TicksGame % 360 == 0)
+            if (this.IsHashIntervalTick(360))
             {
-                if(hasDeathCloakUpgrade && this.Golem.Energy.CurEnergyPercent > this.Golem.minEnergyPctForAbilities)
+                if (hasDeathCloakUpgrade && this.Golem.Energy.CurEnergyPercent > this.Golem.minEnergyPctForAbilities)
                 {
                     bool reduceEnergy = false;
-                    foreach(Pawn p in this.Map.mapPawns.AllPawnsSpawned)
+                    var cache = this.Map?.attackTargetsCache;
+                    if (cache != null && this.Faction != null)
                     {
-                        if(!p.Dead && !p.Downed && p.HostileTo(this.Faction) && (p.Position - this.Position).LengthHorizontal <= 10)
+                        HashSet<Verse.AI.IAttackTarget> targets = cache.TargetsHostileToFaction(this.Faction);
+                        if (targets != null)
                         {
-                            HealthUtility.AdjustSeverity(p, TorannMagicDefOf.TM_DeathMarkCurse, Rand.Range(1f, 2f));
-                            TM_MoteMaker.ThrowDiseaseMote(p.DrawPos, p.Map, 1f, .5f, .2f, .4f);
-                            reduceEnergy = true;
+                            foreach (Verse.AI.IAttackTarget target in targets)
+                            {
+                                Pawn p = target?.Thing as Pawn;
+                                if (p != null && !p.Dead && !p.Downed && p.HostileTo(this.Faction) && (p.Position - this.Position).LengthHorizontalSquared <= 100)
+                                {
+                                    HealthUtility.AdjustSeverity(p, TorannMagicDefOf.TM_DeathMarkCurse, Rand.Range(1f, 2f));
+                                    TM_MoteMaker.ThrowDiseaseMote(p.DrawPos, p.Map, 1f, .5f, .2f, .4f);
+                                    reduceEnergy = true;
+                                }
+                            }
                         }
                     }
-                    if(reduceEnergy)
+                    else if (this.Map != null)
+                    {
+                        IReadOnlyList<Pawn> allPawns = this.Map.mapPawns.AllPawnsSpawned;
+                        for (int i = 0; i < allPawns.Count; i++)
+                        {
+                            Pawn p = allPawns[i];
+                            if (!p.Dead && !p.Downed && p.HostileTo(this.Faction) && (p.Position - this.Position).LengthHorizontalSquared <= 100)
+                            {
+                                HealthUtility.AdjustSeverity(p, TorannMagicDefOf.TM_DeathMarkCurse, Rand.Range(1f, 2f));
+                                TM_MoteMaker.ThrowDiseaseMote(p.DrawPos, p.Map, 1f, .5f, .2f, .4f);
+                                reduceEnergy = true;
+                            }
+                        }
+                    }
+                    if (reduceEnergy)
                     {
                         this.Golem.Energy.SubtractEnergy(10);
                     }

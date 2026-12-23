@@ -326,4 +326,6 @@
   <TM_NecroObelisk_InspectOffline>Неактивен: выключен</TM_NecroObelisk_InspectOffline>
   <TM_NecroObelisk_InspectNeedsOwner>Неактивен: привяжите некроманта</TM_NecroObelisk_InspectNeedsOwner>
   <TM_NecroObelisk_InspectOffMap>Неактивен: привязанный некромант на другой карте</TM_NecroObelisk_InspectOffMap>
+  <TM_MedievalAtlasRecipes>Средневековые рецепты Атласа колонии</TM_MedievalAtlasRecipes>
+  <TM_MedievalAtlasRecipesDesc>Заменяет пласталь и промышленные/продвинутые компоненты в стоимости Сердца колонии и Подъядер Атласа на увеличенное количество стали (или железных слитков с Medieval Overhaul), золота, Древа Знаний, сырого магицита и чистых кристаллов маны.</TM_MedievalAtlasRecipesDesc>
 </LanguageData>

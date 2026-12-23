@@ -326,4 +326,6 @@ Exclusively usable by non-gifted combatants (no magic/might class).</TM_AetherBe
   <TM_NecroObelisk_InspectOffline>Inactive: switched off</TM_NecroObelisk_InspectOffline>
   <TM_NecroObelisk_InspectNeedsOwner>Inactive: bind a Necromancer</TM_NecroObelisk_InspectNeedsOwner>
   <TM_NecroObelisk_InspectOffMap>Inactive: bound Necromancer is off this map</TM_NecroObelisk_InspectOffMap>
+  <TM_MedievalAtlasRecipes>Medieval-friendly Colony Atlas recipes</TM_MedievalAtlasRecipes>
+  <TM_MedievalAtlasRecipesDesc>Replaces Plasteel and Industrial/Spacer Components in Heart of the Colony and Atlas Sub-Core construction costs with extra Steel (or Iron Ingots with Medieval Overhaul), Gold, Wood of Knowledge, Raw Magicyte, and Pure Mana Crystals.</TM_MedievalAtlasRecipesDesc>
 </LanguageData>

@@ -239,4 +239,13 @@
   <TM_GrimoirePanel_Notes>备注与选项</TM_GrimoirePanel_Notes>
   <TM_GrimoirePanel_SpiritRebirth>灵魂重生</TM_GrimoirePanel_SpiritRebirth>
   <TM_GrimoirePanel_SoulStone>灵魂 / 灵魂石</TM_GrimoirePanel_SoulStone>
+  <TM_ClassTomeRiftOpenedTitle>元素裂隙已开启</TM_ClassTomeRiftOpenedTitle>
+  <TM_ClassTomeRiftOpenedText>为 {0} 开启了一道不稳定的元素裂隙。守护者将在一个游戏小时后出现。</TM_ClassTomeRiftOpenedText>
+  <TM_ClassTomeRaidArrivedTitle>大师典籍袭击者</TM_ClassTomeRaidArrivedTitle>
+  <TM_ClassTomeRaidArrivedText>来自 {0} 的 {1} 名袭击者已抵达，争夺 {2}。</TM_ClassTomeRaidArrivedText>
+  <TM_ClassTomeRiftArrivedText>{0} 名元素守护者已从裂隙中出现，守护 {1}。</TM_ClassTomeRiftArrivedText>
+  <TM_ClassTomeReadyTitle>大师典籍已就绪</TM_ClassTomeReadyTitle>
+  <TM_ClassTomeReadyText>威胁已被击退。选择任意殖民者并使用「领取大师典籍」以交付 {0}。</TM_ClassTomeReadyText>
+  <TM_ClassTomeDeliveredTitle>大师典籍已送达</TM_ClassTomeDeliveredTitle>
+  <TM_ClassTomeDeliveredText>{0} 已送达 {1}。</TM_ClassTomeDeliveredText>
 </LanguageData>

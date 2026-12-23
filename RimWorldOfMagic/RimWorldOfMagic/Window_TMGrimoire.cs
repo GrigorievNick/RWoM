@@ -220,7 +220,9 @@ namespace TorannMagic
             Text.Font = GameFont.Small;
 
             var bars = GetResourceBars();
-            float compactAspectH = Visuals.ElementalVisualAspects.HasSelectorFor(pawn) ? 58f : 0f;
+            bool hasAspectSelector = Visuals.ElementalVisualAspects.HasSelectorFor(pawn);
+            bool hasAuraSelector = Visuals.ClassAuraPreference.HasSelectorFor(pawn);
+            float compactAspectH = (hasAspectSelector || hasAuraSelector) ? 58f : 0f;
             Rect view = new Rect(0f, 0f, viewWidth, Mathf.Max(headerH + 40f + compactAspectH + ResourcesPanelHeight(bars.Count) + MeasureViewHeightCached(viewWidth) + InitiationControlsHeight(), inRect.height));
             Widgets.BeginScrollView(inRect, ref scrollPos, view);
             try
@@ -253,9 +255,28 @@ namespace TorannMagic
                 y = DrawResourcesBlock(view, y, bars);
                 if (compactAspectH > 0f)
                 {
-                    Rect aspCard = new Rect(0f, y, viewWidth, 52f);
-                    TorannMagic.Utils.TMIsekaiUI.Panel(aspCard);
-                    Visuals.ElementalVisualAspects.DrawGrimoireSelector(pawn, aspCard.ContractedBy(6f));
+                    if (hasAspectSelector && hasAuraSelector)
+                    {
+                        float halfW = (viewWidth - 6f) * 0.5f;
+                        Rect aspCard = new Rect(0f, y, halfW, 52f);
+                        Rect auraCard = new Rect(halfW + 6f, y, halfW, 52f);
+                        TorannMagic.Utils.TMIsekaiUI.Panel(aspCard);
+                        Visuals.ElementalVisualAspects.DrawGrimoireSelector(pawn, aspCard.ContractedBy(6f));
+                        TorannMagic.Utils.TMIsekaiUI.Panel(auraCard);
+                        Visuals.ClassAuraPreference.DrawGrimoireSelector(pawn, auraCard.ContractedBy(6f));
+                    }
+                    else if (hasAspectSelector)
+                    {
+                        Rect aspCard = new Rect(0f, y, viewWidth, 52f);
+                        TorannMagic.Utils.TMIsekaiUI.Panel(aspCard);
+                        Visuals.ElementalVisualAspects.DrawGrimoireSelector(pawn, aspCard.ContractedBy(6f));
+                    }
+                    else
+                    {
+                        Rect auraCard = new Rect(0f, y, viewWidth, 52f);
+                        TorannMagic.Utils.TMIsekaiUI.Panel(auraCard);
+                        Visuals.ClassAuraPreference.DrawGrimoireSelector(pawn, auraCard.ContractedBy(6f));
+                    }
                     y += 58f;
                 }
                 DrawSpellToolbar(new Rect(0f, y, viewWidth, 34f));

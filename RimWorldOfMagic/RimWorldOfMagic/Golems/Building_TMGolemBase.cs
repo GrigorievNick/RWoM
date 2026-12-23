@@ -161,13 +161,19 @@ namespace TorannMagic.Golems
             ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
         }
 
+        private CompGolemEnergyHandler cachedEnergy;
+
         public TMPawnGolem GolemPawn
         {
             get
             {
                 if (innerContainer != null)
                 {
-                    return GetDirectlyHeldThings().FirstOrDefault() as TMPawnGolem;
+                    for (int i = 0; i < innerContainer.Count; i++)
+                    {
+                        if (innerContainer[i] is TMPawnGolem golem)
+                            return golem;
+                    }
                 }
                 return null;
             }
@@ -179,7 +185,7 @@ namespace TorannMagic.Golems
             {
                 if (GolemPawn != null)
                 {
-                    return GolemPawn.TryGetComp<CompGolem>();
+                    return GolemPawn.Golem;
                 }
                 return null;
             }
@@ -209,7 +215,7 @@ namespace TorannMagic.Golems
             }
         }
 
-        public CompGolemEnergyHandler Energy => this.TryGetComp<CompGolemEnergyHandler>();
+        public CompGolemEnergyHandler Energy => cachedEnergy ??= this.TryGetComp<CompGolemEnergyHandler>();
         public Thing ThreatTarget => threatTarget.HasThing ? threatTarget.Thing : null;
 
         public float ActualEnergyCost(float cost)
@@ -441,6 +447,8 @@ namespace TorannMagic.Golems
 
         private int threatOnMapCheckDelay = 0;
         public int pauseFor = 0;
+        private CompFlickable cachedFlickable;
+        internal CompFlickable Flickable => cachedFlickable ??= GetComp<CompFlickable>();
         protected override void Tick()
         {
             base.Tick();
@@ -460,7 +468,7 @@ namespace TorannMagic.Golems
             }
             if (innerContainer.Any)
             {
-                if (Find.TickManager.TicksGame % 305 == 0)
+                if (this.IsHashIntervalTick(305))
                 {
                     foreach (TM_GolemUpgrade gu in Upgrades)
                     {
@@ -482,7 +490,7 @@ namespace TorannMagic.Golems
                     }
                 }
                 pauseFor--;
-                if (this.GetComp<CompFlickable>().SwitchIsOn && pauseFor <=0)
+                if (Flickable.SwitchIsOn && pauseFor <=0)
                 {                    
                     if (activating)
                     {
@@ -541,7 +549,7 @@ namespace TorannMagic.Golems
                                     threatOnMapCheckDelay++;
                                 }
                             }
-                            TMPawnGolem p = GetDirectlyHeldThings().FirstOrDefault() as TMPawnGolem;
+                            TMPawnGolem p = GolemPawn;
                             if (p != null)
                             {
                                 TM_Action.DoAction_HealPawn(null, p, 1, 2 * GolemComp.HealingModifier);
@@ -588,28 +596,21 @@ namespace TorannMagic.Golems
                                 activating = true;
                             }
                         }                        
-                        List<GolemWorkstationEffect> tmpList = new List<GolemWorkstationEffect>();
-                        foreach (GolemWorkstationEffect effect in activeEffects)
+                        for (int i = activeEffects.Count - 1; i >= 0; i--)
                         {
+                            GolemWorkstationEffect effect = activeEffects[i];
                             if (effect.EffectActive)
                             {
                                 if (effect.requiresTarget && !GolemComp.TargetIsValid(this, threatTarget))
                                 {
-                                    tmpList.Add(effect);
+                                    activeEffects.RemoveAt(i);
                                     continue;
                                 }
                                 effect.ContinueEffect(this);
                             }
                             else
                             {
-                                tmpList.Add(effect);
-                            }
-                        }
-                        if (tmpList.Count > 0)
-                        {
-                            foreach (GolemWorkstationEffect gwe in tmpList)
-                            {
-                                activeEffects.Remove(gwe);
+                                activeEffects.RemoveAt(i);
                             }
                         }
                     }
@@ -1073,17 +1074,60 @@ namespace TorannMagic.Golems
             this.threatTarget = null;
             try
             {
-                List<Pawn> allPawns = this.Map.mapPawns.AllPawnsSpawned.InRandomOrder().ToList();                
-                for (int i = 0; i < allPawns.Count(); i++)
+                Map map = this.Map;
+                if (map == null || GolemComp == null) return;
+                var cache = map.attackTargetsCache;
+                if (cache != null && this.Faction != null)
                 {
-                    if (GolemComp.TargetIsValid(this, allPawns[i]))
+                    HashSet<IAttackTarget> targets = cache.TargetsHostileToFaction(this.Faction);
+                    if (targets != null)
                     {
-                        this.threatTarget = allPawns[i];
-                        break;                                              
+                        int count = targets.Count;
+                        if (count == 0) return;
+                        int start = count > 1 ? Rand.Range(0, count) : 0;
+                        int idx = 0;
+                        foreach (IAttackTarget target in targets)
+                        {
+                            if (idx++ < start) continue;
+                            Pawn candidate = target?.Thing as Pawn;
+                            if (candidate != null && GolemComp.TargetIsValid(this, candidate))
+                            {
+                                this.threatTarget = candidate;
+                                return;
+                            }
+                        }
+                        if (start > 0)
+                        {
+                            idx = 0;
+                            foreach (IAttackTarget target in targets)
+                            {
+                                if (idx++ >= start) break;
+                                Pawn candidate = target?.Thing as Pawn;
+                                if (candidate != null && GolemComp.TargetIsValid(this, candidate))
+                                {
+                                    this.threatTarget = candidate;
+                                    return;
+                                }
+                            }
+                        }
+                        return;
+                    }
+                }
+                IReadOnlyList<Pawn> allPawns = map.mapPawns.AllPawnsSpawned;
+                int pawnCount = allPawns.Count;
+                if (pawnCount == 0) return;
+                int pawnStart = pawnCount > 1 ? Rand.Range(0, pawnCount) : 0;
+                for (int k = 0; k < pawnCount; k++)
+                {
+                    Pawn candidate = allPawns[(pawnStart + k) % pawnCount];
+                    if (GolemComp.TargetIsValid(this, candidate))
+                    {
+                        this.threatTarget = candidate;
+                        return;
                     }
                 }
             }
-            catch (NullReferenceException ex)
+            catch (NullReferenceException)
             {
                 //Log.Message("Error processing threats" + ex);
             }

@@ -231,7 +231,7 @@ namespace TorannMagic.Golems.Extended
             }
 
             Thing spawned = GenSpawn.Spawn(boltDef, sphere.Position, map);
-            if (spawned is Projectile_SphereBolt bolt) bolt.damageFactor = (1f + Props.damagePerLevel * level) * GolemSpellPower.For(sphere);
+            if (spawned is Projectile_SphereBolt bolt) bolt.damageFactor = (1f + Props.damagePerLevel * level) * GolemSpellPower.For(sphere) * CompCrabCarrier.WingDamageFactor(sphere);
             if (!(spawned is Projectile proj))
             {
                 spawned.Destroy();
@@ -244,7 +244,7 @@ namespace TorannMagic.Golems.Extended
             energy.SubtractEnergy(Props.energyCost);
             sphere.rotationTracker?.FaceTarget(target);
             FleckMaker.ThrowLightningGlow(sphere.DrawPos, map, 0.7f);
-            nextCastTick = now + Mathf.Max(30, Mathf.RoundToInt(Props.cooldownTicks * (1f - 0.1f * level)));
+            nextCastTick = now + Mathf.Max(20, Mathf.RoundToInt(Mathf.Max(30f, Props.cooldownTicks * (1f - 0.1f * level)) / CompCrabCarrier.WingSpeedFactor(sphere)));
         }
 
         // Ice: freezes out the nearest fire in the home area (or on a friendly pawn) within range and sight

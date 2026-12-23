@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneResistanceLabel>秘術耐性</TM_ArcaneResistanceLabel>
+  <TM_ArcaneResistanceTooltip>魔法ダメージ軽減: {0}\n呪文効果耐性: {1}\n(能力値 {2}, 装備/クラス {3}, 超能力効果 {4})</TM_ArcaneResistanceTooltip>
+  <TM_ArcaneResistanceAetherLine>周囲のエーテル: {0}</TM_ArcaneResistanceAetherLine>
+  <TM_ArcaneResistanceStuffHeader>秘術耐性（素材）:</TM_ArcaneResistanceStuffHeader>
+</LanguageData>

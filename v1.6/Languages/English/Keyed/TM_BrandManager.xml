@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Brands window (Grimoire header) -->
+  <TM_BrandsButton>Brands</TM_BrandsButton>
+  <TM_BrandsButtonTip>Brand links of this pawn: where each branded pawn is, and dispel per brand, per pawn or all.</TM_BrandsButtonTip>
+  <TM_BrandsTitle>Brands — {0}</TM_BrandsTitle>
+  <TM_BrandsRegenLine>Mana regen {0}%  ({1} brand links)</TM_BrandsRegenLine>
+  <TM_BrandsSicknessWarn>⚠ mana sickness risk</TM_BrandsSicknessWarn>
+  <TM_BrandsDispelAll>Dispel all</TM_BrandsDispelAll>
+  <TM_BrandsNone>No active brands.</TM_BrandsNone>
+  <TM_BrandsJumpTip>Click to jump to this pawn.</TM_BrandsJumpTip>
+  <TM_BrandsDispel>Dispel</TM_BrandsDispel>
+  <TM_BrandsDispelPawnAll>Dispel all</TM_BrandsDispelPawnAll>
+  <TM_BrandsDispelOneTip>Dispel {0} on {1}.</TM_BrandsDispelOneTip>
+  <TM_BrandsStatusActive>active</TM_BrandsStatusActive>
+  <TM_BrandsStatusDormant>dormant</TM_BrandsStatusDormant>
+  <TM_BrandsStatusMissing>missing</TM_BrandsStatusMissing>
+  <TM_BrandsWhereDead>dead</TM_BrandsWhereDead>
+  <TM_BrandsWhereHere>here, {0} cells</TM_BrandsWhereHere>
+  <TM_BrandsWhereInside>inside {0}</TM_BrandsWhereInside>
+  <TM_BrandsWhereOtherMap>other map</TM_BrandsWhereOtherMap>
+  <TM_BrandsWhereCaravan>in {0}</TM_BrandsWhereCaravan>
+  <TM_BrandsWhereAway>away</TM_BrandsWhereAway>
+  <!-- Auto-dispel -->
+  <TM_BrandAutoDispelApart>{0} on {1} faded: {1} and {2} were apart for an hour.</TM_BrandAutoDispelApart>
+  <!-- Health tab right-click -->
+  <TM_BrandRightClickTip>Right-click to dispel this brand.</TM_BrandRightClickTip>
+  <TM_BrandDispelMenu>Dispel {0} ({1})</TM_BrandDispelMenu>
+  <TM_BrandDispelMenuNoBrander>Dispel {0}</TM_BrandDispelMenuNoBrander>
+  <TM_BrandDispelNotYours>another faction's brand</TM_BrandDispelNotYours>
+</LanguageData>

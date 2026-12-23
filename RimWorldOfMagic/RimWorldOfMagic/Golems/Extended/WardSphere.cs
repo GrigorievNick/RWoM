@@ -35,7 +35,7 @@ namespace TorannMagic.Golems.Extended
         public Pawn Sphere => parent as Pawn;
 
         public float Chance => Mathf.Min(Props.maxChance, Props.baseChance + Props.chancePerLevel * SphereUtil.UpgradeLevel(Sphere, Props.chanceUpgrade));
-        public int Cooldown => Math.Max(Props.minCooldownTicks, Props.baseCooldownTicks - Props.cooldownPerLevel * SphereUtil.UpgradeLevel(Sphere, Props.cooldownUpgrade));
+        public int Cooldown => Math.Max(10, Mathf.RoundToInt(Math.Max(Props.minCooldownTicks, Props.baseCooldownTicks - Props.cooldownPerLevel * SphereUtil.UpgradeLevel(Sphere, Props.cooldownUpgrade)) / CompCrabCarrier.WingSpeedFactor(Sphere)));
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {

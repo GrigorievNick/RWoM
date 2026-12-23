@@ -37,7 +37,7 @@ internal static class OdysseyGravcoreDefinitionTests
                 bool engine=node.SelectSingleNode("defName")!.InnerText=="TM_MagicalGravEngine";
                 Check.Equal("Building",resolved.SelectSingleNode("category")!.InnerText,"native building category");
                 Check.Equal(engine?"true":"false",resolved.SelectSingleNode("rotatable")!.InnerText,"core charging cell rotates with ship; extender stays symmetric");
-                Check.Equal("TM_RWoM",resolved.SelectSingleNode("designationCategory")!.InnerText,"magic build tab");
+                Check.Equal("TM_RWoM_Odyssey",resolved.SelectSingleNode("designationCategory")!.InnerText,"magic build tab");
                 Check.Equal("Graphic_Single",resolved.SelectSingleNode("graphicData/graphicClass")!.InnerText,"symmetric single sprite");
                 var props=resolved.SelectNodes("comps/li")!.Cast<XmlNode>().Select(n=>DirectXmlToObject.ObjectFromXml<CompProperties>(n,false)).ToList();
                 Check.Equal(engine?18.9f:16.9f,props.OfType<CompProperties_SubstructureFootprint>().Single().radius,"native footprint coverage");

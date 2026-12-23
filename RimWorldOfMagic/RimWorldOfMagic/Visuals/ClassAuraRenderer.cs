@@ -136,10 +136,26 @@ namespace TorannMagic.Visuals
             ["TM_Apothecary"] = new Color(0.34f, 0.86f, 0.48f),
         };
 
+        internal static bool TryGetBuiltInColor(string key, out Color color)
+        {
+            color = default;
+            return !string.IsNullOrEmpty(key) && BuiltInColors.TryGetValue(key, out color);
+        }
+
+        internal static Color GetDomainColor(Vocation vocation) => DomainColor(vocation);
+
+        internal static void InvalidateCache(Pawn pawn)
+        {
+            int id = pawn?.thingIDNumber ?? -1;
+            if (id > 0)
+                AuraCache.Remove(id);
+        }
+
         public static bool ShouldDraw(Pawn pawn)
         {
             if (ModOptions.Settings.Instance?.showClassAura != true) return false;
             if (pawn == null || !pawn.Spawned || pawn.Dead || pawn.Destroyed || pawn.Downed) return false;
+            if (ClassAuraPreference.IsHidden(pawn)) return false;
             if (pawn.Map == null || pawn.Position.Fogged(pawn.Map)) return false;
             // Player colonists & slaves show the aura only while Drafted; calm colony prisoners hide it
             // unless actively hostile/aggro (e.g. prison break or berserk).
@@ -152,6 +168,8 @@ namespace TorannMagic.Visuals
         {
             color = default;
             if (pawn == null) return false;
+            if (ClassAuraPreference.IsHidden(pawn)) return false;
+            if (ClassAuraPreference.TryResolveSelectedColor(pawn, out color)) return true;
 
             // 1. Beta progression disciplines first
             if (ClassIdentity.TryGetState(pawn, out var state))

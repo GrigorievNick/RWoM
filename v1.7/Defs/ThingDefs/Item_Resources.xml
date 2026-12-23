@@ -28,6 +28,7 @@ Extremely difficult and taxing to create, only a talented and knowledgeable mage
       <StuffPower_Armor_Blunt>0.45</StuffPower_Armor_Blunt>
       <StuffPower_Armor_Heat>1.40</StuffPower_Armor_Heat>
 	  <StuffPower_Armor_Harmony>0.45</StuffPower_Armor_Harmony>
+	  <TM_StuffPower_ArcaneResistance>0.14</TM_StuffPower_ArcaneResistance>
       <StuffPower_Insulation_Cold>20</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>22</StuffPower_Insulation_Heat>
     </statBases>
@@ -81,6 +82,7 @@ Extremely difficult and taxing to create, only a talented and knowledgeable mage
       <StuffPower_Armor_Blunt>1.42</StuffPower_Armor_Blunt>
       <StuffPower_Armor_Heat>1.01</StuffPower_Armor_Heat>
 	  <StuffPower_Armor_Harmony>0.36</StuffPower_Armor_Harmony>
+	  <TM_StuffPower_ArcaneResistance>0.12</TM_StuffPower_ArcaneResistance>
       <StuffPower_Insulation_Cold>8</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>6</StuffPower_Insulation_Heat>
 	  <SharpDamageMultiplier>.9</SharpDamageMultiplier>
@@ -166,6 +168,7 @@ Extremely difficult and taxing to create, only a talented and knowledgeable mage
       <StuffPower_Armor_Blunt>0.52</StuffPower_Armor_Blunt>
       <StuffPower_Armor_Heat>1.4</StuffPower_Armor_Heat>
 	  <StuffPower_Armor_Harmony>0.26</StuffPower_Armor_Harmony>
+	  <TM_StuffPower_ArcaneResistance>0.10</TM_StuffPower_ArcaneResistance>
       <StuffPower_Insulation_Cold>-8</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>36</StuffPower_Insulation_Heat>
     </statBases>
@@ -217,6 +220,7 @@ Extremely difficult and taxing to create, only a talented and knowledgeable mage
       <StuffPower_Armor_Blunt>.92</StuffPower_Armor_Blunt>
       <StuffPower_Armor_Heat>1.55</StuffPower_Armor_Heat>
 	  <StuffPower_Armor_Harmony>0.41</StuffPower_Armor_Harmony>
+	  <TM_StuffPower_ArcaneResistance>0.16</TM_StuffPower_ArcaneResistance>
       <StuffPower_Insulation_Cold>-4</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>4</StuffPower_Insulation_Heat>
 	  <SharpDamageMultiplier>1.2</SharpDamageMultiplier>

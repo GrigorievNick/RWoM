@@ -28,7 +28,7 @@
     <castEdgeShadows>true</castEdgeShadows>
     <canOverlapZones>false</canOverlapZones>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
-    <designationCategory>TM_RWoM</designationCategory>
+    <designationCategory>TM_RWoM_Odyssey</designationCategory>
     <placeWorkers><li>TorannMagic.Odyssey.PlaceWorker_ManaNetwork</li></placeWorkers>
     <statBases><MaxHitPoints>700</MaxHitPoints><WorkToBuild>30000</WorkToBuild><Mass>120</Mass><Flammability>0.2</Flammability></statBases>
     <costList><Steel>400</Steel><RawMagicyte>500</RawMagicyte><ComponentIndustrial>8</ComponentIndustrial><GravlitePanel>100</GravlitePanel></costList>

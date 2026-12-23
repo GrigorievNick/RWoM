@@ -11,28 +11,26 @@ namespace TorannMagic
     {
         protected override Job TryGiveJob(Pawn pawn)
         {
-            if (pawn == null) return null;
-            if (pawn.Map == null) return null;
-            if (pawn.Map.areaManager.SnowOrSandClear == null) return null;
-            if (pawn.Map.areaManager.SnowOrSandClear.ActiveCells == null) return null;
+            if (pawn?.Map == null) return null;
+            Area area = pawn.Map.areaManager?.SnowOrSandClear;
+            if (area == null || area.TrueCount == 0) return null;
 
-            List<IntVec3> tmpCellsToClear = new List<IntVec3>();
-            tmpCellsToClear.Clear();
-            tmpCellsToClear.AddRange(from c in pawn.Map.areaManager.SnowOrSandClear.ActiveCells
-                                        where c.DistanceToSquared(pawn.Position) < 100
-                                        select c);
-            if (tmpCellsToClear?.Count > 0)
+            IntVec3 root = pawn.Position;
+            Map map = pawn.Map;
+            int count = GenRadial.NumCellsInRadius(10f);
+            for (int i = 0; i < count; i++)
             {
-                tmpCellsToClear.SortBy((IntVec3 c) => c.DistanceToSquared(pawn.Position));
-                LocalTargetInfo closestThing = tmpCellsToClear.First();
+                IntVec3 c = root + GenRadial.RadialPattern[i];
+                if (!c.InBounds(map) || c.DistanceToSquared(root) >= 100 || !area[c]) continue;
+                LocalTargetInfo closestThing = c;
                 if (pawn.CanReserve(closestThing))
                 {
                     Job job = new Job(JobDefOf.ClearSnow);
                     job.AddQueuedTarget(TargetIndex.A, closestThing);
                     return job;
                 }
+                return null;
             }
-            
             return null;
         }
     }

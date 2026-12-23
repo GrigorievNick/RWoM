@@ -56,12 +56,12 @@ namespace TorannMagic.Golems
             get
             {
                 glist.Clear();
-                List<Pawn> tmpList = Find.CurrentMap.mapPawns.AllPawnsSpawned.ToList();
-                foreach (Pawn p in tmpList)
+                IReadOnlyList<Pawn> tmpList = Find.CurrentMap.mapPawns.AllPawnsSpawned;
+                for (int i = 0; i < tmpList.Count; i++)
                 {
-                    if (TM_Calc.IsGolem(p))
+                    Pawn p = tmpList[i];
+                    if (p is TMPawnGolem pg && TM_Calc.IsGolem(p))
                     {
-                        TMPawnGolem pg = p as TMPawnGolem;
                         glist.Add(pg);
                     }
                 }
@@ -74,11 +74,9 @@ namespace TorannMagic.Golems
             get
             {
                 blist.Clear();
-                List<Thing> tmpList = Find.CurrentMap.listerThings.AllThings.Where((Thing x) => TM_Calc.IsGolemBuilding(x)).ToList();
-                foreach (Thing t in tmpList)
+                foreach (Building_TMGolemBase bg in Find.CurrentMap.listerBuildings.AllBuildingsColonistOfClass<Building_TMGolemBase>())
                 {
-                    Building_TMGolemBase bg = t as Building_TMGolemBase;
-                    if (bg != null)
+                    if (TM_Calc.IsGolemBuilding(bg))
                     {
                         blist.Add(bg);
                     }
