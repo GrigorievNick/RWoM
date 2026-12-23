@@ -3038,7 +3038,8 @@ internal static class UserReportedBugFixesTests
             GrimoireProgressionTests.Set(enLang, "workerInt", new LanguageWorker_English());
             GrimoireProgressionTests.Set(enLang, "wordInfo", new LanguageWordInfo());
             var enXml = XDocument.Load(Path.Combine(f.Repository, "Languages/English/Keyed/TM_FleshDevelopment.xml")).Root!;
-            enLang.keyedReplacements = enXml.Elements().ToDictionary(
+            var undeadTabXml = XDocument.Load(Path.Combine(f.Repository, "v1.7/Languages/English/Keyed/TM_UndeadTab.xml")).Root!;
+            enLang.keyedReplacements = enXml.Elements().Concat(undeadTabXml.Elements()).ToDictionary(
                 e => e.Name.LocalName,
                 e => new LoadedLanguage.KeyedReplacement { key = e.Name.LocalName, value = e.Value });
             LanguageDatabase.activeLanguage = enLang;

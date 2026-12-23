@@ -973,6 +973,12 @@ namespace TorannMagic.ModOptions
                 DrawCheckbox("TM_GolemScreenShake", "Enable Golem footstep & impact screen shake", "TM_Tip_GolemScreenShake", ref s.golemScreenShake, x, iw, ref cy, q);
                 DrawCheckbox("TM_ShowDormantFrames", "Show dormant Golem frames on Colonist Bar", "TM_Tip_ShowDormantFrames", ref s.showDormantFrames, x, iw, ref cy, q);
                 DrawCheckbox("TM_ShowGolemsOnColonistBar", "Show active Golems on Colonist Bar", "TM_Tip_ShowGolemsOnColonistBar", ref s.showGolemsOnColonistBar, x, iw, ref cy, q);
+                bool prevHideUndead = s.hideUndeadOnColonistBar;
+                DrawCheckbox("TM_HideUndeadOnColonistBar", "Hide raised Undead from Colonist Bar", "TM_Tip_HideUndeadOnColonistBar", ref s.hideUndeadOnColonistBar, x, iw, ref cy, q);
+                if (s.hideUndeadOnColonistBar != prevHideUndead)
+                {
+                    Find.ColonistBar?.MarkColonistsDirty();
+                }
             });
 
             DrawExtendedGolemCards(s, w, ref y, q);

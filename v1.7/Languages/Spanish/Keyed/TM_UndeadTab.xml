@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_HideUndeadOnColonistBar>Ocultar no-muertos en la barra</TM_HideUndeadOnColonistBar>
+  <TM_Tip_HideUndeadOnColonistBar>Oculta a los no-muertos alzados por nigromancia (con el estado No-muerto) de la barra superior de colonos para reducir el desorden. Aún puedes gestionarlos con el botón No-muertos del nigromante.</TM_Tip_HideUndeadOnColonistBar>
+  <TM_NecroUndeadTab>No-muertos ({0})</TM_NecroUndeadTab>
+  <TM_NecroUndeadTabDesc>Abre la lista de no-muertos controlados por este nigromante para seleccionarlos, reclutarlos, alternar autodevorar, despedirlos u ocultarlos de la barra superior de colonos.</TM_NecroUndeadTabDesc>
+  <TM_NecroUndeadWindowTitle>No-muertos de {0} ({1})</TM_NecroUndeadWindowTitle>
+  <TM_NecroUndead_DraftAll>Reclutar todos</TM_NecroUndead_DraftAll>
+  <TM_NecroUndead_UndraftAll>Liberar todos</TM_NecroUndead_UndraftAll>
+  <TM_NecroUndead_AutoDevourAll>Autodevorar todos</TM_NecroUndead_AutoDevourAll>
+  <TM_NecroUndead_Empty>No hay no-muertos vivos vinculados a este nigromante.</TM_NecroUndead_Empty>
+  <TM_NecroUndead_Downed>Derribado</TM_NecroUndead_Downed>
+  <TM_NecroUndead_Drafted>Reclutado</TM_NecroUndead_Drafted>
+  <TM_NecroUndead_Animal>Animal</TM_NecroUndead_Animal>
+  <TM_NecroUndead_Humanoid>Humanoide</TM_NecroUndead_Humanoid>
+  <TM_NecroUndead_Dismiss>Despedir</TM_NecroUndead_Dismiss>
+  <TM_NecroUndead_Draft>Reclutar</TM_NecroUndead_Draft>
+  <TM_NecroUndead_Undraft>Liberar</TM_NecroUndead_Undraft>
+  <TM_NecroUndead_Eat>Comer</TM_NecroUndead_Eat>
+  <TM_NecroUndead_Select>Selec.</TM_NecroUndead_Select>
+</LanguageData>

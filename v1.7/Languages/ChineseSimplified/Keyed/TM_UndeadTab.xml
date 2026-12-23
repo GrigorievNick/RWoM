@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_HideUndeadOnColonistBar>在殖民者栏中隐藏亡灵</TM_HideUndeadOnColonistBar>
+  <TM_Tip_HideUndeadOnColonistBar>将死灵法师唤起的亡灵（带有亡灵状态）从顶部殖民者栏中隐藏，以减少界面拥挤。您仍可通过死灵法师的“亡灵”按钮管理它们。</TM_Tip_HideUndeadOnColonistBar>
+  <TM_NecroUndeadTab>亡灵（{0}）</TM_NecroUndeadTab>
+  <TM_NecroUndeadTabDesc>打开由该死灵法师控制的亡灵列表，用于选择、征召、切换自动吞噬、遣散，或在顶部殖民者栏中隐藏亡灵。</TM_NecroUndeadTabDesc>
+  <TM_NecroUndeadWindowTitle>{0}的亡灵（{1}）</TM_NecroUndeadWindowTitle>
+  <TM_NecroUndead_DraftAll>全部征召</TM_NecroUndead_DraftAll>
+  <TM_NecroUndead_UndraftAll>全部解散</TM_NecroUndead_UndraftAll>
+  <TM_NecroUndead_AutoDevourAll>全部自动吞噬</TM_NecroUndead_AutoDevourAll>
+  <TM_NecroUndead_Empty>该死灵法师当前没有绑定的存活亡灵。</TM_NecroUndead_Empty>
+  <TM_NecroUndead_Downed>倒地</TM_NecroUndead_Downed>
+  <TM_NecroUndead_Drafted>已征召</TM_NecroUndead_Drafted>
+  <TM_NecroUndead_Animal>动物</TM_NecroUndead_Animal>
+  <TM_NecroUndead_Humanoid>类人</TM_NecroUndead_Humanoid>
+  <TM_NecroUndead_Dismiss>遣散</TM_NecroUndead_Dismiss>
+  <TM_NecroUndead_Draft>征召</TM_NecroUndead_Draft>
+  <TM_NecroUndead_Undraft>解散</TM_NecroUndead_Undraft>
+  <TM_NecroUndead_Eat>吞噬</TM_NecroUndead_Eat>
+  <TM_NecroUndead_Select>选择</TM_NecroUndead_Select>
+</LanguageData>

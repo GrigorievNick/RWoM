@@ -101,6 +101,8 @@ namespace TorannMagic
 
         public float maxSP = 1;
         public float spRegenRate = 1;
+        private float lastResolvedBaseMaxSP = -1f;
+        private float lastResolvedBaseSpRegen = -1f;
         public float spCost = 1;
         public float mightPwr = 1;
         public float lastMaxSPUpkeep = 0f;
@@ -4696,13 +4698,32 @@ namespace TorannMagic
             _maxSP -= (_maxSPUpkeep);
             _spRegenRate -= (_spRegenRateUpkeep);
 
-            //finalize
-            this.maxSP = Mathf.Clamp(1 + _maxSP, 0f, 5f);
-            if (physicalBody && this.Stamina != null && this.Stamina.CurLevel > this.maxSP)
+            //finalize (preserve external multipliers such as Isekai RPG Leveling applied in CompTick
+            //so ResolveStamina does not reset maxSP/spRegenRate or chop Stamina.CurLevel when base values are unchanged)
+            float computedBaseMaxSP = Mathf.Clamp(1 + _maxSP, 0f, 5f);
+            float computedBaseSpRegen = Mathf.Max(0f, 1f + _spRegenRate);
+            bool hasExternalMaxSP = this.lastResolvedBaseMaxSP >= 0f && this.maxSP > this.lastResolvedBaseMaxSP + 0.001f;
+            bool hasExternalSpRegen = this.lastResolvedBaseSpRegen >= 0f && this.spRegenRate > this.lastResolvedBaseSpRegen + 0.001f;
+            bool baseMaxSPUnchanged = this.lastResolvedBaseMaxSP >= 0f && Mathf.Abs(computedBaseMaxSP - this.lastResolvedBaseMaxSP) <= 0.0005f;
+            bool baseSpRegenUnchanged = this.lastResolvedBaseSpRegen >= 0f && Mathf.Abs(computedBaseSpRegen - this.lastResolvedBaseSpRegen) <= 0.0005f;
+            bool maxSPWasAboveBase = this.maxSP > computedBaseMaxSP + 0.001f;
+
+            if (!(hasExternalMaxSP && baseMaxSPUnchanged))
+            {
+                this.maxSP = computedBaseMaxSP;
+            }
+            // Only clamp CurLevel immediately when no external boost was present; if maxSP truly dropped
+            // without an external mod re-applying it, Need_Stamina.GainNeed clamps cleanly on its next interval.
+            if (physicalBody && this.Stamina != null && this.Stamina.CurLevel > this.maxSP && (this.maxSP <= 0f || (!hasExternalMaxSP && !maxSPWasAboveBase)))
             {
                 this.Stamina.CurLevel = this.maxSP;
             }
-            this.spRegenRate = Mathf.Max(0f, 1f + _spRegenRate);
+            if (!(hasExternalSpRegen && baseSpRegenUnchanged))
+            {
+                this.spRegenRate = computedBaseSpRegen;
+            }
+            this.lastResolvedBaseMaxSP = computedBaseMaxSP;
+            this.lastResolvedBaseSpRegen = computedBaseSpRegen;
             this.coolDown = Mathf.Clamp(1f + _coolDown, .25f, 10f);
             this.xpGain = Mathf.Clamp(1f + _xpGain, 0.01f, 5f);
             this.spCost = Mathf.Clamp(1f + _spCost, 0.1f, 5f);

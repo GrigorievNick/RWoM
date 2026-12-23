@@ -39,6 +39,7 @@ namespace TorannMagic.ModOptions
         {
             base.WriteSettings();
             if (Settings.Instance == null) return;
+            Find.ColonistBar?.MarkColonistsDirty();
             AetherFlow.AetherFlowToggleUtility.NotifySettingSyncIfNeeded();
             bool wasEnabled = ClassProgression.ClassProgressionFeature.Enabled;
             ClassProgression.ClassProgressionFeature.Enabled = Settings.Instance.newProgressionBeta;

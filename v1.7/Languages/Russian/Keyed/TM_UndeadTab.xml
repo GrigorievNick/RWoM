@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_HideUndeadOnColonistBar>Скрыть нежить с панели поселенцев</TM_HideUndeadOnColonistBar>
+  <TM_Tip_HideUndeadOnColonistBar>Убирает поднятую некромантией нежить (с состоянием «Нежить») с верхней панели поселенцев, чтобы не загромождать экран. Управлять ею по-прежнему можно через кнопку «Нежить» у некроманта.</TM_Tip_HideUndeadOnColonistBar>
+  <TM_NecroUndeadTab>Нежить ({0})</TM_NecroUndeadTab>
+  <TM_NecroUndeadTabDesc>Открыть список нежити под контролем этого некроманта: выбор, призыв, автопоглощение, роспуск и скрытие нежити с верхней панели поселенцев.</TM_NecroUndeadTabDesc>
+  <TM_NecroUndeadWindowTitle>Нежить: {0} ({1})</TM_NecroUndeadWindowTitle>
+  <TM_NecroUndead_DraftAll>Призвать всех</TM_NecroUndead_DraftAll>
+  <TM_NecroUndead_UndraftAll>Отпустить всех</TM_NecroUndead_UndraftAll>
+  <TM_NecroUndead_AutoDevourAll>Автопоглощение</TM_NecroUndead_AutoDevourAll>
+  <TM_NecroUndead_Empty>К этому некроманту не привязана живая нежить.</TM_NecroUndead_Empty>
+  <TM_NecroUndead_Downed>Сбит с ног</TM_NecroUndead_Downed>
+  <TM_NecroUndead_Drafted>Призван</TM_NecroUndead_Drafted>
+  <TM_NecroUndead_Animal>Животное</TM_NecroUndead_Animal>
+  <TM_NecroUndead_Humanoid>Гуманоид</TM_NecroUndead_Humanoid>
+  <TM_NecroUndead_Dismiss>Распуст.</TM_NecroUndead_Dismiss>
+  <TM_NecroUndead_Draft>Призыв</TM_NecroUndead_Draft>
+  <TM_NecroUndead_Undraft>Отбой</TM_NecroUndead_Undraft>
+  <TM_NecroUndead_Eat>Есть</TM_NecroUndead_Eat>
+  <TM_NecroUndead_Select>Выбрать</TM_NecroUndead_Select>
+</LanguageData>

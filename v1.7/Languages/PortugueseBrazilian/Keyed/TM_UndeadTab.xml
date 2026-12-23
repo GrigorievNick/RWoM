@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_HideUndeadOnColonistBar>Ocultar mortos-vivos na barra</TM_HideUndeadOnColonistBar>
+  <TM_Tip_HideUndeadOnColonistBar>Remove os mortos-vivos erguidos por necromancia (com a condição Morto-vivo) da barra superior de colonos para reduzir a poluição visual. Ainda é possível gerenciá-los pelo botão Mortos-vivos do necromante.</TM_Tip_HideUndeadOnColonistBar>
+  <TM_NecroUndeadTab>Mortos-vivos ({0})</TM_NecroUndeadTab>
+  <TM_NecroUndeadTabDesc>Abrir a lista de mortos-vivos controlados por este necromante para selecionar, convocar, alternar autodevorar, dispensar ou ocultar da barra superior de colonos.</TM_NecroUndeadTabDesc>
+  <TM_NecroUndeadWindowTitle>Mortos-vivos de {0} ({1})</TM_NecroUndeadWindowTitle>
+  <TM_NecroUndead_DraftAll>Convocar todos</TM_NecroUndead_DraftAll>
+  <TM_NecroUndead_UndraftAll>Desmobilizar todos</TM_NecroUndead_UndraftAll>
+  <TM_NecroUndead_AutoDevourAll>Autodevorar todos</TM_NecroUndead_AutoDevourAll>
+  <TM_NecroUndead_Empty>Nenhum morto-vivo vinculado a este necromante.</TM_NecroUndead_Empty>
+  <TM_NecroUndead_Downed>Caído</TM_NecroUndead_Downed>
+  <TM_NecroUndead_Drafted>Convocado</TM_NecroUndead_Drafted>
+  <TM_NecroUndead_Animal>Animal</TM_NecroUndead_Animal>
+  <TM_NecroUndead_Humanoid>Humanoide</TM_NecroUndead_Humanoid>
+  <TM_NecroUndead_Dismiss>Dispensar</TM_NecroUndead_Dismiss>
+  <TM_NecroUndead_Draft>Convocar</TM_NecroUndead_Draft>
+  <TM_NecroUndead_Undraft>Liberar</TM_NecroUndead_Undraft>
+  <TM_NecroUndead_Eat>Comer</TM_NecroUndead_Eat>
+  <TM_NecroUndead_Select>Selec.</TM_NecroUndead_Select>
+</LanguageData>

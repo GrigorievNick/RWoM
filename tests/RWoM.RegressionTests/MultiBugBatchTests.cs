@@ -409,7 +409,9 @@ internal static class MultiBugBatchTests
 
             // 5. CompAbilityUserMight clamps spRegenRate >= 0 in source
             string mightSrc = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/CompAbilityUserMight.cs"));
-            Check.Equal(true, mightSrc.Contains("this.spRegenRate = Mathf.Max(0f, 1f + _spRegenRate);"),
+            Check.Equal(true,
+                mightSrc.Contains("this.spRegenRate = Mathf.Max(0f, 1f + _spRegenRate);")
+                || mightSrc.Contains("float computedBaseSpRegen = Mathf.Max(0f, 1f + _spRegenRate);"),
                 "CompAbilityUserMight clamps spRegenRate to >= 0");
 
             // 6. Orphaned cachedStaminaNeed is invalidated even when AllNeeds.Count stays equal

@@ -90,7 +90,16 @@ namespace TorannMagic.FleshDevelopment
                 };
             if (isUndeadOwner)
             {
+                var ownedList = Hud.Window_NecroUndead.GetOwnedUndead(pawn);
                 string summarySuffix = string.IsNullOrEmpty(ownerSummary) ? string.Empty : ("\n\n" + ownerSummary);
+                Texture2D undeadIcon = NecroUndeadIcon();
+                yield return new Command_Action
+                {
+                    defaultLabel = "TM_NecroUndeadTab".Translate(ownedList.Count),
+                    defaultDesc = "TM_NecroUndeadTabDesc".Translate() + summarySuffix,
+                    icon = undeadIcon,
+                    action = () => Find.WindowStack?.Add(new Hud.Window_NecroUndead(pawn))
+                };
                 yield return new Command_Toggle
                 {
                     defaultLabel = "TM_Flesh_OwnerAutoDevour".Translate(),
@@ -125,6 +134,24 @@ namespace TorannMagic.FleshDevelopment
         private static readonly Dictionary<string, Texture2D> IconCache = new Dictionary<string, Texture2D>(System.StringComparer.Ordinal);
 
         internal static void ClearIconCache() => IconCache.Clear();
+
+        internal static Texture2D NecroUndeadIcon()
+        {
+            const string cacheKey = "UI/TM_NecroUndead";
+            if (!IconCache.TryGetValue(cacheKey, out Texture2D tex) || tex == null)
+            {
+                if (UnityData.IsInMainThread)
+                {
+                    tex = ContentFinder<Texture2D>.Get(cacheKey, false);
+                }
+                if (tex == null)
+                {
+                    return Icon("01-devour-flesh");
+                }
+                IconCache[cacheKey] = tex;
+            }
+            return tex;
+        }
 
         internal static Texture2D Icon(string name)
         {

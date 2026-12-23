@@ -8456,7 +8456,7 @@ namespace TorannMagic
         {
             public static void Postfix(ref List<Pawn> pawns)
             {
-                if (ModOptions.Settings.Instance.showGolemsOnColonistBar)
+                if (ModOptions.Settings.Instance != null && ModOptions.Settings.Instance.showGolemsOnColonistBar)
                 {
                     List<Map> maps = Find.Maps;
                     foreach (Map m in maps)
@@ -8471,6 +8471,11 @@ namespace TorannMagic
                             }
                         }
                     }
+                }
+                if (ModOptions.Settings.Instance != null && ModOptions.Settings.Instance.hideUndeadOnColonistBar && pawns != null)
+                {
+                    pawns.RemoveAll(p => p != null && p.health?.hediffSet != null
+                        && p.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadHD));
                 }
             }
         }

@@ -104,6 +104,8 @@ namespace TorannMagic
 
         public float maxMP = 1;
         public float mpRegenRate = 1;
+        private float lastResolvedBaseMaxMP = -1f;
+        private float lastResolvedBaseMpRegen = -1f;
         public float mpCost = 1;
         public float arcaneDmg = 1;
         public float lastMaxMPUpkeep = 0f;
@@ -7001,9 +7003,25 @@ namespace TorannMagic
             _arcaneDmg += AetherFlow.AmbientAetherInfluenceUtility.GetMageSpellPowerOffset(this.Pawn);
             _arcaneDmg += Golems.Extended.ArcaneBrand.Bonus(this.Pawn);
 
-            //finalize
-            this.maxMP = Mathf.Clamp(1f + _maxMP, 0f, 5f);
-            this.mpRegenRate = 1f + _mpRegenRate;
+            //finalize (preserve external multipliers such as Isekai RPG Leveling applied in CompTick
+            //so the 60-tick ResolveEnchantments pass does not reset maxMP/mpRegenRate while base values are unchanged)
+            float computedBaseMaxMP = Mathf.Clamp(1f + _maxMP, 0f, 5f);
+            float computedBaseMpRegen = 1f + _mpRegenRate;
+            bool hasExternalMaxMP = this.lastResolvedBaseMaxMP >= 0f && this.maxMP > this.lastResolvedBaseMaxMP + 0.001f;
+            bool hasExternalMpRegen = this.lastResolvedBaseMpRegen >= 0f && this.mpRegenRate > this.lastResolvedBaseMpRegen + 0.001f;
+            bool baseMaxMPUnchanged = this.lastResolvedBaseMaxMP >= 0f && Mathf.Abs(computedBaseMaxMP - this.lastResolvedBaseMaxMP) <= 0.0005f;
+            bool baseMpRegenUnchanged = this.lastResolvedBaseMpRegen >= 0f && Mathf.Abs(computedBaseMpRegen - this.lastResolvedBaseMpRegen) <= 0.0005f;
+
+            if (!(hasExternalMaxMP && baseMaxMPUnchanged))
+            {
+                this.maxMP = computedBaseMaxMP;
+            }
+            if (!(hasExternalMpRegen && baseMpRegenUnchanged))
+            {
+                this.mpRegenRate = computedBaseMpRegen;
+            }
+            this.lastResolvedBaseMaxMP = computedBaseMaxMP;
+            this.lastResolvedBaseMpRegen = computedBaseMpRegen;
             this.coolDown = Mathf.Clamp(1f + _coolDown, 0.25f, 10f);
             this.xpGain = Mathf.Clamp(1f + _xpGain, 0.01f, 5f);
             this.mpCost = Mathf.Clamp(1f + _mpCost, 0.1f, 5f);

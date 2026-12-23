@@ -45,6 +45,7 @@ internal static class IntegrationPackageTests
         });
         yield return new("IntegrationPackage.NativeContentEnumeration", Enumeration);
         yield return new("IntegrationPackage.IsekaiSingleOwnership", IsekaiOwnership);
+        yield return new("IntegrationPackage.IsekaiLevelingCompat", IsekaiLevelingCompat);
         if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("RWOM_STAGED_RELEASE")))
             yield return new("IntegrationPackage.StagedNativeRoots", StagedRoots);
         if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("RWOM_VGE_ADAPTER")))
@@ -132,6 +133,36 @@ internal static class IntegrationPackageTests
         var parent = XDocument.Load(Path.Combine(f.Repository, "LoadFolders.xml"));
         Check.Equal(false, parent.Descendants("li").Any(x => x.Value.Contains("IsekaiCompat")), "Content does not load adapter root");
     }
+    static void IsekaiLevelingCompat(RuntimeFixture f)
+    {
+        var xml = new XmlDocument();
+        xml.Load(Path.Combine(Root(f), "LoadFolders.xml"));
+        var folders = new ModLoadFolders();
+        folders.LoadDataFromXmlCustom(xml.DocumentElement!);
+        var root = folders.FoldersForVersion("1.7").Single(x => x.folderName == Path.Combine("v1.7", "IsekaiLevelingCompat"));
+        Check.Equal("JellyCreative.IsekaiLeveling", root.requiredAnyOfPackageIds.Single(), "gated strictly on JellyCreative.IsekaiLeveling");
+
+        string patchPath = Path.Combine(Root(f), root.folderName, "Patches", "RoMTreePatchesCompat.xml");
+        Check.Equal(true, File.Exists(patchPath), "IsekaiLevelingCompat patch file exists");
+        var source = new XmlDocument();
+        source.Load(patchPath);
+        var ops = source.SelectNodes("/Patch/Operation")!;
+        Check.Equal(true, ops.Count >= 300, $"expected 300+ guarded bonus ops, got {ops.Count}");
+
+        var defs = new XmlDocument();
+        defs.LoadXml("<Defs><IsekaiLeveling.SkillTree.PassiveTreeDef><defName>PassiveTree_Mage</defName><nodes><li><nodeId>MG_AS_Omniscience</nodeId><bonuses/></li></nodes></IsekaiLeveling.SkillTree.PassiveTreeDef></Defs>");
+        var firstTwo = new[] { ops[0]!, ops[1]! };
+        foreach (var op in firstTwo)
+            Check.Equal(true, DirectXmlToObject.ObjectFromXml<PatchOperation>(op, false).Apply(defs), "conditional op applies cleanly");
+        Check.Equal(1, defs.SelectNodes("//bonuses/li[bonusType='RoM_MaxMana']")!.Count, "first run adds RoM_MaxMana once");
+        Check.Equal(1, defs.SelectNodes("//bonuses/li[bonusType='RoM_ManaRegen']")!.Count, "first run adds RoM_ManaRegen once");
+
+        // Second application (simulating upstream Isekai update already applying the same bonuses) must NOT duplicate
+        foreach (var op in firstTwo)
+            DirectXmlToObject.ObjectFromXml<PatchOperation>(op, false).Apply(defs);
+        Check.Equal(1, defs.SelectNodes("//bonuses/li[bonusType='RoM_MaxMana']")!.Count, "second run does not duplicate RoM_MaxMana");
+        Check.Equal(1, defs.SelectNodes("//bonuses/li[bonusType='RoM_ManaRegen']")!.Count, "second run does not duplicate RoM_ManaRegen");
+    }
     static void VgeStartup(RuntimeFixture f)
     {
         const string workshop = "C:/Program Files (x86)/Steam/steamapps/workshop/content/294100";
@@ -201,7 +232,7 @@ internal static class IntegrationPackageTests
         var ownFiles = ModContentPack.GetAllFilesForMod(null, "Patches/", null, Roots(Root(f))).Values.ToArray();
         Check.Equal(true, parentFiles.Length > 0, "native loader actually reads main patch content");
         var withoutRoyalty = ModContentPack.GetAllFilesForMod(null, "Patches/", null, Roots(Root(f), includeRoyalty: false));
-        Check.Equal(26, withoutRoyalty.Count, "existing integrations without Royalty");
+        Check.Equal(27, withoutRoyalty.Count, "existing integrations without Royalty");
         var titlePatch = ownFiles.Single(file => file.Name == "FactionTitles.xml");
         Check.Equal("RoyaltyCompat", titlePatch.Directory?.Parent?.Name, "faction titles belong to the optional DLC root");
         Check.Equal(true, withoutRoyalty.Values.All(file => file.Name != titlePatch.Name), "faction title patch absent without its DLC root");
@@ -229,7 +260,7 @@ internal static class IntegrationPackageTests
         Check.Equal("1.7", string.Join(",", about.Element("supportedVersions")!.Elements().Select(x => x.Value)), "no accidental v1.6 migration");
         Check.Equal("huginn.rwom.core,Torann.ARimworldOfMagic", string.Join(",", about.Element("modDependencies")!.Elements().Select(x => x.Element("packageId")!.Value)), "Core contract and Content required; vendor mods stay optional");
         var folders = XDocument.Load(Path.Combine(Root(f), "LoadFolders.xml"));
-        Check.Equal("v1.7,v1.7/RoyaltyCompat,v1.7/VGECompat,v1.7/MultiplayerCompat,v1.7/IsekaiCompat,v1.7/AbilityAICompat,v1.7/CECompat,v1.7/ModernCCCompat,v1.7/CombatExtendedCompat,v1.7/KindredCompat,v1.7/DiscordPresenceCompat,v1.7/NeedBarsCompat,v1.7/NeedBarsAnimatedCompat,v1.7/JewelryCompat,v1.7/AchievementsCompat,v1.7/UIRethemedCoreCompat,v1.7/UIRethemedResearchCompat,v1.7/UIRethemedColonistCardCompat,v1.7/RimHUDCompat,v1.7/RoECompat,v1.7/VanillaMeleeModesCompat,v1.7/MedievalOverhaulCompat,v1.7/RimFantasyHouseDoyleCompat,v1.7/EpochsGolemsCompat", string.Join(",", folders.Root!.Element("v1.7")!.Elements().Select(x => x.Value)), "explicit adapter content roots");
+        Check.Equal("v1.7,v1.7/RoyaltyCompat,v1.7/VGECompat,v1.7/MultiplayerCompat,v1.7/IsekaiCompat,v1.7/IsekaiLevelingCompat,v1.7/AbilityAICompat,v1.7/CECompat,v1.7/ModernCCCompat,v1.7/CombatExtendedCompat,v1.7/KindredCompat,v1.7/DiscordPresenceCompat,v1.7/NeedBarsCompat,v1.7/NeedBarsAnimatedCompat,v1.7/JewelryCompat,v1.7/AchievementsCompat,v1.7/UIRethemedCoreCompat,v1.7/UIRethemedResearchCompat,v1.7/UIRethemedColonistCardCompat,v1.7/RimHUDCompat,v1.7/RoECompat,v1.7/VanillaMeleeModesCompat,v1.7/MedievalOverhaulCompat,v1.7/RimFantasyHouseDoyleCompat,v1.7/EpochsGolemsCompat", string.Join(",", folders.Root!.Element("v1.7")!.Elements().Select(x => x.Value)), "explicit adapter content roots");
         var royalty = folders.Root.Element("v1.7")!.Elements().Single(x => x.Value == "v1.7/RoyaltyCompat");
         Check.Equal("ludeon.rimworld.royalty", royalty.Attribute("IfModActive")?.Value, "faction titles and contracts require Royalty");
         var combatExtended = folders.Root!.Element("v1.7")!.Elements().Single(x => x.Value == "v1.7/CombatExtendedCompat");

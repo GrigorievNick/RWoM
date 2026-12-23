@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_HideUndeadOnColonistBar>入植者バーからアンデッドを隠す</TM_HideUndeadOnColonistBar>
+  <TM_Tip_HideUndeadOnColonistBar>死霊術で蘇生したアンデッド（アンデッド状態を持つポーン）を上部の入植者バーから非表示にして整理します。死霊術師の「アンデッド」ボタンから引き続き管理できます。</TM_Tip_HideUndeadOnColonistBar>
+  <TM_NecroUndeadTab>アンデッド ({0})</TM_NecroUndeadTab>
+  <TM_NecroUndeadTabDesc>この死霊術師が制御しているアンデッドの一覧を開きます。選択、徴兵、自動捕食の切替、解放、入植者バーからの非表示が可能です。</TM_NecroUndeadTabDesc>
+  <TM_NecroUndeadWindowTitle>{0}のアンデッド ({1})</TM_NecroUndeadWindowTitle>
+  <TM_NecroUndead_DraftAll>全員徴兵</TM_NecroUndead_DraftAll>
+  <TM_NecroUndead_UndraftAll>全員解除</TM_NecroUndead_UndraftAll>
+  <TM_NecroUndead_AutoDevourAll>全員自動捕食</TM_NecroUndead_AutoDevourAll>
+  <TM_NecroUndead_Empty>この死霊術師に従う生存アンデッドはいません。</TM_NecroUndead_Empty>
+  <TM_NecroUndead_Downed>ダウン中</TM_NecroUndead_Downed>
+  <TM_NecroUndead_Drafted>徴兵中</TM_NecroUndead_Drafted>
+  <TM_NecroUndead_Animal>動物</TM_NecroUndead_Animal>
+  <TM_NecroUndead_Humanoid>人型</TM_NecroUndead_Humanoid>
+  <TM_NecroUndead_Dismiss>解放</TM_NecroUndead_Dismiss>
+  <TM_NecroUndead_Draft>徴兵</TM_NecroUndead_Draft>
+  <TM_NecroUndead_Undraft>解除</TM_NecroUndead_Undraft>
+  <TM_NecroUndead_Eat>捕食</TM_NecroUndead_Eat>
+  <TM_NecroUndead_Select>選択</TM_NecroUndead_Select>
+</LanguageData>
