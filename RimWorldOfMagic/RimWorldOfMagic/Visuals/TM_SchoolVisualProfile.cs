@@ -142,8 +142,14 @@ namespace TorannMagic.Visuals
             if (ability != null && (ability.staminaCost > 0f || ability.chiCost > 0f) && ability.manaCost <= 0f && ability.bloodCost <= 0f)
                 return TM_VisualSchool.Martial;
 
+            if (ability != null && ability.manaCost <= 0f && ability.bloodCost <= 0f && IsCustomFighterAbility(ability))
+                return TM_VisualSchool.Martial;
+
             if (ability != null && ability.bloodCost > 0f)
                 return TM_VisualSchool.Blood;
+
+            if (ContainsAny(key, "quickreload", "tacticaldive", "gasgrenade", "fullmetaljacket", "volley", "bulletstorm", "blastingzone", "coverfire", "nanoseeker", "gunflame", "breakstep", "breachfire"))
+                return TM_VisualSchool.Martial;
 
             if (ContainsAny(key, "fire", "flame", "ignite", "heat", "sunfire", "meteor", "scorch", "inferno", "ember", "blaze"))
                 return TM_VisualSchool.Fire;
@@ -287,11 +293,61 @@ namespace TorannMagic.Visuals
                 case "Faceless":
                 case "rwom.supersoldier":
                 case "TM_SuperSoldier":
+                case "rwom.gunslinger":
+                case "TM_Gunslinger":
                     school = TM_VisualSchool.Martial;
                     return true;
                 default:
                     return false;
             }
+        }
+
+        public static bool IsCustomFighterAbility(TMAbilityDef ability)
+        {
+            if (ability == null) return false;
+            try
+            {
+                var classes = TM_ClassUtility.CustomClasses;
+                if (classes == null) return false;
+                for (int i = 0; i < classes.Count; i++)
+                {
+                    var cc = classes[i];
+                    if (cc == null || !cc.isFighter || cc.isMage) continue;
+                    if (cc.classFighterAbilities != null && cc.classFighterAbilities.Contains(ability))
+                        return true;
+                    if (ability.learnItem != null && cc.learnableSkills != null && cc.learnableSkills.Contains(ability.learnItem))
+                        return true;
+                    if (ability.requiredHediff != null && cc.classHediff == ability.requiredHediff)
+                        return true;
+                }
+            }
+            catch
+            {
+                // Safe fallback in isolated unit fixtures without TM_CustomClasses initialized.
+            }
+            return false;
+        }
+
+        public static bool IsCustomFighterTrait(string traitDefName)
+        {
+            if (string.IsNullOrEmpty(traitDefName)) return false;
+            try
+            {
+                var classes = TM_ClassUtility.CustomClasses;
+                if (classes == null) return false;
+                for (int i = 0; i < classes.Count; i++)
+                {
+                    var cc = classes[i];
+                    if (cc == null || !cc.isFighter || cc.isMage) continue;
+                    if (cc.classTrait != null && cc.classTrait.defName == traitDefName)
+                        return true;
+                }
+            }
+            catch
+            {
+                // Safe fallback in isolated unit fixtures.
+            }
+            return false;
         }
 
         public static TM_VisualSchool ClassifyPawnSchool(Pawn pawn)
@@ -324,6 +380,8 @@ namespace TorannMagic.Visuals
                         string defName = all[i]?.def?.defName;
                         if (TryClassifyDisciplineSchool(defName, out TM_VisualSchool s))
                             return s;
+                        if (IsCustomFighterTrait(defName))
+                            return TM_VisualSchool.Martial;
                     }
                 }
             }

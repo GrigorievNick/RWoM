@@ -575,7 +575,7 @@ namespace TorannMagic.Visuals
                 return sig;
             }
 
-            if (isProjectileHit || HasAny(key, "bolt", "missile", "claw", "arrow", "shot", "bullet", "lance", "knife", "buckshot", "suppressing", "snipe", "antiarmor", "breakthrough"))
+            if (isProjectileHit || HasAny(key, "bolt", "missile", "claw", "arrow", "shot", "bullet", "lance", "knife", "buckshot", "suppressing", "snipe", "antiarmor", "breakthrough", "volley", "bulletstorm", "blastingzone", "fullmetaljacket", "coverfire", "breachfire", "gunflame", "reload"))
             {
                 sig.Mode = TM_GpuImpactMode.DirectionalBolt;
                 if (key.Contains("shadowbolt"))
@@ -599,6 +599,16 @@ namespace TorannMagic.Visuals
                     sig.Symmetry = 8f; // 4-point arcane prism lance
                 }
                 sig.EmitBallisticEjecta = true;
+                return sig;
+            }
+
+            if (basePal.School == TM_VisualSchool.Martial)
+            {
+                // Physical/Martial utility skills should not spawn a glowing arcane mandala.
+                sig.Mode = TM_GpuImpactMode.DirectionalBolt;
+                sig.EmitBallisticEjecta = false;
+                sig.RadiusFactor = 0.65f;
+                sig.DurationFactor = 0.55f;
                 return sig;
             }
 
@@ -1219,9 +1229,12 @@ namespace TorannMagic.Visuals
             if (hasTravelingProjectile)
             {
                 Vector3 muzzle = dist > 0.2f ? (origin + (diff / dist) * 0.42f) : origin;
+                bool isBallistic = basePal.School == TM_VisualSchool.Martial && defaultProj?.projectile?.damageDef == DamageDefOf.Bullet;
+                if (isBallistic)
+                    return; // Rely on the weapon's own muzzle flash & sound instead of magical hand flares.
                 SpawnPlume(
                     map, muzzle, 0.65f * rankScale, 0.28f, basePal.School, sig.Primary, sig.Glow,
-                    alphaScale: 0.62f, useLosOcclusion: false,
+                    alphaScale: basePal.School == TM_VisualSchool.Martial ? 0.38f : 0.62f, useLosOcclusion: false,
                     impactMode: TM_GpuImpactMode.DirectionalBolt, dirDeg: aimDeg, symmetry: sig.Symmetry, twist: sig.Twist);
                 return;
             }
@@ -1401,9 +1414,10 @@ namespace TorannMagic.Visuals
                     soulTether: true);
             }
 
-            // 7. Sky-Calls (Weather, Storms, Blizzard, Meteor, Sunfire, Wrath, Orbital)
+            // 7. Sky-Calls (Weather, Storms, Blizzard, Meteor, Sunfire, Wrath, Orbital) — never for physical/Martial skills (e.g. Bulletstorm)
             bool isWeatherRitual = key.StartsWith("tm_weather", StringComparison.Ordinal);
-            bool isSkyCall = isWeatherRitual || HasAny(key, "storm", "blizzard", "rain", "weather", "front", "aurora", "meteor", "sunfire", "wrath", "orbital", "moon");
+            bool isSkyCall = basePal.School != TM_VisualSchool.Martial
+                && (isWeatherRitual || HasAny(key, "storm", "blizzard", "rain", "weather", "front", "aurora", "meteor", "sunfire", "wrath", "orbital", "moon"));
             float targetR = (aoeRadius > 0.5f
                 ? Mathf.Clamp(aoeRadius, 1.25f, 10f)
                 : ((isWeatherRitual ? 5.6f : (dist > 0.6f ? 1.32f : 1.18f)) * rankScale)) * sig.RadiusFactor;
@@ -1422,6 +1436,11 @@ namespace TorannMagic.Visuals
                     SpawnBeam(map, skyTop, dest, 0.52f, Mathf.Clamp(targetR * 0.42f, 0.60f, 1.80f), basePal.School, rank, sig.Primary, sig.Glow, skyPillar: true);
                 }
             }
+
+            // Physical/Martial non-explosive utility/stance casts (Quick Reload, Tactical Dive, Sniper Focus, etc.)
+            // should not spawn glowing golden arcane cast rings or sacred mandalas.
+            if (basePal.School == TM_VisualSchool.Martial && sig.Mode != TM_GpuImpactMode.ExplosivePlume && aoeRadius < 1.2f)
+                return;
 
             // Subtle caster release ring when casting at a remote cell/target
             if (dist > 1.2f)
@@ -1479,13 +1498,14 @@ namespace TorannMagic.Visuals
             }
 
             TM_SpellVisualSignature sig = ResolveSpellSignature(abilityDef, projDef, pal, isProjectileHit: true);
+            bool isBullet = pal.School == TM_VisualSchool.Martial && projDef?.projectile?.damageDef == DamageDefOf.Bullet;
             float rankScale = TM_SchoolVisualProfile.RankScaleFactor(rank);
-            float r = Mathf.Clamp(1.12f * impactScale * rankScale * sig.RadiusFactor, 0.80f, 6.5f);
-            float dur = Mathf.Clamp((0.46f + r * 0.13f) * sig.DurationFactor, 0.44f, 1.55f);
+            float r = Mathf.Clamp(1.12f * impactScale * rankScale * sig.RadiusFactor * (isBullet ? 0.60f : 1f), isBullet ? 0.45f : 0.80f, 6.5f);
+            float dur = Mathf.Clamp((0.46f + r * 0.13f) * sig.DurationFactor * (isBullet ? 0.60f : 1f), 0.28f, 1.55f);
 
             SpawnPlume(
                 map, pos, r, dur, pal.School, sig.Primary, sig.Glow,
-                alphaScale: 0.96f,
+                alphaScale: isBullet ? 0.42f : 0.96f,
                 useLosOcclusion: sig.Mode == TM_GpuImpactMode.ExplosivePlume && r >= 2.2f,
                 impactMode: sig.Mode,
                 dirDeg: flightAngleDeg,

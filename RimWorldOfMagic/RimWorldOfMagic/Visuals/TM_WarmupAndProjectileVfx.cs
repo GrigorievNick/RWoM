@@ -190,6 +190,8 @@ namespace TorannMagic.Visuals
             int colId = TM_VfxTextureCache.ColorPropId;
 
             // A. 2.5D Perspective-Flattened Standing Cast Circle in front of hands
+            // Suppress magical arcane sigils / glowing rune rings for non-magical Martial / firearm abilities (e.g. Gunslinger, Sniper, Ranger).
+            bool isMartial = pal.School == TM_VisualSchool.Martial;
             Vector3 handPos = isSelf ? origin : (origin + dir * 0.40f);
             handPos.y = AltitudeLayer.MoteOverhead.AltitudeFor() + 0.01f;
 
@@ -201,9 +203,9 @@ namespace TorannMagic.Visuals
             if (isSelf)
                 handPos.y = AltitudeLayer.MoteLow.AltitudeFor() + 0.015f;
 
-            Material gpuSigilMat = TM_WaylithShaderEngine.UseGpuShaders ? TM_WaylithShaderEngine.ArcaneSigilMat : null;
+            Material gpuSigilMat = (!isMartial && TM_WaylithShaderEngine.UseGpuShaders) ? TM_WaylithShaderEngine.ArcaneSigilMat : null;
 
-            if (gpuSigilMat != null)
+            if (!isMartial && gpuSigilMat != null)
             {
                 var sBlock = TM_WaylithShaderEngine.SharedBlock;
                 sBlock.Clear();
@@ -215,7 +217,7 @@ namespace TorannMagic.Visuals
                 Matrix4x4 gpuBasis = Matrix4x4.TRS(handPos, Quaternion.Euler(0f, aimDeg, 0f), standScale * 1.45f);
                 Graphics.DrawMesh(TM_WaylithShaderEngine.UnitUvQuad, gpuBasis, gpuSigilMat, 0, null, 0, sBlock);
             }
-            else
+            else if (!isMartial)
             {
                 // Classic sprite rings
                 Matrix4x4 standBasis = Matrix4x4.TRS(handPos, Quaternion.Euler(0f, aimDeg, 0f), standScale);
@@ -552,7 +554,9 @@ namespace TorannMagic.Visuals
                 else if (Find.TickManager != null && !Find.TickManager.Paused)
                     tp.RollingTail = Vector3.Lerp(tp.RollingTail, head, 0.06f);
 
-                float wScale = 0.72f * TM_SchoolVisualProfile.RankScaleFactor(tp.Rank);
+                float wScale = (tp.Palette.School == TM_VisualSchool.Martial ? 0.34f : 0.72f) * TM_SchoolVisualProfile.RankScaleFactor(tp.Rank);
+                if (tp.Palette.School == TM_VisualSchool.Martial && tp.Proj.def?.projectile?.damageDef == DamageDefOf.Bullet)
+                    continue;
                 TM_GpuSkillVfxDirector.TryDrawImmediateWake(tp.RollingTail, head, wScale, tp.Palette.Primary, tp.Palette.Glow, p.thingIDNumber);
             }
 
@@ -569,7 +573,8 @@ namespace TorannMagic.Visuals
             LocalTargetInfo target = verb.CurrentTarget;
             int rank = TM_SchoolVisualProfile.ResolveAbilityRank(caster, tmDef);
             TM_VisualPalette pal = TM_SchoolVisualProfile.ResolvePalette(caster, tmDef, verb.verbProps?.defaultProjectile);
-            TM_VfxPlayer.PlayAt(caster.Map, "TM_Vfx_CastBurst", caster.DrawPos, pal.Primary, pal.Glow, rank, scale: 0.78f);
+            if (pal.School != TM_VisualSchool.Martial)
+                TM_VfxPlayer.PlayAt(caster.Map, "TM_Vfx_CastBurst", caster.DrawPos, pal.Primary, pal.Glow, rank, scale: 0.78f);
             TM_GpuSkillVfxDirector.NotifyAbilityActivated(caster, tmDef, target);
         }
 
@@ -600,14 +605,15 @@ namespace TorannMagic.Visuals
             Vector3 diff = dest - origin;
             float dirDeg = diff.sqrMagnitude > 0.001f ? Mathf.Atan2(diff.x, diff.z) * Mathf.Rad2Deg : 0f;
 
-            var flightInst = TM_VfxPlayer.PlayAt(
+            bool suppressMagicSprite = pal.School == TM_VisualSchool.Martial && proj.def?.projectile?.damageDef == DamageDefOf.Bullet;
+            var flightInst = suppressMagicSprite ? null : TM_VfxPlayer.PlayAt(
                 proj.Map,
                 pal.FlightVfxDefName,
                 proj.DrawPos,
                 pal.Primary,
                 pal.Glow,
                 rank,
-                scale: 0.78f,
+                scale: pal.School == TM_VisualSchool.Martial ? 0.50f : 0.78f,
                 directionDeg: dirDeg,
                 attached: proj);
 
@@ -649,15 +655,20 @@ namespace TorannMagic.Visuals
                     ? Mathf.Atan2(flightVec.x, flightVec.z) * Mathf.Rad2Deg
                     : 0f;
 
-                TM_VfxPlayer.PlayAt(
-                    proj.Map,
-                    tracked.Palette.ImpactVfxDefName,
-                    proj.DrawPos,
-                    tracked.Palette.Primary,
-                    tracked.Palette.Glow,
-                    tracked.Rank,
-                    scale: tracked.ImpactScale,
-                    directionDeg: flightAngleDeg);
+                bool suppressMagicImpact = tracked.Palette.School == TM_VisualSchool.Martial
+                    && proj.def?.projectile?.damageDef == DamageDefOf.Bullet;
+                if (!suppressMagicImpact)
+                {
+                    TM_VfxPlayer.PlayAt(
+                        proj.Map,
+                        tracked.Palette.ImpactVfxDefName,
+                        proj.DrawPos,
+                        tracked.Palette.Primary,
+                        tracked.Palette.Glow,
+                        tracked.Rank,
+                        scale: tracked.Palette.School == TM_VisualSchool.Martial ? tracked.ImpactScale * 0.65f : tracked.ImpactScale,
+                        directionDeg: flightAngleDeg);
+                }
                 TM_GpuSkillVfxDirector.NotifyProjectileImpact(
                     proj.Map,
                     proj.DrawPos,

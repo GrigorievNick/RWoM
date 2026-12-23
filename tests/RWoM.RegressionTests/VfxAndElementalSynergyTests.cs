@@ -1393,5 +1393,59 @@ internal static class VfxAndElementalSynergyTests
 
         var startExpMethod = typeof(Explosion).GetMethod(nameof(Explosion.StartExplosion), BindingFlags.Instance | BindingFlags.Public);
         Check.NotNull(startExpMethod, "Verse.Explosion.StartExplosion target method exists in RimWorld 1.7 Assembly-CSharp");
+
+        // 11. Gunslinger & custom fighter-only hediffCost skills must classify as Martial and avoid magic mandalas / sky pillars.
+        Check.Equal(true, TM_SchoolVisualProfile.TryClassifyDisciplineSchool("TM_Gunslinger", out var gsSchool) && gsSchool == TM_VisualSchool.Martial,
+            "TM_Gunslinger classifies as Martial discipline");
+
+        string[] gsNames =
+        {
+            "TM_QuickReload", "TM_TacticalDive", "TM_GasGrenade", "TM_FullMetalJacket",
+            "TM_Volley", "TM_Bulletstorm", "TM_BlastingZone", "TM_CoverFire",
+            "TM_Nanoseeker", "TM_Gunflame", "TM_Breakstep", "TM_Breachfire"
+        };
+        var martialPal = new TM_VisualPalette(TM_VisualSchool.Martial, new Color(0.94f, 0.76f, 0.42f), new Color(0.84f, 0.42f, 0.20f), null, null);
+        foreach (string gn in gsNames)
+        {
+            var ab = StubAbility(gn);
+            ab.staminaCost = 0f;
+            ab.manaCost = 0f;
+            ab.bloodCost = 0f;
+            Check.Equal(TM_VisualSchool.Martial, TM_SchoolVisualProfile.ClassifySchool(null, ab),
+                $"{gn} classifies as Martial even with staminaCost=0 (hediffCost skill)");
+            var sig = TM_GpuSkillVfxDirector.ResolveSpellSignature(ab, null, martialPal, isProjectileHit: false);
+            Check.Equal(true, sig.Mode != TM_GpuImpactMode.AlchemicalChiMandala && sig.Mode != TM_GpuImpactMode.RadiantLotusBloom,
+                $"{gn} never falls back to magic mandala or radiant lotus VFX (mode={sig.Mode})");
+        }
+
+        // Verify arbitrary custom fighter-only class skill using requiredHediff classifies as Martial
+        var prevCustomClasses = TM_ClassUtility.CustomClasses;
+        try
+        {
+            var fakeHediff = new HediffDef { defName = "TM_TestFighterAmmoHD" };
+            var fakeTrait = new TraitDef { defName = "TM_TestCustomShooter" };
+            var fakeSkill = StubAbility("TM_TestCustomShellBlast");
+            fakeSkill.requiredHediff = fakeHediff;
+            fakeSkill.staminaCost = 0f;
+            fakeSkill.manaCost = 0f;
+            TM_ClassUtility.CustomClasses = new List<TorannMagic.TMDefs.TM_CustomClass>
+            {
+                new TorannMagic.TMDefs.TM_CustomClass
+                {
+                    classTrait = fakeTrait,
+                    classHediff = fakeHediff,
+                    isFighter = true,
+                    isMage = false,
+                    classFighterAbilities = new List<TMAbilityDef> { fakeSkill }
+                }
+            };
+            Check.Equal(true, TM_SchoolVisualProfile.IsCustomFighterAbility(fakeSkill), "Custom fighter-only skill detected via TM_ClassUtility.CustomClasses");
+            Check.Equal(TM_VisualSchool.Martial, TM_SchoolVisualProfile.ClassifySchool(null, fakeSkill), "Arbitrary custom fighter hediffCost skill classifies as Martial");
+            Check.Equal(true, TM_SchoolVisualProfile.IsCustomFighterTrait(fakeTrait.defName), "Custom fighter-only trait detected for pawn classification");
+        }
+        finally
+        {
+            TM_ClassUtility.CustomClasses = prevCustomClasses;
+        }
     }
 }
