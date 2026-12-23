@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Настройки мода: расширенные големы, метки големанта, панель заклинаний -->
+  <TM_Ext_GhostGolem>Призрачный голем</TM_Ext_GhostGolem>
+  <TM_Ext_GhostGolemDesc>Выкл.: рецепт станции призрачного голема и задания на его улучшения скрыты.</TM_Ext_GhostGolemDesc>
+  <TM_Ext_MagicSphere>Магическая сфера</TM_Ext_MagicSphere>
+  <TM_Ext_MagicSphereDesc>Выкл.: рецепт станции магической сферы, а также задания на настройку стихии и улучшения скрыты.</TM_Ext_MagicSphereDesc>
+  <TM_Ext_WardSphere>Защитная сфера</TM_Ext_WardSphere>
+  <TM_Ext_WardSphereDesc>Выкл.: рецепт станции защитной сферы и задания на её улучшения скрыты.</TM_Ext_WardSphereDesc>
+  <TM_Ext_ManaSphere>Сфера маны</TM_Ext_ManaSphere>
+  <TM_Ext_ManaSphereDesc>Выкл.: рецепт станции сферы маны и задания на её улучшения скрыты.</TM_Ext_ManaSphereDesc>
+  <TM_Ext_CrabHauler>Краб-носильщик</TM_Ext_CrabHauler>
+  <TM_Ext_CrabHaulerDesc>Выкл.: рецепт станции краба-носильщика и задания на его улучшения скрыты.</TM_Ext_CrabHaulerDesc>
+  <TM_Ext_CrabCarapaces>Панцири краба: носитель, руны звена, колодец маны</TM_Ext_CrabCarapaces>
+  <TM_Ext_CrabCarapacesDesc>Выкл.: эти задания на улучшение краба скрыты. Панцирь-пилон остаётся.</TM_Ext_CrabCarapacesDesc>
+  <TM_Ext_BoneGolem>Костяной голем</TM_Ext_BoneGolem>
+  <TM_Ext_BoneGolemDesc>Выкл.: задание создания костяного голема и его улучшения скрыты. Исследование остаётся в древе технологий.</TM_Ext_BoneGolemDesc>
+  <TM_Ext_GolemEnchanting>Зачарование големов самоцветами</TM_Ext_GolemEnchanting>
+  <TM_Ext_GolemEnchantingDesc>Выкл.: приказ «Зачаровать голема» скрыт. Уже наложенные зачарования сохраняются.</TM_Ext_GolemEnchantingDesc>
+  <TM_Ext_WoodGolemAxe>Топор деревянного голема</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>Выкл.: задание улучшения «топор дровосека» скрыто.</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_ManaConcentrator>Концентратор маны</TM_Ext_ManaConcentrator>
+  <TM_Ext_ManaConcentratorDesc>Выкл.: концентратор маны скрыт в меню строительства. Уже построенные продолжают работать.</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_GolemExtraLabor>Каменный, махарал и плотяной големы копают, переносят и выполняют базовую работу (нужен перезапуск)</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLaborDesc>Выкл.: после следующего перезапуска эти големы не получают типы работ «Горное дело», «Переноска» и «Базовая работа». Големы применят изменение при следующем пробуждении.</TM_Ext_GolemExtraLaborDesc>
+  <TM_Ext_GolemRestIdleDefault>Големы поддержки по умолчанию имеют «Отдыхать при простое»</TM_Ext_GolemRestIdleDefault>
+  <TM_Ext_GolemRestIdleDefaultDesc>Выкл.: новые призрачные големы и сферы сохраняют обычные настройки RoM. Кнопка по-прежнему работает на каждом големе.</TM_Ext_GolemRestIdleDefaultDesc>
+  <TM_Ext_GolemIdleSeconds>Время простоя до ухода голема в спячку:</TM_Ext_GolemIdleSeconds>
+  <TM_Ext_GolemIdleSecondsDesc>Сколько времени голем с включённой опцией «Отдыхать при простое» ждёт без дел, прежде чем заснуть.</TM_Ext_GolemIdleSecondsDesc>
+  <TM_Ext_GolemEnergyGizmo>Показывать шкалу энергии голема</TM_Ext_GolemEnergyGizmo>
+  <TM_Ext_GolemEnergyGizmoDesc>Выкл.: кнопка-шкала энергии на големах скрыта.</TM_Ext_GolemEnergyGizmoDesc>
+  <TM_Ext_GolemCaravanWake>Будить спящих големов при сборе каравана</TM_Ext_GolemCaravanWake>
+  <TM_Ext_GolemCaravanWakeDesc>Выкл.: спящие големы не просыпаются при открытии окна каравана. Предупреждение о спящих големах остаётся.</TM_Ext_GolemCaravanWakeDesc>
+  <TM_Ext_StoneParryChance>Шанс парирования каменного голема:</TM_Ext_StoneParryChance>
+  <TM_Ext_StoneParryChanceDesc>Вероятность того, что каменный голем парирует удар ближнего боя спереди. 0 отключает парирование.</TM_Ext_StoneParryChanceDesc>
+  <TM_Ext_StoneParryReduction>Урон, блокируемый парированием:</TM_Ext_StoneParryReduction>
+  <TM_Ext_StoneParryReductionDesc>Какая доля урона от парированного удара блокируется.</TM_Ext_StoneParryReductionDesc>
+  <TM_Ext_StoneCounterChance>Шанс контратаки после парирования:</TM_Ext_StoneCounterChance>
+  <TM_Ext_StoneCounterChanceDesc>Вероятность того, что каменный голем нанесёт ответный удар после парирования.</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_EnergyCoreRegen>Множитель подзарядки энергоядра:</TM_Ext_EnergyCoreRegen>
+  <TM_Ext_EnergyCoreRegenDesc>Скорость подзарядки голема с установленным энергоядром.</TM_Ext_EnergyCoreRegenDesc>
+  <TM_Ext_EnergyCoreCapacity>Множитель ёмкости энергоядра:</TM_Ext_EnergyCoreCapacity>
+  <TM_Ext_EnergyCoreCapacityDesc>Запас энергии голема с установленным энергоядром.</TM_Ext_EnergyCoreCapacityDesc>
+  <TM_Ext_ConcentratorBonus>Бонус подзарядки от концентратора маны:</TM_Ext_ConcentratorBonus>
+  <TM_Ext_ConcentratorBonusDesc>Дополнительная подзарядка станций от каждого активного концентратора маны.</TM_Ext_ConcentratorBonusDesc>
+  <TM_Ext_ConcentratorMax>Активных концентраторов маны на карту:</TM_Ext_ConcentratorMax>
+  <TM_Ext_ConcentratorMaxDesc>Только столько концентраторов учитывается на одной карте; активными остаются самые старые.</TM_Ext_ConcentratorMaxDesc>
+  <TM_Ext_CrabCapacity>Грузоподъёмность краба-носильщика в караване:</TM_Ext_CrabCapacity>
+  <TM_Ext_CrabCapacityDesc>Сколько груза краб-носильщик переносит в караване. Краб с панцирем-пилоном ничего не переносит.</TM_Ext_CrabCapacityDesc>
+  <TM_Ext_EnchantStrength>Сила зачарования самоцветами:</TM_Ext_EnchantStrength>
+  <TM_Ext_EnchantStrengthDesc>Масштабирует эффект каждого зачарования самоцветами на големах. 1 = как задумано.</TM_Ext_EnchantStrengthDesc>
+  <TM_Ext_MeleeBrand>Метка ближнего боя</TM_Ext_MeleeBrand>
+  <TM_Ext_MeleeBrandDesc>Выкл.: свиток нельзя создать, метку нельзя наложить, а уже наложенные метки не дают бонуса.</TM_Ext_MeleeBrandDesc>
+  <TM_Ext_MeleeBrandStrength>Сила метки ближнего боя:</TM_Ext_MeleeBrandStrength>
+  <TM_Ext_MeleeBrandStrengthDesc>Масштабирует бонус: навык Ближнего боя наложившего × 1% × (2 + уровень Клеймения).</TM_Ext_MeleeBrandStrengthDesc>
+  <TM_Ext_MeleeBrandHitCap>Предел шанса попадания метки ближнего боя:</TM_Ext_MeleeBrandHitCap>
+  <TM_Ext_MeleeBrandHitCapDesc>Максимальный бонус к шансу попадания в ближнем бою от метки ближнего боя.</TM_Ext_MeleeBrandHitCapDesc>
+  <TM_Ext_MeleeBrandDodgeCap>Предел шанса уклонения метки ближнего боя:</TM_Ext_MeleeBrandDodgeCap>
+  <TM_Ext_MeleeBrandDodgeCapDesc>Максимальный бонус к шансу уклонения в ближнем бою от метки ближнего боя.</TM_Ext_MeleeBrandDodgeCapDesc>
+  <TM_Ext_MeleeBrandOtherCap>Предел метки ближнего боя для прочих характеристик (парирование, контратака):</TM_Ext_MeleeBrandOtherCap>
+  <TM_Ext_MeleeBrandOtherCapDesc>Ограничение для характеристик, добавляемых к метке ближнего боя другими модами, например парирования и контратаки из Vanilla Melee Modes.</TM_Ext_MeleeBrandOtherCapDesc>
+  <TM_Ext_ArcaneBrand>Тайная метка</TM_Ext_ArcaneBrand>
+  <TM_Ext_ArcaneBrandDesc>Выкл.: свиток нельзя создать, метку нельзя наложить, а уже наложенные метки не дают бонуса.</TM_Ext_ArcaneBrandDesc>
+  <TM_Ext_ArcaneBrandStrength>Сила тайной метки:</TM_Ext_ArcaneBrandStrength>
+  <TM_Ext_ArcaneBrandStrengthDesc>Масштабирует бонус: навык Интеллекта наложившего × 1% × (2 + уровень Клеймения).</TM_Ext_ArcaneBrandStrengthDesc>
+  <TM_Ext_ArcaneBrandCap>Предел тайной метки:</TM_Ext_ArcaneBrandCap>
+  <TM_Ext_ArcaneBrandCapDesc>Максимальный бонус к тайному урону (и силе заклинаний големов) от тайной метки.</TM_Ext_ArcaneBrandCapDesc>
+  <TM_Ext_BattleBranding>Боевое клеймение</TM_Ext_BattleBranding>
+  <TM_Ext_BattleBrandingDesc>Выкл.: нет кнопки боевого клеймения, и призванные заклинатели не накладывают метки на союзников автоматически.</TM_Ext_BattleBrandingDesc>
+  <TM_Ext_BattleBrandingDefaultOn>Боевое клеймение включено по умолчанию для новых заклинателей</TM_Ext_BattleBrandingDefaultOn>
+  <TM_Ext_BattleBrandingDefaultOnDesc>Вкл.: колонисту, знающему метку, боевое клеймение автоматически включается один раз. Его всё равно можно отключить для каждой пешки.</TM_Ext_BattleBrandingDefaultOnDesc>
+  <TM_Ext_BrandMinRegen>Минимальный реген маны после новой метки:</TM_Ext_BrandMinRegen>
+  <TM_Ext_BrandMinRegenDesc>Новая связь метки отклоняется, если реген маны наложившего упадёт ниже этого значения. 0 отключает защиту.</TM_Ext_BrandMinRegenDesc>
+  <TM_Ext_BrandRegenGuardManual>Применять защиту регена маны и к ручному наложению меток</TM_Ext_BrandRegenGuardManual>
+  <TM_Ext_BrandRegenGuardManualDesc>Выкл.: защита ограничивает только боевое клеймение.</TM_Ext_BrandRegenGuardManualDesc>
+  <TM_Ext_BrandManaReserve>Резерв маны для боевого клеймения:</TM_Ext_BrandManaReserve>
+  <TM_Ext_BrandManaReserveDesc>Боевое клеймение прекращает накладывать метки ниже этого уровня маны.</TM_Ext_BrandManaReserveDesc>
+  <TM_Ext_BrandAutoDispel>Снимать метки при разлуке наложившего и цели</TM_Ext_BrandAutoDispel>
+  <TM_Ext_BrandAutoDispelDesc>Выкл.: метки сохраняются, даже если наложивший и цель находятся на разных картах.</TM_Ext_BrandAutoDispelDesc>
+  <TM_Ext_BrandAutoDispelHours>Снимать после разлуки в течение:</TM_Ext_BrandAutoDispelHours>
+  <TM_Ext_BrandAutoDispelHoursDesc>Сколько игровых часов врозь должно пройти, прежде чем метка рассеется.</TM_Ext_BrandAutoDispelHoursDesc>
+  <TM_Ext_BrandMagicUse>Активная метка считается использованием магии (принципы)</TM_Ext_BrandMagicUse>
+  <TM_Ext_BrandMagicUseDesc>Выкл.: наложенные метки не удовлетворяют принципам использования магии.</TM_Ext_BrandMagicUseDesc>
+  <TM_Ext_SpellBarRecent>Количество видимых недавних заклинаний:</TM_Ext_SpellBarRecent>
+  <TM_Ext_SpellBarRecentDesc>Сколько недавно использованных заклинаний остаётся видимым, пока панель свёрнута.</TM_Ext_SpellBarRecentDesc>
+  <TM_Ext_SpellBarStartExpanded>Панель заклинаний изначально развёрнута</TM_Ext_SpellBarStartExpanded>
+  <TM_Ext_SpellBarStartExpandedDesc>Вкл.: панель заклинаний каждой пешки при первом показе развёрнута. Кнопка по-прежнему переключает её.</TM_Ext_SpellBarStartExpandedDesc>
+  <TM_Ext_SubNewGolems>Расширенные големы</TM_Ext_SubNewGolems>
+  <TM_Ext_SubNewGolemsHint>Отключение голема скрывает рецепт его станции и задания на нём. Уже созданные големы и станции продолжают работать.</TM_Ext_SubNewGolemsHint>
+  <TM_Ext_SubGolemBehavior>Расширенные големы: поведение и баланс</TM_Ext_SubGolemBehavior>
+  <TM_Ext_SubGolemBehaviorHint>Работа големов, отдых при простое, караваны, парирование, энергия и грузоподъёмность.</TM_Ext_SubGolemBehaviorHint>
+  <TM_Ext_SubBrands>Метки големанта</TM_Ext_SubBrands>
+  <TM_Ext_SubBrandsHint>Сила, пределы и боевое клеймение для метки ближнего боя и тайной метки.</TM_Ext_SubBrandsHint>
+  <TM_Ext_SubSpellBar>Панель заклинаний</TM_Ext_SubSpellBar>
+  <TM_Ext_SubSpellBarHint>Поведение сворачиваемой панели заклинаний. Включается и выключается в разделе «Интерфейс, иконки и окна».</TM_Ext_SubSpellBarHint>
+  <TM_Ext_AllOn>Включить все</TM_Ext_AllOn>
+  <TM_Ext_AllOff>Выключить все</TM_Ext_AllOff>
+  <TM_Ext_Reset>Сбросить расширенные настройки</TM_Ext_Reset>
+  <TM_FeatureOffInSettings>Эта функция отключена в настройках мода Rim of Magic.</TM_FeatureOffInSettings>
+  <TM_Ext_SubStart>Старт големанта</TM_Ext_SubStart>
+  <TM_Ext_SubStartHint>Сценарий «Изгнанный големант» и идеолигия «Магическая аристократия».</TM_Ext_SubStartHint>
+  <TM_Ext_ExiledGolemancer>Сценарий «Изгнанный големант» (нужен перезапуск)</TM_Ext_ExiledGolemancer>
+  <TM_Ext_ExiledGolemancerDesc>Выкл.: сценарий не отображается при начале новой игры. Уже начатые с ним сохранения всё равно загружаются.</TM_Ext_ExiledGolemancerDesc>
+  <TM_Ext_AristocracyAutoPick>«Изгнанный големант» начинается с идеолигией «Магическая аристократия»</TM_Ext_AristocracyAutoPick>
+  <TM_Ext_AristocracyAutoPickDesc>Выкл.: старт «Изгнанный големант» сохраняет выбранную вами идеолигию. Требуется дополнение Ideology.</TM_Ext_AristocracyAutoPickDesc>
+  <TM_Ext_AristocracyForAI>Случайные идеолигии могут использовать «Магическую аристократию» (нужен перезапуск)</TM_Ext_AristocracyForAI>
+  <TM_Ext_AristocracyForAIDesc>Выкл.: сгенерированные идеолигии (другие фракции, случайные идеолигии игрока) никогда не выбирают этот мем. Вы всё равно можете выбрать его вручную. Требуется дополнение Ideology.</TM_Ext_AristocracyForAIDesc>
+</LanguageData>

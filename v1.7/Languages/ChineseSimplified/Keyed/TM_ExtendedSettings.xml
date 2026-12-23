@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 模组设置：扩展魔像、魔像师烙印、法术栏 -->
+  <TM_Ext_GhostGolem>幽灵魔像</TM_Ext_GhostGolem>
+  <TM_Ext_GhostGolemDesc>关闭：隐藏幽灵魔像的工作台配方及其升级清单。</TM_Ext_GhostGolemDesc>
+  <TM_Ext_MagicSphere>魔法球体</TM_Ext_MagicSphere>
+  <TM_Ext_MagicSphereDesc>关闭：隐藏魔法球体的工作台配方及其调谐和升级清单。</TM_Ext_MagicSphereDesc>
+  <TM_Ext_WardSphere>屏障球体</TM_Ext_WardSphere>
+  <TM_Ext_WardSphereDesc>关闭：隐藏屏障球体的工作台配方及其升级清单。</TM_Ext_WardSphereDesc>
+  <TM_Ext_ManaSphere>法力球体</TM_Ext_ManaSphere>
+  <TM_Ext_ManaSphereDesc>关闭：隐藏法力球体的工作台配方及其升级清单。</TM_Ext_ManaSphereDesc>
+  <TM_Ext_CrabHauler>搬运蟹</TM_Ext_CrabHauler>
+  <TM_Ext_CrabHaulerDesc>关闭：隐藏搬运蟹的工作台配方及其升级清单。</TM_Ext_CrabHaulerDesc>
+  <TM_Ext_CrabCarapaces>蟹壳升级：母舰、编队符文、法力井</TM_Ext_CrabCarapaces>
+  <TM_Ext_CrabCarapacesDesc>关闭：隐藏这些蟹壳升级清单。充能塔甲壳会保留。</TM_Ext_CrabCarapacesDesc>
+  <TM_Ext_BoneGolem>骸骨魔像</TM_Ext_BoneGolem>
+  <TM_Ext_BoneGolemDesc>关闭：隐藏骸骨魔像配方及其升级清单。其研究仍保留在科技树中。</TM_Ext_BoneGolemDesc>
+  <TM_Ext_GolemEnchanting>魔像宝石附魔</TM_Ext_GolemEnchanting>
+  <TM_Ext_GolemEnchantingDesc>关闭：隐藏“附魔魔像”指令。已生效的附魔会保留。</TM_Ext_GolemEnchantingDesc>
+  <TM_Ext_WoodGolemAxe>木魔像伐木斧</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>关闭：隐藏伐木斧升级清单。</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_ManaConcentrator>法力聚能器</TM_Ext_ManaConcentrator>
+  <TM_Ext_ManaConcentratorDesc>关闭：在建造菜单中隐藏法力聚能器。已建成的仍会继续工作。</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_GolemExtraLabor>石魔像、马哈拉尔和血肉魔像可采矿、搬运并从事基础工作（需要重启）</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLaborDesc>关闭：下次重启后，这些魔像将不再拥有采矿、搬运或基础工作类型。魔像在下次唤醒时应用此更改。</TM_Ext_GolemExtraLaborDesc>
+  <TM_Ext_GolemRestIdleDefault>辅助魔像默认开启“空闲时休眠”</TM_Ext_GolemRestIdleDefault>
+  <TM_Ext_GolemRestIdleDefaultDesc>关闭：新建的幽灵魔像和球体保持 RoM 默认设置。仍可在每个魔像上单独切换该按钮。</TM_Ext_GolemRestIdleDefaultDesc>
+  <TM_Ext_GolemIdleSeconds>魔像休眠前的空闲时间：</TM_Ext_GolemIdleSeconds>
+  <TM_Ext_GolemIdleSecondsDesc>开启“空闲时休眠”的魔像在无事可做时等待多久后进入休眠。</TM_Ext_GolemIdleSecondsDesc>
+  <TM_Ext_GolemEnergyGizmo>显示魔像能量条</TM_Ext_GolemEnergyGizmo>
+  <TM_Ext_GolemEnergyGizmoDesc>关闭：隐藏魔像上的能量条按钮。</TM_Ext_GolemEnergyGizmoDesc>
+  <TM_Ext_GolemCaravanWake>组建商队时唤醒休眠魔像</TM_Ext_GolemCaravanWake>
+  <TM_Ext_GolemCaravanWakeDesc>关闭：打开商队窗口时不会自动唤醒休眠魔像。关于休眠魔像的警告仍会保留。</TM_Ext_GolemCaravanWakeDesc>
+  <TM_Ext_StoneParryChance>石魔像格挡几率：</TM_Ext_StoneParryChance>
+  <TM_Ext_StoneParryChanceDesc>石魔像格挡正面近战攻击的几率。设为 0 可关闭格挡。</TM_Ext_StoneParryChanceDesc>
+  <TM_Ext_StoneParryReduction>格挡减伤比例：</TM_Ext_StoneParryReduction>
+  <TM_Ext_StoneParryReductionDesc>成功格挡时抵挡的伤害比例。</TM_Ext_StoneParryReductionDesc>
+  <TM_Ext_StoneCounterChance>格挡后反击几率：</TM_Ext_StoneCounterChance>
+  <TM_Ext_StoneCounterChanceDesc>石魔像成功格挡后进行反击的几率。</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_EnergyCoreRegen>能量核心充能倍率：</TM_Ext_EnergyCoreRegen>
+  <TM_Ext_EnergyCoreRegenDesc>安装了能量核心的魔像的充能速度。</TM_Ext_EnergyCoreRegenDesc>
+  <TM_Ext_EnergyCoreCapacity>能量核心容量倍率：</TM_Ext_EnergyCoreCapacity>
+  <TM_Ext_EnergyCoreCapacityDesc>安装了能量核心的魔像的储存能量上限。</TM_Ext_EnergyCoreCapacityDesc>
+  <TM_Ext_ConcentratorBonus>法力聚能器充能加成：</TM_Ext_ConcentratorBonus>
+  <TM_Ext_ConcentratorBonusDesc>每个生效的法力聚能器为工作台提供的额外充能速度。</TM_Ext_ConcentratorBonusDesc>
+  <TM_Ext_ConcentratorMax>每张地图生效的法力聚能器上限：</TM_Ext_ConcentratorMax>
+  <TM_Ext_ConcentratorMaxDesc>每张地图最多计入此数量的聚能器；最早建造的保持生效。</TM_Ext_ConcentratorMaxDesc>
+  <TM_Ext_CrabCapacity>搬运蟹商队负重：</TM_Ext_CrabCapacity>
+  <TM_Ext_CrabCapacityDesc>搬运蟹在商队中的负重能力。装备充能塔甲壳的蟹无法搬运。</TM_Ext_CrabCapacityDesc>
+  <TM_Ext_EnchantStrength>宝石附魔强度：</TM_Ext_EnchantStrength>
+  <TM_Ext_EnchantStrengthDesc>缩放魔像上所有宝石附魔的效果强度。1 = 设计默认值。</TM_Ext_EnchantStrengthDesc>
+  <TM_Ext_MeleeBrand>近战烙印</TM_Ext_MeleeBrand>
+  <TM_Ext_MeleeBrandDesc>关闭：无法制作卷轴，无法施放该烙印，且已施加的烙印不再提供加成。</TM_Ext_MeleeBrandDesc>
+  <TM_Ext_MeleeBrandStrength>近战烙印强度：</TM_Ext_MeleeBrandStrength>
+  <TM_Ext_MeleeBrandStrengthDesc>缩放加成：施术者近战技能 x 1% x（2 + 烙印等级）。</TM_Ext_MeleeBrandStrengthDesc>
+  <TM_Ext_MeleeBrandHitCap>近战烙印命中几率上限：</TM_Ext_MeleeBrandHitCap>
+  <TM_Ext_MeleeBrandHitCapDesc>近战烙印可提供的最高近战命中几率加成。</TM_Ext_MeleeBrandHitCapDesc>
+  <TM_Ext_MeleeBrandDodgeCap>近战烙印闪避几率上限：</TM_Ext_MeleeBrandDodgeCap>
+  <TM_Ext_MeleeBrandDodgeCapDesc>近战烙印可提供的最高近战闪避几率加成。</TM_Ext_MeleeBrandDodgeCapDesc>
+  <TM_Ext_MeleeBrandOtherCap>近战烙印其他属性上限（格挡、反击）：</TM_Ext_MeleeBrandOtherCap>
+  <TM_Ext_MeleeBrandOtherCapDesc>其他模组为近战烙印添加的属性上限，例如 Vanilla Melee Modes 的格挡与反击。</TM_Ext_MeleeBrandOtherCapDesc>
+  <TM_Ext_ArcaneBrand>奥术烙印</TM_Ext_ArcaneBrand>
+  <TM_Ext_ArcaneBrandDesc>关闭：无法制作卷轴，无法施放该烙印，且已施加的烙印不再提供加成。</TM_Ext_ArcaneBrandDesc>
+  <TM_Ext_ArcaneBrandStrength>奥术烙印强度：</TM_Ext_ArcaneBrandStrength>
+  <TM_Ext_ArcaneBrandStrengthDesc>缩放加成：施术者智识技能 x 1% x（2 + 烙印等级）。</TM_Ext_ArcaneBrandStrengthDesc>
+  <TM_Ext_ArcaneBrandCap>奥术烙印上限：</TM_Ext_ArcaneBrandCap>
+  <TM_Ext_ArcaneBrandCapDesc>奥术烙印可提供的最高奥术伤害（及魔像法术强度）加成。</TM_Ext_ArcaneBrandCapDesc>
+  <TM_Ext_BattleBranding>战斗烙印</TM_Ext_BattleBranding>
+  <TM_Ext_BattleBrandingDesc>关闭：不显示战斗烙印按钮，征召的施术者也不会自动为盟友施加烙印。</TM_Ext_BattleBrandingDesc>
+  <TM_Ext_BattleBrandingDefaultOn>新烙印施术者默认开启战斗烙印</TM_Ext_BattleBrandingDefaultOn>
+  <TM_Ext_BattleBrandingDefaultOnDesc>开启：学会烙印的殖民者会自动开启一次战斗烙印。仍可按角色单独关闭。</TM_Ext_BattleBrandingDefaultOnDesc>
+  <TM_Ext_BrandMinRegen>新烙印允许保留的最低法力回复：</TM_Ext_BrandMinRegen>
+  <TM_Ext_BrandMinRegenDesc>若新增烙印连接会使施术者的法力回复低于此值，则拒绝建立连接。设为 0 可关闭此保护。</TM_Ext_BrandMinRegenDesc>
+  <TM_Ext_BrandRegenGuardManual>手动施放烙印时也应用法力回复保护</TM_Ext_BrandRegenGuardManual>
+  <TM_Ext_BrandRegenGuardManualDesc>关闭：此保护仅限制战斗烙印。</TM_Ext_BrandRegenGuardManualDesc>
+  <TM_Ext_BrandManaReserve>战斗烙印保留的法力：</TM_Ext_BrandManaReserve>
+  <TM_Ext_BrandManaReserveDesc>法力低于此数值时，战斗烙印会停止施放。</TM_Ext_BrandManaReserveDesc>
+  <TM_Ext_BrandAutoDispel>施术者与目标分离时自动解除烙印</TM_Ext_BrandAutoDispel>
+  <TM_Ext_BrandAutoDispelDesc>关闭：施术者与目标位于不同地图时仍保留烙印。</TM_Ext_BrandAutoDispelDesc>
+  <TM_Ext_BrandAutoDispelHours>分离多久后自动解除：</TM_Ext_BrandAutoDispelHours>
+  <TM_Ext_BrandAutoDispelHoursDesc>分离多少游戏小时后解除烙印。</TM_Ext_BrandAutoDispelHoursDesc>
+  <TM_Ext_BrandMagicUse>生效中的烙印计为使用魔法（教义）</TM_Ext_BrandMagicUse>
+  <TM_Ext_BrandMagicUseDesc>关闭：已施加的烙印不会满足使用魔法的相关教义。</TM_Ext_BrandMagicUseDesc>
+  <TM_Ext_SpellBarRecent>保留显示的近期法术数量：</TM_Ext_SpellBarRecent>
+  <TM_Ext_SpellBarRecentDesc>法术栏折叠时继续显示的最近施放法术数量。</TM_Ext_SpellBarRecentDesc>
+  <TM_Ext_SpellBarStartExpanded>法术栏默认展开</TM_Ext_SpellBarStartExpanded>
+  <TM_Ext_SpellBarStartExpandedDesc>开启：每位角色的法术栏在首次显示时默认展开。按钮仍可随时切换。</TM_Ext_SpellBarStartExpandedDesc>
+  <TM_Ext_SubNewGolems>扩展魔像</TM_Ext_SubNewGolems>
+  <TM_Ext_SubNewGolemsHint>关闭某个魔像会隐藏其工作台配方与清单。已拥有的魔像和工作台仍会继续工作。</TM_Ext_SubNewGolemsHint>
+  <TM_Ext_SubGolemBehavior>扩展魔像：行为与平衡</TM_Ext_SubGolemBehavior>
+  <TM_Ext_SubGolemBehaviorHint>魔像劳作、空闲休眠、商队、格挡、能量与负重数值。</TM_Ext_SubGolemBehaviorHint>
+  <TM_Ext_SubBrands>魔像师烙印</TM_Ext_SubBrands>
+  <TM_Ext_SubBrandsHint>近战烙印与奥术烙印的强度、上限和战斗烙印设置。</TM_Ext_SubBrandsHint>
+  <TM_Ext_SubSpellBar>法术栏</TM_Ext_SubSpellBar>
+  <TM_Ext_SubSpellBarHint>可折叠法术栏的行为设置。可在“界面、图标与窗口”下开启或关闭。</TM_Ext_SubSpellBarHint>
+  <TM_Ext_AllOn>全部开启</TM_Ext_AllOn>
+  <TM_Ext_AllOff>全部关闭</TM_Ext_AllOff>
+  <TM_Ext_Reset>重置扩展选项</TM_Ext_Reset>
+  <TM_FeatureOffInSettings>此功能已在 Rim of Magic 模组设置中关闭。</TM_FeatureOffInSettings>
+  <TM_Ext_SubStart>魔像师开局</TM_Ext_SubStart>
+  <TM_Ext_SubStartHint>“流放的魔像师”剧本与“奥术贵族”文化。</TM_Ext_SubStartHint>
+  <TM_Ext_ExiledGolemancer>流放的魔像师剧本（需要重启）</TM_Ext_ExiledGolemancer>
+  <TM_Ext_ExiledGolemancerDesc>关闭：开始新游戏时不再列出该剧本。使用该剧本开始的存档仍可加载。</TM_Ext_ExiledGolemancerDesc>
+  <TM_Ext_AristocracyAutoPick>流放的魔像师开局默认使用奥术贵族文化</TM_Ext_AristocracyAutoPick>
+  <TM_Ext_AristocracyAutoPickDesc>关闭：流放的魔像师开局会保留你选择的文化。需要 Ideology DLC。</TM_Ext_AristocracyAutoPickDesc>
+  <TM_Ext_AristocracyForAI>随机文化可使用奥术贵族模因（需要重启）</TM_Ext_AristocracyForAI>
+  <TM_Ext_AristocracyForAIDesc>关闭：随机生成的文化（其他派系、随机玩家文化）绝不会选取该模因。你仍可手动选择。需要 Ideology DLC。</TM_Ext_AristocracyForAIDesc>
+</LanguageData>

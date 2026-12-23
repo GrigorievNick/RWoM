@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Configurações do mod: golens estendidos, marcas do golemante, barra de feitiços -->
+  <TM_Ext_GhostGolem>Golem fantasma</TM_Ext_GhostGolem>
+  <TM_Ext_GhostGolemDesc>Desativado: a receita da estação do fantasma e suas tarefas de melhoria ficam ocultas.</TM_Ext_GhostGolemDesc>
+  <TM_Ext_MagicSphere>Esfera mágica</TM_Ext_MagicSphere>
+  <TM_Ext_MagicSphereDesc>Desativado: a receita da estação da esfera mágica e suas tarefas de sintonia e melhoria ficam ocultas.</TM_Ext_MagicSphereDesc>
+  <TM_Ext_WardSphere>Esfera de proteção</TM_Ext_WardSphere>
+  <TM_Ext_WardSphereDesc>Desativado: a receita da estação da esfera de proteção e suas tarefas de melhoria ficam ocultas.</TM_Ext_WardSphereDesc>
+  <TM_Ext_ManaSphere>Esfera de mana</TM_Ext_ManaSphere>
+  <TM_Ext_ManaSphereDesc>Desativado: a receita da estação da esfera de mana e suas tarefas de melhoria ficam ocultas.</TM_Ext_ManaSphereDesc>
+  <TM_Ext_CrabHauler>Caranguejo de carga</TM_Ext_CrabHauler>
+  <TM_Ext_CrabHaulerDesc>Desativado: a receita da estação do caranguejo de carga e suas tarefas de melhoria ficam ocultas.</TM_Ext_CrabHaulerDesc>
+  <TM_Ext_CrabCarapaces>Carapaças de caranguejo: porta-esferas, runas de ala, poço de mana</TM_Ext_CrabCarapaces>
+  <TM_Ext_CrabCarapacesDesc>Desativado: essas tarefas de melhoria do caranguejo ficam ocultas. A carapaça de pilão permanece.</TM_Ext_CrabCarapacesDesc>
+  <TM_Ext_BoneGolem>Golem de osso</TM_Ext_BoneGolem>
+  <TM_Ext_BoneGolemDesc>Desativado: a tarefa do golem de osso e suas tarefas de melhoria ficam ocultas. A pesquisa dele permanece na árvore.</TM_Ext_BoneGolemDesc>
+  <TM_Ext_GolemEnchanting>Encantamento de golens com gemas</TM_Ext_GolemEnchanting>
+  <TM_Ext_GolemEnchantingDesc>Desativado: a ordem "encantar golem" fica oculta. Os encantamentos já aplicados permanecem.</TM_Ext_GolemEnchantingDesc>
+  <TM_Ext_WoodGolemAxe>Machado do golem de madeira</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>Desativado: a tarefa de melhoria do machado de lenhador fica oculta.</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_ManaConcentrator>Concentrador de mana</TM_Ext_ManaConcentrator>
+  <TM_Ext_ManaConcentratorDesc>Desativado: o concentrador de mana fica oculto no menu de construção. Os já construídos continuam funcionando.</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_GolemExtraLabor>Golens de pedra, Maharal e de carne mineram, transportam e fazem trabalho básico (requer reinício)</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLaborDesc>Desativado: esses golens não recebem os tipos de trabalho Mineração, Transporte ou Básico após o próximo reinício. Os golens aplicam a mudança na próxima vez que acordarem.</TM_Ext_GolemExtraLaborDesc>
+  <TM_Ext_GolemRestIdleDefault>Golens de suporte começam com "descansar quando ocioso" ativado</TM_Ext_GolemRestIdleDefault>
+  <TM_Ext_GolemRestIdleDefaultDesc>Desativado: novos fantasmas e esferas mantêm as configurações normais do RoM. O botão continua funcionando em cada golem.</TM_Ext_GolemRestIdleDefaultDesc>
+  <TM_Ext_GolemIdleSeconds>Tempo ocioso antes de um golem descansar:</TM_Ext_GolemIdleSeconds>
+  <TM_Ext_GolemIdleSecondsDesc>Quanto tempo um golem com "descansar quando ocioso" espera sem nada para fazer antes de adormecer.</TM_Ext_GolemIdleSecondsDesc>
+  <TM_Ext_GolemEnergyGizmo>Mostrar a barra de energia do golem</TM_Ext_GolemEnergyGizmo>
+  <TM_Ext_GolemEnergyGizmoDesc>Desativado: o botão da barra de energia nos golens fica oculto.</TM_Ext_GolemEnergyGizmoDesc>
+  <TM_Ext_GolemCaravanWake>Acordar golens adormecidos ao formar uma caravana</TM_Ext_GolemCaravanWake>
+  <TM_Ext_GolemCaravanWakeDesc>Desativado: golens adormecidos não são acordados quando a janela da caravana abre. O aviso sobre golens adormecidos permanece.</TM_Ext_GolemCaravanWakeDesc>
+  <TM_Ext_StoneParryChance>Chance de aparar do golem de pedra:</TM_Ext_StoneParryChance>
+  <TM_Ext_StoneParryChanceDesc>Chance de um golem de pedra aparar um golpe corpo a corpo pela frente. 0 desativa aparar.</TM_Ext_StoneParryChanceDesc>
+  <TM_Ext_StoneParryReduction>Dano bloqueado ao aparar:</TM_Ext_StoneParryReduction>
+  <TM_Ext_StoneParryReductionDesc>Quanto do dano de um golpe aparado é bloqueado.</TM_Ext_StoneParryReductionDesc>
+  <TM_Ext_StoneCounterChance>Chance de contra-ataque após aparar:</TM_Ext_StoneCounterChance>
+  <TM_Ext_StoneCounterChanceDesc>Chance de um golem de pedra contra-atacar após aparar.</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_EnergyCoreRegen>Multiplicador de recarga do núcleo de energia:</TM_Ext_EnergyCoreRegen>
+  <TM_Ext_EnergyCoreRegenDesc>Velocidade de recarga de um golem com um núcleo de energia instalado.</TM_Ext_EnergyCoreRegenDesc>
+  <TM_Ext_EnergyCoreCapacity>Multiplicador de capacidade do núcleo de energia:</TM_Ext_EnergyCoreCapacity>
+  <TM_Ext_EnergyCoreCapacityDesc>Energia armazenada de um golem com um núcleo de energia instalado.</TM_Ext_EnergyCoreCapacityDesc>
+  <TM_Ext_ConcentratorBonus>Bônus de recarga do concentrador de mana:</TM_Ext_ConcentratorBonus>
+  <TM_Ext_ConcentratorBonusDesc>Recarga extra da estação por cada concentrador de mana ativo.</TM_Ext_ConcentratorBonusDesc>
+  <TM_Ext_ConcentratorMax>Concentradores de mana ativos por mapa:</TM_Ext_ConcentratorMax>
+  <TM_Ext_ConcentratorMaxDesc>Apenas essa quantidade de concentradores conta em um mapa; os mais antigos permanecem ativos.</TM_Ext_ConcentratorMaxDesc>
+  <TM_Ext_CrabCapacity>Capacidade de caravana do caranguejo de carga:</TM_Ext_CrabCapacity>
+  <TM_Ext_CrabCapacityDesc>Quanto um caranguejo de carga carrega em uma caravana. Um caranguejo com a carapaça de pilão não carrega nada.</TM_Ext_CrabCapacityDesc>
+  <TM_Ext_EnchantStrength>Força do encantamento com gemas:</TM_Ext_EnchantStrength>
+  <TM_Ext_EnchantStrengthDesc>Ajusta cada efeito de encantamento com gemas em golens. 1 = padrão planejado.</TM_Ext_EnchantStrengthDesc>
+  <TM_Ext_MeleeBrand>Marca Corpo a Corpo</TM_Ext_MeleeBrand>
+  <TM_Ext_MeleeBrandDesc>Desativado: o pergaminho não pode ser feito, a marca não pode ser lançada e as marcas já aplicadas não dão bônus.</TM_Ext_MeleeBrandDesc>
+  <TM_Ext_MeleeBrandStrength>Força da Marca Corpo a Corpo:</TM_Ext_MeleeBrandStrength>
+  <TM_Ext_MeleeBrandStrengthDesc>Ajusta o bônus: habilidade Corpo a corpo do marcador x 1% x (2 + nível de Marcação).</TM_Ext_MeleeBrandStrengthDesc>
+  <TM_Ext_MeleeBrandHitCap>Limite de acerto da Marca Corpo a Corpo:</TM_Ext_MeleeBrandHitCap>
+  <TM_Ext_MeleeBrandHitCapDesc>Bônus máximo de chance de acerto corpo a corpo que a Marca Corpo a Corpo pode dar.</TM_Ext_MeleeBrandHitCapDesc>
+  <TM_Ext_MeleeBrandDodgeCap>Limite de esquiva da Marca Corpo a Corpo:</TM_Ext_MeleeBrandDodgeCap>
+  <TM_Ext_MeleeBrandDodgeCapDesc>Bônus máximo de chance de esquiva corpo a corpo que a Marca Corpo a Corpo pode dar.</TM_Ext_MeleeBrandDodgeCapDesc>
+  <TM_Ext_MeleeBrandOtherCap>Limite da Marca Corpo a Corpo para outros atributos (aparar, contra-ataque):</TM_Ext_MeleeBrandOtherCap>
+  <TM_Ext_MeleeBrandOtherCapDesc>Limite para atributos que outros mods adicionam à Marca Corpo a Corpo, como aparar e contra-ataque de Vanilla Melee Modes.</TM_Ext_MeleeBrandOtherCapDesc>
+  <TM_Ext_ArcaneBrand>Marca Arcana</TM_Ext_ArcaneBrand>
+  <TM_Ext_ArcaneBrandDesc>Desativado: o pergaminho não pode ser feito, a marca não pode ser lançada e as marcas já aplicadas não dão bônus.</TM_Ext_ArcaneBrandDesc>
+  <TM_Ext_ArcaneBrandStrength>Força da Marca Arcana:</TM_Ext_ArcaneBrandStrength>
+  <TM_Ext_ArcaneBrandStrengthDesc>Ajusta o bônus: habilidade Intelectual do marcador x 1% x (2 + nível de Marcação).</TM_Ext_ArcaneBrandStrengthDesc>
+  <TM_Ext_ArcaneBrandCap>Limite da Marca Arcana:</TM_Ext_ArcaneBrandCap>
+  <TM_Ext_ArcaneBrandCapDesc>Bônus máximo de dano arcano (e poder mágico de golens) que a Marca Arcana pode dar.</TM_Ext_ArcaneBrandCapDesc>
+  <TM_Ext_BattleBranding>Marcação de combate</TM_Ext_BattleBranding>
+  <TM_Ext_BattleBrandingDesc>Desativado: sem botão de marcação de combate e marcadores convocados não marcam aliados sozinhos.</TM_Ext_BattleBrandingDesc>
+  <TM_Ext_BattleBrandingDefaultOn>Marcação de combate começa ativada para novos marcadores</TM_Ext_BattleBrandingDefaultOn>
+  <TM_Ext_BattleBrandingDefaultOnDesc>Ativado: um colono que conhece uma marca recebe a marcação de combate ativada uma vez. Você ainda pode desativá-la por peão.</TM_Ext_BattleBrandingDefaultOnDesc>
+  <TM_Ext_BrandMinRegen>Regeneração mínima de mana que uma nova marca pode deixar:</TM_Ext_BrandMinRegen>
+  <TM_Ext_BrandMinRegenDesc>Uma nova ligação de marca é recusada se a regeneração de mana do marcador cair abaixo disso. 0 desativa a proteção.</TM_Ext_BrandMinRegenDesc>
+  <TM_Ext_BrandRegenGuardManual>Aplicar também a proteção de regeneração de mana a marcas manuais</TM_Ext_BrandRegenGuardManual>
+  <TM_Ext_BrandRegenGuardManualDesc>Desativado: a proteção apenas impede a marcação de combate.</TM_Ext_BrandRegenGuardManualDesc>
+  <TM_Ext_BrandManaReserve>Mana que a marcação de combate mantém em reserva:</TM_Ext_BrandManaReserve>
+  <TM_Ext_BrandManaReserveDesc>A marcação de combate para de lançar abaixo dessa quantidade de mana.</TM_Ext_BrandManaReserveDesc>
+  <TM_Ext_BrandAutoDispel>Dissipar marcas quando marcador e alvo estão separados</TM_Ext_BrandAutoDispel>
+  <TM_Ext_BrandAutoDispelDesc>Desativado: as marcas permanecem quando marcador e alvo estão em mapas diferentes.</TM_Ext_BrandAutoDispelDesc>
+  <TM_Ext_BrandAutoDispelHours>Dissipar após ficarem separados por:</TM_Ext_BrandAutoDispelHours>
+  <TM_Ext_BrandAutoDispelHoursDesc>Horas no jogo separados antes de uma marca ser dissipada.</TM_Ext_BrandAutoDispelHoursDesc>
+  <TM_Ext_BrandMagicUse>Uma marca ativa conta como uso de magia (preceitos)</TM_Ext_BrandMagicUse>
+  <TM_Ext_BrandMagicUseDesc>Desativado: marcas aplicadas não satisfazem os preceitos de uso de magia.</TM_Ext_BrandMagicUseDesc>
+  <TM_Ext_SpellBarRecent>Feitiços recentes mantidos visíveis:</TM_Ext_SpellBarRecent>
+  <TM_Ext_SpellBarRecentDesc>Quantos feitiços lançados recentemente ficam visíveis enquanto a barra está recolhida.</TM_Ext_SpellBarRecentDesc>
+  <TM_Ext_SpellBarStartExpanded>A barra de feitiços começa expandida</TM_Ext_SpellBarStartExpanded>
+  <TM_Ext_SpellBarStartExpandedDesc>Ativado: a barra de feitiços de cada peão começa expandida na primeira vez. O botão continua alternando.</TM_Ext_SpellBarStartExpandedDesc>
+  <TM_Ext_SubNewGolems>Golens estendidos</TM_Ext_SubNewGolems>
+  <TM_Ext_SubNewGolemsHint>Desativar um golem oculta a receita da estação e suas tarefas. Golens e estações que você já tem continuam funcionando.</TM_Ext_SubNewGolemsHint>
+  <TM_Ext_SubGolemBehavior>Golens estendidos: comportamento e balanceamento</TM_Ext_SubGolemBehavior>
+  <TM_Ext_SubGolemBehaviorHint>Trabalho dos golens, descansar quando ocioso, caravanas, aparar, energia e valores de carga.</TM_Ext_SubGolemBehaviorHint>
+  <TM_Ext_SubBrands>Marcas do golemante</TM_Ext_SubBrands>
+  <TM_Ext_SubBrandsHint>Força, limites e marcação de combate das Marcas Corpo a Corpo e Arcana.</TM_Ext_SubBrandsHint>
+  <TM_Ext_SubSpellBar>Barra de feitiços</TM_Ext_SubSpellBar>
+  <TM_Ext_SubSpellBarHint>Como a barra de feitiços recolhível se comporta. Ative ou desative em HUD, Ícones &amp; Janelas.</TM_Ext_SubSpellBarHint>
+  <TM_Ext_AllOn>Ativar tudo</TM_Ext_AllOn>
+  <TM_Ext_AllOff>Desativar tudo</TM_Ext_AllOff>
+  <TM_Ext_Reset>Redefinir opções estendidas</TM_Ext_Reset>
+  <TM_FeatureOffInSettings>Isso está desativado nas configurações do mod Rim of Magic.</TM_FeatureOffInSettings>
+  <TM_Ext_SubStart>Início de golemante</TM_Ext_SubStart>
+  <TM_Ext_SubStartHint>O cenário Golemante Exilado e a ideologia Aristocracia Arcana.</TM_Ext_SubStartHint>
+  <TM_Ext_ExiledGolemancer>Cenário Golemante Exilado (requer reinício)</TM_Ext_ExiledGolemancer>
+  <TM_Ext_ExiledGolemancerDesc>Desativado: o cenário não aparece ao iniciar um novo jogo. Os jogos iniciados com ele continuam carregando.</TM_Ext_ExiledGolemancerDesc>
+  <TM_Ext_AristocracyAutoPick>O Golemante Exilado começa com uma ideologia de Aristocracia Arcana</TM_Ext_AristocracyAutoPick>
+  <TM_Ext_AristocracyAutoPickDesc>Desativado: o início Golemante Exilado mantém a ideologia que você escolheu. Requer o DLC Ideology.</TM_Ext_AristocracyAutoPickDesc>
+  <TM_Ext_AristocracyForAI>Ideologias aleatórias podem usar Aristocracia Arcana (requer reinício)</TM_Ext_AristocracyForAI>
+  <TM_Ext_AristocracyForAIDesc>Desativado: ideologias geradas (outras facções, ideologias aleatórias do jogador) nunca escolhem o meme. Você ainda pode escolhê-lo manualmente. Requer o DLC Ideology.</TM_Ext_AristocracyForAIDesc>
+</LanguageData>

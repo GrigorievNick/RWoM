@@ -97,4 +97,12 @@
   <TM_Ext_AllOff>Turn all off</TM_Ext_AllOff>
   <TM_Ext_Reset>Reset extended options</TM_Ext_Reset>
   <TM_FeatureOffInSettings>This is switched off in the Rim of Magic mod settings.</TM_FeatureOffInSettings>
+  <TM_Ext_SubStart>Golemancer start</TM_Ext_SubStart>
+  <TM_Ext_SubStartHint>The Exiled Golemancer scenario and the Arcane Aristocracy ideoligion.</TM_Ext_SubStartHint>
+  <TM_Ext_ExiledGolemancer>Exiled Golemancer scenario (needs restart)</TM_Ext_ExiledGolemancer>
+  <TM_Ext_ExiledGolemancerDesc>Off: the scenario is not listed when you start a new game. Games started with it still load.</TM_Ext_ExiledGolemancerDesc>
+  <TM_Ext_AristocracyAutoPick>Exiled Golemancer starts with an Arcane Aristocracy ideoligion</TM_Ext_AristocracyAutoPick>
+  <TM_Ext_AristocracyAutoPickDesc>Off: the Exiled Golemancer start keeps the ideoligion you chose. Needs the Ideology DLC.</TM_Ext_AristocracyAutoPickDesc>
+  <TM_Ext_AristocracyForAI>Random ideoligions may use Arcane Aristocracy (needs restart)</TM_Ext_AristocracyForAI>
+  <TM_Ext_AristocracyForAIDesc>Off: generated ideoligions (other factions, random player ideoligions) never pick the meme. You can still choose it yourself. Needs the Ideology DLC.</TM_Ext_AristocracyForAIDesc>
 </LanguageData>

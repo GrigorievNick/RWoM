@@ -111,6 +111,9 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "feature switches (build menu)",
                 AccessTools.PropertyGetter(typeof(Designator_Build), nameof(Designator_Build.Visible)),
                 postfix: M(typeof(GolemFeatureToggles), nameof(GolemFeatureToggles.DesignatorVisible_Postfix)));
+            TryPatch(harmony, "feature switches (scenario start)",
+                AccessTools.Method(typeof(ScenPart_StartingThing_Defined), nameof(ScenPart_StartingThing_Defined.PlayerStartingThings)),
+                postfix: M(typeof(GolemFeatureToggles), nameof(GolemFeatureToggles.StartingThings_Postfix)));
         }
 
         // Startup step that is not a patch; a failure turns off only that feature

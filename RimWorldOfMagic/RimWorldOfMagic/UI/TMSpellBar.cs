@@ -236,8 +236,9 @@ namespace TorannMagic.Hud
 
         public void ApplyDefault(Pawn p)
         {
-            if (p == null || !defaulted.Add(p.ThingID)) return;
-            if (ModOptions.ExtendedSettings.Get.spellBarStartExpanded) SetExpanded(p, true);
+            if (p == null || !ModOptions.ExtendedSettings.Get.spellBarStartExpanded) return;
+            if (!defaulted.Add(p.ThingID)) return;
+            SetExpanded(p, true);
         }
 
         public void Used(Pawn p, string defName)

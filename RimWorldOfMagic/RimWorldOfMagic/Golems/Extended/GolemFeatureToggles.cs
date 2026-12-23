@@ -58,6 +58,7 @@ namespace TorannMagic.Golems.Extended
         {
             ThingDef ws = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
             if (ws == null) return;
+            buildables[ws] = on;   // also keeps it out of scenario starting things
             Recipe("Make_" + defName, on);
             foreach (RecipeDef r in DefDatabase<RecipeDef>.AllDefsListForReading)
                 if (r.recipeUsers != null && r.recipeUsers.Count > 0 && r.recipeUsers.All(u => u == ws) && !recipes.ContainsKey(r))
@@ -104,6 +105,16 @@ namespace TorannMagic.Golems.Extended
             if (d.defName == "TM_MeleeBrandHD") return !S.meleeBrand;
             if (d.defName == "TM_ArcaneBrandHD") return !S.arcaneBrand;
             return false;
+        }
+
+        // Postfix on ScenPart_StartingThing_Defined.PlayerStartingThings: no switched-off workstation in a scenario start
+        public static void StartingThings_Postfix(ref IEnumerable<Thing> __result)
+        {
+            try
+            {
+                if (__result != null) __result = __result.Where(t => !Hidden(t?.GetInnerIfMinified()?.def)).ToList();
+            }
+            catch (Exception e) { GolemLog.ErrorOnce("toggles-scenario", "Feature switch check (scenario start) failed.", e); }
         }
 
         // For brand verbs: false (with a message) while the brand is switched off

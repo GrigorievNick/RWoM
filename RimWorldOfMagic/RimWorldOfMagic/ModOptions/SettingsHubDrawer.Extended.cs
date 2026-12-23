@@ -110,6 +110,15 @@ namespace TorannMagic.ModOptions
                     e.brandAutoDispelHours.ToString("0.#") + " h", e.brandAutoDispelHours, 0.5f, 24f, "0.5 h", "24 h", 0.5f, x, iw, ref cy, q);
                 XCheck("TM_Ext_BrandMagicUse", "A live brand counts as magic use (precepts)", "Off: placed brands don't satisfy the magic use precepts.", ref e.brandMagicUse, x, iw, ref cy, q);
             });
+
+            DrawCard("ext_start", "TM_Ext_SubStart", "Golemancer start",
+                "TM_Ext_SubStartHint", "The Exiled Golemancer scenario and the Arcane Aristocracy ideoligion.",
+                w, ref y, q, (float x, float iw, ref float cy) =>
+            {
+                XCheck("TM_Ext_ExiledGolemancer", "Exiled Golemancer scenario (needs restart)", "Off: the scenario is not listed when you start a new game. Games started with it still load.", ref e.exiledGolemancerScenario, x, iw, ref cy, q);
+                XCheck("TM_Ext_AristocracyAutoPick", "Exiled Golemancer starts with an Arcane Aristocracy ideoligion", "Off: the Exiled Golemancer start keeps the ideoligion you chose. Needs the Ideology DLC.", ref e.arcaneAristocracyAutoPick, x, iw, ref cy, q);
+                XCheck("TM_Ext_AristocracyForAI", "Random ideoligions may use Arcane Aristocracy (needs restart)", "Off: generated ideoligions (other factions, random player ideoligions) never pick the meme. You can still choose it yourself. Needs the Ideology DLC.", ref e.arcaneAristocracyForAI, x, iw, ref cy, q);
+            });
         }
 
         // Visuals & UI tab, after "HUD, Icons & Windows"

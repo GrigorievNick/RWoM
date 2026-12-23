@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Налаштування мода: розширені големи, мітки големанта, панель заклинань -->
+  <TM_Ext_GhostGolem>Примарний голем</TM_Ext_GhostGolem>
+  <TM_Ext_GhostGolemDesc>Вимк.: рецепт станції примарного голема та завдання на його покращення приховані.</TM_Ext_GhostGolemDesc>
+  <TM_Ext_MagicSphere>Магічна сфера</TM_Ext_MagicSphere>
+  <TM_Ext_MagicSphereDesc>Вимк.: рецепт станції магічної сфери, а також завдання на налаштування стихії та покращення приховані.</TM_Ext_MagicSphereDesc>
+  <TM_Ext_WardSphere>Захисна сфера</TM_Ext_WardSphere>
+  <TM_Ext_WardSphereDesc>Вимк.: рецепт станції захисної сфери та завдання на її покращення приховані.</TM_Ext_WardSphereDesc>
+  <TM_Ext_ManaSphere>Сфера мани</TM_Ext_ManaSphere>
+  <TM_Ext_ManaSphereDesc>Вимк.: рецепт станції сфери мани та завдання на її покращення приховані.</TM_Ext_ManaSphereDesc>
+  <TM_Ext_CrabHauler>Краб-носій</TM_Ext_CrabHauler>
+  <TM_Ext_CrabHaulerDesc>Вимк.: рецепт станції краба-носія та завдання на його покращення приховані.</TM_Ext_CrabHaulerDesc>
+  <TM_Ext_CrabCarapaces>Панцирі краба: носій, руни ланки, криниця мани</TM_Ext_CrabCarapaces>
+  <TM_Ext_CrabCarapacesDesc>Вимк.: ці завдання на покращення краба приховані. Панцир-пілон залишається.</TM_Ext_CrabCarapacesDesc>
+  <TM_Ext_BoneGolem>Кістяний голем</TM_Ext_BoneGolem>
+  <TM_Ext_BoneGolemDesc>Вимк.: завдання створення кістяного голема та його покращення приховані. Дослідження залишається у дереві технологій.</TM_Ext_BoneGolemDesc>
+  <TM_Ext_GolemEnchanting>Зачарування големів самоцвітами</TM_Ext_GolemEnchanting>
+  <TM_Ext_GolemEnchantingDesc>Вимк.: наказ «Зачарувати голема» прихований. Вже накладені зачарування зберігаються.</TM_Ext_GolemEnchantingDesc>
+  <TM_Ext_WoodGolemAxe>Сокира дерев'яного голема</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>Вимк.: завдання покращення «сокира дроворуба» приховане.</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_ManaConcentrator>Концентратор мани</TM_Ext_ManaConcentrator>
+  <TM_Ext_ManaConcentratorDesc>Вимк.: концентратор мани прихований у меню будівництва. Вже побудовані продовжують працювати.</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_GolemExtraLabor>Кам'яний, махарал і плотяний големи копають, переносять та виконують базову роботу (потрібен перезапуск)</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLaborDesc>Вимк.: після наступного перезапуску ці големи не отримують типи робіт «Гірництво», «Перенесення» та «Базова робота». Големи застосують зміну під час наступного пробудження.</TM_Ext_GolemExtraLaborDesc>
+  <TM_Ext_GolemRestIdleDefault>Големи підтримки за замовчуванням мають «Відпочивати під час простою»</TM_Ext_GolemRestIdleDefault>
+  <TM_Ext_GolemRestIdleDefaultDesc>Вимк.: нові примарні големи та сфери зберігають звичайні налаштування RoM. Кнопка все ще працює на кожному големі.</TM_Ext_GolemRestIdleDefaultDesc>
+  <TM_Ext_GolemIdleSeconds>Час простою до відпочинку голема:</TM_Ext_GolemIdleSeconds>
+  <TM_Ext_GolemIdleSecondsDesc>Скільки часу голем із увімкненою опцією «Відпочивати під час простою» чекає без справ, перш ніж заснути.</TM_Ext_GolemIdleSecondsDesc>
+  <TM_Ext_GolemEnergyGizmo>Показувати шкалу енергії голема</TM_Ext_GolemEnergyGizmo>
+  <TM_Ext_GolemEnergyGizmoDesc>Вимк.: кнопка-шкала енергії на големах прихована.</TM_Ext_GolemEnergyGizmoDesc>
+  <TM_Ext_GolemCaravanWake>Будити сплячих големів під час збору каравана</TM_Ext_GolemCaravanWake>
+  <TM_Ext_GolemCaravanWakeDesc>Вимк.: сплячі големи не прокидаються при відкритті вікна каравана. Попередження про сплячих големів залишається.</TM_Ext_GolemCaravanWakeDesc>
+  <TM_Ext_StoneParryChance>Шанс парирування кам'яного голема:</TM_Ext_StoneParryChance>
+  <TM_Ext_StoneParryChanceDesc>Ймовірність того, що кам'яний голем парирує удар ближнього бою спереду. 0 вимикає парирування.</TM_Ext_StoneParryChanceDesc>
+  <TM_Ext_StoneParryReduction>Шкода, яку блокує парирування:</TM_Ext_StoneParryReduction>
+  <TM_Ext_StoneParryReductionDesc>Яка частка шкоди від парируваного удару блокується.</TM_Ext_StoneParryReductionDesc>
+  <TM_Ext_StoneCounterChance>Шанс контратаки після парирування:</TM_Ext_StoneCounterChance>
+  <TM_Ext_StoneCounterChanceDesc>Ймовірність того, що кам'яний голем завдасть удару у відповідь після парирування.</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_EnergyCoreRegen>Множник підзарядки енергоядра:</TM_Ext_EnergyCoreRegen>
+  <TM_Ext_EnergyCoreRegenDesc>Швидкість підзарядки голема зі встановленим енергоядром.</TM_Ext_EnergyCoreRegenDesc>
+  <TM_Ext_EnergyCoreCapacity>Множник ємності енергоядра:</TM_Ext_EnergyCoreCapacity>
+  <TM_Ext_EnergyCoreCapacityDesc>Запас енергії голема зі встановленим енергоядром.</TM_Ext_EnergyCoreCapacityDesc>
+  <TM_Ext_ConcentratorBonus>Бонус підзарядки від концентратора мани:</TM_Ext_ConcentratorBonus>
+  <TM_Ext_ConcentratorBonusDesc>Додаткова підзарядка станцій від кожного активного концентратора мани.</TM_Ext_ConcentratorBonusDesc>
+  <TM_Ext_ConcentratorMax>Активних концентраторів мани на мапу:</TM_Ext_ConcentratorMax>
+  <TM_Ext_ConcentratorMaxDesc>Лише стільки концентраторів враховується на одній мапі; активними залишаються найстаріші.</TM_Ext_ConcentratorMaxDesc>
+  <TM_Ext_CrabCapacity>Вантажопідйомність краба-носія у каравані:</TM_Ext_CrabCapacity>
+  <TM_Ext_CrabCapacityDesc>Скільки вантажу краб-носій переносить у каравані. Краб із панциром-пілоном нічого не переносить.</TM_Ext_CrabCapacityDesc>
+  <TM_Ext_EnchantStrength>Сила зачарування самоцвітами:</TM_Ext_EnchantStrength>
+  <TM_Ext_EnchantStrengthDesc>Масштабує ефект кожного зачарування самоцвітами на големах. 1 = як задумано.</TM_Ext_EnchantStrengthDesc>
+  <TM_Ext_MeleeBrand>Мітка ближнього бою</TM_Ext_MeleeBrand>
+  <TM_Ext_MeleeBrandDesc>Вимк.: сувій не можна створити, мітку не можна накласти, а вже накладені мітки не дають бонусу.</TM_Ext_MeleeBrandDesc>
+  <TM_Ext_MeleeBrandStrength>Сила мітки ближнього бою:</TM_Ext_MeleeBrandStrength>
+  <TM_Ext_MeleeBrandStrengthDesc>Масштабує бонус: навичка Ближнього бою того, хто наклав, × 1% × (2 + рівень Таврування).</TM_Ext_MeleeBrandStrengthDesc>
+  <TM_Ext_MeleeBrandHitCap>Ліміт шансу влучання мітки ближнього бою:</TM_Ext_MeleeBrandHitCap>
+  <TM_Ext_MeleeBrandHitCapDesc>Максимальний бонус до шансу влучання у ближньому бою від мітки ближнього бою.</TM_Ext_MeleeBrandHitCapDesc>
+  <TM_Ext_MeleeBrandDodgeCap>Ліміт шансу ухилення мітки ближнього бою:</TM_Ext_MeleeBrandDodgeCap>
+  <TM_Ext_MeleeBrandDodgeCapDesc>Максимальний бонус до шансу ухилення у ближньому бою від мітки ближнього бою.</TM_Ext_MeleeBrandDodgeCapDesc>
+  <TM_Ext_MeleeBrandOtherCap>Ліміт мітки ближнього бою для інших характеристик (парирування, контратака):</TM_Ext_MeleeBrandOtherCap>
+  <TM_Ext_MeleeBrandOtherCapDesc>Обмеження для характеристик, які додають до мітки ближнього бою інші моди, як-от парирування й контратака з Vanilla Melee Modes.</TM_Ext_MeleeBrandOtherCapDesc>
+  <TM_Ext_ArcaneBrand>Таємна мітка</TM_Ext_ArcaneBrand>
+  <TM_Ext_ArcaneBrandDesc>Вимк.: сувій не можна створити, мітку не можна накласти, а вже накладені мітки не дають бонусу.</TM_Ext_ArcaneBrandDesc>
+  <TM_Ext_ArcaneBrandStrength>Сила таємної мітки:</TM_Ext_ArcaneBrandStrength>
+  <TM_Ext_ArcaneBrandStrengthDesc>Масштабує бонус: навичка Інтелекту того, хто наклав, × 1% × (2 + рівень Таврування).</TM_Ext_ArcaneBrandStrengthDesc>
+  <TM_Ext_ArcaneBrandCap>Ліміт таємної мітки:</TM_Ext_ArcaneBrandCap>
+  <TM_Ext_ArcaneBrandCapDesc>Максимальний бонус до таємної шкоди (і сили заклинань големів) від таємної мітки.</TM_Ext_ArcaneBrandCapDesc>
+  <TM_Ext_BattleBranding>Бойове таврування</TM_Ext_BattleBranding>
+  <TM_Ext_BattleBrandingDesc>Вимк.: немає кнопки бойового таврування, а призвані заклиначі не накладають мітки на союзників автоматично.</TM_Ext_BattleBrandingDesc>
+  <TM_Ext_BattleBrandingDefaultOn>Бойове таврування увімкнене за замовчуванням для нових заклиначів</TM_Ext_BattleBrandingDefaultOn>
+  <TM_Ext_BattleBrandingDefaultOnDesc>Увімк.: колоністу, який знає мітку, бойове таврування автоматично вмикається один раз. Його все одно можна вимкнути для кожного пішака.</TM_Ext_BattleBrandingDefaultOnDesc>
+  <TM_Ext_BrandMinRegen>Мінімальний реген мани після нової мітки:</TM_Ext_BrandMinRegen>
+  <TM_Ext_BrandMinRegenDesc>Новий зв'язок мітки відхиляється, якщо реген мани того, хто накладає, впаде нижче цього значення. 0 вимикає захист.</TM_Ext_BrandMinRegenDesc>
+  <TM_Ext_BrandRegenGuardManual>Застосовувати захист регену мани й до ручного накладання міток</TM_Ext_BrandRegenGuardManual>
+  <TM_Ext_BrandRegenGuardManualDesc>Вимк.: захист обмежує лише бойове таврування.</TM_Ext_BrandRegenGuardManualDesc>
+  <TM_Ext_BrandManaReserve>Резерв мани для бойового таврування:</TM_Ext_BrandManaReserve>
+  <TM_Ext_BrandManaReserveDesc>Бойове таврування припиняє накладати мітки нижче цього рівня мани.</TM_Ext_BrandManaReserveDesc>
+  <TM_Ext_BrandAutoDispel>Знімати мітки, коли заклинач і ціль нарізно</TM_Ext_BrandAutoDispel>
+  <TM_Ext_BrandAutoDispelDesc>Вимк.: мітки залишаються, навіть якщо заклинач і ціль перебувають на різних мапах.</TM_Ext_BrandAutoDispelDesc>
+  <TM_Ext_BrandAutoDispelHours>Знімати після перебування нарізно протягом:</TM_Ext_BrandAutoDispelHours>
+  <TM_Ext_BrandAutoDispelHoursDesc>Скільки ігрових годин нарізно має минути, перш ніж мітка розсіється.</TM_Ext_BrandAutoDispelHoursDesc>
+  <TM_Ext_BrandMagicUse>Активна мітка вважається використанням магії (принципи)</TM_Ext_BrandMagicUse>
+  <TM_Ext_BrandMagicUseDesc>Вимк.: накладені мітки не задовольняють принципи використання магії.</TM_Ext_BrandMagicUseDesc>
+  <TM_Ext_SpellBarRecent>Кількість видимих останніх заклинань:</TM_Ext_SpellBarRecent>
+  <TM_Ext_SpellBarRecentDesc>Скільки нещодавно використаних заклинань залишається видимим, поки панель згорнута.</TM_Ext_SpellBarRecentDesc>
+  <TM_Ext_SpellBarStartExpanded>Панель заклинань спочатку розгорнута</TM_Ext_SpellBarStartExpanded>
+  <TM_Ext_SpellBarStartExpandedDesc>Увімк.: панель заклинань кожного пішака при першому показі розгорнута. Кнопка все ще перемикає її.</TM_Ext_SpellBarStartExpandedDesc>
+  <TM_Ext_SubNewGolems>Розширені големи</TM_Ext_SubNewGolems>
+  <TM_Ext_SubNewGolemsHint>Вимкнення голема приховує рецепт його станції та завдання на ньому. Вже створені големи та станції продовжують працювати.</TM_Ext_SubNewGolemsHint>
+  <TM_Ext_SubGolemBehavior>Розширені големи: поведінка і баланс</TM_Ext_SubGolemBehavior>
+  <TM_Ext_SubGolemBehaviorHint>Робота големів, відпочинок під час простою, каравани, парирування, енергія та вантажопідйомність.</TM_Ext_SubGolemBehaviorHint>
+  <TM_Ext_SubBrands>Мітки големанта</TM_Ext_SubBrands>
+  <TM_Ext_SubBrandsHint>Сила, ліміти та бойове таврування для мітки ближнього бою і таємної мітки.</TM_Ext_SubBrandsHint>
+  <TM_Ext_SubSpellBar>Панель заклинань</TM_Ext_SubSpellBar>
+  <TM_Ext_SubSpellBarHint>Поведінка згортуваної панелі заклинань. Вмикається та вимикається у розділі «Інтерфейс, іконки та вікна».</TM_Ext_SubSpellBarHint>
+  <TM_Ext_AllOn>Увімкнути всі</TM_Ext_AllOn>
+  <TM_Ext_AllOff>Вимкнути всі</TM_Ext_AllOff>
+  <TM_Ext_Reset>Скинути розширені налаштування</TM_Ext_Reset>
+  <TM_FeatureOffInSettings>Цю функцію вимкнено в налаштуваннях мода Rim of Magic.</TM_FeatureOffInSettings>
+  <TM_Ext_SubStart>Старт големанта</TM_Ext_SubStart>
+  <TM_Ext_SubStartHint>Сценарій «Вигнаний големант» та ідеологія «Магічна аристократія».</TM_Ext_SubStartHint>
+  <TM_Ext_ExiledGolemancer>Сценарій «Вигнаний големант» (потрібен перезапуск)</TM_Ext_ExiledGolemancer>
+  <TM_Ext_ExiledGolemancerDesc>Вимк.: сценарій не відображається під час початку нової гри. Вже розпочаті з ним збереження все одно завантажуються.</TM_Ext_ExiledGolemancerDesc>
+  <TM_Ext_AristocracyAutoPick>«Вигнаний големант» починається з ідеологією «Магічна аристократія»</TM_Ext_AristocracyAutoPick>
+  <TM_Ext_AristocracyAutoPickDesc>Вимк.: старт «Вигнаний големант» зберігає обрану вами ідеологію. Потрібне доповнення Ideology.</TM_Ext_AristocracyAutoPickDesc>
+  <TM_Ext_AristocracyForAI>Випадкові ідеології можуть використовувати «Магічну аристократію» (потрібен перезапуск)</TM_Ext_AristocracyForAI>
+  <TM_Ext_AristocracyForAIDesc>Вимк.: згенеровані ідеології (інші фракції, випадкові ідеології гравця) ніколи не обирають цей мем. Ви все одно можете обрати його вручну. Потрібне доповнення Ideology.</TM_Ext_AristocracyForAIDesc>
+</LanguageData>

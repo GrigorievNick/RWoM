@@ -15,16 +15,13 @@ namespace TorannMagic.Ideology
         private const string ScenarioDefName = "TM_ExiledGolemancer";
         private static readonly string[] MemeNames = { "Structure_Ideological", "Transhumanist", "TM_ArcaneAristocracy" };
 
-        // Explicitly opt-in only; wired to ExtendedSettings.arcaneAristocracyAutoPick (default false).
-        internal static bool AutoPickEnabled = false;
-
         private static bool Prepare() => ModsConfig.IdeologyActive;
 
         private static void Postfix()
         {
             try
             {
-                if (!AutoPickEnabled || !IsGolemancerScenario() || Find.IdeoManager == null || Find.IdeoManager.classicMode)
+                if (!ModOptions.ExtendedSettings.Get.arcaneAristocracyAutoPick || !IsGolemancerScenario() || Find.IdeoManager == null || Find.IdeoManager.classicMode)
                 {
                     return;
                 }

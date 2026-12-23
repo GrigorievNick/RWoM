@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- MOD設定：拡張ゴーレム、ゴーレマンサーの刻印、呪文バー -->
+  <TM_Ext_GhostGolem>ゴーストゴーレム</TM_Ext_GhostGolem>
+  <TM_Ext_GhostGolemDesc>オフ：ゴーストの作業台レシピとアップグレード項目が非表示になります。</TM_Ext_GhostGolemDesc>
+  <TM_Ext_MagicSphere>魔法球</TM_Ext_MagicSphere>
+  <TM_Ext_MagicSphereDesc>オフ：魔法球の作業台レシピ、同調およびアップグレード項目が非表示になります。</TM_Ext_MagicSphereDesc>
+  <TM_Ext_WardSphere>結界球</TM_Ext_WardSphere>
+  <TM_Ext_WardSphereDesc>オフ：結界球の作業台レシピとアップグレード項目が非表示になります。</TM_Ext_WardSphereDesc>
+  <TM_Ext_ManaSphere>マナ球</TM_Ext_ManaSphere>
+  <TM_Ext_ManaSphereDesc>オフ：マナ球の作業台レシピとアップグレード項目が非表示になります。</TM_Ext_ManaSphereDesc>
+  <TM_Ext_CrabHauler>運搬ガニ</TM_Ext_CrabHauler>
+  <TM_Ext_CrabHaulerDesc>オフ：運搬ガニの作業台レシピとアップグレード項目が非表示になります。</TM_Ext_CrabHaulerDesc>
+  <TM_Ext_CrabCarapaces>カニ甲殻：空母、編隊ルーン、マナの井戸</TM_Ext_CrabCarapaces>
+  <TM_Ext_CrabCarapacesDesc>オフ：これらのカニ用アップグレード項目が非表示になります。パイロン甲殻は残ります。</TM_Ext_CrabCarapacesDesc>
+  <TM_Ext_BoneGolem>ボーンゴーレム</TM_Ext_BoneGolem>
+  <TM_Ext_BoneGolemDesc>オフ：ボーンゴーレムの製作およびアップグレード項目が非表示になります。研究はツリーに残ります。</TM_Ext_BoneGolemDesc>
+  <TM_Ext_GolemEnchanting>ゴーレムの宝石付与強化</TM_Ext_GolemEnchanting>
+  <TM_Ext_GolemEnchantingDesc>オフ：「ゴーレムに付与強化」の命令が非表示になります。すでに適用済みの付与強化は残ります。</TM_Ext_GolemEnchantingDesc>
+  <TM_Ext_WoodGolemAxe>木のゴーレムの斧</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>オフ：木こりの斧のアップグレード項目が非表示になります。</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_ManaConcentrator>マナ濃縮器</TM_Ext_ManaConcentrator>
+  <TM_Ext_ManaConcentratorDesc>オフ：建築メニューからマナ濃縮器が非表示になります。建築済みのものは引き続き動作します。</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_GolemExtraLabor>石のゴーレム・マハラル・肉のゴーレムが採掘・運搬・雑用を行う（要再起動）</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLaborDesc>オフ：次回再起動後、これらのゴーレムには採掘・運搬・雑用の作業タイプが付与されません。次に目覚めた時点で変更が反映されます。</TM_Ext_GolemExtraLaborDesc>
+  <TM_Ext_GolemRestIdleDefault>支援ゴーレムは初期状態で「待機中は休眠」をオンにする</TM_Ext_GolemRestIdleDefault>
+  <TM_Ext_GolemRestIdleDefaultDesc>オフ：新規のゴーストや球体は RoM 通常の設定を保ちます。各ゴーレムのボタンは引き続き使用できます。</TM_Ext_GolemRestIdleDefaultDesc>
+  <TM_Ext_GolemIdleSeconds>ゴーレムが休眠するまでの待機時間：</TM_Ext_GolemIdleSeconds>
+  <TM_Ext_GolemIdleSecondsDesc>「待機中は休眠」が有効なゴーレムが、仕事のない状態で休眠に入るまでの待機時間です。</TM_Ext_GolemIdleSecondsDesc>
+  <TM_Ext_GolemEnergyGizmo>ゴーレムエネルギーバーを表示</TM_Ext_GolemEnergyGizmo>
+  <TM_Ext_GolemEnergyGizmoDesc>オフ：ゴーレムのエネルギーバーのボタンが非表示になります。</TM_Ext_GolemEnergyGizmoDesc>
+  <TM_Ext_GolemCaravanWake>キャラバン編成時に休眠中のゴーレムを起こす</TM_Ext_GolemCaravanWake>
+  <TM_Ext_GolemCaravanWakeDesc>オフ：キャラバン画面を開いても休眠中のゴーレムを起こしません。休眠中ゴーレムに関する警告は表示されます。</TM_Ext_GolemCaravanWakeDesc>
+  <TM_Ext_StoneParryChance>石のゴーレムのパリィ確率：</TM_Ext_StoneParryChance>
+  <TM_Ext_StoneParryChanceDesc>石のゴーレムが正面からの近接攻撃をパリィする確率です。0 でパリィ無効になります。</TM_Ext_StoneParryChanceDesc>
+  <TM_Ext_StoneParryReduction>パリィで軽減するダメージ：</TM_Ext_StoneParryReduction>
+  <TM_Ext_StoneParryReductionDesc>パリィした攻撃のダメージをどれだけ防ぐかです。</TM_Ext_StoneParryReductionDesc>
+  <TM_Ext_StoneCounterChance>パリィ後の反撃確率：</TM_Ext_StoneCounterChance>
+  <TM_Ext_StoneCounterChanceDesc>石のゴーレムがパリィ後に反撃する確率です。</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_EnergyCoreRegen>エネルギーコア充電倍率：</TM_Ext_EnergyCoreRegen>
+  <TM_Ext_EnergyCoreRegenDesc>エネルギーコアを装着したゴーレムの充電速度です。</TM_Ext_EnergyCoreRegenDesc>
+  <TM_Ext_EnergyCoreCapacity>エネルギーコア容量倍率：</TM_Ext_EnergyCoreCapacity>
+  <TM_Ext_EnergyCoreCapacityDesc>エネルギーコアを装着したゴーレムのエネルギー貯蔵量です。</TM_Ext_EnergyCoreCapacityDesc>
+  <TM_Ext_ConcentratorBonus>マナ濃縮器の充電ボーナス：</TM_Ext_ConcentratorBonus>
+  <TM_Ext_ConcentratorBonusDesc>稼働中のマナ濃縮器1基ごとの作業台充電速度ボーナスです。</TM_Ext_ConcentratorBonusDesc>
+  <TM_Ext_ConcentratorMax>1マップあたりの有効なマナ濃縮器上限：</TM_Ext_ConcentratorMax>
+  <TM_Ext_ConcentratorMaxDesc>1マップで有効と数えられる濃縮器の上限です。古く建てられたものから優先して稼働します。</TM_Ext_ConcentratorMaxDesc>
+  <TM_Ext_CrabCapacity>運搬ガニのキャラバン積載量：</TM_Ext_CrabCapacity>
+  <TM_Ext_CrabCapacityDesc>キャラバンで運搬ガニが運べる積載量です。パイロン甲殻を装着したカニは運べません。</TM_Ext_CrabCapacityDesc>
+  <TM_Ext_EnchantStrength>宝石付与強化の強度：</TM_Ext_EnchantStrength>
+  <TM_Ext_EnchantStrengthDesc>ゴーレムのすべての宝石付与強化効果に倍率をかけます。1 = 設計値。</TM_Ext_EnchantStrengthDesc>
+  <TM_Ext_MeleeBrand>近接刻印</TM_Ext_MeleeBrand>
+  <TM_Ext_MeleeBrandDesc>オフ：巻物を作成できず、刻印も発動できず、すでに付与された刻印も効果を発揮しません。</TM_Ext_MeleeBrandDesc>
+  <TM_Ext_MeleeBrandStrength>近接刻印の強度：</TM_Ext_MeleeBrandStrength>
+  <TM_Ext_MeleeBrandStrengthDesc>ボーナス倍率：術者の格闘スキル x 1% x（2 + 刻印レベル）。</TM_Ext_MeleeBrandStrengthDesc>
+  <TM_Ext_MeleeBrandHitCap>近接刻印の命中率上限：</TM_Ext_MeleeBrandHitCap>
+  <TM_Ext_MeleeBrandHitCapDesc>近接刻印が付与できる近接命中率ボーナスの上限です。</TM_Ext_MeleeBrandHitCapDesc>
+  <TM_Ext_MeleeBrandDodgeCap>近接刻印の回避率上限：</TM_Ext_MeleeBrandDodgeCap>
+  <TM_Ext_MeleeBrandDodgeCapDesc>近接刻印が付与できる近接回避率ボーナスの上限です。</TM_Ext_MeleeBrandDodgeCapDesc>
+  <TM_Ext_MeleeBrandOtherCap>近接刻印のその他ステータス上限（パリィ・反撃）：</TM_Ext_MeleeBrandOtherCap>
+  <TM_Ext_MeleeBrandOtherCapDesc>Vanilla Melee Modes のパリィや反撃など、他MODが近接刻印に追加するステータスの上限です。</TM_Ext_MeleeBrandOtherCapDesc>
+  <TM_Ext_ArcaneBrand>秘術刻印</TM_Ext_ArcaneBrand>
+  <TM_Ext_ArcaneBrandDesc>オフ：巻物を作成できず、刻印も発動できず、すでに付与された刻印も効果を発揮しません。</TM_Ext_ArcaneBrandDesc>
+  <TM_Ext_ArcaneBrandStrength>秘術刻印の強度：</TM_Ext_ArcaneBrandStrength>
+  <TM_Ext_ArcaneBrandStrengthDesc>ボーナス倍率：術者の知力スキル x 1% x（2 + 刻印レベル）。</TM_Ext_ArcaneBrandStrengthDesc>
+  <TM_Ext_ArcaneBrandCap>秘術刻印の上限：</TM_Ext_ArcaneBrandCap>
+  <TM_Ext_ArcaneBrandCapDesc>秘術刻印が付与できる秘術ダメージ（およびゴーレムの呪文威力）ボーナスの上限です。</TM_Ext_ArcaneBrandCapDesc>
+  <TM_Ext_BattleBranding>戦闘刻印</TM_Ext_BattleBranding>
+  <TM_Ext_BattleBrandingDesc>オフ：戦闘刻印ボタンが非表示になり、徴兵中の術者が自動で味方に刻印を付与しません。</TM_Ext_BattleBrandingDesc>
+  <TM_Ext_BattleBrandingDefaultOn>新規術者は戦闘刻印を初期状態でオンにする</TM_Ext_BattleBrandingDefaultOn>
+  <TM_Ext_BattleBrandingDefaultOnDesc>オン：刻印を知る入植者は一度だけ戦闘刻印がオンになります。ポーンごとにオフにすることもできます。</TM_Ext_BattleBrandingDefaultOnDesc>
+  <TM_Ext_BrandMinRegen>新しい刻印で残すべき最低マナ回復：</TM_Ext_BrandMinRegen>
+  <TM_Ext_BrandMinRegenDesc>新しい刻印リンクによって術者のマナ回復がこの値を下回る場合、付与を拒否します。0 で制限を解除します。</TM_Ext_BrandMinRegenDesc>
+  <TM_Ext_BrandRegenGuardManual>手動での刻印付与にもマナ回復制限を適用する</TM_Ext_BrandRegenGuardManual>
+  <TM_Ext_BrandRegenGuardManualDesc>オフ：制限は戦闘刻印のみに適用されます。</TM_Ext_BrandRegenGuardManualDesc>
+  <TM_Ext_BrandManaReserve>戦闘刻印で予備として残すマナ：</TM_Ext_BrandManaReserve>
+  <TM_Ext_BrandManaReserveDesc>マナがこの値を下回ると、戦闘刻印の付与を停止します。</TM_Ext_BrandManaReserveDesc>
+  <TM_Ext_BrandAutoDispel>術者と対象が離れたら刻印を解除する</TM_Ext_BrandAutoDispel>
+  <TM_Ext_BrandAutoDispelDesc>オフ：術者と対象が別のマップにいても刻印は維持されます。</TM_Ext_BrandAutoDispelDesc>
+  <TM_Ext_BrandAutoDispelHours>離れてから解除されるまでの時間：</TM_Ext_BrandAutoDispelHours>
+  <TM_Ext_BrandAutoDispelHoursDesc>刻印が解除されるまでのゲーム内経過時間です。</TM_Ext_BrandAutoDispelHoursDesc>
+  <TM_Ext_BrandMagicUse>有効な刻印を魔法の使用として扱う（戒律）</TM_Ext_BrandMagicUse>
+  <TM_Ext_BrandMagicUseDesc>オフ：付与された刻印は魔法使用の戒律を満たしません。</TM_Ext_BrandMagicUseDesc>
+  <TM_Ext_SpellBarRecent>表示を残す最近の呪文数：</TM_Ext_SpellBarRecent>
+  <TM_Ext_SpellBarRecentDesc>バーを折りたたんでいる間も表示し続ける、最近使用した呪文の数です。</TM_Ext_SpellBarRecentDesc>
+  <TM_Ext_SpellBarStartExpanded>呪文バーを初期状態で展開する</TM_Ext_SpellBarStartExpanded>
+  <TM_Ext_SpellBarStartExpandedDesc>オン：各ポーンの呪文バーが初回は展開状態で始まります。ボタンでの切り替えは引き続き可能です。</TM_Ext_SpellBarStartExpandedDesc>
+  <TM_Ext_SubNewGolems>拡張ゴーレム</TM_Ext_SubNewGolems>
+  <TM_Ext_SubNewGolemsHint>ゴーレムをオフにすると、その作業台レシピと項目が非表示になります。既存のゴーレムと作業台は引き続き動作します。</TM_Ext_SubNewGolemsHint>
+  <TM_Ext_SubGolemBehavior>拡張ゴーレム：挙動とバランス</TM_Ext_SubGolemBehavior>
+  <TM_Ext_SubGolemBehaviorHint>ゴーレムの労働、待機中の休眠、キャラバン、パリィ、エネルギー、積載量の数値。</TM_Ext_SubGolemBehaviorHint>
+  <TM_Ext_SubBrands>ゴーレマンサーの刻印</TM_Ext_SubBrands>
+  <TM_Ext_SubBrandsHint>近接刻印と秘術刻印の強度、上限、戦闘刻印の設定。</TM_Ext_SubBrandsHint>
+  <TM_Ext_SubSpellBar>呪文バー</TM_Ext_SubSpellBar>
+  <TM_Ext_SubSpellBarHint>折りたたみ式呪文バーの挙動。有効・無効は「HUD, Icons &amp; Windows」で切り替えます。</TM_Ext_SubSpellBarHint>
+  <TM_Ext_AllOn>すべてオン</TM_Ext_AllOn>
+  <TM_Ext_AllOff>すべてオフ</TM_Ext_AllOff>
+  <TM_Ext_Reset>拡張オプションをリセット</TM_Ext_Reset>
+  <TM_FeatureOffInSettings>これは Rim of Magic のMOD設定でオフにされています。</TM_FeatureOffInSettings>
+  <TM_Ext_SubStart>ゴーレマンサー開始</TM_Ext_SubStart>
+  <TM_Ext_SubStartHint>「追放されたゴーレマンサー」シナリオと「アーケイン貴族制」の思想。</TM_Ext_SubStartHint>
+  <TM_Ext_ExiledGolemancer>追放されたゴーレマンサーのシナリオ（要再起動）</TM_Ext_ExiledGolemancer>
+  <TM_Ext_ExiledGolemancerDesc>オフ：新規ゲーム開始時のシナリオ一覧に表示されません。すでに開始したセーブは引き続き読み込めます。</TM_Ext_ExiledGolemancerDesc>
+  <TM_Ext_AristocracyAutoPick>追放されたゴーレマンサーはアーケイン貴族制の思想で開始する</TM_Ext_AristocracyAutoPick>
+  <TM_Ext_AristocracyAutoPickDesc>オフ：追放されたゴーレマンサーで開始しても、選択した思想をそのまま保持します。Ideology DLC が必要です。</TM_Ext_AristocracyAutoPickDesc>
+  <TM_Ext_AristocracyForAI>ランダムな思想にアーケイン貴族制を含める（要再起動）</TM_Ext_AristocracyForAI>
+  <TM_Ext_AristocracyForAIDesc>オフ：自動生成される思想（他派閥やランダムなプレイヤー思想）がこのミームを選ぶことはありません。手動で選ぶことは可能です。Ideology DLC が必要です。</TM_Ext_AristocracyForAIDesc>
+</LanguageData>

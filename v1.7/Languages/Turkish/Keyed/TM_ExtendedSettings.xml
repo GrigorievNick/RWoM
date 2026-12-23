@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Mod settings: extended golems, Golemancer brands, spell bar -->
+  <TM_Ext_GhostGolem>Hayalet golem</TM_Ext_GhostGolem>
+  <TM_Ext_GhostGolemDesc>Kapalı: hayalet istasyon tarifi ve geliştirme görevleri gizlenir.</TM_Ext_GhostGolemDesc>
+  <TM_Ext_MagicSphere>Büyü küresi</TM_Ext_MagicSphere>
+  <TM_Ext_MagicSphereDesc>Kapalı: büyü küresi istasyon tarifi ile uyumlama ve geliştirme görevleri gizlenir.</TM_Ext_MagicSphereDesc>
+  <TM_Ext_WardSphere>Koruma küresi</TM_Ext_WardSphere>
+  <TM_Ext_WardSphereDesc>Kapalı: koruma küresi istasyon tarifi ve geliştirme görevleri gizlenir.</TM_Ext_WardSphereDesc>
+  <TM_Ext_ManaSphere>Mana küresi</TM_Ext_ManaSphere>
+  <TM_Ext_ManaSphereDesc>Kapalı: mana küresi istasyon tarifi ve geliştirme görevleri gizlenir.</TM_Ext_ManaSphereDesc>
+  <TM_Ext_CrabHauler>Yük yengeci</TM_Ext_CrabHauler>
+  <TM_Ext_CrabHaulerDesc>Kapalı: yük yengeci istasyon tarifi ve geliştirme görevleri gizlenir.</TM_Ext_CrabHaulerDesc>
+  <TM_Ext_CrabCarapaces>Yengeç kabukları: taşıyıcı, kanat rünleri, mana kuyusu</TM_Ext_CrabCarapaces>
+  <TM_Ext_CrabCarapacesDesc>Kapalı: bu yengeç geliştirme görevleri gizlenir. Direk kabuğu kalır.</TM_Ext_CrabCarapacesDesc>
+  <TM_Ext_BoneGolem>Kemik golem</TM_Ext_BoneGolem>
+  <TM_Ext_BoneGolemDesc>Kapalı: kemik golem görevi ve geliştirme görevleri gizlenir. Araştırması ağaçta kalır.</TM_Ext_BoneGolemDesc>
+  <TM_Ext_GolemEnchanting>Golemlerin mücevherle büyülenmesi</TM_Ext_GolemEnchanting>
+  <TM_Ext_GolemEnchantingDesc>Kapalı: "golemi büyüle" emri gizlenir. Önceden uygulanan büyüler kalır.</TM_Ext_GolemEnchantingDesc>
+  <TM_Ext_WoodGolemAxe>Ahşap golem baltası</TM_Ext_WoodGolemAxe>
+  <TM_Ext_WoodGolemAxeDesc>Kapalı: oduncu baltası geliştirme görevi gizlenir.</TM_Ext_WoodGolemAxeDesc>
+  <TM_Ext_ManaConcentrator>Mana yoğunlaştırıcı</TM_Ext_ManaConcentrator>
+  <TM_Ext_ManaConcentratorDesc>Kapalı: mana yoğunlaştırıcı inşa menüsünde gizlenir. İnşa edilmiş olanlar çalışmaya devam eder.</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_GolemExtraLabor>Taş, Maharal ve et golemleri madencilik, taşıma ve temel işler yapar (yeniden başlatma gerekir)</TM_Ext_GolemExtraLabor>
+  <TM_Ext_GolemExtraLaborDesc>Kapalı: bu golemler bir sonraki yeniden başlatmadan sonra Madencilik, Taşıma veya Temel İş türlerini almaz. Golemler değişikliği bir sonraki uyanışlarında uygular.</TM_Ext_GolemExtraLaborDesc>
+  <TM_Ext_GolemRestIdleDefault>Destek golemleri "boşta dinlen" açık başlar</TM_Ext_GolemRestIdleDefault>
+  <TM_Ext_GolemRestIdleDefaultDesc>Kapalı: yeni hayaletler ve küreler RoM'un normal ayarlarını korur. Düğme her golemde çalışmaya devam eder.</TM_Ext_GolemRestIdleDefaultDesc>
+  <TM_Ext_GolemIdleSeconds>Golemin dinlenmeden önceki boşta kalma süresi:</TM_Ext_GolemIdleSeconds>
+  <TM_Ext_GolemIdleSecondsDesc>"Boşta dinlen" açık olan bir golemin uykuya geçmeden önce yapacak bir işi olmadan ne kadar bekleyeceği.</TM_Ext_GolemIdleSecondsDesc>
+  <TM_Ext_GolemEnergyGizmo>Golem enerji çubuğunu göster</TM_Ext_GolemEnergyGizmo>
+  <TM_Ext_GolemEnergyGizmoDesc>Kapalı: golemlerdeki enerji çubuğu düğmesi gizlenir.</TM_Ext_GolemEnergyGizmoDesc>
+  <TM_Ext_GolemCaravanWake>Kervan kurarken uyuyan golemleri uyandır</TM_Ext_GolemCaravanWake>
+  <TM_Ext_GolemCaravanWakeDesc>Kapalı: kervan penceresi açıldığında uyuyan golemler uyandırılmaz. Uyuyan golemlerle ilgili uyarı kalır.</TM_Ext_GolemCaravanWakeDesc>
+  <TM_Ext_StoneParryChance>Taş golem savuşturma şansı:</TM_Ext_StoneParryChance>
+  <TM_Ext_StoneParryChanceDesc>Taş golemin önden gelen yakın dövüş darbesini savuşturma şansı. 0 savuşturmayı kapatır.</TM_Ext_StoneParryChanceDesc>
+  <TM_Ext_StoneParryReduction>Savuşturmayla engellenen hasar:</TM_Ext_StoneParryReduction>
+  <TM_Ext_StoneParryReductionDesc>Savuşturulan bir darbenin hasarının ne kadarının engelleneceği.</TM_Ext_StoneParryReductionDesc>
+  <TM_Ext_StoneCounterChance>Savuşturma sonrası karşı saldırı şansı:</TM_Ext_StoneCounterChance>
+  <TM_Ext_StoneCounterChanceDesc>Taş golemin bir savuşturmanın ardından karşı saldırı yapma şansı.</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_EnergyCoreRegen>Enerji çekirdeği şarj çarpanı:</TM_Ext_EnergyCoreRegen>
+  <TM_Ext_EnergyCoreRegenDesc>Enerji çekirdeği takılı bir golemin şarj hızı.</TM_Ext_EnergyCoreRegenDesc>
+  <TM_Ext_EnergyCoreCapacity>Enerji çekirdeği kapasite çarpanı:</TM_Ext_EnergyCoreCapacity>
+  <TM_Ext_EnergyCoreCapacityDesc>Enerji çekirdeği takılı bir golemin depolanan enerjisi.</TM_Ext_EnergyCoreCapacityDesc>
+  <TM_Ext_ConcentratorBonus>Mana yoğunlaştırıcı şarj bonusu:</TM_Ext_ConcentratorBonus>
+  <TM_Ext_ConcentratorBonusDesc>Her etkin mana yoğunlaştırıcının sağladığı ek istasyon şarjı.</TM_Ext_ConcentratorBonusDesc>
+  <TM_Ext_ConcentratorMax>Harita başına etkin mana yoğunlaştırıcı:</TM_Ext_ConcentratorMax>
+  <TM_Ext_ConcentratorMaxDesc>Bir haritada yalnızca bu kadar yoğunlaştırıcı sayılır; en eskiler etkin kalır.</TM_Ext_ConcentratorMaxDesc>
+  <TM_Ext_CrabCapacity>Yük yengeci kervan kapasitesi:</TM_Ext_CrabCapacity>
+  <TM_Ext_CrabCapacityDesc>Bir yük yengecinin kervanda ne kadar yük taşıdığı. Direk kabuğu takılı bir yengeç hiçbir şey taşımaz.</TM_Ext_CrabCapacityDesc>
+  <TM_Ext_EnchantStrength>Mücevher büyüleme gücü:</TM_Ext_EnchantStrength>
+  <TM_Ext_EnchantStrengthDesc>Golemlerdeki her mücevher büyüsü etkisini ölçekler. 1 = tasarlandığı gibi.</TM_Ext_EnchantStrengthDesc>
+  <TM_Ext_MeleeBrand>Yakın Dövüş Damgası</TM_Ext_MeleeBrand>
+  <TM_Ext_MeleeBrandDesc>Kapalı: parşömen üretilemez, damga yapılamaz ve önceden yerleştirilmiş damgalar bonus vermez.</TM_Ext_MeleeBrandDesc>
+  <TM_Ext_MeleeBrandStrength>Yakın Dövüş Damgası gücü:</TM_Ext_MeleeBrandStrength>
+  <TM_Ext_MeleeBrandStrengthDesc>Bonusu ölçekler: damgalayanın Yakın Dövüş becerisi x %1 x (2 + Damgalama seviyesi).</TM_Ext_MeleeBrandStrengthDesc>
+  <TM_Ext_MeleeBrandHitCap>Yakın Dövüş Damgası isabet şansı sınırı:</TM_Ext_MeleeBrandHitCap>
+  <TM_Ext_MeleeBrandHitCapDesc>Yakın Dövüş Damgasının verebileceği en yüksek yakın dövüş isabet şansı bonusu.</TM_Ext_MeleeBrandHitCapDesc>
+  <TM_Ext_MeleeBrandDodgeCap>Yakın Dövüş Damgası sıyrılma şansı sınırı:</TM_Ext_MeleeBrandDodgeCap>
+  <TM_Ext_MeleeBrandDodgeCapDesc>Yakın Dövüş Damgasının verebileceği en yüksek yakın dövüş sıyrılma şansı bonusu.</TM_Ext_MeleeBrandDodgeCapDesc>
+  <TM_Ext_MeleeBrandOtherCap>Diğer istatistikler için Yakın Dövüş Damgası sınırı (savuşturma, karşı saldırı):</TM_Ext_MeleeBrandOtherCap>
+  <TM_Ext_MeleeBrandOtherCapDesc>Vanilla Melee Modes savuşturma ve karşı saldırı gibi başka modların Yakın Dövüş Damgasına eklediği istatistiklerin sınırı.</TM_Ext_MeleeBrandOtherCapDesc>
+  <TM_Ext_ArcaneBrand>Büyü Damgası</TM_Ext_ArcaneBrand>
+  <TM_Ext_ArcaneBrandDesc>Kapalı: parşömen üretilemez, damga yapılamaz ve önceden yerleştirilmiş damgalar bonus vermez.</TM_Ext_ArcaneBrandDesc>
+  <TM_Ext_ArcaneBrandStrength>Büyü Damgası gücü:</TM_Ext_ArcaneBrandStrength>
+  <TM_Ext_ArcaneBrandStrengthDesc>Bonusu ölçekler: damgalayanın Zeka becerisi x %1 x (2 + Damgalama seviyesi).</TM_Ext_ArcaneBrandStrengthDesc>
+  <TM_Ext_ArcaneBrandCap>Büyü Damgası sınırı:</TM_Ext_ArcaneBrandCap>
+  <TM_Ext_ArcaneBrandCapDesc>Büyü Damgasının verebileceği en yüksek büyü hasarı (ve golem büyü gücü) bonusu.</TM_Ext_ArcaneBrandCapDesc>
+  <TM_Ext_BattleBranding>Savaş damgalama</TM_Ext_BattleBranding>
+  <TM_Ext_BattleBrandingDesc>Kapalı: savaş damgalama düğmesi görünmez ve silah altındaki damgalayıcılar müttefikleri kendiliğinden damgalamaz.</TM_Ext_BattleBrandingDesc>
+  <TM_Ext_BattleBrandingDefaultOn>Yeni damgalayıcılar için savaş damgalama açık başlar</TM_Ext_BattleBrandingDefaultOn>
+  <TM_Ext_BattleBrandingDefaultOnDesc>Açık: bir damga bilen kolonistte savaş damgalama bir kez otomatik açılır. Piyon başına kapatabilirsiniz.</TM_Ext_BattleBrandingDefaultOnDesc>
+  <TM_Ext_BrandMinRegen>Yeni bir damganın bırakabileceği en düşük mana yenilenmesi:</TM_Ext_BrandMinRegen>
+  <TM_Ext_BrandMinRegenDesc>Damgalayanın mana yenilenmesi bu değerin altına düşecekse yeni bir damga bağı reddedilir. 0 korumayı kapatır.</TM_Ext_BrandMinRegenDesc>
+  <TM_Ext_BrandRegenGuardManual>Mana yenilenme korumasını elle yapılan damgalara da uygula</TM_Ext_BrandRegenGuardManual>
+  <TM_Ext_BrandRegenGuardManualDesc>Kapalı: koruma yalnızca savaş damgalamayı durdurur.</TM_Ext_BrandRegenGuardManualDesc>
+  <TM_Ext_BrandManaReserve>Savaş damgalamanın sakladığı mana rezervi:</TM_Ext_BrandManaReserve>
+  <TM_Ext_BrandManaReserveDesc>Savaş damgalama bu mana miktarının altında damga yapmayı durdurur.</TM_Ext_BrandManaReserveDesc>
+  <TM_Ext_BrandAutoDispel>Damgalayan ve hedef ayrıldığında damgaları kaldır</TM_Ext_BrandAutoDispel>
+  <TM_Ext_BrandAutoDispelDesc>Kapalı: damgalayan ve hedef farklı haritalardayken damgalar kalır.</TM_Ext_BrandAutoDispelDesc>
+  <TM_Ext_BrandAutoDispelHours>Şu kadar süre ayrı kalındığında kaldır:</TM_Ext_BrandAutoDispelHours>
+  <TM_Ext_BrandAutoDispelHoursDesc>Bir damga kaldırılmadan önce ayrı kalınan oyun içi saat sayısı.</TM_Ext_BrandAutoDispelHoursDesc>
+  <TM_Ext_BrandMagicUse>Etkin bir damga büyü kullanımı sayılır (ilkeler)</TM_Ext_BrandMagicUse>
+  <TM_Ext_BrandMagicUseDesc>Kapalı: yerleştirilmiş damgalar büyü kullanımı ilkelerini karşılamaz.</TM_Ext_BrandMagicUseDesc>
+  <TM_Ext_SpellBarRecent>Görünür tutulan son büyüler:</TM_Ext_SpellBarRecent>
+  <TM_Ext_SpellBarRecentDesc>Çubuk daraltılmışken son kullanılan kaç büyünün görünür kalacağı.</TM_Ext_SpellBarRecentDesc>
+  <TM_Ext_SpellBarStartExpanded>Büyü çubuğu genişletilmiş başlar</TM_Ext_SpellBarStartExpanded>
+  <TM_Ext_SpellBarStartExpandedDesc>Açık: her piyonun büyü çubuğu ilk seferde genişletilmiş başlar. Düğme yine açıp kapatır.</TM_Ext_SpellBarStartExpandedDesc>
+  <TM_Ext_SubNewGolems>Genişletilmiş golemler</TM_Ext_SubNewGolems>
+  <TM_Ext_SubNewGolemsHint>Bir golemi kapatmak istasyon tarifini ve görevlerini gizler. Sahip olduğunuz golemler ve istasyonlar çalışmaya devam eder.</TM_Ext_SubNewGolemsHint>
+  <TM_Ext_SubGolemBehavior>Genişletilmiş golemler: davranış ve denge</TM_Ext_SubGolemBehavior>
+  <TM_Ext_SubGolemBehaviorHint>Golem işçiliği, boşta dinlenme, kervanlar, savuşturma, enerji ve taşıma değerleri.</TM_Ext_SubGolemBehaviorHint>
+  <TM_Ext_SubBrands>Golemant damgaları</TM_Ext_SubBrands>
+  <TM_Ext_SubBrandsHint>Yakın Dövüş ve Büyü Damgası gücü, sınırları ve savaş damgalama.</TM_Ext_SubBrandsHint>
+  <TM_Ext_SubSpellBar>Büyü çubuğu</TM_Ext_SubSpellBar>
+  <TM_Ext_SubSpellBarHint>Daraltılabilir büyü çubuğunun nasıl davranacağı. HUD, Icons &amp; Windows altından açıp kapatabilirsiniz.</TM_Ext_SubSpellBarHint>
+  <TM_Ext_AllOn>Tümünü aç</TM_Ext_AllOn>
+  <TM_Ext_AllOff>Tümünü kapat</TM_Ext_AllOff>
+  <TM_Ext_Reset>Genişletilmiş ayarları sıfırla</TM_Ext_Reset>
+  <TM_FeatureOffInSettings>Bu özellik Rim of Magic mod ayarlarında kapalı.</TM_FeatureOffInSettings>
+  <TM_Ext_SubStart>Golemant başlangıcı</TM_Ext_SubStart>
+  <TM_Ext_SubStartHint>Sürgün Golemant senaryosu ve Gizemli Aristokrasi ideodini.</TM_Ext_SubStartHint>
+  <TM_Ext_ExiledGolemancer>Sürgün Golemant senaryosu (yeniden başlatma gerekir)</TM_Ext_ExiledGolemancer>
+  <TM_Ext_ExiledGolemancerDesc>Kapalı: yeni oyun başlatırken senaryo listede görünmez. Onunla başlatılan kayıtlar yüklenmeye devam eder.</TM_Ext_ExiledGolemancerDesc>
+  <TM_Ext_AristocracyAutoPick>Sürgün Golemant bir Gizemli Aristokrasi ideodiniyle başlar</TM_Ext_AristocracyAutoPick>
+  <TM_Ext_AristocracyAutoPickDesc>Kapalı: Sürgün Golemant başlangıcı seçtiğiniz ideodini korur. Ideology DLC'si gerekir.</TM_Ext_AristocracyAutoPickDesc>
+  <TM_Ext_AristocracyForAI>Rastgele ideodinler Gizemli Aristokrasi kullanabilir (yeniden başlatma gerekir)</TM_Ext_AristocracyForAI>
+  <TM_Ext_AristocracyForAIDesc>Kapalı: oluşturulan ideodinler (diğer fraksiyonlar, rastgele oyuncu ideodinleri) bu memi asla seçmez. Kendiniz seçmeye devam edebilirsiniz. Ideology DLC'si gerekir.</TM_Ext_AristocracyForAIDesc>
+</LanguageData>
