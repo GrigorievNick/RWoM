@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Mecha golem research tier option (Settings > World & Events > Advanced Matrix Editors) -->
+  <TM_MechaGolemMedievalResearch>Investigação de golem mecânico no nível Medieval (requer reinício)</TM_MechaGolemMedievalResearch>
+  <TM_MechaGolemMedievalResearchDesc>Desligado (predefinição): a investigação do golem mecânico é Industrial e requer Maquinação, tal como no Rim of Magic normal.\n\nLigado: as investigações do golem mecânico e dos seus acessórios tornam-se Medievais, e o golem mecânico passa a exigir Forja em vez de Maquinação, para que um limite tecnológico Medieval as mantenha. Construir o golem mecânico adormecido continua a exigir a bancada de maquinação e componentes, salvo se outro mod (como o adaptador de Medieval Overhaul) alterar a receita.\n\nAplicado no arranque: reinicia o jogo após alterar.</TM_MechaGolemMedievalResearchDesc>
+
+</LanguageData>

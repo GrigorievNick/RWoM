@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Mecha golem research tier option (Settings > World & Events > Advanced Matrix Editors) -->
+  <TM_MechaGolemMedievalResearch>Meka golem araştırması Orta Çağ teknoloji seviyesinde (yeniden başlatma gerekir)</TM_MechaGolemMedievalResearch>
+  <TM_MechaGolemMedievalResearchDesc>Kapalı (varsayılan): meka golem araştırması Endüstriyel seviyededir ve normal Rim of Magic gibi İşleme (Machining) gerektirir.\n\nAçık: meka golem ve eklenti araştırmaları Orta Çağ seviyesine geçer ve meka golem İşleme yerine Demircilik (Smithing) gerektirir, böylece Orta Çağ teknoloji sınırı olan dünyalarda korunurlar. Başka bir mod (ör. Medieval Overhaul uyarlayıcısı) tarifi değiştirmediği sürece uyuyan meka golem üretimi hâlâ işleme tezgâhı ve bileşen gerektirir.\n\nBaşlangıçta uygulanır: değiştirdikten sonra oyunu yeniden başlatın.</TM_MechaGolemMedievalResearchDesc>
+
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Mecha golem research tier option (Settings > World & Events > Advanced Matrix Editors) -->
+  <TM_MechaGolemMedievalResearch>Investigación de gólem mecánico en nivel Medieval (requiere reinicio)</TM_MechaGolemMedievalResearch>
+  <TM_MechaGolemMedievalResearchDesc>Desactivado (predeterminado): la investigación del gólem mecánico es Industrial y requiere Mecanizado, como en Rim of Magic normal.\n\nActivado: las investigaciones del gólem mecánico y sus accesorios pasan a ser Medievales, y el gólem mecánico requiere Forja en lugar de Mecanizado, para que un límite tecnológico Medieval las conserve. Construir el gólem mecánico inactivo sigue requiriendo el banco de mecanizado y componentes, salvo que otro mod (como el adaptador de Medieval Overhaul) cambie la receta.\n\nSe aplica al iniciar: reinicia el juego tras cambiarla.</TM_MechaGolemMedievalResearchDesc>
+
+</LanguageData>

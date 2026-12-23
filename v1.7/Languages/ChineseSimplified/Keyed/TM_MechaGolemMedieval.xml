@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Mecha golem research tier option (Settings > World & Events > Advanced Matrix Editors) -->
+  <TM_MechaGolemMedievalResearch>机甲魔像研究设为中世纪科技等级（需重启）</TM_MechaGolemMedievalResearch>
+  <TM_MechaGolemMedievalResearchDesc>关闭（默认）：机甲魔像研究为工业时代，需要“机械加工”，与原版 Rim of Magic 一致。\n\n开启：机甲魔像与机甲附件研究变为中世纪时代，且机甲魔像改为需要“锻造”而非“机械加工”，因此中世纪科技上限的世界仍可保留它们。除非其他模组（例如 Medieval Overhaul 适配）修改配方，否则建造休眠机甲魔像仍需要机械加工台和零部件。\n\n仅在启动时应用：更改后请重启游戏。</TM_MechaGolemMedievalResearchDesc>
+
+</LanguageData>

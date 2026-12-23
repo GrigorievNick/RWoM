@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Mecha golem research tier option (Settings > World & Events > Advanced Matrix Editors) -->
+  <TM_MechaGolemMedievalResearch>メカゴーレム研究を中世テックレベルにする（再起動が必要）</TM_MechaGolemMedievalResearch>
+  <TM_MechaGolemMedievalResearchDesc>オフ（既定）：メカゴーレム研究は産業時代で、通常の Rim of Magic と同じく「機械加工」が必要です。\n\nオン：メカゴーレムとアタッチメントの研究が中世時代になり、前提が「機械加工」から「鍛冶」に変わるため、中世テック上限の世界でも残ります。別の MOD（Medieval Overhaul 連携など）がレシピを変更しない限り、休眠状態のメカゴーレム製作には引き続き工作台とコンポーネントが必要です。\n\n起動時に適用：変更後はゲームを再起動してください。</TM_MechaGolemMedievalResearchDesc>
+
+</LanguageData>

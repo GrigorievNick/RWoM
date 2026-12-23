@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-
-  <!-- Mecha golem research tier option (Settings > World & Events > Advanced Matrix Editors) -->
-  <TM_MechaGolemMedievalResearch>Mecha golem research at Medieval tech level (needs restart)</TM_MechaGolemMedievalResearch>
-  <TM_MechaGolemMedievalResearchDesc>Off (default): the mecha golem research is Industrial and needs Machining, as in plain Rim of Magic.\n\nOn: the mecha golem and mecha attachments research become Medieval, and the mecha golem needs Smithing instead of Machining, so a Medieval world tech level cap keeps them. Building the dormant mecha golem still needs the machining table and components, unless another mod (such as the Medieval Overhaul adapter) changes its recipe.\n\nApplied at startup: restart the game after changing it.</TM_MechaGolemMedievalResearchDesc>
-
-</LanguageData>

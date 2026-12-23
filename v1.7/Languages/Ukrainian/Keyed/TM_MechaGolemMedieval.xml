@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Mecha golem research tier option (Settings > World & Events > Advanced Matrix Editors) -->
+  <TM_MechaGolemMedievalResearch>Дослідження меха-голема на рівні Середньовіччя (потрібен перезапуск)</TM_MechaGolemMedievalResearch>
+  <TM_MechaGolemMedievalResearchDesc>Вимк. (за замовчуванням): дослідження меха-голема має промисловий рівень і потребує «Обробку» (Machining), як у звичайному Rim of Magic.\n\nУвімк.: дослідження меха-голема та його модулів переходять на рівень Середньовіччя, а замість «Обробки» потрібне «Ковальство» (Smithing), тож обмеження технологій світу до Середньовіччя зберігає їх. Для створення сплячого меха-голема все одно потрібні верстак і компоненти, якщо інший мод (наприклад, адаптер Medieval Overhaul) не змінює рецепт.\n\nЗастосовується під час запуску: перезапустіть гру після зміни.</TM_MechaGolemMedievalResearchDesc>
+
+</LanguageData>
