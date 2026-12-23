@@ -3596,8 +3596,8 @@ internal static class AetherFlowTests
                 && rotDesc.ShortSummary.Contains("+19%/s", StringComparison.Ordinal),
                 $"Rotting corpse reports +19%/s Necrotic Miasma emission (got: {rotDesc.ShortSummary})");
 
-            // Anomaly Void Monolith & Demon Portal
-            foreach (string voidDefName in new[] { "VoidMonolith", "TM_DemonPortal" })
+            // Anomaly Void Monolith & Infernal Rift
+            foreach (string voidDefName in new[] { "VoidMonolith", "TM_InfernalRift" })
             {
                 ThingDef vDef = MakeHeadlessThingDef(voidDefName, typeof(Building), 2, 2);
                 Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(vDef, null, null, out var vDesc)

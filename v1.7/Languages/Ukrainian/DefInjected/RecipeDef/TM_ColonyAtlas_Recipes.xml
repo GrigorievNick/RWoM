@@ -12,4 +12,13 @@
   <TM_AssembleKnowledgeSeal.label>скласти печатку пізнання</TM_AssembleKnowledgeSeal.label>
   <TM_AssembleKnowledgeSeal.description>Об'єднати 10 Фрагментів Давньої Аксіоми в Печатку Пізнання.</TM_AssembleKnowledgeSeal.description>
   <TM_AssembleKnowledgeSeal.jobString>Складає печатку пізнання.</TM_AssembleKnowledgeSeal.jobString>
+  <TM_CondenseMemoryWood_Raw.label>сконденсувати деревину знань</TM_CondenseMemoryWood_Raw.label>
+  <TM_CondenseMemoryWood_Raw.description>Сконденсувати 45 магіциту та 15 срібла у 20 од. Деревини Знань.</TM_CondenseMemoryWood_Raw.description>
+  <TM_CondenseMemoryWood_Raw.jobString>Конденсує деревину знань.</TM_CondenseMemoryWood_Raw.jobString>
+  <TM_CondenseMemoryNotes_Raw.label>кристалізувати нотатки розвитку</TM_CondenseMemoryNotes_Raw.label>
+  <TM_CondenseMemoryNotes_Raw.description>Переробити 60 магіциту та 25 срібла в 1 Нотатки розвитку.</TM_CondenseMemoryNotes_Raw.description>
+  <TM_CondenseMemoryNotes_Raw.jobString>Кристалізує нотатки розвитку.</TM_CondenseMemoryNotes_Raw.jobString>
+  <TM_CondenseMemoryWood_Crystal.label>сконденсувати деревину знань (кристал)</TM_CondenseMemoryWood_Crystal.label>
+  <TM_CondenseMemoryWood_Crystal.description>Швидко синтезувати 30 од. Деревини Знань із кристала чистої мани та магіциту.</TM_CondenseMemoryWood_Crystal.description>
+  <TM_CondenseMemoryWood_Crystal.jobString>Конденсує деревину знань із кристала.</TM_CondenseMemoryWood_Crystal.jobString>
 </LanguageData>

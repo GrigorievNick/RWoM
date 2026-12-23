@@ -4,7 +4,7 @@
   <QuestScriptDef>
     <defName>TM_OpportunitySite_ArcaneBandits</defName>
     <rootSelectionWeight>0.6</rootSelectionWeight>
-    <rootMinPoints>400</rootMinPoints>
+    <rootMinPoints>200</rootMinPoints>
     <autoAccept>true</autoAccept>
     <canGiveRoyalFavor>false</canGiveRoyalFavor>
     <questNameRules>

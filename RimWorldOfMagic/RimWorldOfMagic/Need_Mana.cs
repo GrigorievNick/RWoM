@@ -598,14 +598,23 @@ namespace TorannMagic
                                 }
                             }
 
-                            int usedSlots = AetherFlow.NecroControlUtility.GetTotalUsedUndeadSlots(comp);
-                            int capSlots = AetherFlow.NecroControlUtility.GetEffectiveUndeadCap(pawn, out _);
-                            float taxMult = AetherFlow.NecroControlUtility.GetControlTaxMultiplier(usedSlots, capSlots);
-                            this.undeadControlUsedSlots = usedSlots;
-                            this.undeadControlCapSlots = capSlots;
-                            this.undeadControlTaxMult = taxMult;
-
-                            necroReduction = fallbackMana * taxMult;
+                            if (AetherFlow.AetherFlowToggleUtility.IsEnabled && (ModOptions.Settings.Instance?.enableUndeadSlotLimit ?? true))
+                            {
+                                int usedSlots = AetherFlow.NecroControlUtility.GetTotalUsedUndeadSlots(comp);
+                                int capSlots = AetherFlow.NecroControlUtility.GetEffectiveUndeadCap(pawn, out _);
+                                float taxMult = AetherFlow.NecroControlUtility.GetControlTaxMultiplier(usedSlots, capSlots);
+                                this.undeadControlUsedSlots = usedSlots;
+                                this.undeadControlCapSlots = capSlots;
+                                this.undeadControlTaxMult = taxMult;
+                                necroReduction = fallbackMana * taxMult;
+                            }
+                            else
+                            {
+                                this.undeadControlUsedSlots = 0;
+                                this.undeadControlCapSlots = AetherFlow.NecroControlUtility.BaseUndeadSlotCap;
+                                this.undeadControlTaxMult = 1f;
+                                necroReduction = fallbackMana;
+                            }
                             this.drainUndeadAetherCovered = aetherCoveredMana;
                             this.drainUndead = necroReduction;
                             amount -= necroReduction;

@@ -20,7 +20,12 @@ namespace TorannMagic.Resources
                     GenerateVeins(map, RequestedVeinCount(true));
             }
             else if (map.Tile.Valid && map.Tile.Layer.IsRootSurface)
-                GenerateVeins(map, RequestedVeinCount(false));
+            {
+                int count = RequestedVeinCount(false);
+                if (count == 0 && (ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.guaranteeStartingMagicyteVein))
+                    count = 1;
+                GenerateVeins(map, count);
+            }
         }
 
         // Double the old seeded budget without changing deposit size or the zero-vein chance.

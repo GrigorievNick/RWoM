@@ -402,7 +402,7 @@ namespace TorannMagic
             }
             
             float geChance = 0.007f * wealthMultiplier;
-            float riftChallenge = Mathf.Min(ModOptions.Settings.Instance.riftChallenge, 1f);
+            float riftChallenge = Mathf.Max(ModOptions.Settings.Instance.riftChallenge, 1f);
             float difficultyMod = 1f;
             if(riftChallenge >=3f)
             {

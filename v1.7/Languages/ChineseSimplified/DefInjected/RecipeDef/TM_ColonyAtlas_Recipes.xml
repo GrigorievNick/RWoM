@@ -12,4 +12,13 @@
   <TM_AssembleKnowledgeSeal.label>合成认知印记</TM_AssembleKnowledgeSeal.label>
   <TM_AssembleKnowledgeSeal.description>将 10 枚任务获得的远古公理残片合成为完整的认知印记。</TM_AssembleKnowledgeSeal.description>
   <TM_AssembleKnowledgeSeal.jobString>正在合成认知印记。</TM_AssembleKnowledgeSeal.jobString>
+  <TM_CondenseMemoryWood_Raw.label>凝聚知识之木</TM_CondenseMemoryWood_Raw.label>
+  <TM_CondenseMemoryWood_Raw.description>在记忆水晶节点中将45原魔晶石与15白银凝聚为20知识之木。</TM_CondenseMemoryWood_Raw.description>
+  <TM_CondenseMemoryWood_Raw.jobString>正在凝聚知识之木。</TM_CondenseMemoryWood_Raw.jobString>
+  <TM_CondenseMemoryNotes_Raw.label>结晶发展笔记</TM_CondenseMemoryNotes_Raw.label>
+  <TM_CondenseMemoryNotes_Raw.description>在记忆水晶节点中将60原魔晶石与25白银提炼为1发展笔记。</TM_CondenseMemoryNotes_Raw.description>
+  <TM_CondenseMemoryNotes_Raw.jobString>正在结晶发展笔记。</TM_CondenseMemoryNotes_Raw.jobString>
+  <TM_CondenseMemoryWood_Crystal.label>凝聚知识之木（水晶）</TM_CondenseMemoryWood_Crystal.label>
+  <TM_CondenseMemoryWood_Crystal.description>消耗1纯净魔力水晶与25原魔晶石快速合成30知识之木。</TM_CondenseMemoryWood_Crystal.description>
+  <TM_CondenseMemoryWood_Crystal.jobString>正在从水晶凝聚知识之木。</TM_CondenseMemoryWood_Crystal.jobString>
 </LanguageData>

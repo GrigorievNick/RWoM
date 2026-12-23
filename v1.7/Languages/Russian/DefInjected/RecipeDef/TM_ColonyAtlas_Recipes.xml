@@ -12,4 +12,13 @@
   <TM_AssembleKnowledgeSeal.label>собрать печать познания</TM_AssembleKnowledgeSeal.label>
   <TM_AssembleKnowledgeSeal.description>Объединить 10 квестовых Фрагментов Древней Аксиомы в целую Печать Познания.</TM_AssembleKnowledgeSeal.description>
   <TM_AssembleKnowledgeSeal.jobString>Собирает печать познания.</TM_AssembleKnowledgeSeal.jobString>
+  <TM_CondenseMemoryWood_Raw.label>сконденсировать древесину знаний</TM_CondenseMemoryWood_Raw.label>
+  <TM_CondenseMemoryWood_Raw.description>Сконденсировать 45 магицита и 15 серебра в 20 ед. Древесины Знаний в кристалле памяти.</TM_CondenseMemoryWood_Raw.description>
+  <TM_CondenseMemoryWood_Raw.jobString>Конденсирует древесину знаний.</TM_CondenseMemoryWood_Raw.jobString>
+  <TM_CondenseMemoryNotes_Raw.label>кристаллизовать заметки о развитии</TM_CondenseMemoryNotes_Raw.label>
+  <TM_CondenseMemoryNotes_Raw.description>Переработать 60 магицита и 25 серебра в 1 Заметки о развитии в кристалле памяти.</TM_CondenseMemoryNotes_Raw.description>
+  <TM_CondenseMemoryNotes_Raw.jobString>Кристаллизует заметки о развитии.</TM_CondenseMemoryNotes_Raw.jobString>
+  <TM_CondenseMemoryWood_Crystal.label>сконденсировать древесину знаний (кристалл)</TM_CondenseMemoryWood_Crystal.label>
+  <TM_CondenseMemoryWood_Crystal.description>Быстро синтезировать 30 ед. Древесины Знаний из кристалла чистой маны и магицита.</TM_CondenseMemoryWood_Crystal.description>
+  <TM_CondenseMemoryWood_Crystal.jobString>Конденсирует древесину знаний из кристалла.</TM_CondenseMemoryWood_Crystal.jobString>
 </LanguageData>

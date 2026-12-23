@@ -57,7 +57,7 @@ The fruit it produces, known more commonly as pomona, can be consumed raw and is
     <plant>
       <harvestedThingDef>TM_RawPomanasyrrium</harvestedThingDef>
       <harvestYield>8</harvestYield>
-      <sowMinSkill>8</sowMinSkill>
+      <sowMinSkill>4</sowMinSkill>
       <growDays>12</growDays>
       <sowWork>600</sowWork>
       <harvestWork>400</harvestWork>
@@ -240,7 +240,7 @@ The fruit it produces, known more commonly as pomona, can be consumed raw and is
 	<uiIconThing>TM_Syrrium</uiIconThing>
     <workSkill>Cooking</workSkill>
 	<skillRequirements>
-      <Cooking>9</Cooking>
+      <Cooking>5</Cooking>
     </skillRequirements>
 	<researchPrerequisite>TM_PlantCultivation</researchPrerequisite>
 	<recipeUsers>

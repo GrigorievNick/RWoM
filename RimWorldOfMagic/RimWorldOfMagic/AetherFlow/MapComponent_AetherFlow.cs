@@ -2126,7 +2126,7 @@ namespace TorannMagic.AetherFlow
                 || defName == "WarpedObelisk_Duplicator"
                 || defName == "WarpedObelisk_Abductor"
                 || defName == "WarpedObelisk_Labyrinth"
-                || defName == "TM_DemonPortal";
+                || defName == "TM_InfernalRift";
         }
 
         /// <summary>
@@ -2276,7 +2276,7 @@ namespace TorannMagic.AetherFlow
             "WarpedObelisk_Duplicator",
             "WarpedObelisk_Abductor",
             "WarpedObelisk_Labyrinth",
-            "TM_DemonPortal"
+            "TM_InfernalRift"
         };
 
         private void ScanNaturalEmitters()

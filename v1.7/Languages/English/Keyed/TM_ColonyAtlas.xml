@@ -154,7 +154,7 @@
   <TM_CoreShard_NeedResearchBench>Requires an available Research Bench or Scribing Table</TM_CoreShard_NeedResearchBench>
   <TM_CoreShard_InspectProgress>Decoded Core Shards: {0}/{1} (unlocks Heart Stabilization technologies)</TM_CoreShard_InspectProgress>
   <TM_CoreShard_DecodedMessage>{0} decoded a Core Shard ({1}/{2}), unlocking research: {3}!</TM_CoreShard_DecodedMessage>
-  <TM_CoreShard_ResearchReqLine>Requires decoded Core Shards: {0} / {1} (purchased exclusively from traders and decoded at a Research Bench).</TM_CoreShard_ResearchReqLine>
+  <TM_CoreShard_ResearchReqLine>Requires decoded Core Shards: {0} / {1} (purchased from traders or recovered from high-tier Aether Realms, and decoded at a Research Bench).</TM_CoreShard_ResearchReqLine>
   <TM_Atlas_Dormant_NeedClusterSeal>Dormant: requires 1 Seal of Knowledge to unseal this cluster</TM_Atlas_Dormant_NeedClusterSeal>
   <TM_Atlas_Dormant_NeedBranchSeal>Dormant: unseal {0} Tier 2 (1 Seal of Knowledge)</TM_Atlas_Dormant_NeedBranchSeal>
   <TM_Atlas_Dormant_NeedSubCore>Dormant: build/activate an Atlas Sub-Core for {0}</TM_Atlas_Dormant_NeedSubCore>

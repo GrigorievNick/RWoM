@@ -163,18 +163,31 @@ namespace TorannMagic.FleshDevelopment
                 "TM_Flesh_SummaryCounts",
                 "Controlled undead: {0} ({1} humanoid, {2} animal; {3} feeding or in Feast)",
                 info.total, info.humanoids, info.animals, info.activeFeedingOrFeast);
-            var mana = owner.GetCompAbilityUserMagic()?.Mana;
+            var comp = owner.GetCompAbilityUserMagic();
+            var mana = comp?.Mana;
+            string controlSuffix = string.Empty;
+            if (comp != null && AetherFlow.AetherFlowToggleUtility.IsEnabled && (ModOptions.Settings.Instance?.enableUndeadSlotLimit ?? true) && info.total > 0)
+            {
+                int usedSlots = AetherFlow.NecroControlUtility.GetTotalUsedUndeadSlots(comp);
+                int capSlots = AetherFlow.NecroControlUtility.GetEffectiveUndeadCap(owner, out _);
+                float taxMult = AetherFlow.NecroControlUtility.GetControlTaxMultiplier(usedSlots, capSlots);
+                string taxTag = taxMult > 1.01f ? $" (×{taxMult:0.#})" : string.Empty;
+                controlSuffix = "\n" + SafeSummaryTr(
+                    "TM_Flesh_SummaryControl",
+                    "Control slots (Obelisk): {0}/{1}{2}",
+                    usedSlots, capSlots, taxTag);
+            }
             if (info.upkeepFree || mana == null)
-                return countsLine + "\n" + SafeSummaryTr("TM_Flesh_SummaryFree", "Undead mana upkeep: disabled or free.");
+                return countsLine + controlSuffix + "\n" + SafeSummaryTr("TM_Flesh_SummaryFree", "Undead mana upkeep: disabled or free.");
 
             string upkeepStr = (200f * mana.drainUndead).ToString("0.00");
             string netStr = (200f * mana.lastGainPct).ToString("0.00");
             if (info.overByHumanoids > 0)
-                return countsLine + "\n" + SafeSummaryTr(
+                return countsLine + controlSuffix + "\n" + SafeSummaryTr(
                     "TM_Flesh_SummaryOverload",
                     "Mana upkeep: {0} (net regen: {1}) — over sustainable regen by ~{2} humanoid undead (mana is draining).",
                     upkeepStr, netStr, info.overByHumanoids);
-            return countsLine + "\n" + SafeSummaryTr(
+            return countsLine + controlSuffix + "\n" + SafeSummaryTr(
                 "TM_Flesh_SummaryCapacity",
                 "Mana upkeep: {0} (net regen: +{1}) — can sustain ~{2} more humanoid undead (~{3} total, or ~{4} animal combat power).",
                 upkeepStr, netStr, info.moreHumanoids, info.maxHumanoids, info.moreAnimalCombatPower);

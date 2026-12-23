@@ -12,4 +12,13 @@
   <TM_AssembleKnowledgeSeal.label>知識の印章を組み立てる</TM_AssembleKnowledgeSeal.label>
   <TM_AssembleKnowledgeSeal.description>古代公理の断片10個を組み合わせて知識の印章を作成します。</TM_AssembleKnowledgeSeal.description>
   <TM_AssembleKnowledgeSeal.jobString>知識の印章を組み立てている。</TM_AssembleKnowledgeSeal.jobString>
+  <TM_CondenseMemoryWood_Raw.label>知恵の木材を凝縮</TM_CondenseMemoryWood_Raw.label>
+  <TM_CondenseMemoryWood_Raw.description>未精製マジサイト45とシルバー15を知恵の木材20へ凝縮します。</TM_CondenseMemoryWood_Raw.description>
+  <TM_CondenseMemoryWood_Raw.jobString>知恵の木材を凝縮中。</TM_CondenseMemoryWood_Raw.jobString>
+  <TM_CondenseMemoryNotes_Raw.label>開発記録を結晶化</TM_CondenseMemoryNotes_Raw.label>
+  <TM_CondenseMemoryNotes_Raw.description>未精製マジサイト60とシルバー25を開発記録1へ結晶化します。</TM_CondenseMemoryNotes_Raw.description>
+  <TM_CondenseMemoryNotes_Raw.jobString>開発記録を結晶化中。</TM_CondenseMemoryNotes_Raw.jobString>
+  <TM_CondenseMemoryWood_Crystal.label>知恵の木材を凝縮（結晶）</TM_CondenseMemoryWood_Crystal.label>
+  <TM_CondenseMemoryWood_Crystal.description>純粋なマナクリスタル1と未精製マジサイト25で知恵の木材30を高速生成します。</TM_CondenseMemoryWood_Crystal.description>
+  <TM_CondenseMemoryWood_Crystal.jobString>結晶から知恵の木材を凝縮中。</TM_CondenseMemoryWood_Crystal.jobString>
 </LanguageData>

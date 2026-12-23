@@ -104,6 +104,8 @@ namespace TorannMagic
 
         public override void TransformValue(StatRequest req, ref float val)
         {
+            if (!(ModOptions.Settings.Instance?.enableStuffArcaneResistance ?? true))
+                return;
             if (!req.HasThing || req.Thing is not Pawn pawn)
                 return;
 
@@ -116,6 +118,8 @@ namespace TorannMagic
 
         public override string ExplanationPart(StatRequest req)
         {
+            if (!(ModOptions.Settings.Instance?.enableStuffArcaneResistance ?? true))
+                return null;
             if (!req.HasThing || req.Thing is not Pawn pawn)
                 return null;
 

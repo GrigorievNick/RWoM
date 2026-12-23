@@ -437,6 +437,7 @@ namespace TorannMagic.ModOptions
                     Compatibility.AbilityTiming.SafeMultiplier(s.abilityWarmupMultiplier), 0.1f, 5f, "10%", "500%", 0.1f, x, iw, ref cy, q);
                 s.magicyteChance = DrawSlider("MagicyteChance", "Raw Magicyte mining yield chance:", s.magicyteChance.ToString("P1"), "MagicyteChanceDesc",
                     s.magicyteChance, 0f, 0.05f, "0%", "5%", 0.001f, x, iw, ref cy, q);
+                DrawCheckbox("TM_GuaranteeStartingMagicyteVein", "Guarantee at least 1 Raw Magicyte vein on new surface maps", "TM_GuaranteeStartingMagicyteVeinDesc", ref s.guaranteeStartingMagicyteVein, x, iw, ref cy, q);
                 s.undeadUpkeepMultiplier = DrawSlider("TM_UndeadUpkeepMultiplier", "Undead mana upkeep multiplier:", s.undeadUpkeepMultiplier.ToString("P0"), "TM_UndeadUpkeepMultiplierDesc",
                     s.undeadUpkeepMultiplier, 0f, 5f, "0%", "500%", 0.01f, x, iw, ref cy, q);
             });
@@ -463,6 +464,10 @@ namespace TorannMagic.ModOptions
                 w, ref y, q, (float x, float iw, ref float cy) =>
             {
                 DrawCheckbox("TM_EnableElementalReactions", "Enable cross-elemental spell reactions (Melt, Conduct, Eclipse, Crimson Shatter, Wildfire)", "TM_EnableElementalReactionsDesc", ref s.enableElementalReactions, x, iw, ref cy, q);
+                DrawCheckbox("TM_EnableColonyAtlas", "Enable Colony Atlas progression bonuses & tab", "TM_EnableColonyAtlasDesc", ref s.enableColonyAtlas, x, iw, ref cy, q);
+                DrawCheckbox("TM_AlwaysShowColonyAtlasTab", "Always show Colony Atlas button from Day 1", "TM_AlwaysShowColonyAtlasTabDesc", ref s.alwaysShowColonyAtlasTab, x, iw, ref cy, q, !s.enableColonyAtlas);
+                DrawCheckbox("TM_EnableStuffArcaneResistance", "Enable material Arcane Resistance bonuses (TM_StuffPower_ArcaneResistance)", "TM_EnableStuffArcaneResistanceDesc", ref s.enableStuffArcaneResistance, x, iw, ref cy, q);
+                DrawCheckbox("TM_EnableRWoMStoryline", "Enable optional Whisper of Leylines story arc & Chronicle", "TM_EnableRWoMStorylineDesc", ref s.enableRWoMStoryline, x, iw, ref cy, q);
                 DrawCheckbox("unrestrictedBloodTypesForBloodMagic", "Unrestricted blood types for Blood Magic", "unrestrictedBloodTypesForBloodMagicDesc", ref s.unrestrictedBloodTypes, x, iw, ref cy, q);
                 DrawCheckbox("TM_UnrestrictedWeaponCopy", "Unrestricted Technomancer weapon replication", "TM_UnrestrictedWeaponCopyDesc", ref s.unrestrictedWeaponCopy, x, iw, ref cy, q);
                 DrawCheckbox("TM_CreateAreas", "Auto-create Earth Sprite & Elemental Rift areas", "TM_CreateAreasDesc", ref s.autoCreateAreas, x, iw, ref cy, q);
@@ -489,6 +494,10 @@ namespace TorannMagic.ModOptions
                 DrawCheckbox("TM_EnableAetherFlow", "Enable Mana Currents, Aether Engineering & Crystals system (Aether Flow)", "TM_EnableAetherFlowDesc", ref s.enableAetherFlow, x, iw, ref cy, q);
                 if (prevAetherEnabled != s.enableAetherFlow)
                     AetherFlow.AetherFlowToggleUtility.NotifySettingSyncIfNeeded();
+                bool prevMedievalAtlas = s.medievalAtlasRecipes;
+                DrawCheckbox("TM_MedievalAtlasRecipes", "Medieval-friendly Colony Atlas recipes (no Plasteel or Industrial/Spacer Components)", "TM_MedievalAtlasRecipesDesc", ref s.medievalAtlasRecipes, x, iw, ref cy, q);
+                if (prevMedievalAtlas != s.medievalAtlasRecipes)
+                    ColonyAtlas.ColonyAtlasRecipeUtility.ApplyRecipeMode(s.medievalAtlasRecipes);
             });
 
             if (!s.enableAetherFlow) return;
@@ -498,10 +507,7 @@ namespace TorannMagic.ModOptions
                 w, ref y, q, (float x, float iw, ref float cy) =>
             {
                 DrawCheckbox("TM_HardcoreAetherConservation", "Physical 1:1 Cell Mana Depletion (mages consume local room mana when regenerating)", "TM_HardcoreAetherConservationDesc", ref s.hardcoreAetherConservation, x, iw, ref cy, q);
-                bool prevMedievalAtlas = s.medievalAtlasRecipes;
-                DrawCheckbox("TM_MedievalAtlasRecipes", "Medieval-friendly Colony Atlas recipes (no Plasteel or Industrial/Spacer Components)", "TM_MedievalAtlasRecipesDesc", ref s.medievalAtlasRecipes, x, iw, ref cy, q);
-                if (prevMedievalAtlas != s.medievalAtlasRecipes)
-                    ColonyAtlas.ColonyAtlasRecipeUtility.ApplyRecipeMode(s.medievalAtlasRecipes);
+                DrawCheckbox("TM_EnableUndeadSlotLimit", "Enable Necromancer undead control slot tax (>5 undead without Obelisk)", "TM_EnableUndeadSlotLimitDesc", ref s.enableUndeadSlotLimit, x, iw, ref cy, q);
                 s.aetherViscosity = Settings.ClampAetherViscosity(DrawSlider(
                     "TM_AetherViscosity", "Local Aether viscosity (syrupy resistance):",
                     Settings.ClampAetherViscosity(s.aetherViscosity).ToString("P0"), "TM_AetherViscosityDesc",
@@ -896,7 +902,11 @@ namespace TorannMagic.ModOptions
                     bool cur = getter();
                     bool next = cur;
                     Widgets.CheckboxLabeled(cell, label, ref next);
-                    if (next != cur) setter(next);
+                    if (next != cur)
+                    {
+                        setter(next);
+                        TM_Data.ResetCaches();
+                    }
                     col++;
                     if (col >= 2)
                     {
@@ -1203,6 +1213,7 @@ namespace TorannMagic.ModOptions
                 foreach (var k in new List<string>(s.CustomClass.Keys))
                     s.CustomClass[k] = enabled;
             }
+            TM_Data.ResetCaches();
         }
 
         public static void ApplyDefaultPreset(Settings s)
@@ -1223,6 +1234,7 @@ namespace TorannMagic.ModOptions
             s.advFighterChance = 0.5f;
             s.supportTraitChance = 0.1f;
             s.magicyteChance = 0.005f;
+            s.guaranteeStartingMagicyteVein = true;
             s.AIAggressiveCasting = true;
             s.paracyteSoftCap = 50f;
             s.undeadUpkeepMultiplier = 1f;
@@ -1251,8 +1263,15 @@ namespace TorannMagic.ModOptions
             TMAbilityIconTheme.ApplyActiveTheme();
             s.enableElementalReactions = true;
             s.enableAetherFlow = true;
+            s.enableColonyAtlas = true;
+            s.alwaysShowColonyAtlasTab = false;
+            s.enableStuffArcaneResistance = true;
+            s.enableUndeadSlotLimit = true;
+            s.enableRWoMStoryline = true;
             s.medievalAtlasRecipes = false;
             ColonyAtlas.ColonyAtlasRecipeUtility.ApplyRecipeMode(false);
+            if (s == Settings.Instance)
+                AetherFlow.AetherFlowToggleUtility.NotifySettingSyncIfNeeded();
             s.autoShowAetherOverlayOnBuild = true;
             s.hardcoreAetherConservation = false;
             s.aetherViscosity = 1.0f;

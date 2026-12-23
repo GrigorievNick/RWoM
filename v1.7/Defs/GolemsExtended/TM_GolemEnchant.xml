@@ -146,17 +146,17 @@
       <li>
         <minSeverity>0</minSeverity>
         <label>minor</label>
-        <statFactors><IncomingDamageFactor>0.9</IncomingDamageFactor></statFactors>
+        <statOffsets><TM_ArcaneResistance>0.10</TM_ArcaneResistance></statOffsets>
       </li>
       <li>
         <minSeverity>1.5</minSeverity>
         <label>normal</label>
-        <statFactors><IncomingDamageFactor>0.8</IncomingDamageFactor></statFactors>
+        <statOffsets><TM_ArcaneResistance>0.20</TM_ArcaneResistance></statOffsets>
       </li>
       <li>
         <minSeverity>2.5</minSeverity>
         <label>major</label>
-        <statFactors><IncomingDamageFactor>0.7</IncomingDamageFactor></statFactors>
+        <statOffsets><TM_ArcaneResistance>0.30</TM_ArcaneResistance></statOffsets>
       </li>
     </stages>
   </HediffDef>

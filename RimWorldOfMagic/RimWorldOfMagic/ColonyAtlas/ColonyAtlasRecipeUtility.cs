@@ -24,7 +24,8 @@ namespace TorannMagic.ColonyAtlas
         public static void ApplyFromSettings()
         {
             bool medieval = Settings.Instance != null && Settings.Instance.medievalAtlasRecipes;
-            ApplyRecipeMode(medieval);
+            bool aetherEnabled = AetherFlow.AetherFlowToggleUtility.IsEnabled;
+            SyncCostsForMode(medieval, aetherEnabled);
         }
 
         public static void ResetSnapshotForTesting()
@@ -36,6 +37,11 @@ namespace TorannMagic.ColonyAtlas
 
         public static void ApplyRecipeMode(bool medieval)
         {
+            SyncCostsForMode(medieval, AetherFlow.AetherFlowToggleUtility.IsEnabled);
+        }
+
+        public static void SyncCostsForMode(bool medieval, bool aetherEnabled)
+        {
             ThingDef heart = DefDatabase<ThingDef>.GetNamedSilentFail(HeartDefName);
             ThingDef subCore = DefDatabase<ThingDef>.GetNamedSilentFail(SubCoreDefName);
             if (heart == null && subCore == null) return;
@@ -45,39 +51,100 @@ namespace TorannMagic.ColonyAtlas
             if (originalSubCoreCosts == null && subCore != null)
                 originalSubCoreCosts = CloneCosts(subCore.costList);
 
-            if (appliedMedievalMode == medieval) return;
             appliedMedievalMode = medieval;
+
+            ThingDef pureCrystal = DefDatabase<ThingDef>.GetNamedSilentFail("TM_ManaCrystal_Pure");
+            ThingDef jade = DefDatabase<ThingDef>.GetNamedSilentFail("Jade");
+            ThingDef gold = DefDatabase<ThingDef>.GetNamedSilentFail("Gold") ?? ThingDefOf.Gold;
+            ThingDef steel = DefDatabase<ThingDef>.GetNamedSilentFail("Steel") ?? ThingDefOf.Steel;
+            ThingDef plasteel = DefDatabase<ThingDef>.GetNamedSilentFail("Plasteel");
+            ThingDef knowledgeWood = DefDatabase<ThingDef>.GetNamedSilentFail("TM_KnowledgeWood");
+            ThingDef rawMagicyte = DefDatabase<ThingDef>.GetNamedSilentFail("RawMagicyte");
+            ThingDef compInd = DefDatabase<ThingDef>.GetNamedSilentFail("ComponentIndustrial");
+            ThingDef compSpacer = DefDatabase<ThingDef>.GetNamedSilentFail("ComponentSpacer");
+            bool useCrystals = aetherEnabled && pureCrystal != null;
 
             if (medieval)
             {
-                ThingDef metal = DefDatabase<ThingDef>.GetNamedSilentFail("DankPyon_IronIngot") ?? ThingDefOf.Steel;
-                ThingDef gold = ThingDefOf.Gold;
-                ThingDef knowledgeWood = DefDatabase<ThingDef>.GetNamedSilentFail("TM_KnowledgeWood");
-                ThingDef rawMagicyte = DefDatabase<ThingDef>.GetNamedSilentFail("RawMagicyte");
-                ThingDef pureCrystal = DefDatabase<ThingDef>.GetNamedSilentFail("TM_ManaCrystal_Pure");
+                ThingDef metal = DefDatabase<ThingDef>.GetNamedSilentFail("DankPyon_IronIngot") ?? steel;
 
                 if (heart != null)
-                    heart.costList = BuildMedievalList(
-                        (metal, 260),
-                        (gold, 150),
-                        (knowledgeWood, 220),
-                        (rawMagicyte, 140),
-                        (pureCrystal, 20));
+                {
+                    if (useCrystals)
+                        heart.costList = BuildMedievalList(
+                            (metal, 260),
+                            (gold, 150),
+                            (knowledgeWood, 220),
+                            (rawMagicyte, 140),
+                            (pureCrystal, 20));
+                    else
+                        heart.costList = BuildMedievalList(
+                            (metal, 260),
+                            (gold, 230),
+                            (jade, 100),
+                            (knowledgeWood, 220),
+                            (rawMagicyte, 140));
+                }
 
                 if (subCore != null)
-                    subCore.costList = BuildMedievalList(
-                        (metal, 320),
-                        (gold, 550),
-                        (knowledgeWood, 300),
-                        (rawMagicyte, 260),
-                        (pureCrystal, 75));
+                {
+                    if (useCrystals)
+                        subCore.costList = BuildMedievalList(
+                            (metal, 320),
+                            (gold, 550),
+                            (knowledgeWood, 300),
+                            (rawMagicyte, 260),
+                            (pureCrystal, 75));
+                    else
+                        subCore.costList = BuildMedievalList(
+                            (metal, 320),
+                            (gold, 800),
+                            (jade, 475),
+                            (knowledgeWood, 300),
+                            (rawMagicyte, 260));
+                }
             }
             else
             {
-                if (heart != null && originalHeartCosts != null)
-                    heart.costList = CloneCosts(originalHeartCosts);
-                if (subCore != null && originalSubCoreCosts != null)
-                    subCore.costList = CloneCosts(originalSubCoreCosts);
+                if (heart != null)
+                {
+                    heart.costList = useCrystals
+                        ? BuildMedievalList(
+                            (steel, 200),
+                            (plasteel, 100),
+                            (gold, 100),
+                            (knowledgeWood, 150),
+                            (rawMagicyte, 80),
+                            (compInd, 6),
+                            (pureCrystal, 10))
+                        : BuildMedievalList(
+                            (steel, 200),
+                            (plasteel, 100),
+                            (gold, 140),
+                            (jade, 50),
+                            (knowledgeWood, 150),
+                            (rawMagicyte, 80),
+                            (compInd, 6));
+                }
+
+                if (subCore != null)
+                {
+                    subCore.costList = useCrystals
+                        ? BuildMedievalList(
+                            (plasteel, 350),
+                            (gold, 400),
+                            (compSpacer, 15),
+                            (knowledgeWood, 200),
+                            (rawMagicyte, 150),
+                            (pureCrystal, 40))
+                        : BuildMedievalList(
+                            (plasteel, 350),
+                            (gold, 530),
+                            (jade, 260),
+                            (compSpacer, 15),
+                            (knowledgeWood, 200),
+                            (rawMagicyte, 150));
+                }
             }
         }
 

@@ -104,6 +104,49 @@ namespace TorannMagic.Odyssey
         {
             base.CompTick();
             if (bufferedMana > 0f) DrainBuffer();
+            if (AetherFlow.AetherFlowToggleUtility.IsEnabled && parent != null && parent.Spawned && parent.IsHashIntervalTick(250))
+            {
+                TryHarvestAmbientAether();
+            }
+        }
+
+        private void TryHarvestAmbientAether()
+        {
+            if (donating || parent.Destroyed || parent.Faction?.IsPlayer != true ||
+                parent.GetComp<CompFlickable>()?.SwitchIsOn == false || parent.Map == null)
+                return;
+            var flow = AetherFlow.MapComponent_AetherFlow.For(parent.Map);
+            var solver = flow?.Solver;
+            if (solver == null || !solver.InBounds(parent.Position.x, parent.Position.z))
+                return;
+            float density = solver.SampleIndex(solver.CellToIndex(parent.Position.x, parent.Position.z)).Density;
+            if (density < 0.80f)
+                return;
+            var net = parent.Map.GetComponent<MapComponent_ManaNetwork>();
+            if (net == null) return;
+            var tanks = net.SiphonTanks(Endpoint);
+            if (tanks == null || tanks.Count == 0) return;
+
+            float want = 0.50f;
+            float stored = 0f;
+            for (int i = 0; i < tanks.Count && want > 0.001f; i++)
+            {
+                var tank = tanks[i].parent.GetComp<CompMagofuelReservoir>();
+                if (tank == null) continue;
+                float amt = Math.Min(want, Room(tanks[i]));
+                if (amt <= 0.001f || !tank.CanReceiveSiphonMana(amt)) continue;
+                tank.ReceiveSiphonMana(amt);
+                stored += amt;
+                want -= amt;
+            }
+            if (stored > 0.001f)
+            {
+                int idx = solver.CellToIndex(parent.Position.x, parent.Position.z);
+                solver.ConsumeDensityImmediate(idx, 0.05f * (stored / 0.50f));
+                int now = Find.TickManager?.TicksGame ?? 0;
+                parent.GetComp<CompCrystalGlow>()?.NotifyTransfer(stored, now);
+                NotifyRelayTransfer(stored, now);
+            }
         }
         public float DrainBuffer()
         {

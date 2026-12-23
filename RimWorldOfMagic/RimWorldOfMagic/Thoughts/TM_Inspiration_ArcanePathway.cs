@@ -18,16 +18,26 @@ namespace TorannMagic.Thoughts
             Scribe_Values.Look<int>(ref this.mageIndex, "mageIndex", 0, false);
         }
 
+        private TraitDef ResolveTargetTrait()
+        {
+            var enabled = TM_Data.EnabledMagicTraits;
+            if (enabled == null || enabled.Count == 0)
+                return null;
+            if (mageIndex < 0 || mageIndex >= enabled.Count)
+                return null;
+            return enabled[mageIndex];
+        }
+
         public override string LetterText
         {
             get
-            {                        
-                //TaggedString taggedString = def.beginLetter.Formatted(pawn.LabelShortCap, TM_Data.EnabledMagicTraits[mageIndex].degreeDatas.FirstOrDefault().label).AdjustedFor(pawn);
-                TraitDef traitDef = TM_Data.EnabledMagicTraits[mageIndex];
-                TaggedString taggedString = def.beginLetter.Formatted(pawn.LabelShortCap, traitDef.degreeDatas[0].label).AdjustedFor(pawn);
+            {
+                TraitDef traitDef = ResolveTargetTrait();
+                string label = traitDef?.degreeDatas?.FirstOrDefault()?.label ?? "TM_ArcanePathway".Translate().ToString();
+                TaggedString taggedString = def.beginLetter.Formatted(pawn.LabelShortCap, label).AdjustedFor(pawn);
                 if (!string.IsNullOrWhiteSpace(reason))
                 {
-                    taggedString = reason.Formatted(pawn.LabelCap, traitDef.degreeDatas[0].LabelCap, pawn.Named("PAWN")).AdjustedFor(pawn) + "\n\n" + taggedString;
+                    taggedString = reason.Formatted(pawn.LabelCap, label.CapitalizeFirst(), pawn.Named("PAWN")).AdjustedFor(pawn) + "\n\n" + taggedString;
                 }
                 return taggedString;
             }
@@ -36,6 +46,11 @@ namespace TorannMagic.Thoughts
         public override void PostStart(bool sendLetter = true)
         {
             mageIndex = TM_Calc.GetRandomAcceptableMagicClassIndex(pawn);
+            if (mageIndex < 0)
+            {
+                End();
+                return;
+            }
             base.PostStart(sendLetter);
         }
 
@@ -44,7 +59,9 @@ namespace TorannMagic.Thoughts
             get 
             {
                 int numTicks = (int)((def.baseDurationDays - AgeDays) * 60000f);
-                return def.baseInspectLine + " - " + TM_Data.EnabledMagicTraits[mageIndex].degreeDatas[0].label + " (" + "ExpiresIn".Translate() + ": " + numTicks.ToStringTicksToPeriod() + ")";
+                TraitDef traitDef = ResolveTargetTrait();
+                string label = traitDef?.degreeDatas?.FirstOrDefault()?.label ?? "?";
+                return def.baseInspectLine + " - " + label + " (" + "ExpiresIn".Translate() + ": " + numTicks.ToStringTicksToPeriod() + ")";
             }
         }
 
@@ -61,7 +78,9 @@ namespace TorannMagic.Thoughts
         {
             if (!def.endMessage.NullOrEmpty() && PawnUtility.ShouldSendNotificationAbout(pawn))
             {
-                Messages.Message(def.endMessage.Formatted(pawn.LabelCap, TM_Data.EnabledMagicTraits[mageIndex].degreeDatas[0].label, pawn.Named("PAWN")).AdjustedFor(pawn), pawn, MessageTypeDefOf.NeutralEvent);
+                TraitDef traitDef = ResolveTargetTrait();
+                string label = traitDef?.degreeDatas?.FirstOrDefault()?.label ?? "?";
+                Messages.Message(def.endMessage.Formatted(pawn.LabelCap, label, pawn.Named("PAWN")).AdjustedFor(pawn), pawn, MessageTypeDefOf.NeutralEvent);
             }
         }
     }

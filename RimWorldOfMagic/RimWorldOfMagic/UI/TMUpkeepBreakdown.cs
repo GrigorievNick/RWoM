@@ -235,11 +235,12 @@ namespace TorannMagic.Hud
                 float necroDrain = mana.drainUndead;
                 float aetherCovered = mana.drainUndeadAetherCovered;
 
+                bool aetherOn = AetherFlow.AetherFlowToggleUtility.IsEnabled;
+
                 // Right after raising the first undead (before the next 150-tick NeedInterval),
                 // estimate steady upkeep & Aether coverage immediately so the Mana breakdown never flickers in late.
                 if (necroDrain <= 1e-7f && aetherCovered <= 1e-7f && liveUndeadCount > 0 && comp.supportedUndead != null)
                 {
-                    bool aetherOn = ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow;
                     int eff = comp.MagicData?.MagicPowerSkill_RaiseUndead?.FirstOrDefault(x => x.label == "TM_RaiseUndead_eff")?.level ?? 0;
                     float mult = ModOptions.Settings.Instance?.undeadUpkeepMultiplier ?? 1f;
                     float perUnit = 0.0012f * (0.15f - 0.015f * eff) * mult;
@@ -260,19 +261,27 @@ namespace TorannMagic.Hud
                             necroDrain += cost;
                         }
                     }
-                    int pUsed = AetherFlow.NecroControlUtility.GetTotalUsedUndeadSlots(comp);
-                    int pCap = AetherFlow.NecroControlUtility.GetEffectiveUndeadCap(pawn, out _);
-                    necroDrain *= AetherFlow.NecroControlUtility.GetControlTaxMultiplier(pUsed, pCap);
+                    bool slotLimitOn = aetherOn && (ModOptions.Settings.Instance?.enableUndeadSlotLimit ?? true);
+                    if (slotLimitOn)
+                    {
+                        int pUsed = AetherFlow.NecroControlUtility.GetTotalUsedUndeadSlots(comp);
+                        int pCap = AetherFlow.NecroControlUtility.GetEffectiveUndeadCap(pawn, out _);
+                        necroDrain *= AetherFlow.NecroControlUtility.GetControlTaxMultiplier(pUsed, pCap);
+                    }
                 }
 
-                int usedCtrl = mana.undeadControlUsedSlots > 0 ? mana.undeadControlUsedSlots : AetherFlow.NecroControlUtility.GetTotalUsedUndeadSlots(comp);
-                int capCtrl = mana.undeadControlCapSlots > 0 ? mana.undeadControlCapSlots : AetherFlow.NecroControlUtility.GetEffectiveUndeadCap(pawn, out _);
-                float taxCtrl = AetherFlow.NecroControlUtility.GetControlTaxMultiplier(usedCtrl, capCtrl);
-                string ctrlTag = taxCtrl > 1.01f
-                    ? $" · {usedCtrl}/{capCtrl} (×{taxCtrl:0.#})"
-                    : $" · {usedCtrl}/{capCtrl}";
+                string ctrlTag = string.Empty;
+                if (aetherOn && (ModOptions.Settings.Instance?.enableUndeadSlotLimit ?? true))
+                {
+                    int usedCtrl = mana.undeadControlUsedSlots > 0 ? mana.undeadControlUsedSlots : AetherFlow.NecroControlUtility.GetTotalUsedUndeadSlots(comp);
+                    int capCtrl = mana.undeadControlCapSlots > 0 ? mana.undeadControlCapSlots : AetherFlow.NecroControlUtility.GetEffectiveUndeadCap(pawn, out _);
+                    float taxCtrl = AetherFlow.NecroControlUtility.GetControlTaxMultiplier(usedCtrl, capCtrl);
+                    ctrlTag = taxCtrl > 1.01f
+                        ? $" · {usedCtrl}/{capCtrl} (×{taxCtrl:0.#})"
+                        : $" · {usedCtrl}/{capCtrl}";
+                }
 
-                if (aetherCovered > 1e-6f || (ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow))
+                if (aetherCovered > 1e-6f || aetherOn)
                 {
                     float denom = necroDrain + aetherCovered;
                     int aetherPct = denom > 1e-6f ? Mathf.RoundToInt(100f * aetherCovered / denom) : 0;

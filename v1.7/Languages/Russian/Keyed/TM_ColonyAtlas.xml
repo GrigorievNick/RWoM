@@ -154,7 +154,7 @@
   <TM_CoreShard_NeedResearchBench>Требуется доступный исследовательский стол или стол переписчика</TM_CoreShard_NeedResearchBench>
   <TM_CoreShard_InspectProgress>Расшифровано Осколков Ядра: {0}/{1} (открывает технологии стабилизации Сердца)</TM_CoreShard_InspectProgress>
   <TM_CoreShard_DecodedMessage>{0} расшифровал(а) Осколок Ядра ({1}/{2}) — открыто исследование: {3}!</TM_CoreShard_DecodedMessage>
-  <TM_CoreShard_ResearchReqLine>Требуется расшифрованных Осколков Ядра: {0} / {1} (приобретаются только у торговцев и изучаются на исследовательском столе).</TM_CoreShard_ResearchReqLine>
+  <TM_CoreShard_ResearchReqLine>Требуется расшифрованных Осколков Ядра: {0} / {1} (приобретаются у торговцев или добываются в высокоуровневых Эфирных Мирах и изучаются на исследовательском столе).</TM_CoreShard_ResearchReqLine>
   <TM_Atlas_Dormant_NeedClusterSeal>Спящий узел: нужна 1 Печать Познания для распечатывания кластера</TM_Atlas_Dormant_NeedClusterSeal>
   <TM_Atlas_Dormant_NeedBranchSeal>Спящий узел: распечатайте 2-й круг ветки «{0}» (1 Печать Познания)</TM_Atlas_Dormant_NeedBranchSeal>
   <TM_Atlas_Dormant_NeedSubCore>Спящий узел: постройте активное Субядро для «{0}»</TM_Atlas_Dormant_NeedSubCore>

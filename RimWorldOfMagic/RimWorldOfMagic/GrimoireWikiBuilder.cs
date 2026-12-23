@@ -912,7 +912,11 @@ namespace TorannMagic
                    && researchNames.Length > 0
                    && researchNames.All(r => DefDatabase<ResearchProjectDef>.GetNamedSilentFail(r)?.IsFinished == true);
 
+            bool aetherEnabled = AetherFlow.AetherFlowToggleUtility.IsEnabled;
+
             // 0. Aether Flow, Leylines, Essences & Engineering
+            if (aetherEnabled)
+            {
             var aetherFlowThings = ResolveThings(
                 "TM_AetherAstrolabe", "TM_WildManaBloom", "TM_ManaCrystal_Pure", "TM_ManaCrystal_Anima",
                 "TM_ManaCrystal_Wild", "TM_ManaCrystal_Necrotic", "TM_ManaCrystal_Void");
@@ -973,6 +977,7 @@ namespace TorannMagic
                     new WikiLink("TM_WikiMech_ManaAllergy_Title".Translate(), WikiSection.Mechanics, "mech:mana_allergy")
                 }
             });
+            }
 
             string[] prostheticsResearch = { "TM_ArcaneProstheticsRD", "TM_SovereignImplantsRD" };
             bool prostheticsDone = AllResearched("TM_ArcaneProstheticsRD");
@@ -1109,6 +1114,8 @@ namespace TorannMagic
                 }
             });
 
+            if (aetherEnabled)
+            {
             var necroControlThings = ResolveThings("TM_NecroControlObelisk", "TM_ColonyHeart", "TM_ManaCrystal_Necrotic", "BookOfNecromancer");
             bool necroControlDone = AllResearched("TM_ColonyHeartResearch");
             result.Add(new WikiEntry(
@@ -1131,6 +1138,7 @@ namespace TorannMagic
                     new WikiLink("TM_WikiMech_ColonyAtlas_Title".Translate(), WikiSection.Mechanics, "mech:colony_atlas")
                 }
             });
+            }
 
             var atlasThings = new[] { "TM_DevelopmentNotes", "TM_KnowledgeWood", "TM_TreeOfKnowledge" }
                 .Select(d => DefDatabase<ThingDef>.GetNamedSilentFail(d)).Where(d => d != null).ToList();
@@ -1200,8 +1208,8 @@ namespace TorannMagic
             }
 
             // 3. Optional official Aether addons (loaded dynamically only when their defs exist)
-            if (DefDatabase<ThingDef>.GetNamedSilentFail("TM_AA_Generator") != null
-                || DefDatabase<ThingDef>.GetNamedSilentFail("TM_AA_Smithy") != null)
+            if (aetherEnabled && (DefDatabase<ThingDef>.GetNamedSilentFail("TM_AA_Generator") != null
+                || DefDatabase<ThingDef>.GetNamedSilentFail("TM_AA_Smithy") != null))
             {
                 var aaThings = ResolveThings(
                     "TM_AA_Smithy", "TM_AA_Stove", "TM_AA_Smelter", "TM_AA_MachiningTable", "TM_AA_Crematorium", "TM_AA_Refinery",
@@ -1258,7 +1266,7 @@ namespace TorannMagic
                 });
             }
 
-            if (DefDatabase<ThingDef>.GetNamedSilentFail("TM_AR_RiftGate") != null)
+            if (aetherEnabled && DefDatabase<ThingDef>.GetNamedSilentFail("TM_AR_RiftGate") != null)
             {
                 var arThings = ResolveThings(
                     "TM_AR_RiftGate", "TM_AR_RiftExit", "TM_AR_CrystalOutcrop", "TM_AR_Reliquary", "TM_MineableMagicyte",
@@ -1366,6 +1374,25 @@ namespace TorannMagic
                         new WikiLink("TM_WikiMech_AetherEng_Title".Translate(), WikiSection.Mechanics, "mech:aether_engineering"),
                         new WikiLink("TM_WikiMech_ColonyAtlas_Title".Translate(), WikiSection.Mechanics, "mech:colony_atlas")
                     }
+                });
+            }
+
+            // Chronicle & Whisper of Leylines arc (gated by enableRWoMStoryline)
+            if (ModOptions.Settings.Instance?.enableRWoMStoryline ?? true)
+            {
+                var campaign = Campaign.GameComponent_RWoMCampaign.Current;
+                string body = campaign != null
+                    ? campaign.BuildChronicleSummaryText()
+                    : "TM_Chronicle_MenuPreview".Translate().ToString();
+                result.Add(new WikiEntry(
+                    "TM_WikiMech_Chronicle_Title".Translate(),
+                    body,
+                    DefDatabase<ThingDef>.GetNamedSilentFail("TM_Grimoire"))
+                {
+                    Id = "mech:chronicle",
+                    Subtitle = "TM_WikiMechCat_Core".Translate(),
+                    Category = "Core",
+                    Tags = new List<string> { "Core", "Story" }
                 });
             }
 

@@ -19,4 +19,12 @@
   <TM_ColonyHeart.description>Obelisco monumental que alimenta todo o Atlas da Colónia. Drena éter passivamente conforme os nós ativos. Constrói Subnúcleos a 8.9 células para abrir sub-ramos de Anel 3+.</TM_ColonyHeart.description>
   <TM_ColonySubCore.label>subnúcleo do atlas</TM_ColonySubCore.label>
   <TM_ColonySubCore.description>Pilão de ressonância construído a menos de 8.9 células do Coração da Colónia. Cada Subnúcleo ativo sustenta um sub-ramo de Anel 3+ do Atlas.</TM_ColonySubCore.description>
+  <TM_FrostTreeOfKnowledge.label>árvore do conhecimento gélida</TM_FrostTreeOfKnowledge.label>
+  <TM_FrostTreeOfKnowledge.description>Um abeto cristalino resistente ao frio com casca prateada e ramos de gelo e agulhas violetas. Sobrevive até -80°C (35 dias, 32 Madeira do Conhecimento).
+
+Compartilha o limite de 5 árvores (sem Éter) e o consumo com a árvore comum.</TM_FrostTreeOfKnowledge.description>
+  <TM_KnowledgePlanter.label>floreira do conhecimento</TM_KnowledgePlanter.label>
+  <TM_KnowledgePlanter.description>Uma bacia octogonal de granito com quatro braseiros de bronze e aberturas rúnicas ciano. Permite cultivar Árvores do Conhecimento em gelo marinho, geleiras, desertos ou naves orbitais sem eletricidade.</TM_KnowledgePlanter.description>
+  <TM_MemoryCrystalNode.label>nodo de cristal de memória</TM_MemoryCrystalNode.label>
+  <TM_MemoryCrystalNode.description>Um condensador orbital hexagonal com núcleo de safira em bobinas de cobre. Permite condensar Magicita bruta em Madeira do Conhecimento e Notas de Desenvolvimento sem solo.</TM_MemoryCrystalNode.description>
 </LanguageData>

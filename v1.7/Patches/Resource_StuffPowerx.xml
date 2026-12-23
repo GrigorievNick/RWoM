@@ -39,6 +39,78 @@
 			</value>
 		</nomatch>
 	</Operation>
+
+	<!-- Unified Arcane Resistance (TM_StuffPower_ArcaneResistance) on key vanilla & DLC materials -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Plasteel"]/statBases</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/ThingDef[defName="Plasteel"]/statBases/TM_StuffPower_ArcaneResistance</xpath>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="Plasteel"]/statBases</xpath>
+				<value><TM_StuffPower_ArcaneResistance>0.08</TM_StuffPower_ArcaneResistance></value>
+			</nomatch>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Uranium"]/statBases</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/ThingDef[defName="Uranium"]/statBases/TM_StuffPower_ArcaneResistance</xpath>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="Uranium"]/statBases</xpath>
+				<value><TM_StuffPower_ArcaneResistance>0.15</TM_StuffPower_ArcaneResistance></value>
+			</nomatch>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Hyperweave"]/statBases</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/ThingDef[defName="Hyperweave"]/statBases/TM_StuffPower_ArcaneResistance</xpath>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="Hyperweave"]/statBases</xpath>
+				<value><TM_StuffPower_ArcaneResistance>0.12</TM_StuffPower_ArcaneResistance></value>
+			</nomatch>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Leather_Thrumbo"]/statBases</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/ThingDef[defName="Leather_Thrumbo"]/statBases/TM_StuffPower_ArcaneResistance</xpath>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="Leather_Thrumbo"]/statBases</xpath>
+				<value><TM_StuffPower_ArcaneResistance>0.18</TM_StuffPower_ArcaneResistance></value>
+			</nomatch>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="DevilstrandCloth"]/statBases</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/ThingDef[defName="DevilstrandCloth"]/statBases/TM_StuffPower_ArcaneResistance</xpath>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="DevilstrandCloth"]/statBases</xpath>
+				<value><TM_StuffPower_ArcaneResistance>0.10</TM_StuffPower_ArcaneResistance></value>
+			</nomatch>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Bioferrite"]/statBases</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/ThingDef[defName="Bioferrite"]/statBases/TM_StuffPower_ArcaneResistance</xpath>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="Bioferrite"]/statBases</xpath>
+				<value><TM_StuffPower_ArcaneResistance>0.20</TM_StuffPower_ArcaneResistance></value>
+			</nomatch>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Voidmetal"]/statBases</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/ThingDef[defName="Voidmetal"]/statBases/TM_StuffPower_ArcaneResistance</xpath>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="Voidmetal"]/statBases</xpath>
+				<value><TM_StuffPower_ArcaneResistance>0.25</TM_StuffPower_ArcaneResistance></value>
+			</nomatch>
+		</match>
+	</Operation>
 	
 	<Operation Class="PatchOperationSequence">
 		<success>Always</success>

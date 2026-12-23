@@ -2397,9 +2397,6 @@
     </statBases>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <designationCategory>TM_RWoM</designationCategory>
-    <researchPrerequisites>
-      <li>TM_ArcaneConstruction</li>
-    </researchPrerequisites>
     <comps>
       <li Class="TorannMagic.AetherFlow.CompProperties_AetherWeathervane">
         <crystalDrawSize>1.00</crystalDrawSize>
@@ -2461,9 +2458,6 @@
     </statBases>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <designationCategory>TM_RWoM</designationCategory>
-    <researchPrerequisites>
-      <li>TM_ArcaneConstruction</li>
-    </researchPrerequisites>
     <comps>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Refuelable">

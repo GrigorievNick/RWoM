@@ -41,7 +41,8 @@ namespace TorannMagic.ModOptions
         public float advMageChance = 0.5f;
         public float advFighterChance = 0.5f;
         public float supportTraitChance = 0.1f;
-        public float magicyteChance = .005f;        
+        public float magicyteChance = .005f;
+        public bool guaranteeStartingMagicyteVein = true;
         public float riftChallenge = 1f;
         public float demonAssaultChallenge = 1f;
         public float wanderingLichChallenge = 1f;        
@@ -75,6 +76,11 @@ namespace TorannMagic.ModOptions
         public bool useClassicAbilityIcons = false;
         public bool enableElementalReactions = true;
         public bool enableAetherFlow = true;
+        public bool enableColonyAtlas = true;
+        public bool alwaysShowColonyAtlasTab = false;
+        public bool enableStuffArcaneResistance = true;
+        public bool enableUndeadSlotLimit = true;
+        public bool enableRWoMStoryline = true;
         public bool medievalAtlasRecipes = false;
         public bool autoShowAetherOverlayOnBuild = true;
         public bool aetherColorblindPalette = false;
@@ -336,6 +342,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<float>(ref this.advFighterChance, "advFighterChance", 0.5f, false);
             Scribe_Values.Look<float>(ref this.supportTraitChance, "supportTraitChance", 0.1f, false);
             Scribe_Values.Look<float>(ref this.magicyteChance, "magicyteChance", 0.005f, false);
+            Scribe_Values.Look<bool>(ref this.guaranteeStartingMagicyteVein, "guaranteeStartingMagicyteVein", true, false);
             Scribe_Values.Look<bool>(ref this.showIconsMultiSelect, "showIconsMultiSelect", true, false);
             Scribe_Values.Look<float>(ref this.riftChallenge, "riftChallenge", 1f, false);
             Scribe_Values.Look<float>(ref this.demonAssaultChallenge, "demonAssaultChallenge", 1f, false);
@@ -360,6 +367,11 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.useClassicAbilityIcons, "useClassicAbilityIcons", false, false);
             Scribe_Values.Look<bool>(ref this.enableElementalReactions, "enableElementalReactions", true, false);
             Scribe_Values.Look<bool>(ref this.enableAetherFlow, "enableAetherFlow", true, false);
+            Scribe_Values.Look<bool>(ref this.enableColonyAtlas, "enableColonyAtlas", true, false);
+            Scribe_Values.Look<bool>(ref this.alwaysShowColonyAtlasTab, "alwaysShowColonyAtlasTab", false, false);
+            Scribe_Values.Look<bool>(ref this.enableStuffArcaneResistance, "enableStuffArcaneResistance", true, false);
+            Scribe_Values.Look<bool>(ref this.enableUndeadSlotLimit, "enableUndeadSlotLimit", true, false);
+            Scribe_Values.Look<bool>(ref this.enableRWoMStoryline, "enableRWoMStoryline", true, false);
             Scribe_Values.Look<bool>(ref this.medievalAtlasRecipes, "medievalAtlasRecipes", false, false);
             Scribe_Values.Look<bool>(ref this.autoShowAetherOverlayOnBuild, "autoShowAetherOverlayOnBuild", true, false);
             Scribe_Values.Look<bool>(ref this.aetherColorblindPalette, "aetherColorblindPalette", false, false);

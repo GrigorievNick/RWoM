@@ -19,4 +19,14 @@
   <TM_ColonyHeart.description>コロニーアトラス全体を起動・維持する巨大な魔導オベリスク。マップに1基のみ建設可能で、解放ノード数に応じて周囲やパイプからエーテルを吸収します。</TM_ColonyHeart.description>
   <TM_ColonySubCore.label>アトラス・サブコア</TM_ColonySubCore.label>
   <TM_ColonySubCore.description>コロニーの心臓から8.9マス以内に建設する共鳴パイロン。稼働中のサブコア1基につき第3環以降のサブブランチを1系統維持します。</TM_ColonySubCore.description>
+  <TM_FrostTreeOfKnowledge.label>氷霜の知恵の木</TM_FrostTreeOfKnowledge.label>
+  <TM_FrostTreeOfKnowledge.description>銀灰色の樹皮と氷晶・紫の針葉を併せ持つ耐寒性の知恵の木。-80°Cの氷原やツンドラでも育ち、35日で成熟して知恵の木材を32個産出します。
+
+通常の知恵の木とエーテル消費および上限（エーテル無効時5本）を共有します。</TM_FrostTreeOfKnowledge.description>
+  <TM_KnowledgePlanter.label>断熱の知恵プランター</TM_KnowledgePlanter.label>
+  <TM_KnowledgePlanter.description>四隅の青銅の火鉢とシアンの魔晶ルーンを備えた八角形の花崗岩製プランター。電力なしで海氷・氷原・砂漠・軌道船内でも知恵の木を栽培できます（燃料：未精製マジサイトまたは木材）。
+
+エーテル有効時は根元のエーテル密度を穏やかに安定させます。</TM_KnowledgePlanter.description>
+  <TM_MemoryCrystalNode.label>記憶クリスタルノード</TM_MemoryCrystalNode.label>
+  <TM_MemoryCrystalNode.description>銅の魔晶コイルに包まれたサファイア記憶核を収めた六角形の軌道凝縮ポッド。土壌のない海氷や軌道船上で、未精製マジサイトから知恵の木材と開発記録を直接生成します。</TM_MemoryCrystalNode.description>
 </LanguageData>

@@ -78,9 +78,10 @@ namespace TorannMagic.Visuals
             if (pawn == null || pawn.Dead || !pawn.Spawned) return;
             if (pawn.IsHashIntervalTick(60))
             {
+                DamageDef wfDef = DefDatabase<DamageDef>.GetNamedSilentFail("TM_Enchanted_Fire") ?? DamageDefOf.Burn;
                 ElementalReactionSystem.ApplyReactionDirectDamage(
                     pawn,
-                    new DamageInfo(DamageDefOf.Burn, 3f, 0.2f, -1f, instigator));
+                    new DamageInfo(wfDef, 3f, 0.2f, -1f, instigator));
             }
         }
 
@@ -163,11 +164,16 @@ namespace TorannMagic.Visuals
             if (dinfo.Def == DamageDefOf.EMP)
                 return TM_ElementalPrimerKind.Lightning;
 
-            // Only classify non-elemental Bomb/Cut/etc. if tagged by an RWoM ability/weapon
+            // Only classify non-elemental Bomb/Cut/etc. if tagged by an RWoM ability/weapon or known RWoM DamageDef
             bool isRWoMSource = dName.StartsWith("TM_", StringComparison.Ordinal)
                              || wName.StartsWith("TM_", StringComparison.Ordinal)
                              || wName.StartsWith("Projectile_", StringComparison.Ordinal)
-                             || lineageAbility.StartsWith("TM_", StringComparison.Ordinal);
+                             || lineageAbility.StartsWith("TM_", StringComparison.Ordinal)
+                             || dName == "FrostRay"
+                             || dName == "Snowball"
+                             || dName == "Iceshard"
+                             || dName == "Firebolt"
+                             || dName == "RayofHope";
             if (!isRWoMSource)
                 return TM_ElementalPrimerKind.None;
 
@@ -249,11 +255,43 @@ namespace TorannMagic.Visuals
             return reaction;
         }
 
+        private static DamageDef ReactionDamageDef(TM_ReactionKind reaction)
+        {
+            return reaction switch
+            {
+                TM_ReactionKind.Melt => DefDatabase<DamageDef>.GetNamedSilentFail("TM_Enchanted_Fire") ?? DamageDefOf.Burn,
+                TM_ReactionKind.Conduct => DefDatabase<DamageDef>.GetNamedSilentFail("TM_ElectricalBurn") ?? DamageDefOf.Burn,
+                TM_ReactionKind.Eclipse => DefDatabase<DamageDef>.GetNamedSilentFail("TM_BurningLight") ?? DamageDefOf.Burn,
+                TM_ReactionKind.CrimsonShatter => DefDatabase<DamageDef>.GetNamedSilentFail("TM_Enchanted_Ice") ?? DamageDefOf.Cut,
+                _ => DefDatabase<DamageDef>.GetNamedSilentFail("TM_Enchanted_Fire") ?? DamageDefOf.Burn
+            };
+        }
+
+        private static float SampleImpurityLevel(Map map, IntVec3 pos, int slot)
+        {
+            if (map == null || !AetherFlow.AetherFlowToggleUtility.IsEnabled)
+                return 0f;
+            var flow = AetherFlow.MapComponent_AetherFlow.For(map);
+            var solver = flow?.Solver;
+            if (solver == null || !solver.InBounds(pos.x, pos.z))
+                return 0f;
+            var sample = solver.SampleIndex(solver.CellToIndex(pos.x, pos.z));
+            return slot switch
+            {
+                0 => sample.Impurity0,
+                1 => sample.Impurity1,
+                2 => sample.Impurity2,
+                3 => sample.Impurity3,
+                _ => 0f
+            };
+        }
+
         private static void ExecuteReaction(Pawn victim, Pawn caster, TM_ReactionKind reaction, float baseHitDamage)
         {
             if (victim == null || victim.Dead) return;
             Map map = victim.Map;
             Vector3 pos = victim.DrawPos;
+            IntVec3 cell = victim.Position;
 
             Color cPrimary;
             Color cGlow;
@@ -271,7 +309,7 @@ namespace TorannMagic.Visuals
 
                     float bonus = Mathf.Clamp(baseHitDamage * 0.30f + 5f, 6f, 24f);
                     ApplyTimedHediff(victim, "TM_Reaction_ThermalShockHD", 240);
-                    ApplyReactionDirectDamage(victim, new DamageInfo(DamageDefOf.Burn, bonus, 0.35f, -1f, caster));
+                    ApplyReactionDirectDamage(victim, new DamageInfo(ReactionDamageDef(TM_ReactionKind.Melt), bonus, 0.35f, -1f, caster));
                     break;
                 }
                 case TM_ReactionKind.Conduct:
@@ -281,6 +319,7 @@ namespace TorannMagic.Visuals
                     labelKey = "TM_Reaction_Conduct";
                     fallbackLabel = "Conduct!";
 
+                    int maxJumps = SampleImpurityLevel(map, cell, AetherFlow.TMAetherImpurityRegistry.SlotWildSurge) >= 0.25f ? 3 : 2;
                     float arcDmg = Mathf.Clamp(baseHitDamage * 0.35f + 4f, 6f, 18f);
                     victim.stances?.stunner?.StunFor(60, caster, addBattleLog: false, showMote: false);
 
@@ -288,7 +327,8 @@ namespace TorannMagic.Visuals
                     {
                         var all = map.mapPawns.AllPawnsSpawned;
                         int jumped = 0;
-                        for (int i = 0; i < all.Count && jumped < 2; i++)
+                        DamageDef arcDef = ReactionDamageDef(TM_ReactionKind.Conduct);
+                        for (int i = 0; i < all.Count && jumped < maxJumps; i++)
                         {
                             Pawn near = all[i];
                             if (near == null || near == victim || near.Dead || near == caster) continue;
@@ -296,7 +336,7 @@ namespace TorannMagic.Visuals
                             if ((near.Position - victim.Position).LengthHorizontalSquared > 18f) continue; // ~4.24 cells
 
                             jumped++;
-                            ApplyReactionDirectDamage(near, new DamageInfo(DamageDefOf.Burn, arcDmg, 0.30f, -1f, caster));
+                            ApplyReactionDirectDamage(near, new DamageInfo(arcDef, arcDmg, 0.30f, -1f, caster));
                             near.stances?.stunner?.StunFor(45, caster, addBattleLog: false, showMote: false);
                             if (Current.ProgramState == ProgramState.Playing)
                             {
@@ -315,9 +355,10 @@ namespace TorannMagic.Visuals
                     labelKey = "TM_Reaction_Eclipse";
                     fallbackLabel = "Eclipse!";
 
-                    float bonus = Mathf.Clamp(baseHitDamage * 0.28f + 5f, 6f, 20f);
+                    float voidMult = SampleImpurityLevel(map, cell, AetherFlow.TMAetherImpurityRegistry.SlotVoidHaze) >= 0.25f ? 1.15f : 1f;
+                    float bonus = Mathf.Clamp((baseHitDamage * 0.28f + 5f) * voidMult, 6f, 24f);
                     ApplyTimedHediff(victim, "TM_Reaction_EclipseHD", 240);
-                    ApplyReactionDirectDamage(victim, new DamageInfo(DamageDefOf.Burn, bonus, 0.40f, -1f, caster));
+                    ApplyReactionDirectDamage(victim, new DamageInfo(ReactionDamageDef(TM_ReactionKind.Eclipse), bonus, 0.40f, -1f, caster));
 
                     var casterMagic = caster?.GetCompAbilityUserMagic();
                     if (casterMagic?.Mana != null)
@@ -331,10 +372,11 @@ namespace TorannMagic.Visuals
                     labelKey = "TM_Reaction_CrimsonShatter";
                     fallbackLabel = "Crimson Shatter!";
 
+                    float necroMult = SampleImpurityLevel(map, cell, AetherFlow.TMAetherImpurityRegistry.SlotNecrotic) >= 0.25f ? 1.15f : 1f;
                     float bleedBonus = (victim.health?.hediffSet?.BleedRateTotal ?? 0f) * 8f;
-                    float bonus = Mathf.Clamp(baseHitDamage * 0.28f + 6f + bleedBonus, 7f, 24f);
+                    float bonus = Mathf.Clamp((baseHitDamage * 0.28f + 6f + bleedBonus) * necroMult, 7f, 28f);
                     ApplyTimedHediff(victim, "TM_Reaction_CrimsonShatterHD", 210);
-                    ApplyReactionDirectDamage(victim, new DamageInfo(DamageDefOf.Cut, bonus, 0.40f, -1f, caster));
+                    ApplyReactionDirectDamage(victim, new DamageInfo(ReactionDamageDef(TM_ReactionKind.CrimsonShatter), bonus, 0.40f, -1f, caster));
                     break;
                 }
                 default: // Wildfire

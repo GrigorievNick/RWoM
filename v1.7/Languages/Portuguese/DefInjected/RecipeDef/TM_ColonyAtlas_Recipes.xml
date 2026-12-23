@@ -12,4 +12,13 @@
   <TM_AssembleKnowledgeSeal.label>montar selo do conhecimento</TM_AssembleKnowledgeSeal.label>
   <TM_AssembleKnowledgeSeal.description>Une 10 Fragmentos de Axioma Antigo num Selo do Conhecimento.</TM_AssembleKnowledgeSeal.description>
   <TM_AssembleKnowledgeSeal.jobString>A montar selo do conhecimento.</TM_AssembleKnowledgeSeal.jobString>
+  <TM_CondenseMemoryWood_Raw.label>condensar madeira do conhecimento</TM_CondenseMemoryWood_Raw.label>
+  <TM_CondenseMemoryWood_Raw.description>Condensa 45 de magicita bruta e 15 de prata em 20 Madeira do Conhecimento.</TM_CondenseMemoryWood_Raw.description>
+  <TM_CondenseMemoryWood_Raw.jobString>Condensando madeira do conhecimento.</TM_CondenseMemoryWood_Raw.jobString>
+  <TM_CondenseMemoryNotes_Raw.label>cristalizar notas de desenvolvimento</TM_CondenseMemoryNotes_Raw.label>
+  <TM_CondenseMemoryNotes_Raw.description>Destila 60 de magicita bruta e 25 de prata em 1 Nota de Desenvolvimento.</TM_CondenseMemoryNotes_Raw.description>
+  <TM_CondenseMemoryNotes_Raw.jobString>Cristalizando notas de desenvolvimento.</TM_CondenseMemoryNotes_Raw.jobString>
+  <TM_CondenseMemoryWood_Crystal.label>condensar madeira do conhecimento (cristal)</TM_CondenseMemoryWood_Crystal.label>
+  <TM_CondenseMemoryWood_Crystal.description>Sintetiza 30 Madeira do Conhecimento com um Cristal de Mana Puro e magicita.</TM_CondenseMemoryWood_Crystal.description>
+  <TM_CondenseMemoryWood_Crystal.jobString>Condensando madeira a partir de cristal.</TM_CondenseMemoryWood_Crystal.jobString>
 </LanguageData>

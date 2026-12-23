@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_CraftDevelopmentNotes.label>gelişim notları yaz</TM_CraftDevelopmentNotes.label>
   <TM_CraftDevelopmentNotes.description>Bilgi Odunu ve Majisitten Koloni Atlası için «Gelişim Notları» üret.</TM_CraftDevelopmentNotes.description>
@@ -12,4 +12,13 @@
   <TM_AssembleKnowledgeSeal.label>Bilgi Mührü birleştir</TM_AssembleKnowledgeSeal.label>
   <TM_AssembleKnowledgeSeal.description>10 görev Kadim Aksiyom Parçasını bütün bir Bilgi Mühründe birleştir.</TM_AssembleKnowledgeSeal.description>
   <TM_AssembleKnowledgeSeal.jobString>Bilgi Mührü birleştiriyor.</TM_AssembleKnowledgeSeal.jobString>
+  <TM_CondenseMemoryWood_Raw.label>bilgi odunu yoğunlaştır</TM_CondenseMemoryWood_Raw.label>
+  <TM_CondenseMemoryWood_Raw.description>45 ham majisit ve 15 gümüşü 20 Bilgi Odununa dönüştürür.</TM_CondenseMemoryWood_Raw.description>
+  <TM_CondenseMemoryWood_Raw.jobString>Bilgi odunu yoğunlaştırılıyor.</TM_CondenseMemoryWood_Raw.jobString>
+  <TM_CondenseMemoryNotes_Raw.label>gelişim notları kristalleştir</TM_CondenseMemoryNotes_Raw.label>
+  <TM_CondenseMemoryNotes_Raw.description>60 ham majisit ve 25 gümüşü 1 Gelişim Notuna dönüştürür.</TM_CondenseMemoryNotes_Raw.description>
+  <TM_CondenseMemoryNotes_Raw.jobString>Gelişim notları kristalleştiriliyor.</TM_CondenseMemoryNotes_Raw.jobString>
+  <TM_CondenseMemoryWood_Crystal.label>bilgi odunu yoğunlaştır (kristal)</TM_CondenseMemoryWood_Crystal.label>
+  <TM_CondenseMemoryWood_Crystal.description>1 Saf Mana Kristali ve 25 ham majisit ile hızlıca 30 Bilgi Odunu üretir.</TM_CondenseMemoryWood_Crystal.description>
+  <TM_CondenseMemoryWood_Crystal.jobString>Kristalden bilgi odunu yoğunlaştırılıyor.</TM_CondenseMemoryWood_Crystal.jobString>
 </LanguageData>

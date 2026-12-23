@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_TreeOfKnowledge.label>Bilgi Ağacı</TM_TreeOfKnowledge.label>
   <TM_TreeOfKnowledge.description>Açık gümüşi kabuklu ve parlayan mavi-mor taçlı nadir kadim büyü ağacı. Normal bir meşe hızında büyür (30 gün) ve kesildiğinde «Gelişim Notları» üretiminin temeli olan Bilgi Odunu verir.</TM_TreeOfKnowledge.description>
@@ -29,4 +29,12 @@ Açılan Atlas düğümleriyle orantılı olarak çevredeki eteri (veya bağlı 
   <TM_ColonySubCore.description>Plaçelik, altın, gelişmiş bileşenler, Bilgi Odunu ve mana kristallerinden yapılmış süper yoğun rezonans pilonu. Koloninin Kalbinden en fazla 8.9 hücre uzağa inşa edilir ve zirvesine sakin bir eter ışınıyla bağlanır.
 
 Her aktif Alt Çekirdek, Koloni Atlasında 3+ halkadaki bir alt dalı destekler (altı disiplinde toplam 18 alt dal). Bir Alt Çekirdek yok edilirse, bağlı alt dalı pilon yeniden inşa edilene kadar uyku moduna geçer.</TM_ColonySubCore.description>
+  <TM_FrostTreeOfKnowledge.label>donmuş bilgi ağacı</TM_FrostTreeOfKnowledge.label>
+  <TM_FrostTreeOfKnowledge.description>Gümüş kabuklu, buz kristali ve mor iğne yapraklı soğuğa dayanıklı kristal ladin. -80°C’ye kadar büyür (35 gün, 32 Bilgi Odunu).
+
+Normal Bilgi Ağacı ile aynı 5 ağaç sınırını (Eter kapalıyken) ve tüketimi paylaşır.</TM_FrostTreeOfKnowledge.description>
+  <TM_KnowledgePlanter.label>yalıtımlı bilgi saksısı</TM_KnowledgePlanter.label>
+  <TM_KnowledgePlanter.description>Dört bronz mangallı ve camgöbeği rünlü sekizgen granit tekne. Elektrik olmadan deniz buzunda, buzullarda, çöllerde ve yörünge gemilerinde Bilgi Ağacı yetiştirmenizi sağlar (yakıt: ham majisit veya odun).</TM_KnowledgePlanter.description>
+  <TM_MemoryCrystalNode.label>hafıza kristali düğümü</TM_MemoryCrystalNode.label>
+  <TM_MemoryCrystalNode.description>Bakır bobinlere sarılı safir hafıza çekirdekli altıgen yörünge yoğunlaştırıcısı. Topraksız ortamlarda ham majisiti doğrudan Bilgi Odunu ve Gelişim Notlarına dönüştürür.</TM_MemoryCrystalNode.description>
 </LanguageData>

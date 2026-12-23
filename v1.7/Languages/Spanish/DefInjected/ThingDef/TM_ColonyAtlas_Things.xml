@@ -19,4 +19,12 @@
   <TM_ColonyHeart.description>Obelisco monumental que alimenta todo el Atlas de la Colonia. Drena éter pasivamente según los nodos activos. Construye Subnúcleos a 8.9 casillas para abrir subramas de Anillo 3+.</TM_ColonyHeart.description>
   <TM_ColonySubCore.label>subnúcleo del atlas</TM_ColonySubCore.label>
   <TM_ColonySubCore.description>Pilón de resonancia construido a menos de 8.9 casillas del Corazón de la Colonia. Cada Subnúcleo activo sostiene una subrama de Anillo 3+ del Atlas.</TM_ColonySubCore.description>
+  <TM_FrostTreeOfKnowledge.label>árbol de la sabiduría gélido</TM_FrostTreeOfKnowledge.label>
+  <TM_FrostTreeOfKnowledge.description>Una picea cristalina resistente al frío, prima del Árbol del Conocimiento, con corteza plateada y ramas de hielo translúcido y agujas violetas. Crece hasta -80°C (35 días, 32 Madera del Conocimiento).
+
+Comparte el límite de 5 árboles (sin Éter) y el consumo de Éter con el árbol normal.</TM_FrostTreeOfKnowledge.description>
+  <TM_KnowledgePlanter.label>jardinera de conocimiento</TM_KnowledgePlanter.label>
+  <TM_KnowledgePlanter.description>Una pila octagonal de granito con cuatro braseros de bronce y rejillas rúnicas cian. Permite cultivar Árboles del Conocimiento sobre hielo marino, glaciares, desiertos o naves orbitales sin electricidad ni componentes (combustible: magícita o madera).</TM_KnowledgePlanter.description>
+  <TM_MemoryCrystalNode.label>nodo de cristal de memoria</TM_MemoryCrystalNode.label>
+  <TM_MemoryCrystalNode.description>Un condensador orbital hexagonal con un núcleo de zafiro envuelto en bobinas de cobre. Permite condensar Magícita bruta directamente en Madera del Conocimiento y Notas de Desarrollo sin necesidad de suelo.</TM_MemoryCrystalNode.description>
 </LanguageData>

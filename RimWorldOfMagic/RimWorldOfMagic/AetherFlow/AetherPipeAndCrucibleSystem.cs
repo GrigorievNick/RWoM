@@ -1866,6 +1866,7 @@ namespace TorannMagic.AetherFlow
             "TM_AetherDraftBrazier",
             "TM_GeomanticLeyTap",
             "TM_AetherWindmill",
+            "TM_NecroControlObelisk",
             // Crystals, Mortar Shells, Grenades & Non-Mage Belt
             "TM_ManaCrystal_Pure",
             "TM_ManaCrystal_Necrotic",
@@ -1896,6 +1897,7 @@ namespace TorannMagic.AetherFlow
             "Make_TM_Weapon_GrenadeNecroMute",
             "Make_TM_Weapon_GrenadeVoidMute",
             "Make_TM_Apparel_AetherModularBelt",
+            "TM_CondenseMemoryWood_Crystal",
         };
 
         private static readonly System.Reflection.FieldInfo ResearchCachedUnlockedField =

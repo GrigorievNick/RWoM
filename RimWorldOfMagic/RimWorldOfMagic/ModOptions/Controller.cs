@@ -51,9 +51,13 @@ namespace TorannMagic.ModOptions
                     ClassProgression.BetaRollbackMigration.ReconcileEnableBetaInLiveGame(Current.Game);
                 }
             }
-            else if (Current.ProgramState == ProgramState.Playing && Current.Game != null)
+            else
             {
-                ClassProgression.BetaRollbackMigration.ReconcileGame(Current.Game);
+                ClassProgression.ClassTomeLabels.Restore();
+                if (Current.ProgramState == ProgramState.Playing && Current.Game != null)
+                {
+                    ClassProgression.BetaRollbackMigration.ReconcileGame(Current.Game);
+                }
             }
         }
 

@@ -603,7 +603,7 @@ While dormant, the golem may be modified or upgraded. The straw golem recharges 
     </recipeMaker>
 	<costList>
 	  <Hay>100</Hay>
-	  <RawMagicyte>50</RawMagicyte>
+	  <RawMagicyte>20</RawMagicyte>
 	  <Leather_Light>20</Leather_Light>
 	  <WoodLog>20</WoodLog>
     </costList>
@@ -707,7 +707,7 @@ While dormant, the golem may be modified or upgraded. The wood golem recharges e
     </recipeMaker>
 	<costList>
 	  <Steel>20</Steel>
-	  <RawMagicyte>150</RawMagicyte>
+	  <RawMagicyte>60</RawMagicyte>
     </costList>
 	<stuffCategories>
       <li>Woody</li>

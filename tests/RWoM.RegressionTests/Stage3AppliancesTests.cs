@@ -67,5 +67,40 @@ internal static class Stage3AppliancesTests
 
         // Verify ShipLandingBeacon is Royalty-gated
         Check.Equal("Ludeon.RimWorld.Royalty", byName["TM_AA_ShipLandingBeacon"].Attribute("MayRequire")?.Value, "ShipLandingBeacon Royalty gate");
+
+        // Verify PlaceWorker_ShowFacilitiesConnections is NOT on abstract TM_AA_WorkTableBase (avoids NRE on stove/smelter/crematorium/refinery)
+        var workTableBase = (defsDoc.Root?.Elements("ThingDef") ?? []).FirstOrDefault(e => e.Attribute("Name")?.Value == "TM_AA_WorkTableBase");
+        bool baseHasShowFacilities = workTableBase?.Element("placeWorkers")?.Elements("li").Any(x => x.Value.Trim() == "PlaceWorker_ShowFacilitiesConnections") == true;
+        Check.Equal(false, baseHasShowFacilities, "TM_AA_WorkTableBase must not carry PlaceWorker_ShowFacilitiesConnections");
+
+        foreach (string noFacDef in new[] { "TM_AA_Stove", "TM_AA_Smelter", "TM_AA_Crematorium", "TM_AA_Refinery" })
+        {
+            var el = byName[noFacDef];
+            bool hasShow = el.Element("placeWorkers")?.Elements("li").Any(x => x.Value.Trim() == "PlaceWorker_ShowFacilitiesConnections") == true;
+            Check.Equal(false, hasShow, $"{noFacDef} must not have PlaceWorker_ShowFacilitiesConnections without CompProperties_AffectedByFacilities");
+        }
+        foreach (string facDef in new[] { "TM_AA_Smithy", "TM_AA_MachiningTable", "TM_AA_FabricationBench" })
+        {
+            var el = byName[facDef];
+            bool hasShow = el.Element("placeWorkers")?.Elements("li").Any(x => x.Value.Trim() == "PlaceWorker_ShowFacilitiesConnections") == true;
+            bool hasComp = el.Element("comps")?.Elements("li").Any(x => x.Attribute("Class")?.Value == "CompProperties_AffectedByFacilities") == true;
+            Check.Equal(true, hasShow && hasComp, $"{facDef} must have both PlaceWorker_ShowFacilitiesConnections and CompProperties_AffectedByFacilities");
+        }
+
+        // Verify all 7 Aether workbenches are registered in vanilla WorkGiver fixedBillGiverDefs
+        foreach (var (wg, wb) in new[]
+        {
+            ("DoBillsMakeWeapons", "TM_AA_Smithy"),
+            ("DoBillsCook", "TM_AA_Stove"),
+            ("DoBillsSmelter", "TM_AA_Smelter"),
+            ("DoBillsMachiningTable", "TM_AA_MachiningTable"),
+            ("DoBillsCremate", "TM_AA_Crematorium"),
+            ("DoBillsRefinery", "TM_AA_Refinery"),
+            ("DoBillsFabricationBench", "TM_AA_FabricationBench"),
+        })
+        {
+            Check.Equal(true, patchText.Contains($"defName='{wg}'", StringComparison.Ordinal) && patchText.Contains($"<li>{wb}</li>", StringComparison.Ordinal),
+                $"WorkGiver {wg} registers {wb} in fixedBillGiverDefs");
+        }
     }
 }

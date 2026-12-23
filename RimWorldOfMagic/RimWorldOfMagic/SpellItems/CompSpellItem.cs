@@ -58,6 +58,7 @@ namespace TorannMagic.SpellItems
             if (RemainingUses <= 0) return "TM_SpellItem_Empty";
             if (readyTick > Find.TickManager.TicksGame) return "TM_SpellItem_Cooldown";
             if (IsBusy) return "TM_SpellItem_Busy";
+            if (Factions.MageHunterSuppression.IsBlockedByDevice(pawn)) return "TM_MageHunterPulseBlocksMagic";
             return null;
         }
 
@@ -100,6 +101,16 @@ namespace TorannMagic.SpellItems
             try
             {
                 if (!SpellItemEffects.TryApply(pawn, target, Props)) return false;
+                if (AetherFlow.AetherFlowToggleUtility.IsEnabled && pawn.Map != null)
+                {
+                    var flow = AetherFlow.MapComponent_AetherFlow.For(pawn.Map);
+                    var solver = flow?.Solver;
+                    if (solver != null && solver.InBounds(pawn.Position.x, pawn.Position.z))
+                    {
+                        int idx = solver.CellToIndex(pawn.Position.x, pawn.Position.z);
+                        solver.ConsumeDensityImmediate(idx, 0.08f);
+                    }
+                }
                 remainingUses = RemainingUses - 1;
                 readyTick = Find.TickManager.TicksGame + Math.Max(0, Props.cooldownTicks);
                 activeToken = 0;

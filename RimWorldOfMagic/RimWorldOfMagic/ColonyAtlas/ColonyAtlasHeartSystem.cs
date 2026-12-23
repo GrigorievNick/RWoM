@@ -1075,38 +1075,11 @@ namespace TorannMagic.ColonyAtlas
             ThingDef compSpacer = DefDatabase<ThingDef>.GetNamedSilentFail("ComponentSpacer");
             ThingDef notes = DefDatabase<ThingDef>.GetNamedSilentFail("TM_DevelopmentNotes");
 
+            bool medieval = ModOptions.Settings.Instance != null && ModOptions.Settings.Instance.medievalAtlasRecipes;
             bool useCrystals = aetherEnabled && pureCrystal != null;
 
-            // 1. TM_ColonyHeart build cost
-            ThingDef heartDef = DefDatabase<ThingDef>.GetNamedSilentFail(ColonyAtlasDefs.ColonyHeartDefName);
-            if (heartDef != null)
-            {
-                var list = new List<ThingDefCountClass>();
-                AddCost(list, steel, 200);
-                AddCost(list, plasteel, 100);
-                AddCost(list, gold, useCrystals ? 100 : 140);
-                if (!useCrystals) AddCost(list, jade, 50);
-                AddCost(list, wood, 150);
-                AddCost(list, magicyte, 80);
-                AddCost(list, compInd, 6);
-                if (useCrystals) AddCost(list, pureCrystal, 10);
-                heartDef.costList = list;
-            }
-
-            // 2. TM_ColonySubCore build cost (~14,950 silver in resources)
-            ThingDef subCoreDef = DefDatabase<ThingDef>.GetNamedSilentFail(ColonyAtlasDefs.ColonySubCoreDefName);
-            if (subCoreDef != null)
-            {
-                var list = new List<ThingDefCountClass>();
-                AddCost(list, plasteel, 350);
-                AddCost(list, gold, useCrystals ? 400 : 530);
-                if (!useCrystals) AddCost(list, jade, 260);
-                AddCost(list, compSpacer, 15);
-                AddCost(list, wood, 200);
-                AddCost(list, magicyte, 150);
-                if (useCrystals) AddCost(list, pureCrystal, 40);
-                subCoreDef.costList = list;
-            }
+            // 1-2. TM_ColonyHeart and TM_ColonySubCore build costs (respecting medievalAtlasRecipes + enableAetherFlow)
+            ColonyAtlasRecipeUtility.SyncCostsForMode(medieval, aetherEnabled);
 
             // 3. TM_CraftAetherCodex recipe ingredients (150 RawMagicyte + 2 DevelopmentNotes + [2 Pure Crystals | 10 Jade + 8 Gold])
             RecipeDef codexRecipe = DefDatabase<RecipeDef>.GetNamedSilentFail(ColonyAtlasDefs.CraftAetherCodexRecipeDefName);
@@ -1320,7 +1293,7 @@ namespace TorannMagic.ColonyAtlas
             int decoded = GameComponent_ColonyAtlas.Current?.CoreShardsDecoded ?? 0;
             string reqLine = AtlasLocalization.SafeCanTranslate("TM_CoreShard_ResearchReqLine")
                 ? "TM_CoreShard_ResearchReqLine".Translate(decoded, requiredShards).Resolve()
-                : $"Requires decoded Core Shards: {decoded} / {requiredShards} (purchased exclusively from traders and decoded at a Research Bench).";
+                : $"Requires decoded Core Shards: {decoded} / {requiredShards} (purchased from traders or recovered from high-tier Aether Realms, and decoded at a Research Bench).";
 
             if (string.IsNullOrEmpty(__result))
                 __result = reqLine;
@@ -1353,7 +1326,7 @@ namespace TorannMagic.ColonyAtlas
                 if (!(__result[i] is Reward_Items ri) || ri.items == null)
                     continue;
 
-                // Strictly guarantee TM_AtlasCoreShard never drops from quests (trader-only item)
+                // Strictly guarantee TM_AtlasCoreShard never drops from generic quests (traders & high-tier Aether Realms only)
                 if (shardDef != null)
                 {
                     for (int t = ri.items.Count - 1; t >= 0; t--)

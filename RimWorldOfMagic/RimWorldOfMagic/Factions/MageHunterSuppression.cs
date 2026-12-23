@@ -46,7 +46,22 @@ namespace TorannMagic.Factions
                 return;
             }
             if (PulseAt(deployedAt, now) && !PulseAt(deployedAt, now - 1))
+            {
                 FleckMaker.ThrowLightningGlow(Position.ToVector3Shifted(), Map, 2f);
+                if (AetherFlow.AetherFlowToggleUtility.IsEnabled)
+                {
+                    var flow = AetherFlow.MapComponent_AetherFlow.For(Map);
+                    var solver = flow?.Solver;
+                    if (solver != null)
+                    {
+                        foreach (IntVec3 c in GenRadial.RadialCellsAround(Position, Radius * 0.6f, true))
+                        {
+                            if (!solver.InBounds(c.x, c.z)) continue;
+                            solver.AddImpurityImmediate(solver.CellToIndex(c.x, c.z), AetherFlow.TMAetherImpurityRegistry.SlotVoidHaze, 0.08f);
+                        }
+                    }
+                }
+            }
         }
 
         public override string GetInspectString()
@@ -88,16 +103,22 @@ namespace TorannMagic.Factions
             return true;
         }
 
+        internal static bool IsBlockedByDevice(Pawn caster)
+        {
+            if (caster?.Spawned != true || caster.Map == null) return false;
+            var def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_MageHunterSuppressor.DefName);
+            if (def == null) return false;
+            int now = Find.TickManager?.TicksGame ?? 0;
+            foreach (var thing in caster.Map.listerThings.ThingsOfDef(def))
+                if (thing is Building_MageHunterSuppressor device && device.Blocks(caster, now)) return true;
+            return false;
+        }
+
         internal static bool Blocks(Pawn caster, PawnAbility ability)
         {
             if (caster?.Spawned != true || ability?.Def is not TMAbilityDef spell
                 || !(ability.AbilityUser is CompAbilityUserMagic || spell.manaCost > 0f || spell.bloodCost > 0f)) return false;
-            var def = DefDatabase<ThingDef>.GetNamedSilentFail(Building_MageHunterSuppressor.DefName);
-            if (def == null) return false;
-            int now = Find.TickManager.TicksGame;
-            foreach (var thing in caster.Map.listerThings.ThingsOfDef(def))
-                if (thing is Building_MageHunterSuppressor device && device.Blocks(caster, now)) return true;
-            return false;
+            return IsBlockedByDevice(caster);
         }
 
         internal static float EquipmentResistance(Pawn pawn)

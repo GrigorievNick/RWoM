@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Missing P3 Settings Toggles -->
+  <TM_EnableColonyAtlas>Ativar bónus e separador do Atlas da Colónia</TM_EnableColonyAtlas>
+  <TM_EnableColonyAtlasDesc>Interruptor principal da árvore do Atlas da Colónia, do botão da barra principal e de todos os bónus passivos. Desativar oculta o separador e zera os bónus sem apagar o progresso guardado.</TM_EnableColonyAtlasDesc>
+  <TM_AlwaysShowColonyAtlasTab>Mostrar sempre o botão do Atlas da Colónia desde o Dia 1</TM_AlwaysShowColonyAtlasTab>
+  <TM_AlwaysShowColonyAtlasTabDesc>Quando desativado (predefinição), o botão permanece oculto até pesquisar a Árvore do Conhecimento, desbloquear um nó ou obter Madeira do Conhecimento / Notas de Desenvolvimento.</TM_AlwaysShowColonyAtlasTabDesc>
+  <TM_EnableStuffArcaneResistance>Ativar bónus de Resistência Arcana dos materiais (TM_StuffPower_ArcaneResistance)</TM_EnableStuffArcaneResistance>
+  <TM_EnableStuffArcaneResistanceDesc>Aplica os bónus TM_StuffPower_ArcaneResistance dos materiais de vestuário (Manatecido, Arcalleum, pele de trumbo, plastiaço, urânio, bioferrite, metal do vazio, Madeira do Conhecimento, etc.). Desative para equilíbrio clássico.</TM_EnableStuffArcaneResistanceDesc>
+  <TM_EnableUndeadSlotLimit>Ativar taxa de limite de controlo de mortos-vivos (&gt;5 sem Obelisco)</TM_EnableUndeadSlotLimit>
+  <TM_EnableUndeadSlotLimitDesc>Quando ativo com o Fluxo de Éter, controlar mais de 5 mortos-vivos sem um Obelisco de Controlo aumenta o custo de mana. Desative para remover a penalização mantendo o Fluxo de Éter ativo.</TM_EnableUndeadSlotLimitDesc>
+  <TM_EnableRWoMStoryline>Ativar arco opcional Sussurro das Linhas Ley e Crónica</TM_EnableRWoMStoryline>
+  <TM_EnableRWoMStorylineDesc>Ativa o arco suave de 5 etapas Sussurro das Linhas Ley (Dias 5–80+) com ramos alternativos para mecânicas desativadas e acompanhamento na Crónica da Wiki do Grimório.</TM_EnableRWoMStorylineDesc>
+
+  <!-- Chronicle Wiki -->
+  <TM_WikiMech_Chronicle_Title>Crónica: Sussurro das Linhas Ley</TM_WikiMech_Chronicle_Title>
+  <TM_Chronicle_MenuPreview>Acompanha o arco opcional de 5 etapas Sussurro das Linhas Ley (Dias 5–80+) e marcos de cenários após carregar um jogo.</TM_Chronicle_MenuPreview>
+  <TM_Chronicle_Disabled>O arco Sussurro das Linhas Ley está desativado nas definições do mod.</TM_Chronicle_Disabled>
+  <TM_Chronicle_ArcHeader>Progresso de Sussurro das Linhas Ley</TM_Chronicle_ArcHeader>
+  <TM_Chronicle_ScenarioHeader>Crónica do cenário ativo</TM_Chronicle_ScenarioHeader>
+  <TM_Chronicle_Milestones>Marcos registados: {0}</TM_Chronicle_Milestones>
+  <TM_Chronicle_Step_0>Etapa 0/5 — Dias calmos antes do primeiro sinal arcano (Dia 5).</TM_Chronicle_Step_0>
+  <TM_Chronicle_Step_1>Etapa 1/5 — A encomenda do Vidente Ferido chegou. Próximo: refinar magicite ou reunir 60 Magicite Bruta após o Dia 15.</TM_Chronicle_Step_1>
+  <TM_Chronicle_Step_2>Etapa 2/5 — Reconhecimento da fonte concluído. Próximo: aguarde notícias dos Caçadores de Magos por volta do Dia 30.</TM_Chronicle_Step_2>
+  <TM_Chronicle_Step_3>Etapa 3/5 — Os Caçadores de Magos deixaram o seu aviso. Próximo: prepare-se para uma fenda após o Dia 50.</TM_Chronicle_Step_3>
+  <TM_Chronicle_Step_4>Etapa 4/5 — A ressonância da fenda estabilizou. Próximo: desperte o Coração da Colónia ou atinja nível de mestre após o Dia 80.</TM_Chronicle_Step_4>
+  <TM_Chronicle_Step_5>Etapa 5/5 — O Despertar aguarda a sua decisão final nas cartas da colónia.</TM_Chronicle_Step_5>
+  <TM_Chronicle_Step_6>Etapa 5/5 — O arco Sussurro das Linhas Ley foi concluído.</TM_Chronicle_Step_6>
+  <TM_Chronicle_Hunter_pay>Decisão sobre os Caçadores: pagou 250 prata por uma trégua temporária.</TM_Chronicle_Hunter_pay>
+  <TM_Chronicle_Hunter_defy>Decisão sobre os Caçadores: desafiou a ordem e manteve magicite e pergaminho.</TM_Chronicle_Hunter_defy>
+  <TM_Chronicle_Hunter_ignore>Decisão sobre os Caçadores: permaneceu em silêncio.</TM_Chronicle_Hunter_ignore>
+  <TM_Chronicle_Ending_share>Escolha final: partilhou conhecimento arcano com o mundo.</TM_Chronicle_Ending_share>
+  <TM_Chronicle_Ending_seal>Escolha final: selou o poder das linhas ley na colónia.</TM_Chronicle_Ending_seal>
+  <TM_Chronicle_Scen_academy>A Academia Abandonada — recupere os salões, limpe o Coven Negro e restaure o santuário.</TM_Chronicle_Scen_academy>
+  <TM_Chronicle_Scen_tower>Torre do Mago — descubra as 3 pistas, leia o Arquivo e desbloqueie os andares superiores.</TM_Chronicle_Scen_tower>
+  <TM_Chronicle_Scen_spirit>Início Espiritual — vincule um corpo e sobreviva ao mundo mortal.</TM_Chronicle_Scen_spirit>
+  <TM_Chronicle_Scen_odyssey>Colisão de Mundos — ancore a sua nave e crie uma rede de mana.</TM_Chronicle_Scen_odyssey>
+
+  <!-- Whisper of Leylines Letters -->
+  <TM_Story_Step1_Title>Sussurro das Linhas Ley: O Vidente Ferido</TM_Story_Step1_Title>
+  <TM_Story_Step1_Body>Um vidente de passagem deixou uma pequena encomenda perto da colónia antes de desaparecer: Magicite Bruta e um pergaminho de nível 1 (e Notas de Desenvolvimento se o Atlas da Colónia estiver ativo).\n\nConsulte a Crónica na Wiki do Grimório para acompanhar o arco opcional.</TM_Story_Step1_Body>
+  <TM_Story_Step2_Title>Sussurro das Linhas Ley: Reconhecimento da Fonte</TM_Story_Step2_Title>
+  <TM_Story_Step2_Body_Aether>O domínio da Magicite Bruta despertou um farol próximo. Chegou uma cápsula com uma Poção de Mana e um Cristal de Mana Puro.</TM_Story_Step2_Body_Aether>
+  <TM_Story_Step2_Body_Classic>O domínio da Magicite Bruta chamou a atenção de eruditos. Chegou uma cápsula com uma Poção de Mana e 60 de prata.</TM_Story_Step2_Body_Classic>
+  <TM_Story_Step3_Title>Sussurro das Linhas Ley: Aviso dos Caçadores</TM_Story_Step3_Title>
+  <TM_Story_Step3_Body>Batedores dos Caçadores de Magos deixam um ultimato selado na fronteira. Sabem que a magia se reúne atrás das muralhas.\n\nComo responde a colónia?</TM_Story_Step3_Body>
+  <TM_Story_Step3_OptPay>Pagar 250 prata por trégua (+15 relação)</TM_Story_Step3_OptPay>
+  <TM_Story_Step3_OptDefy>Desafiá-los (-15 relação, ficar com magicite e pergaminho)</TM_Story_Step3_OptDefy>
+  <TM_Story_Step3_OptIgnore>Ficar em silêncio</TM_Story_Step3_OptIgnore>
+  <TM_Story_Step4_Title>Sussurro das Linhas Ley: Fenda Instável</TM_Story_Step4_Title>
+  <TM_Story_Step4_Body_Atlas>Um breve tremor percorre as linhas ley. Entre as cinzas fora do perímetro recuperou um Fragmento de Axioma Antigo — relíquia do Atlas da Colónia.</TM_Story_Step4_Body_Atlas>
+  <TM_Story_Step4_Body_Classic>Um breve tremor percorre as linhas ley. Um alijo de Poções de Mana e prata caiu nas proximidades.</TM_Story_Step4_Body_Classic>
+  <TM_Story_Step5_Title>Sussurro das Linhas Ley: Despertar do Coração</TM_Story_Step5_Title>
+  <TM_Story_Step5_Body>A assinatura arcana da colónia ecoa agora pelo mundo. Escolha: partilhar o conhecimento com os vizinhos ou selar a ressonância dentro das muralhas.</TM_Story_Step5_Body>
+  <TM_Story_Step5_OptShare>Partilhar conhecimento (+12 relação com não hostis, +300 prata)</TM_Story_Step5_OptShare>
+  <TM_Story_Step5_OptSeal>Selar o poder (receber cristais / magicite)</TM_Story_Step5_OptSeal>
+
+  <!-- Academy 4-Act Chronicle -->
+  <TM_Chronicle_Academy_Act_0>Ato I/IV — Salões do Silêncio: decifre as portas seladas para encontrar o registo do Reitor.</TM_Chronicle_Academy_Act_0>
+  <TM_Chronicle_Academy_Act_1>Ato II/IV — Purgar a Biblioteca: expulse o Coven Negro da ala do arquivo.</TM_Chronicle_Academy_Act_1>
+  <TM_Chronicle_Academy_Act_2>Ato III/IV — Ecos da Quimerologia: estabilize a anomalia da academia após o Dia 35.</TM_Chronicle_Academy_Act_2>
+  <TM_Chronicle_Academy_Act_3>Ato IV/IV — O Novo Conselho: treine 2 mestres (Nv 6+), construa um Círculo/Coração ou aguente até ao Dia 65.</TM_Chronicle_Academy_Act_3>
+  <TM_Chronicle_Academy_Act_4>Ato IV/IV — A carta final da Academia aguarda a sua decisão.</TM_Chronicle_Academy_Act_4>
+  <TM_Chronicle_Academy_Act_5>Ato IV/IV — Crónicas da Academia Abandonada concluídas.</TM_Chronicle_Academy_Act_5>
+  <TM_Chronicle_Academy_Tomes_keep>Decisão sobre os tomos: preservou os manuscritos proibidos para estudo.</TM_Chronicle_Academy_Tomes_keep>
+  <TM_Chronicle_Academy_Tomes_seal>Decisão sobre os tomos: selou os manuscritos e aliou-se à Ordem.</TM_Chronicle_Academy_Tomes_seal>
+  <TM_Chronicle_Academy_End_council>Final da Academia: reabriu os Salões como Conselho aberto de Magia.</TM_Chronicle_Academy_End_council>
+  <TM_Chronicle_Academy_End_vault>Final da Academia: selou o Santuário como cofre eterno de poder.</TM_Chronicle_Academy_End_vault>
+  <TM_Academy_Act1_Title>Crónica da Academia: Salões do Silêncio</TM_Academy_Act1_Title>
+  <TM_Academy_Act1_Body>Atrás das portas abertas encontra o Registo do Reitor — a academia caiu por cisma interno antes de se selar. Junto dele há Magicite Bruta, um pergaminho de cura e um manual de classe (e Notas de Desenvolvimento se o Atlas estiver ativo).</TM_Academy_Act1_Body>
+  <TM_Academy_Act2_Title>Crónica da Academia: A Biblioteca Proibida</TM_Academy_Act2_Title>
+  <TM_Academy_Act2_Body>O Coven Negro foi expulso da biblioteca. Entre as prateleiras queimadas restam manuscritos proibidos intactos.\n\nQual será o seu destino?</TM_Academy_Act2_Body>
+  <TM_Academy_Act2_OptKeep>Preservar os tomos proibidos (tomo de Necromante, -20 Coven / -10 Ordem)</TM_Academy_Act2_OptKeep>
+  <TM_Academy_Act2_OptSeal>Selá-los (+20 relação com a Ordem, Poções de Mana e cristais/magicite)</TM_Academy_Act2_OptSeal>
+  <TM_Academy_Act3_Title>Crónica da Academia: Ecos da Quimerologia</TM_Academy_Act3_Title>
+  <TM_Academy_Act3_Body_Aether>Usando as condutas da academia, os colonos estabilizam a anomalia da quimerologia e recuperam um Núcleo de Energia de Golem intacto. Os Caçadores de Magos desagradam-se com o sucesso (-10 relação).</TM_Academy_Act3_Body_Aether>
+  <TM_Academy_Act3_Body_Classic>Através de um ritual paciente, os colonos acalmam a anomalia da quimerologia e recuperam um Núcleo de Energia de Golem intacto. Os Caçadores de Magos desagradam-se com o sucesso (-10 relação).</TM_Academy_Act3_Body_Classic>
+  <TM_Academy_Act4_Title>Crónica da Academia: A Nova Carta</TM_Academy_Act4_Title>
+  <TM_Academy_Act4_Body>Os salões circulares respiram magia novamente. A academia acolherá eruditos de todo o mundo ou permanecerá um cofre selado sob o seu comando?</TM_Academy_Act4_Body>
+  <TM_Academy_Act4_OptCouncil>Abrir o Conselho (+20 relação com não hostis, 400 prata, Códice de Éter)</TM_Academy_Act4_OptCouncil>
+  <TM_Academy_Act4_OptVault>Selar o Santuário (Poções de Mana, cristais/magicite, Fragmento de Axioma)</TM_Academy_Act4_OptVault>
+
+  <!-- Mage Tower 4-Act Chronicle -->
+  <TM_Chronicle_Tower_Act_0>Ato I/IV — Encontre as 3 pistas na biblioteca para abrir o Arquivo.</TM_Chronicle_Tower_Act_0>
+  <TM_Chronicle_Tower_Act_1>Ato II/IV — Leia o Arquivo do Guardião para abrir a escada de serviço.</TM_Chronicle_Tower_Act_1>
+  <TM_Chronicle_Tower_Act_2>Ato III/IV — Aguarde notícias dos discípulos após o Dia 30.</TM_Chronicle_Tower_Act_2>
+  <TM_Chronicle_Tower_Act_3>Ato IV/IV — Construa um Círculo/Coração ou chegue ao Dia 50.</TM_Chronicle_Tower_Act_3>
+  <TM_Chronicle_Tower_Act_4>Ato IV/IV — O legado da Torre aguarda a sua escolha final.</TM_Chronicle_Tower_Act_4>
+  <TM_Chronicle_Tower_Act_5>Ato IV/IV — Crónica Legado do Guardião concluída.</TM_Chronicle_Tower_Act_5>
+  <TM_Chronicle_Tower_Disc_spare>Discípulos: auxiliou os antigos aprendizes.</TM_Chronicle_Tower_Disc_spare>
+  <TM_Chronicle_Tower_Disc_claim>Discípulos: reclamou as relíquias recuperadas.</TM_Chronicle_Tower_Disc_claim>
+  <TM_Chronicle_Tower_End_share>Final da Torre: partilhou os arquivos com o mundo.</TM_Chronicle_Tower_End_share>
+  <TM_Chronicle_Tower_End_seal>Final da Torre: selou a Torre como cidadela privada.</TM_Chronicle_Tower_End_seal>
+  <TM_Tower_Act1_Title>Legado da Torre: Arquivo Desbloqueado</TM_Tower_Act1_Title>
+  <TM_Tower_Act1_Body>As três pistas alinham-se. O Arquivo pode agora ser lido para revelar a passagem inferior.</TM_Tower_Act1_Body>
+  <TM_Tower_Act2_Title>Legado da Torre: Após o Banquete</TM_Tower_Act2_Title>
+  <TM_Tower_Act2_Body>O registo revela que três aprendizes escaparam antes das runas selarem a torre. Recuperou Magicite Bruta e uma Poção de Mana.</TM_Tower_Act2_Body>
+  <TM_Tower_Act3_Title>Legado da Torre: Rasto dos Discípulos</TM_Tower_Act3_Title>
+  <TM_Tower_Act3_Body>Mensageiros trazem rumores dos aprendizes sobreviventes e de um alijo deixado para trás. Ajudá-los ou reclamar as relíquias?</TM_Tower_Act3_Body>
+  <TM_Tower_Act3_OptSpare>Ajudar os discípulos (+20 relação, 200 prata)</TM_Tower_Act3_OptSpare>
+  <TM_Tower_Act3_OptClaim>Reclamar relíquias (Núcleo de Golem, Notas de Desenvolvimento)</TM_Tower_Act3_OptClaim>
+  <TM_Tower_Act4_Title>Legado da Torre: Coração da Torre</TM_Tower_Act4_Title>
+  <TM_Tower_Act4_Body>As antigas defesas obedecem-lhe. Partilhará os arquivos ou selará a torre para sempre?</TM_Tower_Act4_Body>
+  <TM_Tower_Act4_OptShare>Partilhar arquivos (+15 relação, Códice de Éter)</TM_Tower_Act4_OptShare>
+  <TM_Tower_Act4_OptSeal>Selar a Torre (Poções de Mana, cristais/magicite)</TM_Tower_Act4_OptSeal>
+
+  <!-- Worlds Collide (Odyssey) 5-Act Chronicle -->
+  <TM_Chronicle_Odyssey_Act_0>Ato I/V — Primeiro Sinal: obtenha 25 Magicite Bruta, um Sifão ou chegue ao Dia 4.</TM_Chronicle_Odyssey_Act_0>
+  <TM_Chronicle_Odyssey_Act_1>Ato II/V — Mapa das Correntes: construa Sifão, Farol ou Astrolábio após o Dia 15.</TM_Chronicle_Odyssey_Act_1>
+  <TM_Chronicle_Odyssey_Act_2>Ato III/V — Relíquias e Caçadores: construa um Portal ou chegue ao Dia 40.</TM_Chronicle_Odyssey_Act_2>
+  <TM_Chronicle_Odyssey_Act_3>Ato IV/V — Atlas do Céu e da Terra: erga Coração/Cúpula ou chegue ao Dia 70.</TM_Chronicle_Odyssey_Act_3>
+  <TM_Chronicle_Odyssey_Act_4>Ato V/V — A Convergência aproxima-se após o Dia 85.</TM_Chronicle_Odyssey_Act_4>
+  <TM_Chronicle_Odyssey_Act_5>Ato V/V — O destino dos mundos aguarda a sua escolha.</TM_Chronicle_Odyssey_Act_5>
+  <TM_Chronicle_Odyssey_Act_6>Ato V/V — Crónica Colisão de Mundos concluída.</TM_Chronicle_Odyssey_Act_6>
+  <TM_Chronicle_Odyssey_Hunt_pay>Caçadores: pagou 200 prata pelo silêncio.</TM_Chronicle_Odyssey_Hunt_pay>
+  <TM_Chronicle_Odyssey_Hunt_defend>Caçadores: defendeu as relíquias da nave.</TM_Chronicle_Odyssey_Hunt_defend>
+  <TM_Chronicle_Odyssey_End_merge>Convergência: fundiu as correntes entre mundos.</TM_Chronicle_Odyssey_End_merge>
+  <TM_Chronicle_Odyssey_End_close>Convergência: fechou a fenda planetária para sempre.</TM_Chronicle_Odyssey_End_close>
+  <TM_Odyssey_Act1_Title>Colisão de Mundos: Primeiro Sinal</TM_Odyssey_Act1_Title>
+  <TM_Odyssey_Act1_Body>O casco ressonante da nave detetou um pulso arcano na superfície. Um alijo fornece Magicite Bruta e um pergaminho de Salto.</TM_Odyssey_Act1_Body>
+  <TM_Odyssey_Act2_Title>Colisão de Mundos: Cartografar Correntes</TM_Odyssey_Act2_Title>
+  <TM_Odyssey_Act2_Body>Com a rede de mana ancorada, as correntes alinham-se com a nave. Recebeu Poções de Mana e um cristal (ou prata).</TM_Odyssey_Act2_Body>
+  <TM_Odyssey_Act3_Title>Colisão de Mundos: Relíquias e Perseguidores</TM_Odyssey_Act3_Title>
+  <TM_Odyssey_Act3_Body>Patrulhas dos Caçadores de Magos detetaram o rasto dimensional da nave e exigem tributo.</TM_Odyssey_Act3_Body>
+  <TM_Odyssey_Act3_OptPay>Pagar 200 prata (+15 relação com Caçadores)</TM_Odyssey_Act3_OptPay>
+  <TM_Odyssey_Act3_OptDefend>Defender relíquias (-15 relação, cristais/magicite)</TM_Odyssey_Act3_OptDefend>
+  <TM_Odyssey_Act4_Title>Colisão de Mundos: Atlas do Céu e da Terra</TM_Odyssey_Act4_Title>
+  <TM_Odyssey_Act4_Body>As redes celeste e terrestre harmonizaram-se. Recuperou um Fragmento de Axioma Antigo (ou Poções de Mana).</TM_Odyssey_Act4_Body>
+  <TM_Odyssey_Act5_Title>Colisão de Mundos: Convergência</TM_Odyssey_Act5_Title>
+  <TM_Odyssey_Act5_Body>A fronteira entre mundos está aberta. Fundirá as correntes ou fechará a fenda para sempre?</TM_Odyssey_Act5_Body>
+  <TM_Odyssey_Act5_OptMerge>Fundir os mundos (cristais/magicite, Códice de Éter)</TM_Odyssey_Act5_OptMerge>
+  <TM_Odyssey_Act5_OptClose>Fechar a fenda (+20 relação, 450 prata)</TM_Odyssey_Act5_OptClose>
+
+  <!-- Spirit Covenant 3-Act Chronicle -->
+  <TM_Chronicle_Spirit_Act_0>Ato I/III — Primeiro Recipiente: assegure um hospedeiro vivo.</TM_Chronicle_Spirit_Act_0>
+  <TM_Chronicle_Spirit_Act_1>Ato II/III — Rasto do Necromante: sobreviva até ao Dia 20.</TM_Chronicle_Spirit_Act_1>
+  <TM_Chronicle_Spirit_Act_2>Ato III/III — O Ritual Final: sobreviva até ao Dia 45.</TM_Chronicle_Spirit_Act_2>
+  <TM_Chronicle_Spirit_Act_3>Ato III/III — O ritual de renascimento aguarda a sua escolha.</TM_Chronicle_Spirit_Act_3>
+  <TM_Chronicle_Spirit_Act_4>Ato III/III — Pacto da Alma concluído.</TM_Chronicle_Spirit_Act_4>
+  <TM_Chronicle_Spirit_Path_guardian>Voto espiritual: jurou proteger os vivos.</TM_Chronicle_Spirit_Path_guardian>
+  <TM_Chronicle_Spirit_Path_vengeance>Voto espiritual: escolheu a vingança pela morte.</TM_Chronicle_Spirit_Path_vengeance>
+  <TM_Chronicle_Spirit_End_mortal>Renascimento: regressou como mago mortal.</TM_Chronicle_Spirit_End_mortal>
+  <TM_Chronicle_Spirit_End_warden>Renascimento: permaneceu espírito guardião eterno.</TM_Chronicle_Spirit_End_warden>
+  <TM_Spirit_Act1_Title>Pacto da Alma: Primeiro Recipiente</TM_Spirit_Act1_Title>
+  <TM_Spirit_Act1_Body>A sua alma ancora-se num corpo vivo. Memórias despertam junto a Magicite Bruta e ervas medicinais.</TM_Spirit_Act1_Body>
+  <TM_Spirit_Act2_Title>Pacto da Alma: As Campas Abertas</TM_Spirit_Act2_Title>
+  <TM_Spirit_Act2_Body>Encontrou o rasto de quem quebrou o seu descanso. Protegerá os vivos ou abraçará a vingança?</TM_Spirit_Act2_Body>
+  <TM_Spirit_Act2_OptGuardian>Proteger os vivos (+20 Ordem, Poções e pergaminho de cura)</TM_Spirit_Act2_OptGuardian>
+  <TM_Spirit_Act2_OptVengeance>Vingança (-15 Ordem, tomo de Necromante)</TM_Spirit_Act2_OptVengeance>
+  <TM_Spirit_Act3_Title>Pacto da Alma: O Ritual Final</TM_Spirit_Act3_Title>
+  <TM_Spirit_Act3_Body>O círculo está pronto. Recuperará a vida mortal ou permanecerá um espírito guardião?</TM_Spirit_Act3_Body>
+  <TM_Spirit_Act3_OptMortal>Caminhar como mortal (+15 relação, 300 prata)</TM_Spirit_Act3_OptMortal>
+  <TM_Spirit_Act3_OptWarden>Permanecer guardião (cristais/magicite, Notas de Desenvolvimento)</TM_Spirit_Act3_OptWarden>
+</LanguageData>

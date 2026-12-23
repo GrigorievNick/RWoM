@@ -25,7 +25,7 @@
     <thingCategories>
       <li>ResourcesRaw</li>
     </thingCategories>
-    <tradeability>Sellable</tradeability>
+    <tradeability>All</tradeability>
   </ThingDef>
 
   <!-- Installed at a golem workstation (golem dormant), once per workstation.

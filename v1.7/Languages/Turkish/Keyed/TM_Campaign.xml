@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Missing P3 Settings Toggles -->
+  <TM_EnableColonyAtlas>Koloni Atlası bonuslarını ve sekmesini etkinleştir</TM_EnableColonyAtlas>
+  <TM_EnableColonyAtlasDesc>Koloni Atlası ağacı, alt çubuk düğmesi ve tüm pasif bonuslar için ana anahtar. Kapatıldığında kayıtlı ilerleme silinmeden sekme gizlenir ve bonuslar sıfırlanır.</TM_EnableColonyAtlasDesc>
+  <TM_AlwaysShowColonyAtlasTab>Koloni Atlası düğmesini 1. günden itibaren her zaman göster</TM_AlwaysShowColonyAtlasTab>
+  <TM_AlwaysShowColonyAtlasTabDesc>Kapalıyken (varsayılan), Bilgi Ağacı araştırılana, bir düğüm açılana veya Bilgi Odunu / Gelişim Notları elde edilene kadar düğme gizli kalır.</TM_AlwaysShowColonyAtlasTabDesc>
+  <TM_EnableStuffArcaneResistance>Malzeme Gizemli Direnç bonuslarını etkinleştir (TM_StuffPower_ArcaneResistance)</TM_EnableStuffArcaneResistance>
+  <TM_EnableStuffArcaneResistanceDesc>Kıyafet malzemelerinin (Mana Dokuma, Arcalleum, thrumbo kürkü, plastçelik, uranyum, biyoferrit, boşluk metali, Bilgi Odunu vb.) TM_StuffPower_ArcaneResistance bonuslarını uygular. Klasik zırh dengesi için kapatın.</TM_EnableStuffArcaneResistanceDesc>
+  <TM_EnableUndeadSlotLimit>Ölüçağıran hortlak kontrol yuvası vergisini etkinleştir (Obelisk olmadan &gt;5)</TM_EnableUndeadSlotLimit>
+  <TM_EnableUndeadSlotLimitDesc>Eter Akışı ile birlikte etkinleştirildiğinde, Kontrol Obeliski olmadan 5'ten fazla hortlak kontrol etmek mana bakımını artırır. Eter Akışı açık kalırken cezayı kaldırmak için kapatabilirsiniz.</TM_EnableUndeadSlotLimitDesc>
+  <TM_EnableRWoMStoryline>İsteğe bağlı Ley Hatlarının Fısıltısı hikâye akışını ve Vakayinameyi etkinleştir</TM_EnableRWoMStoryline>
+  <TM_EnableRWoMStorylineDesc>Kapalı mekanikler için alternatif dallara sahip 5 aşamalı Ley Hatlarının Fısıltısı akışını (5–80+ gün) ve Büyü Kitabı Wiki içindeki Vakayiname takibini etkinleştirir.</TM_EnableRWoMStorylineDesc>
+
+  <!-- Chronicle Wiki -->
+  <TM_WikiMech_Chronicle_Title>Vakayiname: Ley Hatlarının Fısıltısı</TM_WikiMech_Chronicle_Title>
+  <TM_Chronicle_MenuPreview>Bir oyun yüklendiğinde 5 aşamalı Ley Hatlarının Fısıltısı akışını (5–80+ gün) ve özel senaryo dönüm noktalarını takip eder.</TM_Chronicle_MenuPreview>
+  <TM_Chronicle_Disabled>Ley Hatlarının Fısıltısı hikâye akışı şu anda mod ayarlarında devre dışı.</TM_Chronicle_Disabled>
+  <TM_Chronicle_ArcHeader>Ley Hatlarının Fısıltısı İlerlemesi</TM_Chronicle_ArcHeader>
+  <TM_Chronicle_ScenarioHeader>Aktif Senaryo Vakayinamesi</TM_Chronicle_ScenarioHeader>
+  <TM_Chronicle_Milestones>Kaydedilen dönüm noktaları: {0}</TM_Chronicle_Milestones>
+  <TM_Chronicle_Step_0>Aşama 0/5 — İlk gizemli işaretten önceki sakin günler (5. Gün).</TM_Chronicle_Step_0>
+  <TM_Chronicle_Step_1>Aşama 1/5 — Yaralı Kâhin'in paketi ulaştı. Sıradaki: 15. günden sonra majisit işleyin veya 60 Ham Majisit toplayın.</TM_Chronicle_Step_1>
+  <TM_Chronicle_Step_2>Aşama 2/5 — Kaynak araştırması tamamlandı. Sıradaki: 30. gün civarında Büyücü Avcılarından haber bekleyin.</TM_Chronicle_Step_2>
+  <TM_Chronicle_Step_3>Aşama 3/5 — Büyücü Avcıları uyarılarını iletti. Sıradaki: 50. günden sonra yarık rezonansına hazırlanın.</TM_Chronicle_Step_3>
+  <TM_Chronicle_Step_4>Aşama 4/5 — Yarık rezonansı dengelendi. Sıradaki: 80. günden sonra Koloni Kalbini uyandırın veya ustalık seviyesine ulaşın.</TM_Chronicle_Step_4>
+  <TM_Chronicle_Step_5>Aşama 5/5 — Uyanış, koloni mektuplarındaki son kararınızı bekliyor.</TM_Chronicle_Step_5>
+  <TM_Chronicle_Step_6>Aşama 5/5 — Ley Hatlarının Fısıltısı hikâye akışı tamamlandı.</TM_Chronicle_Step_6>
+  <TM_Chronicle_Hunter_pay>Büyücü Avcıları kararı: geçici ateşkes için 250 gümüş ödendi.</TM_Chronicle_Hunter_pay>
+  <TM_Chronicle_Hunter_defy>Büyücü Avcıları kararı: emre karşı gelindi, majisit ve parşömen alındı.</TM_Chronicle_Hunter_defy>
+  <TM_Chronicle_Hunter_ignore>Büyücü Avcıları kararı: sessiz kalındı.</TM_Chronicle_Hunter_ignore>
+  <TM_Chronicle_Ending_share>Son karar: gizemli bilgiler dış dünyayla paylaşıldı.</TM_Chronicle_Ending_share>
+  <TM_Chronicle_Ending_seal>Son karar: ley hatlarının gücü koloni içinde mühürlendi.</TM_Chronicle_Ending_seal>
+  <TM_Chronicle_Scen_academy>Terk Edilmiş Akademi — salonları geri alın, Karanlık Coven'i temizleyin ve kutsal alanı onarın.</TM_Chronicle_Scen_academy>
+  <TM_Chronicle_Scen_tower>Büyücü Kulesi — 3 ipucunu bulun, Arşiv defterini okuyun ve üst katları açın.</TM_Chronicle_Scen_tower>
+  <TM_Chronicle_Scen_spirit>Ruh Başlangıcı — bir beden bağlayın ve ölümlü dünyada hayatta kalın.</TM_Chronicle_Scen_spirit>
+  <TM_Chronicle_Scen_odyssey>Dünyaların Çarpışması — gravgeminizi demirleyin ve bir mana ağı kurun.</TM_Chronicle_Scen_odyssey>
+
+  <!-- Whisper of Leylines Letters -->
+  <TM_Story_Step1_Title>Ley Hatlarının Fısıltısı: Yaralı Kâhin</TM_Story_Step1_Title>
+  <TM_Story_Step1_Body>Yoldan geçen bir kâhin vahşi doğada kaybolmadan önce koloninin yakınına acil bir paket bıraktı: Ham Majisit ve 1. kademe büyü parşömeni (Koloni Atlası açıksa Gelişim Notları da dahil).\n\nİsteğe bağlı akışı takip etmek için Büyü Kitabı Wiki içindeki Vakayiname bölümüne bakın.</TM_Story_Step1_Body>
+  <TM_Story_Step2_Title>Ley Hatlarının Fısıltısı: Kaynak Araştırması</TM_Story_Step2_Title>
+  <TM_Story_Step2_Body_Aether>Ham Majisit ustalığınız yakındaki uykudaki bir feneri uyandırdı. Mana İksiri ve Saf Mana Kristali taşıyan bir ikmal kapsülü geldi.</TM_Story_Step2_Body_Aether>
+  <TM_Story_Step2_Body_Classic>Ham Majisit ustalığınız gezgin bilginlerin dikkatini çekti. Mana İksiri ve 60 gümüş taşıyan bir ikmal kapsülü geldi.</TM_Story_Step2_Body_Classic>
+  <TM_Story_Step3_Title>Ley Hatlarının Fısıltısı: Avcı Uyarısı</TM_Story_Step3_Title>
+  <TM_Story_Step3_Body>Büyücü Avcılarının izcileri sınırınıza mühürlü bir ültimatom bıraktı. Surlarınızın ardında büyü toplandığını biliyorlar.\n\nKoloni nasıl yanıt verecek?</TM_Story_Step3_Body>
+  <TM_Story_Step3_OptPay>Ateşkes için 250 gümüş öde (+15 ilişki)</TM_Story_Step3_OptPay>
+  <TM_Story_Step3_OptDefy>Meydan oku (-15 ilişki, majisit ve parşömeni al)</TM_Story_Step3_OptDefy>
+  <TM_Story_Step3_OptIgnore>Sessiz kal</TM_Story_Step3_OptIgnore>
+  <TM_Story_Step4_Title>Ley Hatlarının Fısıltısı: Kararsız Yarık</TM_Story_Step4_Title>
+  <TM_Story_Step4_Body_Atlas>Gezegenin ley hatlarında kısa bir sarsıntı hissedildi. Çevre dışındaki küllerin arasında Koloni Atlası'na ait Kadim Aksiyom Parçası buldunuz.</TM_Story_Step4_Body_Atlas>
+  <TM_Story_Step4_Body_Classic>Gezegenin ley hatlarında kısa bir sarsıntı hissedildi. Yakınlara Mana İksirleri ve gümüş içeren bir sandık düştü.</TM_Story_Step4_Body_Classic>
+  <TM_Story_Step5_Title>Ley Hatlarının Fısıltısı: Kalbin Uyanışı</TM_Story_Step5_Title>
+  <TM_Story_Step5_Body>Koloninizin gizemli izi artık tüm dünyada yankılanıyor. Bir yol ayrımındasınız: bilginizi komşularla paylaşın veya rezonansı duvarlarınızın içinde mühürleyin.</TM_Story_Step5_Body>
+  <TM_Story_Step5_OptShare>Bilgiyi paylaş (düşman olmayanlarla +12 ilişki, +300 gümüş)</TM_Story_Step5_OptShare>
+  <TM_Story_Step5_OptSeal>Gücü mühürle (yoğunlaştırılmış kristaller / majisit al)</TM_Story_Step5_OptSeal>
+
+  <!-- Academy 4-Act Chronicle -->
+  <TM_Chronicle_Academy_Act_0>Perde I/IV — Sessizlik Salonları: Rektörün defterini bulmak için mühürlü kapıları çöz.</TM_Chronicle_Academy_Act_0>
+  <TM_Chronicle_Academy_Act_1>Perde II/IV — Kütüphaneyi Arındır: arşiv kanadındaki Karanlık Coven'i temizle.</TM_Chronicle_Academy_Act_1>
+  <TM_Chronicle_Academy_Act_2>Perde III/IV — Kimeroloji Yankıları: 35. günden sonra akademi anomalisini dengele.</TM_Chronicle_Academy_Act_2>
+  <TM_Chronicle_Academy_Act_3>Perde IV/IV — Yeni Konsey: 2 usta yetiştir (Sv 6+), Çember/Kalp kur veya 65. güne ulaş.</TM_Chronicle_Academy_Act_3>
+  <TM_Chronicle_Academy_Act_4>Perde IV/IV — Akademinin son fermanı kararınızı bekliyor.</TM_Chronicle_Academy_Act_4>
+  <TM_Chronicle_Academy_Act_5>Perde IV/IV — Terk Edilmiş Akademi Vakayinamesi tamamlandı.</TM_Chronicle_Academy_Act_5>
+  <TM_Chronicle_Academy_Tomes_keep>Yasak kitap kararı: Karanlık el yazmaları incelenmek üzere korundu.</TM_Chronicle_Academy_Tomes_keep>
+  <TM_Chronicle_Academy_Tomes_seal>Yasak kitap kararı: El yazmaları mühürlendi ve Tarikatla ittifak kuruldu.</TM_Chronicle_Academy_Tomes_seal>
+  <TM_Chronicle_Academy_End_council>Akademi sonu: Salonlar açık Büyü Konseyi olarak yeniden açıldı.</TM_Chronicle_Academy_End_council>
+  <TM_Chronicle_Academy_End_vault>Akademi sonu: Kutsal alan ebedi bir güç mahzeni olarak mühürlendi.</TM_Chronicle_Academy_End_vault>
+  <TM_Academy_Act1_Title>Akademi Vakayinamesi: Sessizlik Salonları</TM_Academy_Act1_Title>
+  <TM_Academy_Act1_Body>Açılan kapıların ardında Rektörün Defteri bulundu: akademi mühürlenmeden önce iç bölünmeyle çökmüş. Yanında Ham Majisit, şifa parşömeni ve sınıf el kitabı var (Koloni Atlası açıksa Gelişim Notları da dahil).</TM_Academy_Act1_Body>
+  <TM_Academy_Act2_Title>Akademi Vakayinamesi: Yasak Kütüphane</TM_Academy_Act2_Title>
+  <TM_Academy_Act2_Body>Karanlık Coven kütüphaneden çıkarıldı. Yanmış rafların arasında sağlam yasak el yazmaları duruyor.\n\nOnlara ne olacak?</TM_Academy_Act2_Body>
+  <TM_Academy_Act2_OptKeep>Yasak kitapları koru (Ölüçağıran kitabı, -20 Coven / -10 Tarikat)</TM_Academy_Act2_OptKeep>
+  <TM_Academy_Act2_OptSeal>Onları mühürle (+20 Tarikat ilişkisi, Mana İksirleri ve kristaller/majisit)</TM_Academy_Act2_OptSeal>
+  <TM_Academy_Act3_Title>Akademi Vakayinamesi: Kimeroloji Yankıları</TM_Academy_Act3_Title>
+  <TM_Academy_Act3_Body_Aether>Akademinin ley hatlarıyla koloniciler kimeroloji kanadındaki anomaliyi dengeledi ve sağlam bir Golem Enerji Çekirdeği kurtardı. Bu haber Büyücü Avcılarını rahatsız etti (-10 ilişki).</TM_Academy_Act3_Body_Aether>
+  <TM_Academy_Act3_Body_Classic>Sabırlı bir arınma ritüeliyle koloniciler kimeroloji kanadındaki anomaliyi yatıştırdı ve sağlam bir Golem Enerji Çekirdeği kurtardı. Bu haber Büyücü Avcılarını rahatsız etti (-10 ilişki).</TM_Academy_Act3_Body_Classic>
+  <TM_Academy_Act4_Title>Akademi Vakayinamesi: Yeni Ferman</TM_Academy_Act4_Title>
+  <TM_Academy_Act4_Body>Dairesel salonlar yeniden büyüyle nefes alıyor. Akademi dünyadaki bilginlere açılacak mı, yoksa sizin yönetiminizde mühürlü bir mahzen olarak mı kalacak?</TM_Academy_Act4_Body>
+  <TM_Academy_Act4_OptCouncil>Konseyi aç (düşman olmayanlarla +20 ilişki, 400 gümüş, Eter Kodeksi)</TM_Academy_Act4_OptCouncil>
+  <TM_Academy_Act4_OptVault>Kutsal alanı mühürle (Mana İksirleri, kristaller/majisit, Aksiyom Parçası)</TM_Academy_Act4_OptVault>
+
+  <!-- Mage Tower 4-Act Chronicle -->
+  <TM_Chronicle_Tower_Act_0>Perde I/IV — Arşivi açmak için kütüphanedeki 3 ipucunu bul.</TM_Chronicle_Tower_Act_0>
+  <TM_Chronicle_Tower_Act_1>Perde II/IV — Alt geçidi açmak için Bekçi Arşivini oku.</TM_Chronicle_Tower_Act_1>
+  <TM_Chronicle_Tower_Act_2>Perde III/IV — 30. günden sonra çıraklardan haber bekle.</TM_Chronicle_Tower_Act_2>
+  <TM_Chronicle_Tower_Act_3>Perde IV/IV — Çember/Kalp kur veya 50. güne ulaş.</TM_Chronicle_Tower_Act_3>
+  <TM_Chronicle_Tower_Act_4>Perde IV/IV — Kulenin mirası son kararınızı bekliyor.</TM_Chronicle_Tower_Act_4>
+  <TM_Chronicle_Tower_Act_5>Perde IV/IV — Bekçinin Mirası vakayinamesi tamamlandı.</TM_Chronicle_Tower_Act_5>
+  <TM_Chronicle_Tower_Disc_spare>Çıraklar: eski çıraklara yardım edildi.</TM_Chronicle_Tower_Disc_spare>
+  <TM_Chronicle_Tower_Disc_claim>Çıraklar: kalan emanetler alındı.</TM_Chronicle_Tower_Disc_claim>
+  <TM_Chronicle_Tower_End_share>Kule sonu: arşivler dış dünyayla paylaşıldı.</TM_Chronicle_Tower_End_share>
+  <TM_Chronicle_Tower_End_seal>Kule sonu: Kule özel bir kale olarak mühürlendi.</TM_Chronicle_Tower_End_seal>
+  <TM_Tower_Act1_Title>Kulenin Mirası: Arşiv Açıldı</TM_Tower_Act1_Title>
+  <TM_Tower_Act1_Body>Üç ipucu birleşti. Artık alt kata inen geçidi açmak için Arşivi okuyabilirsiniz.</TM_Tower_Act1_Body>
+  <TM_Tower_Act2_Title>Kulenin Mirası: Şölen Sonrası</TM_Tower_Act2_Title>
+  <TM_Tower_Act2_Body>Son kayıt, mühürler kapanmadan önce üç çırağın kaçtığını gösteriyor. Ham Majisit ve bir Mana İksiri kurtarıldı.</TM_Tower_Act2_Body>
+  <TM_Tower_Act3_Title>Kulenin Mirası: Çırakların İzleri</TM_Tower_Act3_Title>
+  <TM_Tower_Act3_Body>Ulaklar hayatta kalan çıraklardan ve bıraktıkları zuladan söz ediyor. Yardım mı edilecek yoksa emanetler mi alınacak?</TM_Tower_Act3_Body>
+  <TM_Tower_Act3_OptSpare>Çıraklara yardım et (+20 ilişki, 200 gümüş)</TM_Tower_Act3_OptSpare>
+  <TM_Tower_Act3_OptClaim>Emanetleri al (Golem Çekirdeği, Gelişim Notları)</TM_Tower_Act3_OptClaim>
+  <TM_Tower_Act4_Title>Kulenin Mirası: Kule Kalbi</TM_Tower_Act4_Title>
+  <TM_Tower_Act4_Body>Kadim mühürler size itaat ediyor. Arşivleri paylaşacak mısınız yoksa kuleyi mühürleyecek misiniz?</TM_Tower_Act4_Body>
+  <TM_Tower_Act4_OptShare>Arşivleri paylaş (+15 ilişki, Eter Kodeksi)</TM_Tower_Act4_OptShare>
+  <TM_Tower_Act4_OptSeal>Kuleyi mühürle (Mana İksirleri, kristaller/majisit)</TM_Tower_Act4_OptSeal>
+
+  <!-- Worlds Collide (Odyssey) 5-Act Chronicle -->
+  <TM_Chronicle_Odyssey_Act_0>Perde I/V — İlk Sinyal: 25 Ham Majisit topla, Sifon kur veya 4. güne ulaş.</TM_Chronicle_Odyssey_Act_0>
+  <TM_Chronicle_Odyssey_Act_1>Perde II/V — Akıntı Haritası: 15. günden sonra Sifon, Fener veya Usturlap kur.</TM_Chronicle_Odyssey_Act_1>
+  <TM_Chronicle_Odyssey_Act_2>Perde III/V — Kalıntılar ve Avcılar: Yarık Kapısı kur veya 40. güne ulaş.</TM_Chronicle_Odyssey_Act_2>
+  <TM_Chronicle_Odyssey_Act_3>Perde IV/V — Gök ve Yer Atlası: Kalp/Kubbe kur veya 70. güne ulaş.</TM_Chronicle_Odyssey_Act_3>
+  <TM_Chronicle_Odyssey_Act_4>Perde V/V — Yakınsama 85. günden sonra başlayacak.</TM_Chronicle_Odyssey_Act_4>
+  <TM_Chronicle_Odyssey_Act_5>Perde V/V — Dünyaların son kaderi kararınızı bekliyor.</TM_Chronicle_Odyssey_Act_5>
+  <TM_Chronicle_Odyssey_Act_6>Perde V/V — Dünyaların Çarpışması tamamlandı.</TM_Chronicle_Odyssey_Act_6>
+  <TM_Chronicle_Odyssey_Hunt_pay>Avcılar: sessizlik için 200 gümüş ödendi.</TM_Chronicle_Odyssey_Hunt_pay>
+  <TM_Chronicle_Odyssey_Hunt_defend>Avcılar: geminin kalıntıları savunuldu.</TM_Chronicle_Odyssey_Hunt_defend>
+  <TM_Chronicle_Odyssey_End_merge>Yakınsama sonu: dünyalar arası akımlar birleştirildi.</TM_Chronicle_Odyssey_End_merge>
+  <TM_Chronicle_Odyssey_End_close>Yakınsama sonu: gezegen yarığı kalıcı olarak kapatıldı.</TM_Chronicle_Odyssey_End_close>
+  <TM_Odyssey_Act1_Title>Dünyaların Çarpışması: İlk Sinyal</TM_Odyssey_Act1_Title>
+  <TM_Odyssey_Act1_Body>Geminin rezonanslı gövdesi yüzeyden gelen bir nabız yakaladı. Zuladan Ham Majisit ve Sıçrama parşömeni çıktı.</TM_Odyssey_Act1_Body>
+  <TM_Odyssey_Act2_Title>Dünyaların Çarpışması: Akımları Çizmek</TM_Odyssey_Act2_Title>
+  <TM_Odyssey_Act2_Body>Mana ağı kurulduğunda gezegen akımları geminizle hizalandı. Mana İksirleri ve kristal (veya gümüş) kazandınız.</TM_Odyssey_Act2_Body>
+  <TM_Odyssey_Act3_Title>Dünyaların Çarpışması: Kalıntılar ve Takipçiler</TM_Odyssey_Act3_Title>
+  <TM_Odyssey_Act3_Body>Büyücü Avcıları devriyeleri geminizin izini fark etti ve sessizlik için haraç istiyor.</TM_Odyssey_Act3_Body>
+  <TM_Odyssey_Act3_OptPay>200 gümüş öde (+15 Avcı ilişkisi)</TM_Odyssey_Act3_OptPay>
+  <TM_Odyssey_Act3_OptDefend>Kalıntıları savun (-15 ilişki, kristaller/majisit)</TM_Odyssey_Act3_OptDefend>
+  <TM_Odyssey_Act4_Title>Dünyaların Çarpışması: Gök ve Yer Atlası</TM_Odyssey_Act4_Title>
+  <TM_Odyssey_Act4_Body>Gök ve yer ağları birleşti. Rezonans zirvesinden Kadim Aksiyom Parçası (veya Mana İksirleri) elde edildi.</TM_Odyssey_Act4_Body>
+  <TM_Odyssey_Act5_Title>Dünyaların Çarpışması: Yakınsama</TM_Odyssey_Act5_Title>
+  <TM_Odyssey_Act5_Body>Dünyalar arasındaki sınır tamamen açıldı. Akımları birleştirecek misiniz yoksa yarığı kapatacak mısınız?</TM_Odyssey_Act5_Body>
+  <TM_Odyssey_Act5_OptMerge>Dünyaları birleştir (kristaller/majisit, Eter Kodeksi)</TM_Odyssey_Act5_OptMerge>
+  <TM_Odyssey_Act5_OptClose>Yarığı kapat (+20 ilişki, 450 gümüş)</TM_Odyssey_Act5_OptClose>
+
+  <!-- Spirit Covenant 3-Act Chronicle -->
+  <TM_Chronicle_Spirit_Act_0>Perde I/III — İlk Kap: yaşayan bir konak güvenceye al.</TM_Chronicle_Spirit_Act_0>
+  <TM_Chronicle_Spirit_Act_1>Perde II/III — Ölüçağıranın İzi: 20. güne ulaş.</TM_Chronicle_Spirit_Act_1>
+  <TM_Chronicle_Spirit_Act_2>Perde III/III — Son Ayin: 45. güne ulaş.</TM_Chronicle_Spirit_Act_2>
+  <TM_Chronicle_Spirit_Act_3>Perde III/III — Yeniden doğuş ayini kararınızı bekliyor.</TM_Chronicle_Spirit_Act_3>
+  <TM_Chronicle_Spirit_Act_4>Perde III/III — Ruh Ahdi tamamlandı.</TM_Chronicle_Spirit_Act_4>
+  <TM_Chronicle_Spirit_Path_guardian>Ruh yemini: yaşayanları korumaya ant içildi.</TM_Chronicle_Spirit_Path_guardian>
+  <TM_Chronicle_Spirit_Path_vengeance>Ruh yemini: ölüm sanatlarıyla intikam seçildi.</TM_Chronicle_Spirit_Path_vengeance>
+  <TM_Chronicle_Spirit_End_mortal>Yeniden doğuş: ölümlü bir büyücü olarak dönüldü.</TM_Chronicle_Spirit_End_mortal>
+  <TM_Chronicle_Spirit_End_warden>Yeniden doğuş: ebedi koruyucu ruh olarak kalındı.</TM_Chronicle_Spirit_End_warden>
+  <TM_Spirit_Act1_Title>Ruh Ahdi: İlk Kap</TM_Spirit_Act1_Title>
+  <TM_Spirit_Act1_Body>Ruhunuz yaşayan bir bedene bağlandı. Anılar Ham Majisit ve şifalı otlarla birlikte geri dönüyor.</TM_Spirit_Act1_Body>
+  <TM_Spirit_Act2_Title>Ruh Ahdi: Açılan Mezarlar</TM_Spirit_Act2_Title>
+  <TM_Spirit_Act2_Body>Huzurunuzu bozan gücün izini buldunuz. Yaşayanları mı koruyacaksınız yoksa intikam mı alacaksınız?</TM_Spirit_Act2_Body>
+  <TM_Spirit_Act2_OptGuardian>Yaşayanları koru (+20 Tarikat, İksirler ve şifa parşömeni)</TM_Spirit_Act2_OptGuardian>
+  <TM_Spirit_Act2_OptVengeance>İntikam seç (-15 Tarikat, Ölüçağıran kitabı)</TM_Spirit_Act2_OptVengeance>
+  <TM_Spirit_Act3_Title>Ruh Ahdi: Son Ayin</TM_Spirit_Act3_Title>
+  <TM_Spirit_Act3_Body>Çember hazır. Ölümlü hayata mı döneceksiniz yoksa ebedi koruyucu ruh olarak mı kalacaksınız?</TM_Spirit_Act3_Body>
+  <TM_Spirit_Act3_OptMortal>Ölümlü ol (+15 ilişki, 300 gümüş)</TM_Spirit_Act3_OptMortal>
+  <TM_Spirit_Act3_OptWarden>Koruyucu ruh kal (kristaller/majisit, Gelişim Notları)</TM_Spirit_Act3_OptWarden>
+</LanguageData>

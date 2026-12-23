@@ -1010,23 +1010,28 @@ namespace TorannMagic
 
         public static int GetRandomAcceptableMagicClassIndex(Pawn p)
         {
-            int result = -1;
-            while(result < 0)
+            var enabled = TM_Data.EnabledMagicTraits;
+            if (enabled == null || enabled.Count == 0)
+                return -1;
+
+            List<int> validIndices = new List<int>(enabled.Count);
+            for (int i = 0; i < enabled.Count; i++)
             {
-                int tmpIndex = Rand.RangeInclusive(0, TM_Data.EnabledMagicTraits.Count - 1);                
-                TraitDef td = TM_Data.EnabledMagicTraits[tmpIndex];
-                if (td == TorannMagicDefOf.TM_Wanderer) { }
-                else if (TM_ClassUtility.CustomAdvancedClasses.Any((TM_CustomClass x) => x.classTrait == td)) { }
-                else if (td == TorannMagicDefOf.TM_Possessor) { }
-                else if (td == TorannMagicDefOf.Lich) { }
-                else if (td == TorannMagicDefOf.Warlock && p.gender == Gender.Female) { }
-                else if (td == TorannMagicDefOf.Succubus && p.gender == Gender.Male) { }
-                else
-                {
-                    result = tmpIndex;
-                }                
+                TraitDef td = enabled[i];
+                if (td == null) continue;
+                if (td == TorannMagicDefOf.TM_Wanderer) continue;
+                if (TM_ClassUtility.CustomAdvancedClasses.Any((TM_CustomClass x) => x.classTrait == td)) continue;
+                if (td == TorannMagicDefOf.TM_Possessor) continue;
+                if (td == TorannMagicDefOf.Lich) continue;
+                if (td == TorannMagicDefOf.Warlock && p != null && p.gender == Gender.Female) continue;
+                if (td == TorannMagicDefOf.Succubus && p != null && p.gender == Gender.Male) continue;
+                validIndices.Add(i);
             }
-            return result;
+
+            if (validIndices.Count == 0)
+                return -1;
+
+            return validIndices[Rand.RangeInclusive(0, validIndices.Count - 1)];
         }
 
         public static bool IsPawnInjured(Pawn targetPawn, float minInjurySeverity = 0)

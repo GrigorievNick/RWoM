@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Missing P3 Settings Toggles -->
+  <TM_EnableColonyAtlas>コロニーアトラスのボーナスとタブを有効にする</TM_EnableColonyAtlas>
+  <TM_EnableColonyAtlasDesc>コロニーアトラスのツリー、下部バーのボタン、およびすべてのパッシブボーナスのマスタースイッチです。無効にするとタブが非表示になり、セーブの進行状況を消さずにボーナスをゼロにします。</TM_EnableColonyAtlasDesc>
+  <TM_AlwaysShowColonyAtlasTab>1日目からコロニーアトラスのボタンを常に表示</TM_AlwaysShowColonyAtlasTab>
+  <TM_AlwaysShowColonyAtlasTabDesc>無効（既定）の場合、知恵の木を研究するか、ノードを解放するか、知識の木材／開発ノートを入手するまでボタンは隠れます。</TM_AlwaysShowColonyAtlasTabDesc>
+  <TM_EnableStuffArcaneResistance>素材の秘術耐性ボーナスを有効にする（TM_StuffPower_ArcaneResistance）</TM_EnableStuffArcaneResistance>
+  <TM_EnableStuffArcaneResistanceDesc>防具素材（マナウィーブ、アルカリウム、スランボの毛皮、プラスチール、ウラン、バイオフェライト、ボイドメタル、知識の木材など）の秘術耐性を適用します。クラシックなバランスには無効にしてください。</TM_EnableStuffArcaneResistanceDesc>
+  <TM_EnableUndeadSlotLimit>ネクロマンサーのアンデッド制御枠ペナルティを有効にする（オベリスクなしで5体超）</TM_EnableUndeadSlotLimit>
+  <TM_EnableUndeadSlotLimitDesc>エーテルフロー有効時、制御オベリスクなしで6体以上のアンデッドを操るとマナ維持費が増加します。エーテルフローを保ったまま制限だけ外すことができます。</TM_EnableUndeadSlotLimitDesc>
+  <TM_EnableRWoMStoryline>任意ストーリーアーク「地脈の囁き」と年代記を有効にする</TM_EnableRWoMStoryline>
+  <TM_EnableRWoMStorylineDesc>無効な仕組み向けの代替ルートを備えた5段階のアーク「地脈の囁き」（5〜80日以降）と、魔導書Wiki内の年代記追跡を有効にします。</TM_EnableRWoMStorylineDesc>
+
+  <!-- Chronicle Wiki -->
+  <TM_WikiMech_Chronicle_Title>年代記：地脈の囁き</TM_WikiMech_Chronicle_Title>
+  <TM_Chronicle_MenuPreview>ゲーム読み込み後、任意の5段階アーク「地脈の囁き」（5〜80日以降）とシナリオ章の記録を追跡します。</TM_Chronicle_MenuPreview>
+  <TM_Chronicle_Disabled>ストーリーアーク「地脈の囁き」は現在Mod設定で無効化されています。</TM_Chronicle_Disabled>
+  <TM_Chronicle_ArcHeader>「地脈の囁き」の進行</TM_Chronicle_ArcHeader>
+  <TM_Chronicle_ScenarioHeader>現在のシナリオ年代記</TM_Chronicle_ScenarioHeader>
+  <TM_Chronicle_Milestones>記録された節目：{0}</TM_Chronicle_Milestones>
+  <TM_Chronicle_Step_0>段階 0/5 — 最初の秘術の兆候を待つ静かな日々（5日目）。</TM_Chronicle_Step_0>
+  <TM_Chronicle_Step_1>段階 1/5 — 負傷した予見者の荷物が届いた。次：15日目以降にマジサイトを精製するか60個集める。</TM_Chronicle_Step_1>
+  <TM_Chronicle_Step_2>段階 2/5 — 地脈の調査が完了。次：30日目頃の魔導師狩りからの便りに備える。</TM_Chronicle_Step_2>
+  <TM_Chronicle_Step_3>段階 3/5 — 魔導師狩りの警告を受けた。次：50日目以降の裂け目の共鳴に備える。</TM_Chronicle_Step_3>
+  <TM_Chronicle_Step_4>段階 4/5 — 裂け目の共鳴は安定した。次：80日目以降にコロニーの心臓を覚醒させるか達人級に到達する。</TM_Chronicle_Step_4>
+  <TM_Chronicle_Step_5>段階 5/5 — 覚醒の時。届いた手紙から最終的な決断を下してください。</TM_Chronicle_Step_5>
+  <TM_Chronicle_Step_6>段階 5/5 — 「地脈の囁き」アークは完了しました。</TM_Chronicle_Step_6>
+  <TM_Chronicle_Hunter_pay>魔導師狩りへの決断：銀250を支払い一時休戦した。</TM_Chronicle_Hunter_pay>
+  <TM_Chronicle_Hunter_defy>魔導師狩りへの決断：警告を拒否しマジサイトと巻物を確保した。</TM_Chronicle_Hunter_defy>
+  <TM_Chronicle_Hunter_ignore>魔導師狩りへの決断：沈黙を守った。</TM_Chronicle_Hunter_ignore>
+  <TM_Chronicle_Ending_share>最終選択：秘術の知識を世界と分かち合った。</TM_Chronicle_Ending_share>
+  <TM_Chronicle_Ending_seal>最終選択：地脈の力をコロニーの内に封印した。</TM_Chronicle_Ending_seal>
+  <TM_Chronicle_Scen_academy>廃墟の学院 — 広間を奪還し、闇の魔術団を一掃して聖域を再建する。</TM_Chronicle_Scen_academy>
+  <TM_Chronicle_Scen_tower>魔導士の塔 — 3つの手がかりを集め、書庫の記録を読んで上層を解放する。</TM_Chronicle_Scen_tower>
+  <TM_Chronicle_Scen_spirit>精霊スタート — 依り代を見つけて現世を生き抜く。</TM_Chronicle_Scen_spirit>
+  <TM_Chronicle_Scen_odyssey>世界の衝突 — グラヴシップを定着させ、マナネットワークを構築する。</TM_Chronicle_Scen_odyssey>
+
+  <!-- Whisper of Leylines Letters -->
+  <TM_Story_Step1_Title>地脈の囁き：負傷した予見者</TM_Story_Step1_Title>
+  <TM_Story_Step1_Body>通りかかった予見者が荒野へ消える前に、コロニー付近へ小さな非常包みを落としていった。原石マジサイトと第1階位の巻物（コロニーアトラス有効時は開発ノートも）が入っている。\n\n魔導書Wikiの年代記から「地脈の囁き」の進行を確認できます。</TM_Story_Step1_Body>
+  <TM_Story_Step2_Title>地脈の囁き：源流調査</TM_Story_Step2_Title>
+  <TM_Story_Step2_Body_Aether>マジサイトの習熟により近くの休眠ビーコンが反応した。マナポーションと純粋なマナクリスタルを積んだ補給ポッドが到着した。</TM_Story_Step2_Body_Aether>
+  <TM_Story_Step2_Body_Classic>マジサイトの習熟が放浪の学者の目を引いた。マナポーションと銀60を積んだ補給ポッドが到着した。</TM_Story_Step2_Body_Classic>
+  <TM_Story_Step3_Title>地脈の囁き：狩人の警告</TM_Story_Step3_Title>
+  <TM_Story_Step3_Body>魔導師狩りの紋章を掲げた斥候が境界に封印された最後通牒を残した。壁の内に魔力が集まっていることを知っている。\n\nコロニーはどう応えますか？</TM_Story_Step3_Body>
+  <TM_Story_Step3_OptPay>銀250で一時休戦する（友好度+15）</TM_Story_Step3_OptPay>
+  <TM_Story_Step3_OptDefy>抵抗する（友好度-15、マジサイトと巻物を確保）</TM_Story_Step3_OptDefy>
+  <TM_Story_Step3_OptIgnore>黙殺する</TM_Story_Step3_OptIgnore>
+  <TM_Story_Step4_Title>地脈の囁き：不安定な裂け目</TM_Story_Step4_Title>
+  <TM_Story_Step4_Body_Atlas>惑星の地脈に短い震えが走った。外周の灰の中から、コロニーアトラスの遺物である古代の公理の欠片を回収した。</TM_Story_Step4_Body_Atlas>
+  <TM_Story_Step4_Body_Classic>惑星の地脈に短い震えが走った。近くにマナポーションと銀の入った物資箱が落下した。</TM_Story_Step4_Body_Classic>
+  <TM_Story_Step5_Title>地脈の囁き：心臓の覚醒</TM_Story_Step5_Title>
+  <TM_Story_Step5_Body>コロニーの秘術の痕跡は今や世界中に響いている。近隣と知識を分かち合うか、その共鳴を自らの壁に封じるか、選択の時だ。</TM_Story_Step5_Body>
+  <TM_Story_Step5_OptShare>知識を分かち合う（非敵対勢力の友好度+12、銀+300）</TM_Story_Step5_OptShare>
+  <TM_Story_Step5_OptSeal>力を封印する（凝縮マナクリスタル／マジサイトを獲得）</TM_Story_Step5_OptSeal>
+
+  <!-- Academy 4-Act Chronicle -->
+  <TM_Chronicle_Academy_Act_0>第1幕/4 — 静寂の広間：封印扉を解き、学長の日誌を見つけ出す。</TM_Chronicle_Academy_Act_0>
+  <TM_Chronicle_Academy_Act_1>第2幕/4 — 書庫の浄化：書庫翼を占拠する闇の魔術団を一掃する。</TM_Chronicle_Academy_Act_1>
+  <TM_Chronicle_Academy_Act_2>第3幕/4 — キメラ学の残響：35日目以降に学院の異常を安定化させる。</TM_Chronicle_Academy_Act_2>
+  <TM_Chronicle_Academy_Act_3>第4幕/4 — 新たな評議会：達人2名（Lv6+）を育成するか、魔法陣／心臓を建設、または65日目まで存続する。</TM_Chronicle_Academy_Act_3>
+  <TM_Chronicle_Academy_Act_4>第4幕/4 — 学院の最終憲章が手紙での決断を待っています。</TM_Chronicle_Academy_Act_4>
+  <TM_Chronicle_Academy_Act_5>第4幕/4 — 『廃墟の学院年代記』は完了しました。</TM_Chronicle_Academy_Act_5>
+  <TM_Chronicle_Academy_Tomes_keep>禁書の決断：研究のため闇の写本を保管した。</TM_Chronicle_Academy_Tomes_keep>
+  <TM_Chronicle_Academy_Tomes_seal>禁書の決断：闇の写本を封印し、騎士団と同盟を結んだ。</TM_Chronicle_Academy_Tomes_seal>
+  <TM_Chronicle_Academy_End_council>学院の結末：開かれた魔法評議会として広間を再開した。</TM_Chronicle_Academy_End_council>
+  <TM_Chronicle_Academy_End_vault>学院の結末：力の永遠の宝物庫として聖域を封印した。</TM_Chronicle_Academy_End_vault>
+  <TM_Academy_Act1_Title>学院年代記：静寂の広間</TM_Academy_Act1_Title>
+  <TM_Academy_Act1_Body>解封された扉の奥で学長の日誌を見つけた。学院は結界が閉じる前に内部の分裂で崩壊したのだ。傍らには原石マジサイト、回復の巻物、職業教本（コロニーアトラス有効時は開発ノートも）が残されていた。</TM_Academy_Act1_Body>
+  <TM_Academy_Act2_Title>学院年代記：禁じられた書庫</TM_Academy_Act2_Title>
+  <TM_Academy_Act2_Body>闇の魔術団は書庫翼から追放された。焼け焦げた書棚の間に無傷の禁書が残されている。\n\nどう処分しますか？</TM_Academy_Act2_Body>
+  <TM_Academy_Act2_OptKeep>禁書を保管する（死霊術師の書、魔術団-20／騎士団-10）</TM_Academy_Act2_OptKeep>
+  <TM_Academy_Act2_OptSeal>封印する（騎士団友好度+20、マナポーションと水晶／マジサイト）</TM_Academy_Act2_OptSeal>
+  <TM_Academy_Act3_Title>学院年代記：キメラ学の残響</TM_Academy_Act3_Title>
+  <TM_Academy_Act3_Body_Aether>学院の地脈導管を用い、キメラ学翼の残留異常を安定化させて無傷のゴーレムエネルギーコアを回収した。この知らせに魔導師狩りが警戒を強めている（友好度-10）。</TM_Academy_Act3_Body_Aether>
+  <TM_Academy_Act3_Body_Classic>根気強い浄化の儀式により、キメラ学翼の残留異常を鎮めて無傷のゴーレムエネルギーコアを回収した。この知らせに魔導師狩りが警戒を強めている（友好度-10）。</TM_Academy_Act3_Body_Classic>
+  <TM_Academy_Act4_Title>学院年代記：新たな憲章</TM_Academy_Act4_Title>
+  <TM_Academy_Act4_Body>円形の広間に再び魔力が満ちている。再建された学院を世界中の学者に開くか、自らの管理下に封印するか決断の時だ。</TM_Academy_Act4_Body>
+  <TM_Academy_Act4_OptCouncil>評議会を開く（非敵対勢力の友好度+20、銀400、エーテル写本）</TM_Academy_Act4_OptCouncil>
+  <TM_Academy_Act4_OptVault>聖域を封印する（マナポーション、純水晶／マジサイト、公理の欠片）</TM_Academy_Act4_OptVault>
+
+  <!-- Mage Tower 4-Act Chronicle -->
+  <TM_Chronicle_Tower_Act_0>第1幕/4 — 書庫の手がかりを3つ集め、管理者の書庫を開く。</TM_Chronicle_Tower_Act_0>
+  <TM_Chronicle_Tower_Act_1>第2幕/4 — 書庫の記録を読み、使用人用階段を開く。</TM_Chronicle_Tower_Act_1>
+  <TM_Chronicle_Tower_Act_2>第3幕/4 — 30日目以降、管理者の弟子たちの便りを待つ。</TM_Chronicle_Tower_Act_2>
+  <TM_Chronicle_Tower_Act_3>第4幕/4 — 魔法陣／コロニーの心臓を建てるか、50日目まで耐える。</TM_Chronicle_Tower_Act_3>
+  <TM_Chronicle_Tower_Act_4>第4幕/4 — 塔の遺産は手紙での最終選択を待っている。</TM_Chronicle_Tower_Act_4>
+  <TM_Chronicle_Tower_Act_5>第4幕/4 — 『塔の管理者の遺産』年代記は完了した。</TM_Chronicle_Tower_Act_5>
+  <TM_Chronicle_Tower_Disc_spare>弟子の決断：かつての弟子たちを助けた。</TM_Chronicle_Tower_Disc_spare>
+  <TM_Chronicle_Tower_Disc_claim>弟子の決断：遺された遺物を回収した。</TM_Chronicle_Tower_Disc_claim>
+  <TM_Chronicle_Tower_End_share>塔の結末：書庫の記録を世界と共有した。</TM_Chronicle_Tower_End_share>
+  <TM_Chronicle_Tower_End_seal>塔の結末：塔を私的な砦として封印した。</TM_Chronicle_Tower_End_seal>
+  <TM_Tower_Act1_Title>塔の遺産：書庫の開錠</TM_Tower_Act1_Title>
+  <TM_Tower_Act1_Body>3つの手がかりが揃った。書庫の書見台を読んで下層への階段を開くことができる。</TM_Tower_Act1_Body>
+  <TM_Tower_Act2_Title>塔の遺産：宴のあと</TM_Tower_Act2_Title>
+  <TM_Tower_Act2_Body>最後の記録は、結界が凍る前に管理者が3人の弟子を逃がしたことを示していた。原石マジサイトとマナポーションを回収した。</TM_Tower_Act2_Body>
+  <TM_Tower_Act3_Title>塔の遺産：弟子の足跡</TM_Tower_Act3_Title>
+  <TM_Tower_Act3_Body>使者が生き残った弟子たちと彼らが残した隠し場所の噂を届けた。助けるか、遺物を奪うか？</TM_Tower_Act3_Body>
+  <TM_Tower_Act3_OptSpare>弟子たちを助ける（非敵対勢力+20、銀200）</TM_Tower_Act3_OptSpare>
+  <TM_Tower_Act3_OptClaim>遺物を回収する（ゴーレムエネルギーコア、開発ノート）</TM_Tower_Act3_OptClaim>
+  <TM_Tower_Act4_Title>塔の遺産：尖塔の心臓</TM_Tower_Act4_Title>
+  <TM_Tower_Act4_Body>古い結界は今やあなたに従う。管理者の記録を世界へ広めるか、塔を永遠に封印するか？</TM_Tower_Act4_Body>
+  <TM_Tower_Act4_OptShare>記録を共有する（非敵対勢力+15、エーテル写本）</TM_Tower_Act4_OptShare>
+  <TM_Tower_Act4_OptSeal>塔を封印する（マナポーション、純水晶／マジサイト）</TM_Tower_Act4_OptSeal>
+
+  <!-- Worlds Collide (Odyssey) 5-Act Chronicle -->
+  <TM_Chronicle_Odyssey_Act_0>第1幕/5 — 最初の信号：マジサイト25個を集めるか、サイフォンを建設、または4日目を迎える。</TM_Chronicle_Odyssey_Act_0>
+  <TM_Chronicle_Odyssey_Act_1>第2幕/5 — 地脈図：15日目以降にマナサイフォン・ビーコン・アストロラーベを建てる。</TM_Chronicle_Odyssey_Act_1>
+  <TM_Chronicle_Odyssey_Act_2>第3幕/5 — 遺物と狩人：裂け目ゲートを建てるか、40日目を迎える。</TM_Chronicle_Odyssey_Act_2>
+  <TM_Chronicle_Odyssey_Act_3>第4幕/5 — 天地アトラス：コロニーの心臓／大気ドームを建てるか、70日目を迎える。</TM_Chronicle_Odyssey_Act_3>
+  <TM_Chronicle_Odyssey_Act_4>第5幕/5 — 収束は85日目以降に訪れる。</TM_Chronicle_Odyssey_Act_4>
+  <TM_Chronicle_Odyssey_Act_5>第5幕/5 — 世界の最終的な運命が手紙で選択を待っている。</TM_Chronicle_Odyssey_Act_5>
+  <TM_Chronicle_Odyssey_Act_6>第5幕/5 — 『世界の衝突』年代記は完了した。</TM_Chronicle_Odyssey_Act_6>
+  <TM_Chronicle_Odyssey_Hunt_pay>狩人の決断：銀200を支払って黙らせた。</TM_Chronicle_Odyssey_Hunt_pay>
+  <TM_Chronicle_Odyssey_Hunt_defend>狩人の決断：船の遺物を守り抜いた。</TM_Chronicle_Odyssey_Hunt_defend>
+  <TM_Chronicle_Odyssey_End_merge>収束の結末：世界の流れを一つに融合させた。</TM_Chronicle_Odyssey_End_merge>
+  <TM_Chronicle_Odyssey_End_close>収束の結末：惑星の裂け目を永久に閉じた。</TM_Chronicle_Odyssey_End_close>
+  <TM_Odyssey_Act1_Title>世界の衝突：最初の信号</TM_Odyssey_Act1_Title>
+  <TM_Odyssey_Act1_Body>共鳴する船体が地表からの秘術の脈動を捉えた。非常物資から原石マジサイトとブリンクの巻物を得た。</TM_Odyssey_Act1_Body>
+  <TM_Odyssey_Act2_Title>世界の衝突：気流の観測</TM_Odyssey_Act2_Title>
+  <TM_Odyssey_Act2_Body>マナ網が定着し、惑星の流れが船のコイルと調和した。マナポーションと純水晶（または銀）を獲得。</TM_Odyssey_Act2_Body>
+  <TM_Odyssey_Act3_Title>世界の衝突：遺物と追跡者</TM_Odyssey_Act3_Title>
+  <TM_Odyssey_Act3_Body>魔導師狩りの哨戒隊が船の次元跡を察知し、口止め料を要求している。</TM_Odyssey_Act3_Body>
+  <TM_Odyssey_Act3_OptPay>銀200を支払う（狩人友好度+15）</TM_Odyssey_Act3_OptPay>
+  <TM_Odyssey_Act3_OptDefend>遺物を守る（友好度-15、水晶／マジサイト獲得）</TM_Odyssey_Act3_OptDefend>
+  <TM_Odyssey_Act4_Title>世界の衝突：天と地のアトラス</TM_Odyssey_Act4_Title>
+  <TM_Odyssey_Act4_Body>空と地の網が一つに結び付いた。共鳴の頂点から古代の公理の欠片（無効時はマナポーション）を得た。</TM_Odyssey_Act4_Body>
+  <TM_Odyssey_Act5_Title>世界の衝突：収束</TM_Odyssey_Act5_Title>
+  <TM_Odyssey_Act5_Body>世界の境界は完全に開かれた。流れを融合するか、裂け目を永久に閉じるか？</TM_Odyssey_Act5_Body>
+  <TM_Odyssey_Act5_OptMerge>世界を融合する（水晶／マジサイト、エーテル写本）</TM_Odyssey_Act5_OptMerge>
+  <TM_Odyssey_Act5_OptClose>裂け目を閉じる（非敵対勢力+20、銀450）</TM_Odyssey_Act5_OptClose>
+
+  <!-- Spirit Covenant 3-Act Chronicle -->
+  <TM_Chronicle_Spirit_Act_0>第1幕/3 — 最初の器：現世で生きた宿主を確保する。</TM_Chronicle_Spirit_Act_0>
+  <TM_Chronicle_Spirit_Act_1>第2幕/3 — 死霊術師の跡：20日目まで生き延びる。</TM_Chronicle_Spirit_Act_1>
+  <TM_Chronicle_Spirit_Act_2>第3幕/3 — 最後の儀式：45日目まで生き延びる。</TM_Chronicle_Spirit_Act_2>
+  <TM_Chronicle_Spirit_Act_3>第3幕/3 — 転生の儀式が手紙で決断を待っている。</TM_Chronicle_Spirit_Act_3>
+  <TM_Chronicle_Spirit_Act_4>第3幕/3 — 『魂の誓約』は完了した。</TM_Chronicle_Spirit_Act_4>
+  <TM_Chronicle_Spirit_Path_guardian>精霊の誓い：生者を守ると誓った。</TM_Chronicle_Spirit_Path_guardian>
+  <TM_Chronicle_Spirit_Path_vengeance>精霊の誓い：死の術で復讐を選んだ。</TM_Chronicle_Spirit_Path_vengeance>
+  <TM_Chronicle_Spirit_End_mortal>転生の選択：定命の魔導師として蘇った。</TM_Chronicle_Spirit_End_mortal>
+  <TM_Chronicle_Spirit_End_warden>転生の選択：永遠の守護霊として留まった。</TM_Chronicle_Spirit_End_warden>
+  <TM_Spirit_Act1_Title>魂の誓約：最初の器</TM_Spirit_Act1_Title>
+  <TM_Spirit_Act1_Body>魂は生きた宿主に定着した。微かな記憶と共に原石マジサイトと薬草が見つかった。</TM_Spirit_Act1_Body>
+  <TM_Spirit_Act2_Title>魂の誓約：暴かれた墓</TM_Spirit_Act2_Title>
+  <TM_Spirit_Act2_Body>安息を奪った力の痕跡を辿り着いた。生者の守護者として歩むか、死の術で復讐を誓うか？</TM_Spirit_Act2_Body>
+  <TM_Spirit_Act2_OptGuardian>生者を守る（騎士団+20、マナポーションと回復の巻物）</TM_Spirit_Act2_OptGuardian>
+  <TM_Spirit_Act2_OptVengeance>復讐を選ぶ（騎士団-15、死霊術師の書）</TM_Spirit_Act2_OptVengeance>
+  <TM_Spirit_Act3_Title>魂の誓約：最後の儀式</TM_Spirit_Act3_Title>
+  <TM_Spirit_Act3_Body>結界の円は完成した。定命の命を取り戻すか、不滅の守護霊としてコロニーを見守るか？</TM_Spirit_Act3_Body>
+  <TM_Spirit_Act3_OptMortal>定命として歩む（非敵対勢力+15、銀300）</TM_Spirit_Act3_OptMortal>
+  <TM_Spirit_Act3_OptWarden>守護霊として留まる（水晶／マジサイト、開発ノート）</TM_Spirit_Act3_OptWarden>
+</LanguageData>

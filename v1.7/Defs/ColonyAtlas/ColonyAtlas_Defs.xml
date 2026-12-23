@@ -30,6 +30,7 @@
       <leaflessImmatureGraphicPath>Things/Plant/TreeOfKnowledge_Leafless</leaflessImmatureGraphicPath>
       <sowTags>
         <li>Ground</li>
+        <li>TM_KnowledgePlanter</li>
       </sowTags>
       <sowMinSkill>6</sowMinSkill>
       <sowResearchPrerequisites>
@@ -40,6 +41,270 @@
       <wildClusterRadius>3</wildClusterRadius>
     </plant>
   </ThingDef>
+
+  <!-- ==================== Frost Tree of Knowledge ==================== -->
+  <ThingDef ParentName="DeciduousTreeBase">
+    <defName>TM_FrostTreeOfKnowledge</defName>
+    <thingClass>TorannMagic.ColonyAtlas.Plant_TreeOfKnowledge</thingClass>
+    <label>frost tree of knowledge</label>
+    <description>A cold-hardy crystalline spruce cousin of the Tree of Knowledge, bearing pale silver-ash bark and tiered branches split between translucent ice-crystal and luminous royal-violet needles. It thrives on ice sheets, tundra gravel, and sub-zero worlds down to -80°C (35 days to mature, yielding 32 Wood of Knowledge).\n\nShares the same grove ecology and limit (5 trees when Aether Flow is disabled) as the standard Tree of Knowledge.</description>
+    <graphicData>
+      <texPath>Things/Plant/FrostTreeOfKnowledge</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <shadowData>
+        <volume>(0.2, 0.35, 0.13)</volume>
+        <offset>(-0.03,0,-0.44)</offset>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <Beauty>5</Beauty>
+      <BeautyOutdoors>5</BeautyOutdoors>
+    </statBases>
+    <plant>
+      <growDays>35</growDays>
+      <visualSizeRange>2.0~3.2</visualSizeRange>
+      <harvestWork>1500</harvestWork>
+      <harvestYield>32</harvestYield>
+      <harvestedThingDef>TM_KnowledgeWood</harvestedThingDef>
+      <immatureGraphicPath>Things/Plant/FrostTreeOfKnowledge_Immature</immatureGraphicPath>
+      <leaflessGraphicPath>Things/Plant/FrostTreeOfKnowledge_Leafless</leaflessGraphicPath>
+      <leaflessImmatureGraphicPath>Things/Plant/FrostTreeOfKnowledge_Leafless</leaflessImmatureGraphicPath>
+      <minGrowthTemperature>-80</minGrowthTemperature>
+      <minOptimalGrowthTemperature>-50</minOptimalGrowthTemperature>
+      <maxOptimalGrowthTemperature>18</maxOptimalGrowthTemperature>
+      <maxGrowthTemperature>40</maxGrowthTemperature>
+      <fertilityMin>0.05</fertilityMin>
+      <fertilitySensitivity>0.25</fertilitySensitivity>
+      <completelyIgnoreFertility>true</completelyIgnoreFertility>
+      <dieIfLeafless>false</dieIfLeafless>
+      <sowTags>
+        <li>Ground</li>
+        <li>TM_KnowledgePlanter</li>
+      </sowTags>
+      <sowMinSkill>6</sowMinSkill>
+      <sowResearchPrerequisites>
+        <li>TM_TreeOfKnowledge</li>
+      </sowResearchPrerequisites>
+      <mustBeWildToSow>false</mustBeWildToSow>
+      <wildClusterWeight>0</wildClusterWeight>
+    </plant>
+  </ThingDef>
+
+  <!-- ==================== Insulated Knowledge Planter ==================== -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_KnowledgePlanter</defName>
+    <thingClass>TorannMagic.ColonyAtlas.Building_KnowledgePlanter</thingClass>
+    <label>knowledge planter</label>
+    <description>An insulated octagonal granite basin fitted with four corner bronze braziers and cyan magicyte rune vents. Allows growing a Tree of Knowledge or Frost Tree of Knowledge on Sea Ice, Ice Sheets, deserts, or orbital gravship hulls without electricity or industrial components. Fueled by Raw Magicyte or Wood.\n\nWhen Aether Flow is enabled and fueled, gently stabilizes local root Aether density so sheltered trees do not wither from neighboring drain.</description>
+    <graphicData>
+      <texPath>Buildings/ColonyAtlas/KnowledgePlanter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.15,2.15)</drawSize>
+      <shadowData>
+        <volume>(1.8,0.4,1.8)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>LowPlant</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <fillPercent>0.30</fillPercent>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <designationCategory>TM_RWoM</designationCategory>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <fertility>1.0</fertility>
+    <stuffCategories>
+      <li>Stony</li>
+      <li>Woody</li>
+    </stuffCategories>
+    <costStuffCount>80</costStuffCount>
+    <costList>
+      <RawMagicyte>30</RawMagicyte>
+    </costList>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>2200</WorkToBuild>
+      <Mass>40</Mass>
+      <Flammability>0.2</Flammability>
+      <Beauty>6</Beauty>
+    </statBases>
+    <building>
+      <sowTag>TM_KnowledgePlanter</sowTag>
+      <defaultPlantToGrow>TM_TreeOfKnowledge</defaultPlantToGrow>
+    </building>
+    <researchPrerequisites>
+      <li>TM_TreeOfKnowledge</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>1.0</fuelConsumptionRate>
+        <fuelCapacity>30.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+            <li>WoodLog</li>
+          </thingDefs>
+        </fuelFilter>
+        <initialFuelPercent>0</initialFuelPercent>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(130, 210, 255, 0)</glowColor>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusherPowered</compClass>
+        <heatPerSecond>4.0</heatPerSecond>
+        <heatPushMaxTemperature>20</heatPushMaxTemperature>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== Memory Crystal Node ==================== -->
+  <ThingDef ParentName="BenchBase">
+    <defName>TM_MemoryCrystalNode</defName>
+    <label>memory crystal node</label>
+    <description>A compact hexagonal orbital condenser pod cradling a glowing sapphire memory core wrapped in copper magicyte coils. Provides a soil-free alternative to Trees of Knowledge on Sea Ice, Ice Sheets, and orbital gravships by condensing Raw Magicyte (with Silver, or Pure Mana Crystals when Aether Flow is enabled) directly into Wood of Knowledge and Notes of Development.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>Buildings/ColonyAtlas/MemoryCrystalNode</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.25,1.25)</drawSize>
+      <shadowData>
+        <volume>(0.75,0.6,0.75)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <designationCategory>TM_RWoM</designationCategory>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <costList>
+      <Steel>60</Steel>
+      <Silver>80</Silver>
+      <Jade>20</Jade>
+      <RawMagicyte>40</RawMagicyte>
+    </costList>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Mass>35</Mass>
+      <Flammability>0.0</Flammability>
+      <Beauty>8</Beauty>
+    </statBases>
+    <researchPrerequisites>
+      <li>TM_TreeOfKnowledge</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(110, 185, 255, 0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>TM_CondenseMemoryWood_Raw</defName>
+    <label>condense wood of knowledge</label>
+    <description>Condense Raw Magicyte and Silver inside a Memory Crystal Node into 20 Wood of Knowledge. Ideal for Sea Ice and orbital ships without soil.</description>
+    <jobString>Condensing wood of knowledge.</jobString>
+    <workAmount>2200</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Tailor</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <recipeUsers>
+      <li>TM_MemoryCrystalNode</li>
+    </recipeUsers>
+    <researchPrerequisite>TM_TreeOfKnowledge</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>45</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>RawMagicyte</li><li>Silver</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_KnowledgeWood>20</TM_KnowledgeWood>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_CondenseMemoryNotes_Raw</defName>
+    <label>crystallize development notes</label>
+    <description>Distill Raw Magicyte and Silver directly into 1 Notes of Development inside a Memory Crystal Node.</description>
+    <jobString>Crystallizing development notes.</jobString>
+    <workAmount>2600</workAmount>
+    <workSpeedStat>ResearchSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Tailor</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <recipeUsers>
+      <li>TM_MemoryCrystalNode</li>
+    </recipeUsers>
+    <researchPrerequisite>TM_TreeOfKnowledge</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>60</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>RawMagicyte</li><li>Silver</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_DevelopmentNotes>1</TM_DevelopmentNotes>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_CondenseMemoryWood_Crystal</defName>
+    <label>condense wood of knowledge (crystal)</label>
+    <description>Synthesize 30 Wood of Knowledge rapidly using a Pure Mana Crystal and Raw Magicyte inside a Memory Crystal Node.</description>
+    <jobString>Condensing wood of knowledge from crystal.</jobString>
+    <workAmount>1600</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Tailor</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <recipeUsers>
+      <li>TM_MemoryCrystalNode</li>
+    </recipeUsers>
+    <researchPrerequisite>TM_TreeOfKnowledge</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>TM_ManaCrystal_Pure</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>RawMagicyte</li><li>TM_ManaCrystal_Pure</li></thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_KnowledgeWood>30</TM_KnowledgeWood>
+    </products>
+  </RecipeDef>
 
   <!-- ==================== Wood of Knowledge ==================== -->
   <ThingDef ParentName="ResourceBase">
@@ -64,6 +329,7 @@
       <StuffPower_Armor_Heat>0.55</StuffPower_Armor_Heat>
       <StuffPower_Insulation_Cold>10</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>6</StuffPower_Insulation_Heat>
+      <TM_StuffPower_ArcaneResistance>0.08</TM_StuffPower_ArcaneResistance>
       <SharpDamageMultiplier>0.55</SharpDamageMultiplier>
       <BluntDamageMultiplier>1.05</BluntDamageMultiplier>
     </statBases>
@@ -653,6 +919,7 @@
     <label>atlas</label>
     <description>Open the Colony Atlas — a vast passive development constellation powered by the Heart of the Colony and its surrounding Atlas Sub-Cores.</description>
     <tabWindowClass>TorannMagic.ColonyAtlas.MainTabWindow_ColonyAtlas</tabWindowClass>
+    <workerClass>TorannMagic.ColonyAtlas.MainButtonWorker_ColonyAtlas</workerClass>
     <order>66</order>
   </MainButtonDef>
 

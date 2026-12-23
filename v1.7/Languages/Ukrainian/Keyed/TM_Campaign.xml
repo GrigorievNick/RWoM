@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Missing P3 Settings Toggles -->
+  <TM_EnableColonyAtlas>Увімкнути Атлас Колонії (вкладка та бонуси)</TM_EnableColonyAtlas>
+  <TM_EnableColonyAtlasDesc>Головний перемикач Атласу Колонії, кнопки на нижній панелі та всіх пасивних бонусів. При вимкненні вкладка ховається, а бонуси обнуляються без видалення прогресу зі збереження.</TM_EnableColonyAtlasDesc>
+  <TM_AlwaysShowColonyAtlasTab>Завжди показувати кнопку Атласу Колонії з Дня 1</TM_AlwaysShowColonyAtlasTab>
+  <TM_AlwaysShowColonyAtlasTabDesc>Якщо вимкнено (за замовчуванням), кнопка Атласу прихована до дослідження Древа Пізнання, відкриття вузла або отримання Деревини Знань / Нотаток розвитку.</TM_AlwaysShowColonyAtlasTabDesc>
+  <TM_EnableStuffArcaneResistance>Увімкнути бонуси опору магії від матеріалів (TM_StuffPower_ArcaneResistance)</TM_EnableStuffArcaneResistance>
+  <TM_EnableStuffArcaneResistanceDesc>Застосовує бонуси TM_StuffPower_ArcaneResistance від матеріалів одягу (Манатканина, Аркаллеум, хутро трумбо, пласталь, уран, біоферит, пустотний метал, Деревина Знань тощо). Вимкніть для класичного балансу.</TM_EnableStuffArcaneResistanceDesc>
+  <TM_EnableUndeadSlotLimit>Увімкнути податок на слоти контролю нежиті (&gt;5 без обеліска)</TM_EnableUndeadSlotLimit>
+  <TM_EnableUndeadSlotLimitDesc>Коли увімкнено разом із Потоком Етеру, контроль понад 5 одиниць нежиті без Обеліска Контролю підвищує витрати мани. Можна вимкнути окремо, зберігши Потік Етеру.</TM_EnableUndeadSlotLimitDesc>
+  <TM_EnableRWoMStoryline>Увімкнути опціональну сюжетну арку «Шепіт Лей-ліній» та Хроніку</TM_EnableRWoMStoryline>
+  <TM_EnableRWoMStorylineDesc>Вмикає м'яку 5-крокову арку «Шепіт Лей-ліній» (Дні 5–80+) з альтернативними гілками для вимкнених механік та записом віх у Хроніку Гримуара.</TM_EnableRWoMStorylineDesc>
+
+  <!-- Chronicle Wiki -->
+  <TM_WikiMech_Chronicle_Title>Хроніка: Шепіт Лей-ліній</TM_WikiMech_Chronicle_Title>
+  <TM_Chronicle_MenuPreview>Відстежує опціональну 5-крокову арку «Шепіт Лей-ліній» (Дні 5–80+) і глави особливих сценаріїв після завантаження збереження.</TM_Chronicle_MenuPreview>
+  <TM_Chronicle_Disabled>Сюжетна арка «Шепіт Лей-ліній» наразі вимкнена в налаштуваннях мода.</TM_Chronicle_Disabled>
+  <TM_Chronicle_ArcHeader>Прогрес арки «Шепіт Лей-ліній»</TM_Chronicle_ArcHeader>
+  <TM_Chronicle_ScenarioHeader>Хроніка активного сценарію</TM_Chronicle_ScenarioHeader>
+  <TM_Chronicle_Milestones>Записано віх: {0}</TM_Chronicle_Milestones>
+  <TM_Chronicle_Step_0>Етап 0/5 — Затишшя перед першим арканним знаком (День 5).</TM_Chronicle_Step_0>
+  <TM_Chronicle_Step_1>Етап 1/5 — Прибула посилка пораненого провидця. Далі: переробіть магіцит або накопичте 60 од. після Дня 15.</TM_Chronicle_Step_1>
+  <TM_Chronicle_Step_2>Етап 2/5 — Розвідку джерела завершено. Далі: чекайте звістки від Мисливців на магів близько Дня 30.</TM_Chronicle_Step_2>
+  <TM_Chronicle_Step_3>Етап 3/5 — Мисливці на магів надіслали попередження. Далі: готуйтеся до резонансу розлому після Дня 50.</TM_Chronicle_Step_3>
+  <TM_Chronicle_Step_4>Етап 4/5 — Резонанс розлому стабілізовано. Далі: пробудіть Серце Колонії або досягніть майстерності після Дня 80.</TM_Chronicle_Step_4>
+  <TM_Chronicle_Step_5>Етап 5/5 — Пробудження чекає на ваш підсумковий вибір у листі колонії.</TM_Chronicle_Step_5>
+  <TM_Chronicle_Step_6>Етап 5/5 — Арку «Шепіт Лей-ліній» завершено.</TM_Chronicle_Step_6>
+  <TM_Chronicle_Hunter_pay>Рішення щодо Мисливців: сплачено 250 срібла за перемир'я.</TM_Chronicle_Hunter_pay>
+  <TM_Chronicle_Hunter_defy>Рішення щодо Мисливців: виклик прийнято, магіцит і сувій залишено собі.</TM_Chronicle_Hunter_defy>
+  <TM_Chronicle_Hunter_ignore>Рішення щодо Мисливців: залишено без відповіді.</TM_Chronicle_Hunter_ignore>
+  <TM_Chronicle_Ending_share>Фінальний вибір: знання відкрито зовнішньому світу.</TM_Chronicle_Ending_share>
+  <TM_Chronicle_Ending_seal>Фінальний вибір: силу лей-ліній запечатано всередині колонії.</TM_Chronicle_Ending_seal>
+  <TM_Chronicle_Scen_academy>Покинута Академія — поверніть зали, очистьте Темний Ковен і відновіть святилище.</TM_Chronicle_Scen_academy>
+  <TM_Chronicle_Scen_tower>Вежа Мага — зберіть 3 докази, прочитайте книгу Архіву та відкрийте верхні поверхи.</TM_Chronicle_Scen_tower>
+  <TM_Chronicle_Scen_spirit>Старт духом — знайдіть вмістилище і виживіть серед смертних.</TM_Chronicle_Scen_spirit>
+  <TM_Chronicle_Scen_odyssey>Зіткнення Світів — закріпіть корабель і розгорніть мережу мани.</TM_Chronicle_Scen_odyssey>
+
+  <!-- Whisper of Leylines Letters -->
+  <TM_Story_Step1_Title>Шепіт Лей-ліній: Поранений провидець</TM_Story_Step1_Title>
+  <TM_Story_Step1_Body>Проходячи повз, провидець залишив біля вашого поселення аварійний пакунок, перш ніж зникнути в пустках: сирий магіцит і сувій заклинання 1 тиру (а також Нотатки розвитку, якщо увімкнено Атлас Колонії).\n\nВідкрийте розділ «Хроніка» у Вікі Гримуара, щоб відстежувати необов'язкову арку «Шепіт Лей-ліній».</TM_Story_Step1_Body>
+  <TM_Story_Step2_Title>Шепіт Лей-ліній: Розвідка джерела</TM_Story_Step2_Title>
+  <TM_Story_Step2_Body_Aether>Опанування магіциту пробудило неподалік стародавній маяк. Прибула капсула постачання із Зіллям Мани та Чистим Кристалом Мани.</TM_Story_Step2_Body_Aether>
+  <TM_Story_Step2_Body_Classic>Опанування магіциту привернуло увагу мандрівних учених. Прибула капсула постачання із Зіллям Мани та 60 срібла.</TM_Story_Step2_Body_Classic>
+  <TM_Story_Step3_Title>Шепіт Лей-ліній: Попередження Мисливців</TM_Story_Step3_Title>
+  <TM_Story_Step3_Body>Розвідники з тавром Мисливців на магів залишили біля кордону запечатаний ультиматум. Вони знають, що за вашими стінами накопичується магія.\n\nЯк відповість колонія?</TM_Story_Step3_Body>
+  <TM_Story_Step3_OptPay>Сплатити 250 срібла за перемир'я (+15 відносин)</TM_Story_Step3_OptPay>
+  <TM_Story_Step3_OptDefy>Кинути виклик (-15 відносин, забрати магіцит і сувій)</TM_Story_Step3_OptDefy>
+  <TM_Story_Step3_OptIgnore>Промовчати</TM_Story_Step3_OptIgnore>
+  <TM_Story_Step4_Title>Шепіт Лей-ліній: Нестабільний розлом</TM_Story_Step4_Title>
+  <TM_Story_Step4_Body_Atlas>Планетарними лей-лініями пройшов короткий поштовх. На околиці поселення знайдено Стародавній Уламок Аксіоми — реліквію Атласу Колонії.</TM_Story_Step4_Body_Atlas>
+  <TM_Story_Step4_Body_Classic>Планетарними лей-лініями пройшов короткий поштовх. Неподалік упала схованка із Зіллями Мани та сріблом.</TM_Story_Step4_Body_Classic>
+  <TM_Story_Step5_Title>Шепіт Лей-ліній: Пробудження Серця</TM_Story_Step5_Title>
+  <TM_Story_Step5_Body>Магічний слід вашої колонії чутно по всьому світу. Перед вами вибір: поділитися знаннями із сусідами або запечатати силу всередині власних стін.</TM_Story_Step5_Body>
+  <TM_Story_Step5_OptShare>Поділитися знаннями (+12 відносин із нейтралами, +300 срібла)</TM_Story_Step5_OptShare>
+  <TM_Story_Step5_OptSeal>Запечатати силу (отримати кристали мани / магіцит)</TM_Story_Step5_OptSeal>
+
+  <!-- Хроніка Покинутої Академії (4 акти) -->
+  <TM_Chronicle_Academy_Act_0>Акт I/IV — Зали мовчання: розпечатайте двері Академії, щоб знайти Журнал Ректора.</TM_Chronicle_Academy_Act_0>
+  <TM_Chronicle_Academy_Act_1>Акт II/IV — Очищення бібліотеки: вибийте Темний Ковен із крила архівів.</TM_Chronicle_Academy_Act_1>
+  <TM_Chronicle_Academy_Act_2>Акт III/IV — Луна химерології: стабілізуйте аномалію Академії після Дня 35.</TM_Chronicle_Academy_Act_2>
+  <TM_Chronicle_Academy_Act_3>Акт IV/IV — Нова Рада: навчіть 2 майстрів (рів. 6+), зведіть Коло/Серце або протримайтеся до Дня 65.</TM_Chronicle_Academy_Act_3>
+  <TM_Chronicle_Academy_Act_4>Акт IV/IV — Підсумкова хартія Академії чекає на ваше рішення в листі.</TM_Chronicle_Academy_Act_4>
+  <TM_Chronicle_Academy_Act_5>Акт IV/IV — «Хроніки Покинутої Академії» завершено.</TM_Chronicle_Academy_Act_5>
+  <TM_Chronicle_Academy_Tomes_keep>Доля заборонених томів: манускрипти збережено для вивчення.</TM_Chronicle_Academy_Tomes_keep>
+  <TM_Chronicle_Academy_Tomes_seal>Доля заборонених томів: манускрипти запечатано, укладено союз із Орденом.</TM_Chronicle_Academy_Tomes_seal>
+  <TM_Chronicle_Academy_End_council>Фінал Академії: зали відкрито як Раду Магії для всього світу.</TM_Chronicle_Academy_End_council>
+  <TM_Chronicle_Academy_End_vault>Фінал Академії: святилище запечатано як вічний оплот сили.</TM_Chronicle_Academy_End_vault>
+  <TM_Academy_Act1_Title>Хроніки Академії: Зали мовчання</TM_Academy_Act1_Title>
+  <TM_Academy_Act1_Body>За розпечатаними дверима знайдено Журнал Ректора: Академія впала через розкол, перш ніж печатки замкнули її. Поруч виявлено аварійну сумку із сирим магіцитом, сувоєм зцілення та посібником класу (і Нотатки розвитку, якщо увімкнено Атлас Колонії).</TM_Academy_Act1_Body>
+  <TM_Academy_Act2_Title>Хроніки Академії: Заборонена бібліотека</TM_Academy_Act2_Title>
+  <TM_Academy_Act2_Body>Темний Ковен вибито з крила бібліотеки. Серед обвуглених полиць уціліли заборонені манускрипти.\n\nЯкою буде їхня доля?</TM_Academy_Act2_Body>
+  <TM_Academy_Act2_OptKeep>Зберегти заборонені томи (том Некроманта, -20 Ковен / -10 Орден)</TM_Academy_Act2_OptKeep>
+  <TM_Academy_Act2_OptSeal>Запечатати їх (+20 відносин із Орденом, зілля мани та кристали/магіцит)</TM_Academy_Act2_OptSeal>
+  <TM_Academy_Act3_Title>Хроніки Академії: Луна химерології</TM_Academy_Act3_Title>
+  <TM_Academy_Act3_Body_Aether>Через етерні контури Академії колоністи стабілізували залишкову аномалію в крилі химерології та дістали ціле Ядро Енергії Голема. Чутки про успіх розлютили Мисливців на магів (-10 відносин).</TM_Academy_Act3_Body_Aether>
+  <TM_Academy_Act3_Body_Classic>За допомогою терплячого очисного ритуалу колоністи заспокоїли аномалію в крилі химерології та дістали ціле Ядро Енергії Голема. Чутки про успіх розлютили Мисливців на магів (-10 відносин).</TM_Academy_Act3_Body_Classic>
+  <TM_Academy_Act4_Title>Хроніки Академії: Нова Хартія</TM_Academy_Act4_Title>
+  <TM_Academy_Act4_Body>Кругові зали знову дихають магією. Чи відкриється відроджена Академія вченим з усього світу, чи залишиться запечатаним оплотом під вашою одноосібною владою?</TM_Academy_Act4_Body>
+  <TM_Academy_Act4_OptCouncil>Відкрити Раду (+20 відносин із нейтралами, 400 срібла, Кодекс Етеру)</TM_Academy_Act4_OptCouncil>
+  <TM_Academy_Act4_OptVault>Запечатати Святилище (зілля мани, кристали/магіцит, Уламок Аксіоми)</TM_Academy_Act4_OptVault>
+
+  <!-- Спадщина Хранителя Вежі (4 акти) -->
+  <TM_Chronicle_Tower_Act_0>Акт I/IV — Знайдіть 3 докази в бібліотеці, щоб відкрити Архів Хранителя.</TM_Chronicle_Tower_Act_0>
+  <TM_Chronicle_Tower_Act_1>Акт II/IV — Прочитайте Архів Хранителя, щоб відкрити господарський спуск.</TM_Chronicle_Tower_Act_1>
+  <TM_Chronicle_Tower_Act_2>Акт III/IV — Чекайте звісток про учнів Хранителя після Дня 30.</TM_Chronicle_Tower_Act_2>
+  <TM_Chronicle_Tower_Act_3>Акт IV/IV — Побудуйте Магічне Коло / Серце Колонії або протримайтеся до Дня 50.</TM_Chronicle_Tower_Act_3>
+  <TM_Chronicle_Tower_Act_4>Акт IV/IV — Спадщина Вежі чекає підсумкового вибору в листі.</TM_Chronicle_Tower_Act_4>
+  <TM_Chronicle_Tower_Act_5>Акт IV/IV — Хроніка «Спадщина Хранителя Вежі» завершена.</TM_Chronicle_Tower_Act_5>
+  <TM_Chronicle_Tower_Disc_spare>Доля учнів: ви допомогли колишнім підмайстрам.</TM_Chronicle_Tower_Disc_spare>
+  <TM_Chronicle_Tower_Disc_claim>Доля учнів: ви забрали реліквії Хранителя.</TM_Chronicle_Tower_Disc_claim>
+  <TM_Chronicle_Tower_End_share>Фінал Вежі: архіви Хранителя відкрито зовнішньому світу.</TM_Chronicle_Tower_End_share>
+  <TM_Chronicle_Tower_End_seal>Фінал Вежі: Вежу запечатано як особисту цитадель.</TM_Chronicle_Tower_End_seal>
+  <TM_Tower_Act1_Title>Спадщина Вежі: Архів відкрито</TM_Tower_Act1_Title>
+  <TM_Tower_Act1_Body>Усі три докази склалися докупи. Пюпітр Архіву Хранителя тепер можна прочитати та відкрити спуск на нижній поверх.</TM_Tower_Act1_Body>
+  <TM_Tower_Act2_Title>Спадщина Вежі: Після бенкету</TM_Tower_Act2_Title>
+  <TM_Tower_Act2_Body>Останній запис розкриває, що троє учнів поспіхом покинули вежу до замикання печаток. У схованці знайдено сирий магіцит і Зілля Мани.</TM_Tower_Act2_Body>
+  <TM_Tower_Act3_Title>Спадщина Вежі: Сліди учнів</TM_Tower_Act3_Title>
+  <TM_Tower_Act3_Body>Гінці принесли чутки про учнів, які вижили, та залишену схованку. Допоможете їм чи заберете реліквії?</TM_Tower_Act3_Body>
+  <TM_Tower_Act3_OptSpare>Допомогти учням (+20 відносин із нейтралами, 200 срібла)</TM_Tower_Act3_OptSpare>
+  <TM_Tower_Act3_OptClaim>Забрати реліквії (Ядро Голема, Нотатки розвитку)</TM_Tower_Act3_OptClaim>
+  <TM_Tower_Act4_Title>Спадщина Вежі: Серце Шпиля</TM_Tower_Act4_Title>
+  <TM_Tower_Act4_Body>Давні печатки Вежі тепер підкоряються вам. Поділитеся записами зі світом чи запечатаєте шпиль назавжди?</TM_Tower_Act4_Body>
+  <TM_Tower_Act4_OptShare>Відкрити архіви (+15 відносин із нейтралами, Кодекс Етеру)</TM_Tower_Act4_OptShare>
+  <TM_Tower_Act4_OptSeal>Запечатати Вежу (зілля мани, кристали/магіцит)</TM_Tower_Act4_OptSeal>
+
+  <!-- Розкол Світів (Odyssey, 5 актів) -->
+  <TM_Chronicle_Odyssey_Act_0>Акт I/V — Перший сигнал: накопичте 25 сирого магіциту, побудуйте сифон або протримайтеся до Дня 4.</TM_Chronicle_Odyssey_Act_0>
+  <TM_Chronicle_Odyssey_Act_1>Акт II/V — Карта течій: побудуйте сифон мани, маяк або астролябію після Дня 15.</TM_Chronicle_Odyssey_Act_1>
+  <TM_Chronicle_Odyssey_Act_2>Акт III/V — Реліквії та Мисливці: зведіть врата розлому або дійдіть до Дня 40.</TM_Chronicle_Odyssey_Act_2>
+  <TM_Chronicle_Odyssey_Act_3>Акт IV/V — Атлас Неба і Землі: зведіть Серце Колонії / Купол або дійдіть до Дня 70.</TM_Chronicle_Odyssey_Act_3>
+  <TM_Chronicle_Odyssey_Act_4>Акт V/V — Зближення світів настане після Дня 85.</TM_Chronicle_Odyssey_Act_4>
+  <TM_Chronicle_Odyssey_Act_5>Акт V/V — Фінальна доля світів чекає вашого вибору в листі.</TM_Chronicle_Odyssey_Act_5>
+  <TM_Chronicle_Odyssey_Act_6>Акт V/V — Хроніка «Розкол Світів» завершена.</TM_Chronicle_Odyssey_Act_6>
+  <TM_Chronicle_Odyssey_Hunt_pay>Рішення щодо Мисливців: сплачено 200 срібла за мовчання.</TM_Chronicle_Odyssey_Hunt_pay>
+  <TM_Chronicle_Odyssey_Hunt_defend>Рішення щодо Мисливців: реліквії корабля захищено.</TM_Chronicle_Odyssey_Hunt_defend>
+  <TM_Chronicle_Odyssey_End_merge>Фінал Зближення: потоки світів злито воєдино.</TM_Chronicle_Odyssey_End_merge>
+  <TM_Chronicle_Odyssey_End_close>Фінал Зближення: планетарний розлом закрито назавжди.</TM_Chronicle_Odyssey_End_close>
+  <TM_Odyssey_Act1_Title>Розкол Світів: Перший сигнал</TM_Odyssey_Act1_Title>
+  <TM_Odyssey_Act1_Body>Резонансний корпус корабля зловив арканний імпульс із поверхні. У схованці — сирий магіцит і сувій стрибка.</TM_Odyssey_Act1_Body>
+  <TM_Odyssey_Act2_Title>Розкол Світів: Карта течій</TM_Odyssey_Act2_Title>
+  <TM_Odyssey_Act2_Body>Після розгортання мережі мани планетарні течії синхронізувалися з кораблем. Нагорода: зілля мани та чистий кристал (або срібло).</TM_Odyssey_Act2_Body>
+  <TM_Odyssey_Act3_Title>Розкол Світів: Реліквії та переслідувачі</TM_Odyssey_Act3_Title>
+  <TM_Odyssey_Act3_Body>Патруль Мисливців на магів засік просторовий слід корабля та вимагає данину за мовчання.</TM_Odyssey_Act3_Body>
+  <TM_Odyssey_Act3_OptPay>Сплатити 200 срібла (+15 відносин із Мисливцями)</TM_Odyssey_Act3_OptPay>
+  <TM_Odyssey_Act3_OptDefend>Захистити реліквії (-15 відносин, кристали/магіцит)</TM_Odyssey_Act3_OptDefend>
+  <TM_Odyssey_Act4_Title>Розкол Світів: Атлас Неба і Землі</TM_Odyssey_Act4_Title>
+  <TM_Odyssey_Act4_Body>Небесний і наземний контури злилися в єдиний ланцюг. З піку резонансу отримано Стародавній Уламок Аксіоми (або зілля мани).</TM_Odyssey_Act4_Body>
+  <TM_Odyssey_Act5_Title>Розкол Світів: Зближення</TM_Odyssey_Act5_Title>
+  <TM_Odyssey_Act5_Body>Межа між світами повністю відкрита. Злиєте потоки магії воєдино чи закриєте розлом назавжди?</TM_Odyssey_Act5_Body>
+  <TM_Odyssey_Act5_OptMerge>Злити світи (кристали/магіцит, Кодекс Етеру)</TM_Odyssey_Act5_OptMerge>
+  <TM_Odyssey_Act5_OptClose>Закрити розлом (+20 відносин із нейтралами, 450 срібла)</TM_Odyssey_Act5_OptClose>
+
+  <!-- Завіт Душі (3 акти) -->
+  <TM_Chronicle_Spirit_Act_0>Акт I/III — Перше вмістилище: закріпіть живого носія у світі смертних.</TM_Chronicle_Spirit_Act_0>
+  <TM_Chronicle_Spirit_Act_1>Акт II/III — Слід некроманта: протримайтеся до Дня 20.</TM_Chronicle_Spirit_Act_1>
+  <TM_Chronicle_Spirit_Act_2>Акт III/III — Останній обряд: протримайтеся до Дня 45.</TM_Chronicle_Spirit_Act_2>
+  <TM_Chronicle_Spirit_Act_3>Акт III/III — Обряд переродження чекає вашого вибору в листі.</TM_Chronicle_Spirit_Act_3>
+  <TM_Chronicle_Spirit_Act_4>Акт III/III — Хроніка «Завіт Душі» завершена.</TM_Chronicle_Spirit_Act_4>
+  <TM_Chronicle_Spirit_Path_guardian>Обітниця духа: ви поклялися захищати живих.</TM_Chronicle_Spirit_Path_guardian>
+  <TM_Chronicle_Spirit_Path_vengeance>Обітниця духа: ви обрали помсту силою смерті.</TM_Chronicle_Spirit_Path_vengeance>
+  <TM_Chronicle_Spirit_End_mortal>Вибір переродження: повернення смертним магом.</TM_Chronicle_Spirit_End_mortal>
+  <TM_Chronicle_Spirit_End_warden>Вибір переродження: залишитися вічним духом-хранителем.</TM_Chronicle_Spirit_End_warden>
+  <TM_Spirit_Act1_Title>Завіт Душі: Перше вмістилище</TM_Spirit_Act1_Title>
+  <TM_Spirit_Act1_Body>Ваша душа закріпилася в живому носії. Разом із уривками пам'яті знайдено дар — сирий магіцит і трави.</TM_Spirit_Act1_Body>
+  <TM_Spirit_Act2_Title>Завіт Душі: Відкриті могили</TM_Spirit_Act2_Title>
+  <TM_Spirit_Act2_Body>Ви вийшли на слід сили, що вирвала вашу душу зі спокою. Підете поряд із живими як захисник чи приймете магію смерті?</TM_Spirit_Act2_Body>
+  <TM_Spirit_Act2_OptGuardian>Захищати живих (+20 Орден, зілля мани та сувій зцілення)</TM_Spirit_Act2_OptGuardian>
+  <TM_Spirit_Act2_OptVengeance>Обрати помсту (-15 Орден, том Некроманта)</TM_Spirit_Act2_OptVengeance>
+  <TM_Spirit_Act3_Title>Завіт Душі: Останній обряд</TM_Spirit_Act3_Title>
+  <TM_Spirit_Act3_Body>Коло переродження готове. Повернетеся до смертного життя чи залишитеся безсмертним духом-хранителем колонії?</TM_Spirit_Act3_Body>
+  <TM_Spirit_Act3_OptMortal>Стати смертним (+15 відносин із нейтралами, 300 срібла)</TM_Spirit_Act3_OptMortal>
+  <TM_Spirit_Act3_OptWarden>Залишитися духом-хранителем (кристали/магіцит, Нотатки розвитку)</TM_Spirit_Act3_OptWarden>
+</LanguageData>

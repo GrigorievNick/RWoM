@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Missing P3 Settings Toggles -->
+  <TM_EnableColonyAtlas>Enable Colony Atlas progression bonuses &amp; tab</TM_EnableColonyAtlas>
+  <TM_EnableColonyAtlasDesc>Master toggle for the Colony Atlas tree, main toolbar tab, and all Atlas passive bonuses. Disabling hides the tab and sets all Atlas bonuses to zero without deleting saved progress.</TM_EnableColonyAtlasDesc>
+  <TM_AlwaysShowColonyAtlasTab>Always show Colony Atlas button from Day 1</TM_AlwaysShowColonyAtlasTab>
+  <TM_AlwaysShowColonyAtlasTabDesc>When disabled (default), the Colony Atlas button stays hidden until you research Tree of Knowledge, unlock a node, or acquire Knowledge Wood / Notes of Development.</TM_AlwaysShowColonyAtlasTabDesc>
+  <TM_EnableStuffArcaneResistance>Enable material Arcane Resistance bonuses (TM_StuffPower_ArcaneResistance)</TM_EnableStuffArcaneResistance>
+  <TM_EnableStuffArcaneResistanceDesc>Applies TM_StuffPower_ArcaneResistance bonuses from crafted apparel materials (Manaweave, Arcalleum, Thrumbofur, Plasteel, Uranium, Bioferrite, Voidmetal, Knowledge Wood, etc.). Disable for classic flat armor balance.</TM_EnableStuffArcaneResistanceDesc>
+  <TM_EnableUndeadSlotLimit>Enable Necromancer undead control slot tax (&gt;5 undead without Obelisk)</TM_EnableUndeadSlotLimit>
+  <TM_EnableUndeadSlotLimitDesc>When enabled alongside Aether Flow, controlling more than 5 undead without a Necro Control Obelisk increases mana upkeep. Disable to remove the slot cap penalty while keeping Aether Flow active.</TM_EnableUndeadSlotLimitDesc>
+  <TM_EnableRWoMStoryline>Enable optional Whisper of Leylines story arc &amp; Chronicle</TM_EnableRWoMStoryline>
+  <TM_EnableRWoMStorylineDesc>Enables the gentle 5-step Whisper of Leylines campaign arc (Days 5–80+) with fallback branches for disabled mechanics, plus Chronicle tracking inside the Grimoire Wiki.</TM_EnableRWoMStorylineDesc>
+
+  <!-- Chronicle Wiki -->
+  <TM_WikiMech_Chronicle_Title>Chronicle: Whisper of Leylines</TM_WikiMech_Chronicle_Title>
+  <TM_Chronicle_MenuPreview>Tracks your colony's optional 5-step Whisper of Leylines arc (Days 5–80+) and scenario chapter milestones once a game is loaded.</TM_Chronicle_MenuPreview>
+  <TM_Chronicle_Disabled>The Whisper of Leylines story arc is currently disabled in mod settings.</TM_Chronicle_Disabled>
+  <TM_Chronicle_ArcHeader>Whisper of Leylines Progress</TM_Chronicle_ArcHeader>
+  <TM_Chronicle_ScenarioHeader>Active Scenario Chronicle</TM_Chronicle_ScenarioHeader>
+  <TM_Chronicle_Milestones>Recorded milestones: {0}</TM_Chronicle_Milestones>
+  <TM_Chronicle_Step_0>Stage 0/5 — Quiet days before the first arcane sign (Day 5).</TM_Chronicle_Step_0>
+  <TM_Chronicle_Step_1>Stage 1/5 — The Wounded Seer's cache arrived. Next: refine Magicyte or gather 60 Raw Magicyte after Day 15.</TM_Chronicle_Step_1>
+  <TM_Chronicle_Step_2>Stage 2/5 — Leyline survey complete. Next: expect word from the Mage Hunters around Day 30.</TM_Chronicle_Step_2>
+  <TM_Chronicle_Step_3>Stage 3/5 — The Mage Hunters made their warning known. Next: brace for a rising rift after Day 50.</TM_Chronicle_Step_3>
+  <TM_Chronicle_Step_4>Stage 4/5 — The rift resonance stabilized. Next: awaken the Colony Heart or reach master level after Day 80.</TM_Chronicle_Step_4>
+  <TM_Chronicle_Step_5>Stage 5/5 — Awakening awaits your final decision in the colony letter stack.</TM_Chronicle_Step_5>
+  <TM_Chronicle_Step_6>Stage 5/5 — The Whisper of Leylines arc is complete.</TM_Chronicle_Step_6>
+  <TM_Chronicle_Hunter_pay>Mage Hunters decision: Paid 250 silver for temporary truce.</TM_Chronicle_Hunter_pay>
+  <TM_Chronicle_Hunter_defy>Mage Hunters decision: Defied the order and kept their seized magicyte.</TM_Chronicle_Hunter_defy>
+  <TM_Chronicle_Hunter_ignore>Mage Hunters decision: Remained silent.</TM_Chronicle_Hunter_ignore>
+  <TM_Chronicle_Ending_share>Final choice: Shared arcane knowledge with the rimworld.</TM_Chronicle_Ending_share>
+  <TM_Chronicle_Ending_seal>Final choice: Sealed the leyline power within the colony.</TM_Chronicle_Ending_seal>
+  <TM_Chronicle_Scen_academy>The Abandoned Academy — reclaim the halls, clear the Dark Coven, and restore the sanctuary.</TM_Chronicle_Scen_academy>
+  <TM_Chronicle_Scen_tower>Mage Tower — uncover the 3 clues, read the Archive ledger, and unlock the upper floors.</TM_Chronicle_Scen_tower>
+  <TM_Chronicle_Scen_spirit>Spirit Start — bind a vessel and endure the mortal world.</TM_Chronicle_Scen_spirit>
+  <TM_Chronicle_Scen_odyssey>Worlds Collide — anchor your gravship and establish a mana network.</TM_Chronicle_Scen_odyssey>
+
+  <!-- Whisper of Leylines Letters -->
+  <TM_Story_Step1_Title>Whisper of Leylines: The Wounded Seer</TM_Story_Step1_Title>
+  <TM_Story_Step1_Body>A passing seer dropped a small emergency parcel near your colony before vanishing into the wilds: Raw Magicyte and a tier-1 spell scroll (plus Notes of Development if Colony Atlas is enabled).\n\nCheck the Chronicle entry inside the Grimoire Wiki to follow the optional Whisper of Leylines arc.</TM_Story_Step1_Body>
+  <TM_Story_Step2_Title>Whisper of Leylines: Source Survey</TM_Story_Step2_Title>
+  <TM_Story_Step2_Body_Aether>Your colony's mastery of Raw Magicyte stirred a dormant beacon nearby. A supply pod carrying a Mana Potion and a Pure Mana Crystal has arrived.</TM_Story_Step2_Body_Aether>
+  <TM_Story_Step2_Body_Classic>Your colony's mastery of Raw Magicyte drew quiet scholarly attention. A supply pod carrying a Mana Potion and 60 silver has arrived.</TM_Story_Step2_Body_Classic>
+  <TM_Story_Step3_Title>Whisper of Leylines: Hunter Warning</TM_Story_Step3_Title>
+  <TM_Story_Step3_Body>Scouts bearing the sigil of the Mage Hunters leave a sealed ultimatum at your border. They know magic gathers behind your walls.\n\nHow does the colony respond?</TM_Story_Step3_Body>
+  <TM_Story_Step3_OptPay>Pay 250 silver truce (+15 goodwill)</TM_Story_Step3_OptPay>
+  <TM_Story_Step3_OptDefy>Defy them (-15 goodwill, claim magicyte &amp; scroll)</TM_Story_Step3_OptDefy>
+  <TM_Story_Step3_OptIgnore>Stay silent</TM_Story_Step3_OptIgnore>
+  <TM_Story_Step4_Title>Whisper of Leylines: Unstable Rift</TM_Story_Step4_Title>
+  <TM_Story_Step4_Body_Atlas>A brief tremor ripples along the planetary leylines. Among the ashes outside your perimeter you recover an Ancient Axiom Fragment — a relic of the Colony Atlas.</TM_Story_Step4_Body_Atlas>
+  <TM_Story_Step4_Body_Classic>A brief tremor ripples along the planetary leylines. A salvage cache of Mana Potions and silver lands nearby.</TM_Story_Step4_Body_Classic>
+  <TM_Story_Step5_Title>Whisper of Leylines: Heart Awakening</TM_Story_Step5_Title>
+  <TM_Story_Step5_Body>Your colony's arcane signature now echoes across the world. You stand at a crossroads: share what you have learned with neighboring settlements, or seal the resonance within your own walls.</TM_Story_Step5_Body>
+  <TM_Story_Step5_OptShare>Share knowledge (+12 goodwill with non-hostiles, +300 silver)</TM_Story_Step5_OptShare>
+  <TM_Story_Step5_OptSeal>Seal the power (receive condensed arcane crystals / magicyte)</TM_Story_Step5_OptSeal>
+
+  <!-- Academy 4-Act Chronicle -->
+  <TM_Chronicle_Academy_Act_0>Act I/IV — Halls of Silence: decipher sealed academy doors to uncover the Rector's ledger.</TM_Chronicle_Academy_Act_0>
+  <TM_Chronicle_Academy_Act_1>Act II/IV — Purging the Library: drive out the Dark Coven holding the archive wing.</TM_Chronicle_Academy_Act_1>
+  <TM_Chronicle_Academy_Act_2>Act III/IV — Echoes of Chimerology: stabilize the academy anomaly after Day 35.</TM_Chronicle_Academy_Act_2>
+  <TM_Chronicle_Academy_Act_3>Act IV/IV — The New Council: train 2 masters (Lv 6+), build a Magic Circle/Heart, or endure until Day 65.</TM_Chronicle_Academy_Act_3>
+  <TM_Chronicle_Academy_Act_4>Act IV/IV — The Academy's final charter awaits your decision in the letter stack.</TM_Chronicle_Academy_Act_4>
+  <TM_Chronicle_Academy_Act_5>Act IV/IV — Chronicles of the Forgotten Academy completed.</TM_Chronicle_Academy_Act_5>
+  <TM_Chronicle_Academy_Tomes_keep>Forbidden tomes decision: Kept the dark manuscripts for study.</TM_Chronicle_Academy_Tomes_keep>
+  <TM_Chronicle_Academy_Tomes_seal>Forbidden tomes decision: Sealed the dark manuscripts and allied with the Order.</TM_Chronicle_Academy_Tomes_seal>
+  <TM_Chronicle_Academy_End_council>Academy ending: Reopened the Halls as an open Council of Magic.</TM_Chronicle_Academy_End_council>
+  <TM_Chronicle_Academy_End_vault>Academy ending: Sealed the Sanctuary as an eternal vault of power.</TM_Chronicle_Academy_End_vault>
+  <TM_Academy_Act1_Title>Academy Chronicle: Halls of Silence</TM_Academy_Act1_Title>
+  <TM_Academy_Act1_Body>Behind the unsealed doors you recover the Rector's Ledger — the academy fell to internal schism before its wards locked down. Alongside it lies an emergency satchel of Raw Magicyte, a healing scroll, and a class manual (plus Notes of Development if Colony Atlas is enabled).</TM_Academy_Act1_Body>
+  <TM_Academy_Act2_Title>Academy Chronicle: The Forbidden Library</TM_Academy_Act2_Title>
+  <TM_Academy_Act2_Body>The Dark Coven has been driven from the library wings. Among the charred shelves lie intact forbidden manuscripts.\n\nWhat becomes of them?</TM_Academy_Act2_Body>
+  <TM_Academy_Act2_OptKeep>Preserve the forbidden tomes (Necromancer tome, -20 Coven / -10 Order)</TM_Academy_Act2_OptKeep>
+  <TM_Academy_Act2_OptSeal>Seal them away (+20 Order goodwill, Mana Potions &amp; crystals/magicyte)</TM_Academy_Act2_OptSeal>
+  <TM_Academy_Act3_Title>Academy Chronicle: Echoes of Chimerology</TM_Academy_Act3_Title>
+  <TM_Academy_Act3_Body_Aether>Using the academy's leyline conduits, your colonists stabilize the residual anomaly in the chimerology wing and salvage an intact Golem Energy Core. Word of your success has already soured the Mage Hunters (-10 goodwill).</TM_Academy_Act3_Body_Aether>
+  <TM_Academy_Act3_Body_Classic>Through patient ritual cleansing, your colonists calm the residual anomaly in the chimerology wing and salvage an intact Golem Energy Core. Word of your success has already soured the Mage Hunters (-10 goodwill).</TM_Academy_Act3_Body_Classic>
+  <TM_Academy_Act4_Title>Academy Chronicle: The New Charter</TM_Academy_Act4_Title>
+  <TM_Academy_Act4_Body>The circular halls breathe with magic once more. Will your rebuilt academy welcome scholars across the rim, or remain a sealed vault under your sole command?</TM_Academy_Act4_Body>
+  <TM_Academy_Act4_OptCouncil>Open the Council (+20 goodwill with non-hostiles, 400 silver, Aether Codex)</TM_Academy_Act4_OptCouncil>
+  <TM_Academy_Act4_OptVault>Seal the Sanctuary (Mana Potions, Pure Crystals/Magicyte, Axiom Fragment)</TM_Academy_Act4_OptVault>
+
+  <!-- Mage Tower 4-Act Chronicle -->
+  <TM_Chronicle_Tower_Act_0>Act I/IV — Uncover the 3 library clues to unlock the Keeper's Archive.</TM_Chronicle_Tower_Act_0>
+  <TM_Chronicle_Tower_Act_1>Act II/IV — Read the Keeper's Archive to open the service stairway.</TM_Chronicle_Tower_Act_1>
+  <TM_Chronicle_Tower_Act_2>Act III/IV — Wait for news of the Keeper's disciples after Day 30.</TM_Chronicle_Tower_Act_2>
+  <TM_Chronicle_Tower_Act_3>Act IV/IV — Build a Magic Circle / Colony Heart or endure until Day 50.</TM_Chronicle_Tower_Act_3>
+  <TM_Chronicle_Tower_Act_4>Act IV/IV — The Tower's legacy awaits your final choice in the letter stack.</TM_Chronicle_Tower_Act_4>
+  <TM_Chronicle_Tower_Act_5>Act IV/IV — Keeper's Legacy chronicle completed.</TM_Chronicle_Tower_Act_5>
+  <TM_Chronicle_Tower_Disc_spare>Disciples decision: Spared and aided the former apprentices.</TM_Chronicle_Tower_Disc_spare>
+  <TM_Chronicle_Tower_Disc_claim>Disciples decision: Claimed the Keeper's recovered relics.</TM_Chronicle_Tower_Disc_claim>
+  <TM_Chronicle_Tower_End_share>Tower ending: Shared the Keeper's archives with the world.</TM_Chronicle_Tower_End_share>
+  <TM_Chronicle_Tower_End_seal>Tower ending: Sealed the Tower as a private citadel.</TM_Chronicle_Tower_End_seal>
+  <TM_Tower_Act1_Title>Tower Legacy: The Archive Unlocks</TM_Tower_Act1_Title>
+  <TM_Tower_Act1_Body>All three library clues align. The Keeper's Archive lectern can now be read to reveal the sealed service passage below.</TM_Tower_Act1_Body>
+  <TM_Tower_Act2_Title>Tower Legacy: Beyond the Banquet</TM_Tower_Act2_Title>
+  <TM_Tower_Act2_Body>The archive's final entry reveals the Keeper prepared a hasty retreat for three apprentices before the wards froze. You salvage Raw Magicyte and a Mana Potion hidden inside the lectern.</TM_Tower_Act2_Body>
+  <TM_Tower_Act3_Title>Tower Legacy: Traces of the Disciples</TM_Tower_Act3_Title>
+  <TM_Tower_Act3_Body>Couriers bring rumors of the Keeper's surviving apprentices — and a sealed cache they left behind. Do you offer them safe passage or claim their relics for the tower?</TM_Tower_Act3_Body>
+  <TM_Tower_Act3_OptSpare>Aid the disciples (+20 goodwill with non-hostiles, 200 silver)</TM_Tower_Act3_OptSpare>
+  <TM_Tower_Act3_OptClaim>Claim their relics (Golem Energy Core, Development Notes)</TM_Tower_Act3_OptClaim>
+  <TM_Tower_Act4_Title>Tower Legacy: Heart of the Spire</TM_Tower_Act4_Title>
+  <TM_Tower_Act4_Body>The tower's ancient wards now answer to you. Will you share the Keeper's notes across the rim or seal the spire forever?</TM_Tower_Act4_Body>
+  <TM_Tower_Act4_OptShare>Share the archives (+15 goodwill with non-hostiles, Aether Codex)</TM_Tower_Act4_OptShare>
+  <TM_Tower_Act4_OptSeal>Seal the Tower (Mana Potions, Pure Crystals/Magicyte)</TM_Tower_Act4_OptSeal>
+
+  <!-- Worlds Collide (Odyssey) 5-Act Chronicle -->
+  <TM_Chronicle_Odyssey_Act_0>Act I/V — First Signal: gather 25 Raw Magicyte, build a Mana Siphon, or survive to Day 4.</TM_Chronicle_Odyssey_Act_0>
+  <TM_Chronicle_Odyssey_Act_1>Act II/V — Leyline Map: build a Mana Siphon, Mana Beacon, or Aether Astrolabe after Day 15.</TM_Chronicle_Odyssey_Act_1>
+  <TM_Chronicle_Odyssey_Act_2>Act III/V — Relics &amp; Hunters: construct a Rift Gate or endure to Day 40.</TM_Chronicle_Odyssey_Act_2>
+  <TM_Chronicle_Odyssey_Act_3>Act IV/V — Sky &amp; Earth Atlas: raise a Colony Heart / Atmosphere Dome or reach Day 70.</TM_Chronicle_Odyssey_Act_3>
+  <TM_Chronicle_Odyssey_Act_4>Act V/V — Convergence awaits after Day 85.</TM_Chronicle_Odyssey_Act_4>
+  <TM_Chronicle_Odyssey_Act_5>Act V/V — The final fate of the converging worlds awaits in the letter stack.</TM_Chronicle_Odyssey_Act_5>
+  <TM_Chronicle_Odyssey_Act_6>Act V/V — Worlds Collide chronicle completed.</TM_Chronicle_Odyssey_Act_6>
+  <TM_Chronicle_Odyssey_Hunt_pay>Hunters decision: Paid 200 silver to deflect inspection.</TM_Chronicle_Odyssey_Hunt_pay>
+  <TM_Chronicle_Odyssey_Hunt_defend>Hunters decision: Defended the ship's arcane relics.</TM_Chronicle_Odyssey_Hunt_defend>
+  <TM_Chronicle_Odyssey_End_merge>Convergence ending: Merged the flowing currents across worlds.</TM_Chronicle_Odyssey_End_merge>
+  <TM_Chronicle_Odyssey_End_close>Convergence ending: Closed the planetary rift permanently.</TM_Chronicle_Odyssey_End_close>
+  <TM_Odyssey_Act1_Title>Worlds Collide: The First Signal</TM_Odyssey_Act1_Title>
+  <TM_Odyssey_Act1_Body>Your ship's resonant hull picks up a matching arcane pulse beneath the surface. An emergency cache yields Raw Magicyte and a Blink scroll.</TM_Odyssey_Act1_Body>
+  <TM_Odyssey_Act2_Title>Worlds Collide: Charting the Currents</TM_Odyssey_Act2_Title>
+  <TM_Odyssey_Act2_Body>With your mana network anchored, planetary currents align with your gravship's coils. You recover Mana Potions and a Pure Crystal (or silver fallback).</TM_Odyssey_Act2_Body>
+  <TM_Odyssey_Act3_Title>Worlds Collide: Relics and Pursuers</TM_Odyssey_Act3_Title>
+  <TM_Odyssey_Act3_Body>Mage Hunter patrols detect your vessel's dimensional wake and demand tribute for silence.</TM_Odyssey_Act3_Body>
+  <TM_Odyssey_Act3_OptPay>Pay 200 silver (+15 Hunter goodwill)</TM_Odyssey_Act3_OptPay>
+  <TM_Odyssey_Act3_OptDefend>Defend the relics (-15 goodwill, gain crystals/magicyte)</TM_Odyssey_Act3_OptDefend>
+  <TM_Odyssey_Act4_Title>Worlds Collide: Atlas of Sky and Earth</TM_Odyssey_Act4_Title>
+  <TM_Odyssey_Act4_Body>Sky and ground networks harmonize into a single circuit. From the harmonic spike you retrieve an Ancient Axiom Fragment (or Mana Potions if Colony Atlas is off).</TM_Odyssey_Act4_Body>
+  <TM_Odyssey_Act5_Title>Worlds Collide: Convergence</TM_Odyssey_Act5_Title>
+  <TM_Odyssey_Act5_Body>The boundary between worlds stands fully open. Will you fuse the arcane currents together or close the rift forever?</TM_Odyssey_Act5_Body>
+  <TM_Odyssey_Act5_OptMerge>Merge the worlds (Pure Crystals/Magicyte, Aether Codex)</TM_Odyssey_Act5_OptMerge>
+  <TM_Odyssey_Act5_OptClose>Close the rift (+20 goodwill with non-hostiles, 450 silver)</TM_Odyssey_Act5_OptClose>
+
+  <!-- Spirit Covenant 3-Act Chronicle -->
+  <TM_Chronicle_Spirit_Act_0>Act I/III — First Vessel: secure a living host in the mortal world.</TM_Chronicle_Spirit_Act_0>
+  <TM_Chronicle_Spirit_Act_1>Act II/III — Trail of the Necromancer: endure until Day 20.</TM_Chronicle_Spirit_Act_1>
+  <TM_Chronicle_Spirit_Act_2>Act III/III — The Final Rite: endure until Day 45.</TM_Chronicle_Spirit_Act_2>
+  <TM_Chronicle_Spirit_Act_3>Act III/III — Your rebirth rite awaits in the letter stack.</TM_Chronicle_Spirit_Act_3>
+  <TM_Chronicle_Spirit_Act_4>Act III/III — Covenant of the Soul completed.</TM_Chronicle_Spirit_Act_4>
+  <TM_Chronicle_Spirit_Path_guardian>Spirit vow: Swore to protect the living.</TM_Chronicle_Spirit_Path_guardian>
+  <TM_Chronicle_Spirit_Path_vengeance>Spirit vow: Chose vengeance through the arts of death.</TM_Chronicle_Spirit_Path_vengeance>
+  <TM_Chronicle_Spirit_End_mortal>Rebirth choice: Returned as a mortal mage.</TM_Chronicle_Spirit_End_mortal>
+  <TM_Chronicle_Spirit_End_warden>Rebirth choice: Remained an eternal guardian spirit.</TM_Chronicle_Spirit_End_warden>
+  <TM_Spirit_Act1_Title>Spirit Covenant: First Vessel</TM_Spirit_Act1_Title>
+  <TM_Spirit_Act1_Body>Your soul anchors within a living host. Faint memories surface alongside a buried offering of Raw Magicyte and herbal medicine.</TM_Spirit_Act1_Body>
+  <TM_Spirit_Act2_Title>Spirit Covenant: The Open Graves</TM_Spirit_Act2_Title>
+  <TM_Spirit_Act2_Body>You trace the disturbance that tore your soul from rest. Do you walk beside the living order as a protector, or embrace forbidden death magic in vengeance?</TM_Spirit_Act2_Body>
+  <TM_Spirit_Act2_OptGuardian>Protect the living (+20 Order goodwill, Mana Potions &amp; Heal scroll)</TM_Spirit_Act2_OptGuardian>
+  <TM_Spirit_Act2_OptVengeance>Embrace vengeance (-15 Order goodwill, Necromancer tome)</TM_Spirit_Act2_OptVengeance>
+  <TM_Spirit_Act3_Title>Spirit Covenant: The Final Rite</TM_Spirit_Act3_Title>
+  <TM_Spirit_Act3_Body>The binding circle is complete. Will you reclaim a mortal life among settlements, or remain an immortal guardian spirit watching over your colony?</TM_Spirit_Act3_Body>
+  <TM_Spirit_Act3_OptMortal>Walk as a mortal (+15 goodwill with non-hostiles, 300 silver)</TM_Spirit_Act3_OptMortal>
+  <TM_Spirit_Act3_OptWarden>Remain a guardian spirit (Pure Crystals/Magicyte, Development Notes)</TM_Spirit_Act3_OptWarden>
+</LanguageData>

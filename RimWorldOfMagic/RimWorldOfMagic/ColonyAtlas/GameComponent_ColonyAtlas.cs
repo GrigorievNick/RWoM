@@ -713,6 +713,7 @@ namespace TorannMagic.ColonyAtlas
 
         public float GetBonus(AtlasStatType stat)
         {
+            if (!(ModOptions.Settings.Instance?.enableColonyAtlas ?? true)) return 0f;
             EnsureCacheFresh();
             int idx = (int)stat;
             return idx >= 0 && idx < cachedTotals.Length ? cachedTotals[idx] : 0f;
@@ -720,6 +721,7 @@ namespace TorannMagic.ColonyAtlas
 
         public float GetExternalStatBonus(string statDefName, AtlasExternalStatMode mode, AtlasExternalStatTarget target)
         {
+            if (!(ModOptions.Settings.Instance?.enableColonyAtlas ?? true)) return 0f;
             if (string.IsNullOrEmpty(statDefName)) return 0f;
             EnsureCacheFresh();
             return cachedExternalStats.TryGetValue(new ExternalStatCacheKey(statDefName, mode, target), out float val) ? val : 0f;
@@ -727,6 +729,7 @@ namespace TorannMagic.ColonyAtlas
 
         public float GetCustomBonus(string effectId)
         {
+            if (!(ModOptions.Settings.Instance?.enableColonyAtlas ?? true)) return 0f;
             if (string.IsNullOrEmpty(effectId)) return 0f;
             EnsureCacheFresh();
             return cachedCustomBonuses.TryGetValue(effectId, out float val) ? val : 0f;

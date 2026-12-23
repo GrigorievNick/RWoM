@@ -161,6 +161,19 @@
         <thingDef>Apparel_SimpleHelmet</thingDef>
         <countRange>1~2</countRange>
       </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>TM_CastScrollTier1</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>TM_KnowledgeWood</thingDef>
+        <countRange>25~40</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>TM_DevelopmentNotes</thingDef>
+        <countRange>0~1</countRange>
+      </li>
       <li Class="StockGenerator_BuyTradeTag">
         <tag>WeaponMelee</tag>
       </li>

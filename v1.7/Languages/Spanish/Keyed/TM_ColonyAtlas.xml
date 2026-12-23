@@ -154,7 +154,7 @@
   <TM_CoreShard_NeedResearchBench>Requiere un banco de investigación o mesa de escriba disponible</TM_CoreShard_NeedResearchBench>
   <TM_CoreShard_InspectProgress>Fragmentos de Núcleo decodificados: {0}/{1} (desbloquea Estabilización del Corazón)</TM_CoreShard_InspectProgress>
   <TM_CoreShard_DecodedMessage>¡{0} decodificó un Fragmento de Núcleo ({1}/{2}), desbloqueando: {3}!</TM_CoreShard_DecodedMessage>
-  <TM_CoreShard_ResearchReqLine>Requiere Fragmentos de Núcleo decodificados: {0} / {1} (vendidos solo por comerciantes y estudiados en un banco de investigación).</TM_CoreShard_ResearchReqLine>
+  <TM_CoreShard_ResearchReqLine>Requiere Fragmentos de Núcleo decodificados: {0} / {1} (comprados a comerciantes o recuperados en Reinos del Éter de alto nivel, y estudiados en un banco de investigación).</TM_CoreShard_ResearchReqLine>
   <TM_Atlas_Dormant_NeedClusterSeal>Latente: requiere 1 Sello del Conocimiento para abrir este clúster</TM_Atlas_Dormant_NeedClusterSeal>
   <TM_Atlas_Dormant_NeedBranchSeal>Latente: abre el anillo 2 de {0} (1 Sello del Conocimiento)</TM_Atlas_Dormant_NeedBranchSeal>
   <TM_Atlas_Dormant_NeedSubCore>Latente: construye un Subnúcleo activo para {0}</TM_Atlas_Dormant_NeedSubCore>

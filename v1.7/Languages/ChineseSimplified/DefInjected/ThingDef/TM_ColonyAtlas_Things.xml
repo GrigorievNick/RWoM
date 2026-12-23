@@ -29,4 +29,14 @@
   <TM_ColonySubCore.description>由塑钢、黄金、先进零部件、智慧之木与纯净魔力水晶构筑的高密度共鸣塔，必须建在殖民地之心 8.9 格以内，并向核心顶端投射柔和的共鸣光束。
 
 每座活跃的星图副核心可支撑殖民地星图中一条第三环+子分支（共 18 条）。若副核心损毁，对应子分支将进入休眠直至重建。</TM_ColonySubCore.description>
+  <TM_FrostTreeOfKnowledge.label>寒霜知识之树</TM_FrostTreeOfKnowledge.label>
+  <TM_FrostTreeOfKnowledge.description>耐寒的晶化云杉，知识之树的极地变种。树皮呈银灰色，枝层交织着半透明冰晶与紫罗兰色松针。可在低至 -80°C 的冰原与冻土生长（35天成熟，产出32知识之木）。
+
+与普通知识之树共享生态与数量上限（关闭以太流时每张地图5棵）。</TM_FrostTreeOfKnowledge.description>
+  <TM_KnowledgePlanter.label>保温知识花盆</TM_KnowledgePlanter.label>
+  <TM_KnowledgePlanter.description>八角形花岗岩保温花盆，四角配有青铜火盆与青色魔晶符文口。无需电力即可在海冰、冰盖、沙漠或轨道飞船上种植知识之树或寒霜知识之树（燃料：原魔晶石或木材）。
+
+开启以太流且有燃料时，可温和稳定根部以太密度。</TM_KnowledgePlanter.description>
+  <TM_MemoryCrystalNode.label>记忆水晶节点</TM_MemoryCrystalNode.label>
+  <TM_MemoryCrystalNode.description>紧凑的六角形轨道冷凝舱，内嵌缠绕铜质魔晶线圈的蓝宝石记忆核心。无需土壤即可在海冰与轨道飞船上将原魔晶石（配合白银或纯净魔力水晶）凝聚为知识之木与发展笔记。</TM_MemoryCrystalNode.description>
 </LanguageData>

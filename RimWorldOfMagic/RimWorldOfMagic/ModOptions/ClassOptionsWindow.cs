@@ -183,6 +183,9 @@ namespace TorannMagic.ModOptions
             Rect rowRect22 = Controller.UIHelper.GetRowRect(rowRect21, rowHeight, num);
             Widgets.CheckboxLabeled(rowRect22, "TM_Empath".Translate(), ref Settings.Instance.Empath, false);
             num++;
+            Rect rowRect23 = Controller.UIHelper.GetRowRect(rowRect22, rowHeight, num);
+            Widgets.CheckboxLabeled(rowRect23, "TM_WeatherMage".Translate(), ref Settings.Instance.WeatherMage, false);
+            num++;
             Widgets.DrawLineHorizontal(inRect.x - 10f, rowHeight * num, inRect.width - 15f);
             num++;
             Rect slRect2 = Controller.UIHelper.GetRowRect(slRect1, rowHeight, num);
@@ -245,9 +248,9 @@ namespace TorannMagic.ModOptions
                 {
                     classEnabled = Settings.Instance.Apothecary;
                 }
-                else if (cClass.classTrait == TorannMagicDefOf.TM_Empath)
+                else if (cClass.classTrait == TorannMagicDefOf.TM_WeatherMage)
                 {
-                    classEnabled = Settings.Instance.Empath;
+                    classEnabled = Settings.Instance.WeatherMage;
                 }
                 if (cClass.shouldShow)
                 {                    

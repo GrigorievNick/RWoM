@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Missing P3 Settings Toggles -->
+  <TM_EnableColonyAtlas>启用殖民地图集加成与标签页</TM_EnableColonyAtlas>
+  <TM_EnableColonyAtlasDesc>殖民地图集科技树、底栏按钮及全部被动加成的总开关。关闭后会隐藏标签页并将所有图集加成归零，但不会删除存档中的进度。</TM_EnableColonyAtlasDesc>
+  <TM_AlwaysShowColonyAtlasTab>从第 1 天起始终显示殖民地图集按钮</TM_AlwaysShowColonyAtlasTab>
+  <TM_AlwaysShowColonyAtlasTabDesc>关闭（默认）时，殖民地图集按钮会保持隐藏，直到你研究智慧之树、解锁任意节点或获得知识之木/发展笔记。</TM_AlwaysShowColonyAtlasTabDesc>
+  <TM_EnableStuffArcaneResistance>启用材料奥术抗性加成（TM_StuffPower_ArcaneResistance）</TM_EnableStuffArcaneResistance>
+  <TM_EnableStuffArcaneResistanceDesc>应用衣物制作材料的 TM_StuffPower_ArcaneResistance 加成（魔织布、奥能合金、敲击兽毛皮、玻璃钢、铀、生物铁素、虚空金属、知识之木等）。关闭以恢复经典护甲平衡。</TM_EnableStuffArcaneResistanceDesc>
+  <TM_EnableUndeadSlotLimit>启用死灵法师亡灵控制槽位税（无方尖碑超过 5 个）</TM_EnableUndeadSlotLimit>
+  <TM_EnableUndeadSlotLimitDesc>与以太流一同启用时，在没有亡灵控制方尖碑的情况下控制超过 5 个亡灵会提高法力维护费。可单独关闭以保留以太流并移除槽位惩罚。</TM_EnableUndeadSlotLimitDesc>
+  <TM_EnableRWoMStoryline>启用可选剧情线「魔脉低语」与编年史</TM_EnableRWoMStoryline>
+  <TM_EnableRWoMStorylineDesc>启用温和的 5 阶段剧情线「魔脉低语」（第 5–80+ 天），在部分机制关闭时提供替代分支，并在魔导书百科中记录编年史里程碑。</TM_EnableRWoMStorylineDesc>
+
+  <!-- Chronicle Wiki -->
+  <TM_WikiMech_Chronicle_Title>编年史：魔脉低语</TM_WikiMech_Chronicle_Title>
+  <TM_Chronicle_MenuPreview>加载存档后追踪可选的 5 阶段剧情线「魔脉低语」（第 5–80+ 天）与特殊剧本章节里程碑。</TM_Chronicle_MenuPreview>
+  <TM_Chronicle_Disabled>剧情线「魔脉低语」目前已在模组设置中关闭。</TM_Chronicle_Disabled>
+  <TM_Chronicle_ArcHeader>「魔脉低语」进度</TM_Chronicle_ArcHeader>
+  <TM_Chronicle_ScenarioHeader>当前剧本编年史</TM_Chronicle_ScenarioHeader>
+  <TM_Chronicle_Milestones>已记录里程碑：{0}</TM_Chronicle_Milestones>
+  <TM_Chronicle_Step_0>阶段 0/5 — 首个奥术征兆到来前的平静日子（第 5 天）。</TM_Chronicle_Step_0>
+  <TM_Chronicle_Step_1>阶段 1/5 — 已收到受伤先知的包裹。下一步：第 15 天后精炼魔晶石或收集 60 个原初魔晶石。</TM_Chronicle_Step_1>
+  <TM_Chronicle_Step_2>阶段 2/5 — 魔脉调查已完成。下一步：约第 30 天留意猎魔人的消息。</TM_Chronicle_Step_2>
+  <TM_Chronicle_Step_3>阶段 3/5 — 猎魔人发出了警告。下一步：第 50 天后准备迎接裂隙共鸣。</TM_Chronicle_Step_3>
+  <TM_Chronicle_Step_4>阶段 4/5 — 裂隙共鸣已稳定。下一步：第 80 天后唤醒殖民地之心或达到大师等级。</TM_Chronicle_Step_4>
+  <TM_Chronicle_Step_5>阶段 5/5 — 觉醒正等待你在殖民地信件中做出最终抉择。</TM_Chronicle_Step_5>
+  <TM_Chronicle_Step_6>阶段 5/5 — 「魔脉低语」剧情线已完成。</TM_Chronicle_Step_6>
+  <TM_Chronicle_Hunter_pay>猎魔人抉择：支付 250 白银换取暂时休战。</TM_Chronicle_Hunter_pay>
+  <TM_Chronicle_Hunter_defy>猎魔人抉择：拒绝屈服并留下截获的魔晶石与卷轴。</TM_Chronicle_Hunter_defy>
+  <TM_Chronicle_Hunter_ignore>猎魔人抉择：保持沉默。</TM_Chronicle_Hunter_ignore>
+  <TM_Chronicle_Ending_share>最终抉择：与边缘世界共享奥术知识。</TM_Chronicle_Ending_share>
+  <TM_Chronicle_Ending_seal>最终抉择：将魔脉之力封印在殖民地之内。</TM_Chronicle_Ending_seal>
+  <TM_Chronicle_Scen_academy>废弃学院 — 夺回大厅、肃清黑暗集会并重建圣所。</TM_Chronicle_Scen_academy>
+  <TM_Chronicle_Scen_tower>法师之塔 — 收集 3 条线索、阅读档案账簿并解锁上层。</TM_Chronicle_Scen_tower>
+  <TM_Chronicle_Scen_spirit>灵体开局 — 寻找寄宿之躯并在凡间存活。</TM_Chronicle_Scen_spirit>
+  <TM_Chronicle_Scen_odyssey>世界碰撞 — 锚定引力飞船并建立法力网络。</TM_Chronicle_Scen_odyssey>
+
+  <!-- Whisper of Leylines Letters -->
+  <TM_Story_Step1_Title>魔脉低语：受伤的先知</TM_Story_Step1_Title>
+  <TM_Story_Step1_Body>一位过路的先知在消失于荒野前，在殖民地附近留下了一个紧急包裹：原初魔晶石和一张 1 阶法术卷轴（若启用殖民地图集，还附有发展笔记）。\n\n可在魔导书百科的「编年史」条目中追踪可选的「魔脉低语」剧情线。</TM_Story_Step1_Body>
+  <TM_Story_Step2_Title>魔脉低语：源头调查</TM_Story_Step2_Title>
+  <TM_Story_Step2_Body_Aether>你对原初魔晶石的掌握唤醒了附近的沉睡信标。一艘载有法力药水与纯净魔力水晶的补给舱已抵达。</TM_Story_Step2_Body_Aether>
+  <TM_Story_Step2_Body_Classic>你对原初魔晶石的掌握引起了流浪学者的注意。一艘载有法力药水与 60 白银的补给舱已抵达。</TM_Story_Step2_Body_Classic>
+  <TM_Story_Step3_Title>魔脉低语：猎魔人警告</TM_Story_Step3_Title>
+  <TM_Story_Step3_Body>带有猎魔人徽记的侦察兵在你的边界留下了一封密封的最后通牒。他们知道高墙之内正聚集着魔力。\n\n殖民地将如何回应？</TM_Story_Step3_Body>
+  <TM_Story_Step3_OptPay>支付 250 白银休战（+15 好感）</TM_Story_Step3_OptPay>
+  <TM_Story_Step3_OptDefy>公然反抗（-15 好感，获得魔晶石与卷轴）</TM_Story_Step3_OptDefy>
+  <TM_Story_Step3_OptIgnore>保持沉默</TM_Story_Step3_OptIgnore>
+  <TM_Story_Step4_Title>魔脉低语：不稳定裂隙</TM_Story_Step4_Title>
+  <TM_Story_Step4_Body_Atlas>一阵短暂的震颤沿行星魔脉扩散。在防线外的灰烬中，你回收了一枚古代公理碎片——殖民地图集的遗物。</TM_Story_Step4_Body_Atlas>
+  <TM_Story_Step4_Body_Classic>一阵短暂的震颤沿行星魔脉扩散。附近落下一批装有法力药水与白银的补给箱。</TM_Story_Step4_Body_Classic>
+  <TM_Story_Step5_Title>魔脉低语：心核觉醒</TM_Story_Step5_Title>
+  <TM_Story_Step5_Body>殖民地的奥术印记已回荡整个世界。你站在十字路口：与周边定居点分享所学，还是将共鸣封印在自己的城墙之内。</TM_Story_Step5_Body>
+  <TM_Story_Step5_OptShare>分享知识（非敌对派系 +12 好感，+300 白银）</TM_Story_Step5_OptShare>
+  <TM_Story_Step5_OptSeal>封印力量（获得凝结魔力水晶 / 魔晶石）</TM_Story_Step5_OptSeal>
+
+  <!-- Academy 4-Act Chronicle -->
+  <TM_Chronicle_Academy_Act_0>第一幕/共四幕 — 寂静大厅：解开学院封印之门以寻回校长日志。</TM_Chronicle_Academy_Act_0>
+  <TM_Chronicle_Academy_Act_1>第二幕/共四幕 — 净化图书馆：驱逐占据档案翼的黑暗集会。</TM_Chronicle_Academy_Act_1>
+  <TM_Chronicle_Academy_Act_2>第三幕/共四幕 — 奇美拉回响：在第 35 天后稳定学院异常。</TM_Chronicle_Academy_Act_2>
+  <TM_Chronicle_Academy_Act_3>第四幕/共四幕 — 新议会：培养 2 名大师（6 级+）、建造法阵/心核或坚持至第 65 天。</TM_Chronicle_Academy_Act_3>
+  <TM_Chronicle_Academy_Act_4>第四幕/共四幕 — 学院的最终宪章正等待你在信件中决定。</TM_Chronicle_Academy_Act_4>
+  <TM_Chronicle_Academy_Act_5>第四幕/共四幕 — 《废弃学院编年史》已完成。</TM_Chronicle_Academy_Act_5>
+  <TM_Chronicle_Academy_Tomes_keep>禁书抉择：保留黑暗手稿以供研究。</TM_Chronicle_Academy_Tomes_keep>
+  <TM_Chronicle_Academy_Tomes_seal>禁书抉择：封印黑暗手稿并与骑士团结盟。</TM_Chronicle_Academy_Tomes_seal>
+  <TM_Chronicle_Academy_End_council>学院结局：将大厅重新开放为魔法议会。</TM_Chronicle_Academy_End_council>
+  <TM_Chronicle_Academy_End_vault>学院结局：将圣所封印为永恒的力量宝库。</TM_Chronicle_Academy_End_vault>
+  <TM_Academy_Act1_Title>学院编年史：寂静大厅</TM_Academy_Act1_Title>
+  <TM_Academy_Act1_Body>在解封的大门后，你找回了校长日志——学院在结界封闭前因内部分裂而衰落。旁边还留有原初魔晶石、治疗卷轴和职业手册（若启用殖民地图集，还附有发展笔记）。</TM_Academy_Act1_Body>
+  <TM_Academy_Act2_Title>学院编年史：禁忌图书馆</TM_Academy_Act2_Title>
+  <TM_Academy_Act2_Body>黑暗集会已被逐出图书馆。焦黑的书架间仍保存着完好的禁忌手稿。\n\n该如何处置它们？</TM_Academy_Act2_Body>
+  <TM_Academy_Act2_OptKeep>保留禁书（死灵法师典籍，黑暗集会 -20 / 骑士团 -10）</TM_Academy_Act2_OptKeep>
+  <TM_Academy_Act2_OptSeal>将其封印（骑士团好感 +20，法力药水与水晶/魔晶石）</TM_Academy_Act2_OptSeal>
+  <TM_Academy_Act3_Title>学院编年史：奇美拉回响</TM_Academy_Act3_Title>
+  <TM_Academy_Act3_Body_Aether>借助学院的魔脉管道，殖民者稳定了奇美拉学翼的残留异常，并回收了一枚完好的傀儡能量核心。消息传开后猎魔人对此心生不满（好感 -10）。</TM_Academy_Act3_Body_Aether>
+  <TM_Academy_Act3_Body_Classic>通过耐心的净化仪式，殖民者平息了奇美拉学翼的残留异常，并回收了一枚完好的傀儡能量核心。消息传开后猎魔人对此心生不满（好感 -10）。</TM_Academy_Act3_Body_Classic>
+  <TM_Academy_Act4_Title>学院编年史：新宪章</TM_Academy_Act4_Title>
+  <TM_Academy_Act4_Body>环形大厅再次涌动着魔力。重建的学院是向边缘世界的学者敞开大门，还是作为由你独掌的封印宝库？</TM_Academy_Act4_Body>
+  <TM_Academy_Act4_OptCouncil>开放议会（非敌对派系好感 +20，400 白银，以太法典）</TM_Academy_Act4_OptCouncil>
+  <TM_Academy_Act4_OptVault>封印圣所（法力药水、纯净水晶/魔晶石、公理碎片）</TM_Academy_Act4_OptVault>
+
+  <!-- Mage Tower 4-Act Chronicle -->
+  <TM_Chronicle_Tower_Act_0>第一幕/共四幕 — 找出 3 条图书馆线索以解锁守塔人档案。</TM_Chronicle_Tower_Act_0>
+  <TM_Chronicle_Tower_Act_1>第二幕/共四幕 — 阅读守塔人档案以开启勤务阶梯。</TM_Chronicle_Tower_Act_1>
+  <TM_Chronicle_Tower_Act_2>第三幕/共四幕 — 第 30 天后等待守塔人学徒的消息。</TM_Chronicle_Tower_Act_2>
+  <TM_Chronicle_Tower_Act_3>第四幕/共四幕 — 建造魔法阵/殖民地之心或坚持至第 50 天。</TM_Chronicle_Tower_Act_3>
+  <TM_Chronicle_Tower_Act_4>第四幕/共四幕 — 高塔的遗产正等待你在信件中做出最终抉择。</TM_Chronicle_Tower_Act_4>
+  <TM_Chronicle_Tower_Act_5>第四幕/共四幕 — 《守塔人遗产》编年史已完成。</TM_Chronicle_Tower_Act_5>
+  <TM_Chronicle_Tower_Disc_spare>学徒抉择：放过并援助了昔日的学徒。</TM_Chronicle_Tower_Disc_spare>
+  <TM_Chronicle_Tower_Disc_claim>学徒抉择：夺取了守塔人遗留的圣物。</TM_Chronicle_Tower_Disc_claim>
+  <TM_Chronicle_Tower_End_share>高塔结局：与世界共享了守塔人的档案。</TM_Chronicle_Tower_End_share>
+  <TM_Chronicle_Tower_End_seal>高塔结局：将高塔封印为私人堡垒。</TM_Chronicle_Tower_End_seal>
+  <TM_Tower_Act1_Title>高塔遗产：档案解锁</TM_Tower_Act1_Title>
+  <TM_Tower_Act1_Body>三条线索已全部吻合。现在可以阅读守塔人档案以开启通往地下层的勤务通道。</TM_Tower_Act1_Body>
+  <TM_Tower_Act2_Title>高塔遗产：宴会之后</TM_Tower_Act2_Title>
+  <TM_Tower_Act2_Body>最后的记录显示守塔人在结界冻结前曾匆忙安排三名学徒撤离。你在讲台暗格里回收了原初魔晶石和法力药水。</TM_Tower_Act2_Body>
+  <TM_Tower_Act3_Title>高塔遗产：学徒的踪迹</TM_Tower_Act3_Title>
+  <TM_Tower_Act3_Body>信使带来了幸存学徒与一处密藏的消息。你是给予他们庇护，还是收回遗物？</TM_Tower_Act3_Body>
+  <TM_Tower_Act3_OptSpare>援助学徒（非敌对派系好感 +20，200 白银）</TM_Tower_Act3_OptSpare>
+  <TM_Tower_Act3_OptClaim>收回遗物（傀儡能量核心、发展笔记）</TM_Tower_Act3_OptClaim>
+  <TM_Tower_Act4_Title>高塔遗产：尖塔之心</TM_Tower_Act4_Title>
+  <TM_Tower_Act4_Body>高塔古老的结界如今听命于你。是要向边缘世界分享守塔人的笔记，还是永远封印尖塔？</TM_Tower_Act4_Body>
+  <TM_Tower_Act4_OptShare>分享档案（非敌对派系好感 +15，以太法典）</TM_Tower_Act4_OptShare>
+  <TM_Tower_Act4_OptSeal>封印高塔（法力药水、纯净水晶/魔晶石）</TM_Tower_Act4_OptSeal>
+
+  <!-- Worlds Collide (Odyssey) 5-Act Chronicle -->
+  <TM_Chronicle_Odyssey_Act_0>第一幕/共五幕 — 首个信号：收集 25 个原初魔晶石、建造法力虹吸或坚持至第 4 天。</TM_Chronicle_Odyssey_Act_0>
+  <TM_Chronicle_Odyssey_Act_1>第二幕/共五幕 — 魔脉图谱：第 15 天后建造法力虹吸、法力信标或以太星盘。</TM_Chronicle_Odyssey_Act_1>
+  <TM_Chronicle_Odyssey_Act_2>第三幕/共五幕 — 遗物与猎魔人：建造裂隙之门或坚持至第 40 天。</TM_Chronicle_Odyssey_Act_2>
+  <TM_Chronicle_Odyssey_Act_3>第四幕/共五幕 — 天地图集：建造殖民地之心/大气穹顶或到达第 70 天。</TM_Chronicle_Odyssey_Act_3>
+  <TM_Chronicle_Odyssey_Act_4>第五幕/共五幕 — 汇聚将在第 85 天后降临。</TM_Chronicle_Odyssey_Act_4>
+  <TM_Chronicle_Odyssey_Act_5>第五幕/共五幕 — 汇聚世界的最终命运正等待你的决定。</TM_Chronicle_Odyssey_Act_5>
+  <TM_Chronicle_Odyssey_Act_6>第五幕/共五幕 — 《世界碰撞》编年史已完成。</TM_Chronicle_Odyssey_Act_6>
+  <TM_Chronicle_Odyssey_Hunt_pay>猎魔人抉择：支付 200 白银换取沉默。</TM_Chronicle_Odyssey_Hunt_pay>
+  <TM_Chronicle_Odyssey_Hunt_defend>猎魔人抉择：保卫了飞船的奥术遗物。</TM_Chronicle_Odyssey_Hunt_defend>
+  <TM_Chronicle_Odyssey_End_merge>汇聚结局：将跨界魔脉融为一体。</TM_Chronicle_Odyssey_End_merge>
+  <TM_Chronicle_Odyssey_End_close>汇聚结局：永久关闭了行星裂隙。</TM_Chronicle_Odyssey_End_close>
+  <TM_Odyssey_Act1_Title>世界碰撞：首个信号</TM_Odyssey_Act1_Title>
+  <TM_Odyssey_Act1_Body>飞船的共鸣船体捕捉到地表的呼应脉冲。应急补给箱中留有原初魔晶石与闪现卷轴。</TM_Odyssey_Act1_Body>
+  <TM_Odyssey_Act2_Title>世界碰撞：测绘魔流</TM_Odyssey_Act2_Title>
+  <TM_Odyssey_Act2_Body>锚定法力网络后，行星魔流与引力飞船线圈完成同步。你获得了法力药水与纯净水晶（或白银）。</TM_Odyssey_Act2_Body>
+  <TM_Odyssey_Act3_Title>世界碰撞：遗物与追兵</TM_Odyssey_Act3_Title>
+  <TM_Odyssey_Act3_Body>猎魔人巡逻队察觉了飞船的空间尾迹，并索要封口费。</TM_Odyssey_Act3_Body>
+  <TM_Odyssey_Act3_OptPay>支付 200 白银（猎魔人好感 +15）</TM_Odyssey_Act3_OptPay>
+  <TM_Odyssey_Act3_OptDefend>保卫遗物（好感 -15，获得水晶/魔晶石）</TM_Odyssey_Act3_OptDefend>
+  <TM_Odyssey_Act4_Title>世界碰撞：天地图集</TM_Odyssey_Act4_Title>
+  <TM_Odyssey_Act4_Body>天空与地面的网络融为一体。共鸣峰值中凝结出一枚古代公理碎片（若关闭图集则为法力药水）。</TM_Odyssey_Act4_Body>
+  <TM_Odyssey_Act5_Title>世界碰撞：世界汇聚</TM_Odyssey_Act5_Title>
+  <TM_Odyssey_Act5_Body>世界之间的界限已彻底洞开。是要融合奥术洪流，还是永久封闭裂隙？</TM_Odyssey_Act5_Body>
+  <TM_Odyssey_Act5_OptMerge>融合世界（水晶/魔晶石、以太法典）</TM_Odyssey_Act5_OptMerge>
+  <TM_Odyssey_Act5_OptClose>关闭裂隙（非敌对派系好感 +20，450 白银）</TM_Odyssey_Act5_OptClose>
+
+  <!-- Spirit Covenant 3-Act Chronicle -->
+  <TM_Chronicle_Spirit_Act_0>第一幕/共三幕 — 最初容器：在凡间稳定一名活体宿主。</TM_Chronicle_Spirit_Act_0>
+  <TM_Chronicle_Spirit_Act_1>第二幕/共三幕 — 死灵踪迹：坚持至第 20 天。</TM_Chronicle_Spirit_Act_1>
+  <TM_Chronicle_Spirit_Act_2>第三幕/共三幕 — 最终仪式：坚持至第 45 天。</TM_Chronicle_Spirit_Act_2>
+  <TM_Chronicle_Spirit_Act_3>第三幕/共三幕 — 重生仪式正在信件中等待你的选择。</TM_Chronicle_Spirit_Act_3>
+  <TM_Chronicle_Spirit_Act_4>第三幕/共三幕 — 《灵魂契约》编年史已完成。</TM_Chronicle_Spirit_Act_4>
+  <TM_Chronicle_Spirit_Path_guardian>灵体誓言：立誓守护生者。</TM_Chronicle_Spirit_Path_guardian>
+  <TM_Chronicle_Spirit_Path_vengeance>灵体誓言：选择以亡灵之力复仇。</TM_Chronicle_Spirit_Path_vengeance>
+  <TM_Chronicle_Spirit_End_mortal>重生抉择：作为凡人法师重返世间。</TM_Chronicle_Spirit_End_mortal>
+  <TM_Chronicle_Spirit_End_warden>重生抉择：继续作为永恒守护灵存在。</TM_Chronicle_Spirit_End_warden>
+  <TM_Spirit_Act1_Title>灵魂契约：最初容器</TM_Spirit_Act1_Title>
+  <TM_Spirit_Act1_Body>你的灵魂锚定在活体宿主中。模糊的记忆伴随埋藏的原初魔晶石与草药一同浮现。</TM_Spirit_Act1_Body>
+  <TM_Spirit_Act2_Title>灵魂契约：敞开的坟墓</TM_Spirit_Act2_Title>
+  <TM_Spirit_Act2_Body>你追查到了惊扰你安息的根源。是要与生者骑士团同行守护世人，还是拥抱死灵魔法展开复仇？</TM_Spirit_Act2_Body>
+  <TM_Spirit_Act2_OptGuardian>守护生者（骑士团好感 +20，法力药水与治疗卷轴）</TM_Spirit_Act2_OptGuardian>
+  <TM_Spirit_Act2_OptVengeance>选择复仇（骑士团好感 -15，死灵法师典籍）</TM_Spirit_Act2_OptVengeance>
+  <TM_Spirit_Act3_Title>灵魂契约：最终仪式</TM_Spirit_Act3_Title>
+  <TM_Spirit_Act3_Body>束缚法阵已然完成。是要在聚落间重获凡人生命，还是永远作为守护灵守望殖民地？</TM_Spirit_Act3_Body>
+  <TM_Spirit_Act3_OptMortal>回归凡躯（非敌对派系好感 +15，300 白银）</TM_Spirit_Act3_OptMortal>
+  <TM_Spirit_Act3_OptWarden>留作守护灵（水晶/魔晶石、发展笔记）</TM_Spirit_Act3_OptWarden>
+</LanguageData>

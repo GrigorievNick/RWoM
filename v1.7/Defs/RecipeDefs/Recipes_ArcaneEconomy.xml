@@ -177,9 +177,104 @@
     <recipeUsers>
       <li>TM_ArcaneStove</li>
     </recipeUsers>
-    <researchPrerequisite>TM_ArcaneApparel</researchPrerequisite>
+    <researchPrerequisite>TM_Enchanting</researchPrerequisite>
     <skillRequirements>
       <Cooking>5</Cooking>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineHerbal</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawMagicyte</li>
+        <li>MedicineHerbal</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <ManaPotion>1</ManaPotion>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_BrewManaPotion_Campfire</defName>
+    <label>boil crude mana infusion</label>
+    <description>Steep crushed raw magicyte and herbal medicine in a crude pot to produce a basic Mana Potion. Slower and costlier than refined alchemy, but available from day one.</description>
+    <jobString>Boiling crude mana infusion.</jobString>
+    <workAmount>1400</workAmount>
+    <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Brewing</soundWorking>
+    <recipeUsers>
+      <li>Campfire</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>3</Cooking>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineHerbal</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawMagicyte</li>
+        <li>MedicineHerbal</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <ManaPotion>1</ManaPotion>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_BrewManaPotion_RefiningStove</defName>
+    <label>brew refined mana potion</label>
+    <description>Distill raw magicyte with herbal medicine using magicyte refining principles at a standard stove.</description>
+    <jobString>Brewing refined mana potion.</jobString>
+    <workAmount>1000</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Brewing</soundWorking>
+    <recipeUsers>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+      <li>TM_ArcaneStove</li>
+    </recipeUsers>
+    <researchPrerequisite>TM_MagicyteRefining</researchPrerequisite>
+    <skillRequirements>
+      <Cooking>4</Cooking>
     </skillRequirements>
     <ingredients>
       <li>
@@ -221,6 +316,7 @@
     <effectWorking>Cook</effectWorking>
     <soundWorking>Recipe_Brewing</soundWorking>
     <recipeUsers>
+      <li>Campfire</li>
       <li>DrugLab</li>
       <li>TableArcaneForge</li>
       <li>TM_ArcaneStove</li>
@@ -267,6 +363,7 @@
     <effectWorking>Cook</effectWorking>
     <soundWorking>Recipe_Brewing</soundWorking>
     <recipeUsers>
+      <li>Campfire</li>
       <li>DrugLab</li>
       <li>TableArcaneForge</li>
       <li>TM_ArcaneStove</li>

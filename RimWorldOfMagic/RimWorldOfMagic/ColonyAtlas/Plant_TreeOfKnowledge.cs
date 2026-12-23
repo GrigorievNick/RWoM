@@ -27,6 +27,7 @@ namespace TorannMagic.ColonyAtlas
     public sealed class Plant_TreeOfKnowledge : Plant
     {
         public const string TreeDefName = "TM_TreeOfKnowledge";
+        public const string FrostTreeDefName = "TM_FrostTreeOfKnowledge";
         public const int MaxTreesWithoutAether = 5;
         public const float BaseGrowingDrainPerStep = 0.075f;
         public const float MatureMaintenanceDrainFactor = 0.65f;
@@ -38,6 +39,90 @@ namespace TorannMagic.ColonyAtlas
 
         private static readonly Graphic sproutGraphic;
         private static readonly Graphic bushGraphic;
+        private static readonly Graphic frostSproutGraphic;
+        private static readonly Graphic frostBushGraphic;
+
+        public static bool IsTreeOfKnowledgeDef(ThingDef def)
+            => def != null && (def.defName == TreeDefName || def.defName == FrostTreeDefName);
+
+        public static Building_KnowledgePlanter GetPlanterAt(Map map, IntVec3 cell)
+        {
+            if (map == null || !cell.InBounds(map))
+                return null;
+            List<Thing> things = cell.GetThingList(map);
+            for (int i = 0; i < things.Count; i++)
+            {
+                if (things[i] is Building_KnowledgePlanter planter && !planter.Destroyed)
+                    return planter;
+            }
+            return null;
+        }
+
+        public override Vector3 DrawPos
+        {
+            get
+            {
+                if (Spawned && Map != null)
+                {
+                    Building_KnowledgePlanter planter = GetPlanterAt(Map, Position);
+                    if (planter != null)
+                    {
+                        Vector3 pc = planter.DrawPos;
+                        return new Vector3(pc.x, def != null ? def.Altitude : pc.y, pc.z);
+                    }
+                }
+                return base.DrawPos;
+            }
+        }
+
+        public override void Print(SectionLayer layer)
+        {
+            Building_KnowledgePlanter planter = (Spawned && Map != null) ? GetPlanterAt(Map, Position) : null;
+            if (planter == null)
+            {
+                base.Print(layer);
+                return;
+            }
+
+            Vector3 center = planter.DrawPos;
+            center.y = (def != null ? def.Altitude : center.y) + 0.02f;
+            float size = def?.plant != null ? def.plant.visualSizeRange.LerpThroughRange(Growth) : 1f;
+            // Anchor the trunk base (near the bottom of the sprite) directly inside the 2x2 basin soil center at every growth stage.
+            Vector3 drawCenter = new Vector3(center.x, center.y, center.z + size * 0.42f);
+            Graphic g = Graphic;
+            if (g == null)
+            {
+                base.Print(layer);
+                return;
+            }
+
+            Rand.PushState(thingIDNumber);
+            try
+            {
+                Material mat;
+                if (g is Graphic_Random gr && gr.SubGraphicsCount > 0)
+                    mat = gr.SubGraphicAtIndex(Rand.Range(0, gr.SubGraphicsCount)).MatSingle;
+                else
+                    mat = g.MatSingleFor(this);
+
+                bool flipped = Rand.Bool;
+                Vector2 drawSize = new Vector2(size, size);
+                var colors = new Color32[4];
+                PlantUtility.SetWindExposureColors(colors, this);
+                Printer_Plane.PrintPlane(layer, drawCenter, drawSize, mat, 0f, flipped, null, colors, def?.plant?.topWindExposure ?? 0.25f, (float)(Gen.HashOffset(this) % 1024));
+
+                ShadowData shadow = def?.graphicData?.shadowData;
+                if (shadow != null && Growth >= 0.1f)
+                {
+                    Vector3 shadowPos = new Vector3(center.x + shadow.offset.x * size, center.y, center.z - 0.08f);
+                    Printer_Shadow.PrintShadow(layer, shadowPos, shadow.volume * size, Rot4.North);
+                }
+            }
+            finally
+            {
+                Rand.PopState();
+            }
+        }
 
         private bool insideNaturalTickLong;
         private float lastSampledAetherDensity = -1f;
@@ -64,6 +149,16 @@ namespace TorannMagic.ColonyAtlas
                 Color.white);
             bushGraphic = GraphicDatabase.Get<Graphic_Single>(
                 "Things/Plant/TreeOfKnowledge_Bush",
+                ShaderDatabase.CutoutPlant,
+                Vector2.one,
+                Color.white);
+            frostSproutGraphic = GraphicDatabase.Get<Graphic_Single>(
+                "Things/Plant/FrostTreeOfKnowledge_Sprout",
+                ShaderDatabase.CutoutPlant,
+                Vector2.one,
+                Color.white);
+            frostBushGraphic = GraphicDatabase.Get<Graphic_Single>(
+                "Things/Plant/FrostTreeOfKnowledge_Bush",
                 ShaderDatabase.CutoutPlant,
                 Vector2.one,
                 Color.white);
@@ -196,12 +291,15 @@ namespace TorannMagic.ColonyAtlas
         {
             if (map?.listerThings == null) return 0;
             ThingDef treeDef = DefDatabase<ThingDef>.GetNamedSilentFail(TreeDefName);
-            if (treeDef == null) return 0;
+            ThingDef frostDef = DefDatabase<ThingDef>.GetNamedSilentFail(FrostTreeDefName);
+            if (treeDef == null && frostDef == null) return 0;
 
             int count = 0;
-            List<Thing> existing = map.listerThings.ThingsOfDef(treeDef);
-            if (existing != null)
+            void CountDef(ThingDef d)
             {
+                if (d == null) return;
+                List<Thing> existing = map.listerThings.ThingsOfDef(d);
+                if (existing == null) return;
                 for (int i = 0; i < existing.Count; i++)
                 {
                     Thing t = existing[i];
@@ -210,6 +308,8 @@ namespace TorannMagic.ColonyAtlas
                     count++;
                 }
             }
+            CountDef(treeDef);
+            CountDef(frostDef);
 
             if (includeActiveSowJobs && map.mapPawns?.FreeColonistsSpawned != null)
             {
@@ -220,21 +320,24 @@ namespace TorannMagic.ColonyAtlas
                     Pawn p = colonists[i];
                     if (p == null || p == excludeSower) continue;
                     Job curJob = p.CurJob;
-                    if (curJob == null || curJob.def != JobDefOf.Sow || curJob.plantDefToSow != treeDef) continue;
+                    if (curJob == null || curJob.def != JobDefOf.Sow || !IsTreeOfKnowledgeDef(curJob.plantDefToSow)) continue;
                     IntVec3 cell = curJob.targetA.Cell;
                     if (!cell.IsValid || (excludeCell.HasValue && cell == excludeCell.Value)) continue;
-                    // Avoid double-counting if a seedling Thing is already spawned on that cell
                     bool alreadySpawned = false;
-                    if (existing != null)
+                    foreach (ThingDef checkDef in new[] { treeDef, frostDef })
                     {
-                        for (int j = 0; j < existing.Count; j++)
+                        if (checkDef == null) continue;
+                        List<Thing> list = map.listerThings.ThingsOfDef(checkDef);
+                        if (list == null) continue;
+                        for (int j = 0; j < list.Count; j++)
                         {
-                            if (existing[j] != null && existing[j].Spawned && !existing[j].Destroyed && existing[j].Position == cell)
+                            if (list[j] != null && list[j].Spawned && !list[j].Destroyed && list[j].Position == cell)
                             {
                                 alreadySpawned = true;
                                 break;
                             }
                         }
+                        if (alreadySpawned) break;
                     }
                     if (!alreadySpawned && seenTargetCells.Add(cell))
                         count++;
@@ -251,23 +354,27 @@ namespace TorannMagic.ColonyAtlas
             if (!Spawned || Map?.listerThings == null || def == null)
                 return true;
 
-            List<Thing> list = Map.listerThings.ThingsOfDef(def);
-            if (list == null || list.Count == 0)
-                return true;
-
             int liveCount = 0;
             int strictlyEarlier = 0;
-            for (int i = 0; i < list.Count; i++)
+            ThingDef treeDef = DefDatabase<ThingDef>.GetNamedSilentFail(TreeDefName);
+            ThingDef frostDef = DefDatabase<ThingDef>.GetNamedSilentFail(FrostTreeDefName);
+            foreach (ThingDef d in new[] { treeDef, frostDef })
             {
-                Thing t = list[i];
-                if (t == null || t.Destroyed || !t.Spawned) continue;
-                liveCount++;
-                if (t != this)
+                if (d == null) continue;
+                List<Thing> list = Map.listerThings.ThingsOfDef(d);
+                if (list == null) continue;
+                for (int i = 0; i < list.Count; i++)
                 {
-                    if (t.thingIDNumber < thingIDNumber
-                        || (t.thingIDNumber == thingIDNumber && (t.Position.z < Position.z || (t.Position.z == Position.z && t.Position.x < Position.x))))
+                    Thing t = list[i];
+                    if (t == null || t.Destroyed || !t.Spawned) continue;
+                    liveCount++;
+                    if (t != this)
                     {
-                        strictlyEarlier++;
+                        if (t.thingIDNumber < thingIDNumber
+                            || (t.thingIDNumber == thingIDNumber && (t.Position.z < Position.z || (t.Position.z == Position.z && t.Position.x < Position.x))))
+                        {
+                            strictlyEarlier++;
+                        }
                     }
                 }
             }
@@ -362,17 +469,20 @@ namespace TorannMagic.ColonyAtlas
                 if (LeaflessNow)
                     return base.Graphic;
 
+                bool isFrost = def?.defName == FrostTreeDefName;
                 if (Growth < 0.28f)
                 {
-                    if (sproutGraphic != null && sproutGraphic != BaseContent.BadGraphic)
-                        return sproutGraphic;
+                    Graphic sg = isFrost ? frostSproutGraphic : sproutGraphic;
+                    if (sg != null && sg != BaseContent.BadGraphic)
+                        return sg;
                     return base.Graphic;
                 }
 
                 if (Growth < 0.55f)
                 {
-                    if (bushGraphic != null && bushGraphic != BaseContent.BadGraphic)
-                        return bushGraphic;
+                    Graphic bg = isFrost ? frostBushGraphic : bushGraphic;
+                    if (bg != null && bg != BaseContent.BadGraphic)
+                        return bg;
                     return base.Graphic;
                 }
 
@@ -479,42 +589,34 @@ namespace TorannMagic.ColonyAtlas
             if (comp == null || map?.listerThings == null || solver == null || !AetherFlowToggleUtility.IsEnabled)
                 return;
 
-            if (cachedTreeDef == null || cachedTreeDef.defName != Plant_TreeOfKnowledge.TreeDefName)
-                cachedTreeDef = DefDatabase<ThingDef>.GetNamedSilentFail(Plant_TreeOfKnowledge.TreeDefName);
-            ThingDef treeDef = cachedTreeDef;
-            if (treeDef == null) return;
+            ThingDef treeDef = DefDatabase<ThingDef>.GetNamedSilentFail(Plant_TreeOfKnowledge.TreeDefName);
+            ThingDef frostDef = DefDatabase<ThingDef>.GetNamedSilentFail(Plant_TreeOfKnowledge.FrostTreeDefName);
+            if (treeDef == null && frostDef == null) return;
 
-            List<Thing> raw = map.listerThings.ThingsOfDef(treeDef);
-            if (raw == null || raw.Count == 0)
+            var combined = new List<Plant_TreeOfKnowledge>();
+            foreach (ThingDef d in new[] { treeDef, frostDef })
             {
-                // Headless tests may swap synthetic ThingDef instances between cases; verify only when cached list is empty
-                ThingDef currentDef = DefDatabase<ThingDef>.GetNamedSilentFail(Plant_TreeOfKnowledge.TreeDefName);
-                if (currentDef != null && currentDef != treeDef)
+                if (d == null) continue;
+                List<Thing> raw = map.listerThings.ThingsOfDef(d);
+                if (raw == null) continue;
+                for (int i = 0; i < raw.Count; i++)
                 {
-                    cachedTreeDef = currentDef;
-                    raw = map.listerThings.ThingsOfDef(currentDef);
+                    if (raw[i] is Plant_TreeOfKnowledge pt && pt.Spawned && !pt.Destroyed)
+                        combined.Add(pt);
                 }
-                if (raw == null || raw.Count == 0)
-                    return;
             }
+            if (combined.Count == 0) return;
 
-            int liveCount = 0;
-            for (int i = 0; i < raw.Count; i++)
-            {
-                if (raw[i] is Plant_TreeOfKnowledge pt && pt.Spawned && !pt.Destroyed)
-                    liveCount++;
-            }
-            if (liveCount == 0) return;
-
+            int liveCount = combined.Count;
             float drainScale = Plant_TreeOfKnowledge.ComputeGroveDrainScale(liveCount);
             float treeDrainSetting = ModOptions.Settings.Instance != null
                 ? ModOptions.Settings.ClampTreeOfKnowledgeAetherDrainMultiplier(ModOptions.Settings.Instance.treeOfKnowledgeAetherDrainMultiplier)
                 : 1.0f;
 
-            // Snapshot or iterate backward because starved trees can wither and die (Kill/Destroy) during the step
-            for (int i = raw.Count - 1; i >= 0; i--)
+            for (int i = combined.Count - 1; i >= 0; i--)
             {
-                if (!(raw[i] is Plant_TreeOfKnowledge tree) || !tree.Spawned || tree.Destroyed)
+                Plant_TreeOfKnowledge tree = combined[i];
+                if (tree == null || !tree.Spawned || tree.Destroyed)
                     continue;
                 IntVec3 pos = tree.Position;
                 if (!solver.InBounds(pos.x, pos.z)) continue;
@@ -587,11 +689,38 @@ namespace TorannMagic.ColonyAtlas
     {
         public static bool GrowerSow_JobOnCell_Prefix(Pawn pawn, IntVec3 c, ref Job __result)
         {
-            if (AetherFlowToggleUtility.IsEnabled || pawn?.Map == null)
+            if (pawn?.Map == null)
                 return true;
 
             ThingDef wantedDef = WorkGiver_Grower.CalculateWantedPlantDef(c, pawn.Map);
-            if (wantedDef?.defName != Plant_TreeOfKnowledge.TreeDefName)
+            if (!Plant_TreeOfKnowledge.IsTreeOfKnowledgeDef(wantedDef))
+                return true;
+
+            // Enforce 1 centered tree per 2x2 Knowledge Planter (regardless of Aether Flow toggle).
+            Building_KnowledgePlanter planter = Plant_TreeOfKnowledge.GetPlanterAt(pawn.Map, c);
+            if (planter != null)
+            {
+                if (c != planter.Position)
+                {
+                    __result = null;
+                    return false;
+                }
+                foreach (IntVec3 cell in planter.OccupiedRect())
+                {
+                    if (!cell.InBounds(pawn.Map)) continue;
+                    List<Thing> list = cell.GetThingList(pawn.Map);
+                    for (int i = 0; i < list.Count; i++)
+                    {
+                        if (list[i] is Plant existing && Plant_TreeOfKnowledge.IsTreeOfKnowledgeDef(existing.def))
+                        {
+                            __result = null;
+                            return false;
+                        }
+                    }
+                }
+            }
+
+            if (AetherFlowToggleUtility.IsEnabled)
                 return true;
 
             int activeAndQueued = Plant_TreeOfKnowledge.CountTreesOnMap(
