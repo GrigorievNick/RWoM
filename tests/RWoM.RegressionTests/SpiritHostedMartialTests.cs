@@ -1738,6 +1738,33 @@ internal static partial class SpiritMapCollapseTests
                 finally { rank.abilityClass=before; }
             }));
 
+        yield return new("SpiritProjectedCast.Martial.Grapple.RestoreBackfillsBaseFoundation", f =>
+            SpiritRebirthRitualTransactionTests.Run(f, c => {
+                using var held = new Fixture(f, c);
+                var state = new ClassProgressionState(Vocation.Warrior);
+                Set(c.Original.GetComp<CompClassProgression>(), "state", state);
+                state.TryAddFoundation("rwom.gladiator", DisciplineDomain.Might);
+                var might = c.Original.GetCompAbilityUserMight();
+                var row = might.MightData.MightPowersG.Single(r => r.TMabilityDefs.Contains(TorannMagicDefOf.TM_Grapple));
+                var restore = typeof(JobDriver_GladiatorInitiation).GetMethod("Restore", BindingFlags.NonPublic | BindingFlags.Static)!;
+                var baseDef = TorannMagicDefOf.TM_Grapple;
+                var before = baseDef.abilityClass;
+                try
+                {
+                    baseDef.abilityClass = typeof(MightAbility);
+                    row.level = 0;
+                    row.learned = false;
+                    restore.Invoke(null, [might]);
+                    Check.Equal(true, row.learned, "legacy Foundation gladiator backfills base Grapple learned flag on Restore");
+                    var granted = might.AbilityData.Powers.Single(p => p.Def == baseDef);
+                    granted.CooldownTicksLeft = 45;
+                    restore.Invoke(null, [might]);
+                    Check.Same(granted, might.AbilityData.Powers.Single(p => p.Def == baseDef), "idempotent Restore adds base Grapple once");
+                    Check.Equal(45, granted.CooldownTicksLeft, "idempotent Restore preserves base Grapple cooldown");
+                }
+                finally { baseDef.abilityClass = before; }
+            }));
+
         yield return new("SpiritProjectedCast.Martial.GladiatorCleave.PassiveOwnerPrecedence", f =>
             SpiritRebirthRitualTransactionTests.Run(f,c => {
                 using var held=new Fixture(f,c);

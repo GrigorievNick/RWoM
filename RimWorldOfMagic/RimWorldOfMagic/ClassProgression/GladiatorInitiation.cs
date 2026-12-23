@@ -254,9 +254,18 @@ namespace TorannMagic.ClassProgression
         internal static void Restore(CompAbilityUserMight might)
         {
             if (!ClassIdentity.TryGetState(might.Pawn, out var state) || state.Find(ClassId) is not DisciplineProgress path) return;
-            var grapple = might.ExistingMightData?.MightPowersG.FirstOrDefault(p => p?.learned == true &&
-                TorannMagicDefOf.TM_Grapple != null && p.TMabilityDefs?.Contains(TorannMagicDefOf.TM_Grapple) == true);
-            if (grapple != null) TM_ClassState.AddRuntimeAbility(might,grapple.abilityDef);
+            if (TorannMagicDefOf.TM_Grapple != null)
+            {
+                var grapple = might.ExistingMightData?.MightPowersG.FirstOrDefault(p =>
+                    p?.TMabilityDefs?.Contains(TorannMagicDefOf.TM_Grapple) == true);
+                if (grapple != null)
+                {
+                    if (!grapple.learned && grapple.level == 0)
+                        grapple.learned = true;
+                    if (grapple.learned)
+                        TM_ClassState.AddRuntimeAbility(might, grapple.abilityDef);
+                }
+            }
             // Chosen path powers own their grimoire rows: keep the saved
             // owner learned so Restore keeps the row visible after reloads.
             if (path.GladiatorManeuver)
