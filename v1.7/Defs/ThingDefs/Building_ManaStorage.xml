@@ -54,6 +54,7 @@ Efficiency: 71%</description>
     <hasInteractionCell>true</hasInteractionCell>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <designationCategory>TM_RWoM</designationCategory>
+    <designatorDropdown>TM_DD_ManaStorage</designatorDropdown>
 		<building>
 			<ai_chillDestination>false</ai_chillDestination>
 		</building>
@@ -146,6 +147,7 @@ Efficiency: 80%</description>
     <hasInteractionCell>true</hasInteractionCell>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <designationCategory>TM_RWoM</designationCategory>
+    <designatorDropdown>TM_DD_ManaStorage</designatorDropdown>
 		<building>
 			<ai_chillDestination>false</ai_chillDestination>
 		</building>

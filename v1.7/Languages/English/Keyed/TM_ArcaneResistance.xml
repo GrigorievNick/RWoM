@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneResistanceLabel>Arcane Resistance</TM_ArcaneResistanceLabel>
+  <TM_ArcaneResistanceTooltip>Magic damage reduction: {0}\nSpell effect resistance: {1}\n(Stat {2}, Gear/Class {3}, Psychic effects {4})</TM_ArcaneResistanceTooltip>
+  <TM_ArcaneResistanceAetherLine>Local Aether: {0}</TM_ArcaneResistanceAetherLine>
+  <TM_ArcaneResistanceStuffHeader>Arcane resistance (materials):</TM_ArcaneResistanceStuffHeader>
+</LanguageData>

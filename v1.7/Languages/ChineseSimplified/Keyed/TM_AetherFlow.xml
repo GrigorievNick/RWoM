@@ -326,4 +326,6 @@
   <TM_NecroObelisk_InspectOffline>未激活：已关闭</TM_NecroObelisk_InspectOffline>
   <TM_NecroObelisk_InspectNeedsOwner>未激活：请绑定死灵法师</TM_NecroObelisk_InspectNeedsOwner>
   <TM_NecroObelisk_InspectOffMap>未激活：绑定的死灵法师不在此地图</TM_NecroObelisk_InspectOffMap>
+  <TM_MedievalAtlasRecipes>中世纪友好的殖民地图谱配方</TM_MedievalAtlasRecipes>
+  <TM_MedievalAtlasRecipesDesc>将殖民地之心与图谱副核心建造配方中的塑钢和工业/先进零部件替换为更多的钢（启用中世纪大修时为铁锭）、黄金、知识之木、原魔晶石和纯净魔力水晶。</TM_MedievalAtlasRecipesDesc>
 </LanguageData>

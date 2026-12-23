@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BrandsButton>Damgalar</TM_BrandsButton>
+  <TM_BrandsButtonTip>Bu piyonun damga bağlantıları: her hedefin konumu ve tek tek, piyon bazlı veya topluca kaldırma.</TM_BrandsButtonTip>
+  <TM_BrandsTitle>Damgalar — {0}</TM_BrandsTitle>
+  <TM_BrandsRegenLine>Mana yenilenmesi %{0}  ({1} bağlantı)</TM_BrandsRegenLine>
+  <TM_BrandsSicknessWarn>⚠ mana hastalığı riski</TM_BrandsSicknessWarn>
+  <TM_BrandsDispelAll>Tümünü kaldır</TM_BrandsDispelAll>
+  <TM_BrandsNone>Etkin damga yok.</TM_BrandsNone>
+  <TM_BrandsJumpTip>Bu piyona atlamak için tıklayın.</TM_BrandsJumpTip>
+  <TM_BrandsDispel>Kaldır</TM_BrandsDispel>
+  <TM_BrandsDispelPawnAll>Tümünü kaldır</TM_BrandsDispelPawnAll>
+  <TM_BrandsDispelOneTip>{1} üzerindeki {0} damgasını kaldır.</TM_BrandsDispelOneTip>
+  <TM_BrandsStatusActive>etkin</TM_BrandsStatusActive>
+  <TM_BrandsStatusDormant>uykuda</TM_BrandsStatusDormant>
+  <TM_BrandsStatusMissing>eksik</TM_BrandsStatusMissing>
+  <TM_BrandsWhereDead>ölü</TM_BrandsWhereDead>
+  <TM_BrandsWhereHere>burada, {0} kare</TM_BrandsWhereHere>
+  <TM_BrandsWhereInside>{0} içinde</TM_BrandsWhereInside>
+  <TM_BrandsWhereOtherMap>başka harita</TM_BrandsWhereOtherMap>
+  <TM_BrandsWhereCaravan>{0} içinde</TM_BrandsWhereCaravan>
+  <TM_BrandsWhereAway>uzakta</TM_BrandsWhereAway>
+  <TM_BrandAutoDispelApart>{1} üzerindeki {0} soldu: {1} ve {2} bir saat ayrı kaldı.</TM_BrandAutoDispelApart>
+  <TM_BrandRightClickTip>Bu damgayı kaldırmak için sağ tıklayın.</TM_BrandRightClickTip>
+  <TM_BrandDispelMenu>{0} kaldır ({1})</TM_BrandDispelMenu>
+  <TM_BrandDispelMenuNoBrander>{0} kaldır</TM_BrandDispelMenuNoBrander>
+  <TM_BrandDispelNotYours>başka grubun damgası</TM_BrandDispelNotYours>
+</LanguageData>

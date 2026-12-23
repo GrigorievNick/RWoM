@@ -56,4 +56,37 @@
   <TM_GolemEnchantEffect_arcaneRes>resistência arcana (-dano sofrido)</TM_GolemEnchantEffect_arcaneRes>
   <TM_GolemEnchantEffect_xpGain>sabedoria (+duração)</TM_GolemEnchantEffect_xpGain>
   <TM_ArcaneBrandBonus>+{0} magia</TM_ArcaneBrandBonus>
+  <TM_CarrierNoUpgrade>O caranguejo não tem carapaça porta-esferas.</TM_CarrierNoUpgrade>
+  <TM_CarrierNotSphere>Apenas os teus golens esfera vivos podem juntar-se à ala.</TM_CarrierNotSphere>
+  <TM_CarrierAlready>Já está na ala deste caranguejo.</TM_CarrierAlready>
+  <TM_CarrierOther>Já está na ala de outro caranguejo.</TM_CarrierOther>
+  <TM_CarrierFull>A ala está cheia ({0} esferas).</TM_CarrierFull>
+  <TM_CarrierAssign>Atribuir esfera</TM_CarrierAssign>
+  <TM_CarrierAssignDesc>Escolhe uma esfera para juntar à ala (até {0}).</TM_CarrierAssignDesc>
+  <TM_CarrierMode_Auto>Ala: auto</TM_CarrierMode_Auto>
+  <TM_CarrierMode_Docked>Ala: atracada</TM_CarrierMode_Docked>
+  <TM_CarrierMode_Launched>Ala: lançada</TM_CarrierMode_Launched>
+  <TM_CarrierModeDesc>Clica para alternar. Auto: lança com inimigos a 28 células ou dano; recolhe após 10 s de calma.</TM_CarrierModeDesc>
+  <TM_CarrierRelease>Libertar ala</TM_CarrierRelease>
+  <TM_CarrierReleaseDesc>Lança todas as esferas atracadas e devolve a ala ao golemante.</TM_CarrierReleaseDesc>
+  <TM_CarrierInspect>Porta-esferas: {0} atracadas, ala {1}/{2} ({3})</TM_CarrierInspect>
+  <TM_CarrierWrecks>Esferas destruídas: {0} (reconstruir: {1} blocos + {2} prata)</TM_CarrierWrecks>
+  <TM_CarrierRunes>Runas de ala: +{0} dano e velocidade de ataque</TM_CarrierRunes>
+  <TM_CarrierRebuilt>O caranguejo reconstruiu {0}.</TM_CarrierRebuilt>
+  <TM_CarrierBuild>Montar esfera</TM_CarrierBuild>
+  <TM_CarrierBuildDesc>Escolhe uma esfera para montar. Requer o golemante com Ofício a {0} células.</TM_CarrierBuildDesc>
+  <TM_CarrierBuildBusy>O caranguejo já está a montar uma esfera.</TM_CarrierBuildBusy>
+  <TM_CarrierBuildResearch>Pesquisa não concluída.</TM_CarrierBuildResearch>
+  <TM_CarrierBuildCancel>Cancelar montagem</TM_CarrierBuildCancel>
+  <TM_CarrierBuildCancelDesc>Para a montagem de {0}. Os materiais ficam no inventário.</TM_CarrierBuildCancelDesc>
+  <TM_CarrierBuildCancelled>Montagem cancelada; materiais mantidos.</TM_CarrierBuildCancelled>
+  <TM_CarrierBuilt>O caranguejo montou {0} com ajuda de {1}.</TM_CarrierBuilt>
+  <TM_CarrierBuildInspect>A montar {0}: {1} ({2})</TM_CarrierBuildInspect>
+  <TM_CarrierBuildNeeds>precisa de {0}</TM_CarrierBuildNeeds>
+  <TM_CarrierBuildNeedMaster>golemante a {0} células</TM_CarrierBuildNeedMaster>
+  <TM_CarrierBuildNeedSkill>falta Ofício ao golemante</TM_CarrierBuildNeedSkill>
+  <TM_CarrierBuildWorking>a trabalhar</TM_CarrierBuildWorking>
+  <TM_CarrierPending>Esferas dormentes a aguardar ativação: {0}</TM_CarrierPending>
+  <TM_ManaWellInspect>Poço de mana: {0}% / {1}%, {2} células</TM_ManaWellInspect>
+  <TM_GolemPortalWoke>{0} golem(s) adormecido(s) acordaram para entrar no portal. Os que não levar voltarão a dormir.</TM_GolemPortalWoke>
 </LanguageData>

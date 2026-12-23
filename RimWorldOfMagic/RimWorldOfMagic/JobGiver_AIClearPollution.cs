@@ -11,45 +11,38 @@ namespace TorannMagic
     {
         protected override Job TryGiveJob(Pawn pawn)
         {
-            if (pawn == null) return null;
-            if (pawn.Map == null) return null;
-            if (pawn.Map.areaManager.PollutionClear == null) return null;
-            if (pawn.Map.areaManager.PollutionClear.ActiveCells == null) return null;
+            if (pawn?.Map == null) return null;
+            Area area = pawn.Map.areaManager?.PollutionClear;
+            if (area == null || area.TrueCount == 0) return null;
 
-            List<IntVec3> tmpCellsToClear = new List<IntVec3>();
-            tmpCellsToClear.Clear();
-            tmpCellsToClear.AddRange(from c in pawn.Map.areaManager.PollutionClear.ActiveCells
-                                        where c.DistanceToSquared(pawn.Position) < 100
-                                        select c);
-            if (tmpCellsToClear != null && tmpCellsToClear.Count > 0)
+            IntVec3 root = pawn.Position;
+            Map map = pawn.Map;
+            Room rootRoom = root.GetRoom(map);
+            IntVec3 closestCell = IntVec3.Invalid;
+            int remaining = 6;
+            int count = GenRadial.NumCellsInRadius(10f);
+            for (int i = 0; i < count; i++)
             {
-                tmpCellsToClear.SortBy((IntVec3 c) => c.DistanceToSquared(pawn.Position));
-                int num = 6;
-                for (int i = 0; i < tmpCellsToClear.Count; i++)
+                IntVec3 c = root + GenRadial.RadialPattern[i];
+                if (!c.InBounds(map) || c.DistanceToSquared(root) >= 100 || !area[c]) continue;
+                if (!closestCell.IsValid) closestCell = c;
+                if (remaining > 0 && CanUnpollute(pawn, root, rootRoom, map, c))
                 {
-                    if (CanUnpollute(pawn, pawn.Position, pawn.Map, tmpCellsToClear[i]))
-                    {
-                        tmpCellsToClear[i].Unpollute(pawn.Map);
-                        num--;
-                        if (num <= 0)
-                        {
-                            break;
-                        }
-                    }
-                }
-                LocalTargetInfo closestThing = tmpCellsToClear.First();
-                if (pawn.CanReserve(closestThing))
-                {
-                    Job job = new Job(JobDefOf.ClearPollution);
-                    job.AddQueuedTarget(TargetIndex.A, closestThing);
-                    return job;
+                    c.Unpollute(map);
+                    remaining--;
+                    if (remaining <= 0) break;
                 }
             }
-            
+            if (closestCell.IsValid && pawn.CanReserve(closestCell))
+            {
+                Job job = new Job(JobDefOf.ClearPollution);
+                job.AddQueuedTarget(TargetIndex.A, closestCell);
+                return job;
+            }
             return null;
         }
 
-        private bool CanUnpollute(Pawn pawn, IntVec3 root, Map map, IntVec3 c, bool ignoreOtherPawnsCleaningCell = false)
+        private bool CanUnpollute(Pawn pawn, IntVec3 root, Room rootRoom, Map map, IntVec3 c, bool ignoreOtherPawnsCleaningCell = false)
         {
             if (!c.IsPolluted(map))
             {
@@ -59,7 +52,7 @@ namespace TorannMagic
             {
                 return false;
             }
-            if (root.GetRoom(map) != c.GetRoom(map))
+            if (rootRoom != c.GetRoom(map))
             {
                 return false;
             }

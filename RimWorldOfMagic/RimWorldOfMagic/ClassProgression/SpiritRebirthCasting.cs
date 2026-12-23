@@ -20,7 +20,7 @@ namespace TorannMagic.ClassProgression
         public static bool Allows(Pawn pawn, AbilityDef ability)
         {
             // A trait, race, or native possession alone never opts a legacy pawn in.
-            if (ClassIdentity.Component(pawn)?.SpiritRebirth == null) return true;
+            if (!SpiritRebirthIndex.IsMaybeMarked(pawn) || ClassIdentity.Component(pawn)?.SpiritRebirth == null) return true;
             if (!SpiritRebirthEnergy.CanCast(pawn)) return false;
             // The reborn spirit keeps its former class: abilities it had
             // already learned stay castable alongside the spirit family

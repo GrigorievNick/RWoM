@@ -37,6 +37,14 @@ namespace TorannMagic
         public bool IsScrollOrOptional;
     }
 
+    internal sealed class WikiTable
+    {
+        public string Caption;
+        public string[] Headers;
+        public float[] ColumnWeights;
+        public List<string[]> Rows = new List<string[]>();
+    }
+
     internal sealed class WikiEntry
     {
         // Preserved public readonly fields for existing reflection-based tests.
@@ -55,6 +63,7 @@ namespace TorannMagic
         public TraitDef ClassTrait;
         public string ClassId;
         public List<WikiClassAbility> ClassAbilities;
+        public List<WikiTable> Tables;
         public List<ThingDef> RelatedThings;
         public List<WikiLink> Links;
         public List<string> Tags;

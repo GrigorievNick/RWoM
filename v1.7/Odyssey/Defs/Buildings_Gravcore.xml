@@ -111,7 +111,7 @@
         <defaultFuelMode>Send</defaultFuelMode>
       </li>
     </comps>
-    <designationCategory>TM_RWoM</designationCategory>
+    <designationCategory>TM_RWoM_Odyssey</designationCategory>
     <constructionSkillPrerequisite>12</constructionSkillPrerequisite>
     <hasInteractionCell>true</hasInteractionCell>
     <interactionCellOffset>(0,0,-2)</interactionCellOffset>
@@ -150,7 +150,7 @@
     <passability>PassThroughOnly</passability>
     <pathCost>14</pathCost>
     <canOverlapZones>false</canOverlapZones>
-    <designationCategory>TM_RWoM</designationCategory>
+    <designationCategory>TM_RWoM_Odyssey</designationCategory>
     <constructionSkillPrerequisite>10</constructionSkillPrerequisite>
     <resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
     <researchPrerequisites>

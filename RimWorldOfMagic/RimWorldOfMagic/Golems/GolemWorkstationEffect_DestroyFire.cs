@@ -21,14 +21,15 @@ namespace TorannMagic.Golems
         {
             base.StartEffect(golem_building, upgrade, effectLevel);
 
-            List<Thing> allThings = new List<Thing>();
             List<Thing> allFilth = new List<Thing>();
-            allThings.Clear();
-            allFilth.Clear();
-            List<IntVec3> cellsAround = GenRadial.RadialCellsAround(golem_building.Position, maxRange, true).ToList();
-            for (int i = 0; i < cellsAround.Count; i++)
+            Map map = golem_building.Map;
+            IntVec3 root = golem_building.Position;
+            int cellCount = GenRadial.NumCellsInRadius(maxRange);
+            for (int i = 0; i < cellCount; i++)
             {
-                allThings = cellsAround[i].GetThingList(golem_building.Map);
+                IntVec3 c = root + GenRadial.RadialPattern[i];
+                if (!c.InBounds(map)) continue;
+                List<Thing> allThings = c.GetThingList(map);
                 for (int j = 0; j < allThings.Count; j++)
                 {
                     if (allThings[j].def == ThingDefOf.Fire)

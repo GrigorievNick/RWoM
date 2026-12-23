@@ -17,7 +17,7 @@ namespace TorannMagic.ClassProgression
 
         internal static void Tick(CompAbilityUserMagic owner)
         {
-            if (!SpiritRebirthState.TryGet(owner.Pawn,out var state) || !Available(state.Host,owner)) return;
+            if (!SpiritRebirthState.TryGet(owner.Pawn, out var state) || state.Host == null || !Available(state.Host, owner)) return;
             var body=state.Host;
             var set=owner.Pawn.health.hediffSet;
             var bit=set.GetFirstHediffOfDef(TorannMagicDefOf.TM_TechnoBitHD);

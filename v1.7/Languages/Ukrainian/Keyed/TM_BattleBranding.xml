@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BattleBranding>Бойове таврування</TM_BattleBranding>
+  <TM_BattleBrandingDesc>У бойовому режимі таврує всіх призваних союзників у радіусі {0} кл. вибраними мітками (раз на 2 сек.). Зупиняється нижче 20% мани і пропускає мітку, якщо реген впаде занадто низько.\n\nПКМ — вибрати мітки.\n\nВибрано: {1}</TM_BattleBrandingDesc>
+  <TM_BattleBrandingNone>немає (ПКМ для вибору)</TM_BattleBrandingNone>
+  <TM_BattleBrandingPaused>Бойове таврування (пауза)</TM_BattleBrandingPaused>
+  <TM_BattleBrandingRegen>Реген мани: {0}%. Нова мітка коштує: {1}%. Ліміт: {2}%.</TM_BattleBrandingRegen>
+  <TM_BattleBrandBlockedRegenShort>Пауза: ще одна мітка опустить реген мани нижче {0}%.</TM_BattleBrandBlockedRegenShort>
+  <TM_BattleBrandBlockedManaShort>Пауза: мана нижче резерву {0}%.</TM_BattleBrandBlockedManaShort>
+  <TM_BattleBrandBlockedRegen>{0} пропустив бойове таврування: реген мани {1}%, нова мітка знизить його до {2}% (ліміт {3}%).</TM_BattleBrandBlockedRegen>
+  <TM_BattleBrandBlockedMana>{0} призупинив бойове таврування: мана нижче резерву {1}%.</TM_BattleBrandBlockedMana>
+  <TM_BattleBrandMoteRegen>Немає мітки: низький реген</TM_BattleBrandMoteRegen>
+  <TM_BattleBrandMoteMana>Немає мітки: мало мани</TM_BattleBrandMoteMana>
+  <TM_BrandBlockedRegen>{0} не може утримати ще одну мітку: реген мани впаде з {1}% до {2}% (ліміт {3}%). Спочатку зніміть існуючі.</TM_BrandBlockedRegen>
+</LanguageData>

@@ -195,4 +195,59 @@ RimHUD、[LFS] UI Rethemed、Alpha Books、ICE: Codex、In-game wiki に対応�
 累進ペナルティ：基本安全上限は5スロット（体格&gt;=1.5の大型モンスターは2スロット）。超過5スロットごとに個人マナ倍率が x1 → x2 → x2.5 → x3 → x3.5… と急増します。
 
 制御オベリスク：「コロニーの心臓」研究で解放（術者1人・1マップ最大4基、心臓から8.9マス以内）。死霊結晶1個/2日（最大5個格納）、稼働中1基あたり+5スロット（最大25）。</TM_WikiMech_NecroControl_Body>
+  <TM_WikiMech_AetherAppliances_Title>アドオン: RWoM — エーテル機器 (Aether Appliances)</TM_WikiMech_AetherAppliances_Title>
+  <TM_WikiMech_AetherAppliances_Body>バニラの電気作業台・照明・空調・スキャナー・深部ドリル・瞑想の宝珠・宇宙船着陸ビーコン・エーテル発電機（純粋マナ時基準 1200 W）を置き換える、太陽フレアおよび EMP 耐性のエーテル駆動機器群です。
+
+導管網と互換性: 全 21 種の機器は加圧された RWoM エーテル導管に直接接続でき（未接続時は環境エーテルをわずかに吸収）、他 Mod がバニラ電気作業台に追加したレシピを含めて完全互換します。enableAetherFlow 設定に従います。
+
+属性不純物の反応: 溶存する属性不純物によって効率、消費量、発光色、副作用が変化します——下の表を参照してください。</TM_WikiMech_AetherAppliances_Body>
+  <TM_WikiAA_ImpTableCaption>属性不純物補正値（エーテル機器）</TM_WikiAA_ImpTableCaption>
+  <TM_WikiAA_ColAspect>属性</TM_WikiAA_ColAspect>
+  <TM_WikiAA_ColEff>効率</TM_WikiAA_ColEff>
+  <TM_WikiAA_ColCrem>火葬場</TM_WikiAA_ColCrem>
+  <TM_WikiAA_ColDrain>消費</TM_WikiAA_ColDrain>
+  <TM_WikiAA_ColSpecial>副作用</TM_WikiAA_ColSpecial>
+  <TM_WikiAA_Eff_Pure>基準値（発電機 1200 W）、放出物や過負荷リスクなし</TM_WikiAA_Eff_Pure>
+  <TM_WikiAA_Eff_Anima>高効率・低消費。穏やかなアニマを放出（0.02/パルス）</TM_WikiAA_Eff_Anima>
+  <TM_WikiAA_Eff_Wild>最大の出力強化。パルス毎に 8% の過負荷確率と野生放出（0.025/パルス）</TM_WikiAA_Eff_Wild>
+  <TM_WikiAA_Eff_Necrotic>通常作業台は低速だが火葬場は最速（+40%）。瘴気を漏出（0.035/パルス）</TM_WikiAA_Eff_Necrotic>
+  <TM_WikiAA_Eff_Void>高出力・高消費。虚空霞を漏出（0.035/パルス）</TM_WikiAA_Eff_Void>
+  <TM_WikiMech_AetherRealms_Title>アドオン: RWoM — エーテル領域＆戦利品表 (Aether Realms)</TM_WikiMech_AetherRealms_Title>
+  <TM_WikiMech_AetherRealms_Body>RimWorld 1.7 標準の MapPortal と加圧 RWoM エーテル導管上に構築されたポケット次元遠征システムです。
+
+リフトゲートの仕様: 地表マップにつき最大 1 基（軌道上は禁止）。導管または対応属性マナ結晶（1個 +375、製作コスト 500 より 25% 低減）で 2,000 エーテル（バッファ 2,500）を充填します。開放操作で 24時間の安定化儀式が始まります（中止時は 50% ＝ +1,000 エーテル返還）。誰も入らないまま 2日経過すると 0% 返還で崩壊し、追加の突破ウェーブが発生します。
+
+突破と生物 AI: 裂け目が開くと、現地の変異生物（バニラ襲撃脅威ポイント × Mod設定倍率 0.5x–5.0x で調整、ボスなし）が外周壁の 15–30 セル外側に溶岩を避けて出現します。突破生物は壁越しに見通せず、発見したポーンを記憶してドアを破壊し追跡し、未発見時はコロニーの心臓へ向かいます（またはポータル付近を徘徊）。すべての領域変異体とボスは欲求が無効化され、完全な耐寒性（-200 °C）を持ちます。
+
+200×200 の領域内部: 入植者は敵意とダメージを防ぐ 5 セルのポータル安全地帯内に徴兵状態で到着します。誰かが圏外へ出ると解除され、全員を戻して無傷でゲーム内 30 分間維持するまで復旧しません。初期生物の 85% を掃討すると 1–2 体の領域ボスと封印された聖骨箱が覚醒します（5% の強化双子裂け目ではボス 2体 + 聖骨箱 2基）。残存生物は部隊を狩猟します。
+
+帰還不能点と自動回収: すべてのボスが倒れるまで脱出・閉鎖・解体はロックされます。脱出または崩壊時、すべてのアイテムと遺体（採掘したマジサイト、属性結晶、聖骨箱の戦利品、動物・ボス・戦死した入植者の遺体）は自動的に拠点ゲート周囲へ排出されます——生きた怪物は移動しません。</TM_WikiMech_AetherRealms_Body>
+  <TM_WikiAR_LootTableCaption>領域別戦利品表（聖骨箱＆ボスドロップ）</TM_WikiAR_LootTableCaption>
+  <TM_WikiAR_ColRealm>領域（属性）</TM_WikiAR_ColRealm>
+  <TM_WikiAR_ColReliquary>聖骨箱 (100%)</TM_WikiAR_ColReliquary>
+  <TM_WikiAR_ColBooks>希少呪文書 (45%)</TM_WikiAR_ColBooks>
+  <TM_WikiAR_ColBoss>ボスドロップ (100%)</TM_WikiAR_ColBoss>
+  <TM_WikiAR_Realm_Pure>蒼穹の聖域 (純粋)</TM_WikiAR_Realm_Pure>
+  <TM_WikiAR_Realm_Anima>翠緑の林 (アニマ)</TM_WikiAR_Realm_Anima>
+  <TM_WikiAR_Realm_Wild>嵐の欠片 (野生)</TM_WikiAR_Realm_Wild>
+  <TM_WikiAR_Realm_Necrotic>灰塵の聖骨箱 (死霊)</TM_WikiAR_Realm_Necrotic>
+  <TM_WikiAR_Realm_Void>深淵の褶曲 (虚空)</TM_WikiAR_Realm_Void>
+  <TM_WikiAR_DropRatesCaption>全ドロップ源と特殊確率</TM_WikiAR_DropRatesCaption>
+  <TM_WikiAR_ColSource>入手元 / イベント</TM_WikiAR_ColSource>
+  <TM_WikiAR_ColChance>確率</TM_WikiAR_ColChance>
+  <TM_WikiAR_ColDrop>結果 / 産出</TM_WikiAR_ColDrop>
+  <TM_WikiAR_Src_TwinRift>強化双子裂け目（開放時）</TM_WikiAR_Src_TwinRift>
+  <TM_WikiAR_Drop_TwinRift>領域ボス 2体 + 封印された聖骨箱 2基（ボス＆宝庫戦利品が2倍。両方の撃破が必要）</TM_WikiAR_Drop_TwinRift>
+  <TM_WikiAR_Src_ReliquaryBook>聖骨箱ボーナス呪文書</TM_WikiAR_Src_ReliquaryBook>
+  <TM_WikiAR_Drop_ReliquaryBook>テーマ対応 BookOf* 呪文書をランダムで 1冊（3種領域は各 15%、虚空は各 11.25%）</TM_WikiAR_Drop_ReliquaryBook>
+  <TM_WikiAR_Src_Outcrop>発光結晶露頭（採掘時）</TM_WikiAR_Src_Outcrop>
+  <TM_WikiAR_Drop_Outcrop>20x 未加工マジサイト + 1x 対応属性マナ結晶（半径 5セル発光）</TM_WikiAR_Drop_Outcrop>
+  <TM_WikiAR_Src_Magicyte>マジサイト鉱脈（採掘時）</TM_WikiAR_Src_Magicyte>
+  <TM_WikiAR_Drop_Magicyte>15–100x 未加工マジサイト (100%) + 付呪の宝玉 (1%)</TM_WikiAR_Drop_Magicyte>
+  <TM_WikiAR_Src_Bloom>動的領域イベント</TM_WikiAR_Src_Bloom>
+  <TM_WikiAR_Drop_Bloom>50%: 不安定結晶の開花（2–4x 属性結晶） / 50%: エーテル急増（密度 +25%、不純物 +12%）</TM_WikiAR_Drop_Bloom>
+  <TM_WikiAR_Src_Cancel>24時間安定化の中止</TM_WikiAR_Src_Cancel>
+  <TM_WikiAR_Drop_Cancel>ゲートバッファへ 1,000 エーテルを返還</TM_WikiAR_Drop_Cancel>
+  <TM_WikiAR_Src_Expire>未侵入崩壊（2日間）</TM_WikiAR_Src_Expire>
+  <TM_WikiAR_Drop_Expire>エーテル返還なし + ゲート脇に追加の突破ウェーブ</TM_WikiAR_Drop_Expire>
 </LanguageData>

@@ -24,7 +24,7 @@ internal static class StellarObservatoryDefinitionTests
         var doc = Document(f);
         var thing = doc.Root!.Element("ThingDef")!;
         Check.Equal("TM_StellarObservatory", thing.Element("defName")!.Value, "stable device identifier");
-        foreach (var pair in new[] { ("size", "(2,2)"), ("rotatable", "false"), ("tickerType", "Normal"), ("drawerType", "MapMeshAndRealTime"), ("hasInteractionCell", "true"), ("interactionCellOffset", "(0,0,-1)"), ("minifiedDef", "MinifiedThing"), ("designationCategory", "TM_RWoM") })
+        foreach (var pair in new[] { ("size", "(2,2)"), ("rotatable", "false"), ("tickerType", "Normal"), ("drawerType", "MapMeshAndRealTime"), ("hasInteractionCell", "true"), ("interactionCellOffset", "(0,0,-1)"), ("minifiedDef", "MinifiedThing"), ("designationCategory", "TM_RWoM_Odyssey") })
             Check.Equal(pair.Item2, thing.Element(pair.Item1)!.Value, pair.Item1);
         Check.Equal("Graphic_Single", thing.Element("graphicData")!.Element("graphicClass")!.Value, "one symmetric sprite");
         Check.Equal("TorannMagic.Odyssey.PlaceWorker_ManaNetwork", thing.Element("placeWorkers")!.Element("li")!.Value, "network placement overlay");

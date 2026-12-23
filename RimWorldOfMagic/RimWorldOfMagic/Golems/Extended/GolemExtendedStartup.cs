@@ -55,6 +55,12 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "woken golems go back to sleep after the caravan window",
                 AccessTools.Method(typeof(Dialog_FormCaravan), "PostClose"),
                 postfix: M(typeof(GolemCaravanWake), nameof(GolemCaravanWake.PostClose_Postfix)));
+            TryPatch(harmony, "wake sleeping golems for Enter Portal",
+                AccessTools.Method(typeof(Dialog_EnterPortal), "PostOpen"),
+                prefix: M(typeof(GolemCaravanWake), nameof(GolemCaravanWake.PortalPostOpen_Prefix)));
+            TryPatch(harmony, "woken golems go back to sleep after the portal window",
+                AccessTools.Method(typeof(Window), "PostClose"),
+                postfix: M(typeof(GolemCaravanWake), nameof(GolemCaravanWake.PortalPostClose_Postfix)));
 
             // Golem runes
             TryPatch(harmony, "golem rune bills need a rune carver",
@@ -70,6 +76,11 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "crab hauler caravan capacity",
                 AccessTools.Method(typeof(MassUtility), "Capacity"),
                 postfix: M(typeof(CarrierCapacity), nameof(CarrierCapacity.Capacity_Postfix)));
+
+            // Crab carrier
+            TryPatch(harmony, "crab carrier holds its docked spheres",
+                AccessTools.Method(typeof(Pawn), nameof(Pawn.GetChildHolders)),
+                postfix: M(typeof(CarrierHolderPatch), nameof(CarrierHolderPatch.ChildHolders_Postfix)));
 
             // Ward sphere
             TryPatch(harmony, "ward sphere intercepts projectiles",

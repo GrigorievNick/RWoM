@@ -239,4 +239,13 @@
   <TM_GrimoirePanel_Notes>Notas e opções</TM_GrimoirePanel_Notes>
   <TM_GrimoirePanel_SpiritRebirth>Renascimento espiritual</TM_GrimoirePanel_SpiritRebirth>
   <TM_GrimoirePanel_SoulStone>Espírito / Pedra da alma</TM_GrimoirePanel_SoulStone>
+  <TM_ClassTomeRiftOpenedTitle>Fenda elemental aberta</TM_ClassTomeRiftOpenedTitle>
+  <TM_ClassTomeRiftOpenedText>Uma fenda elemental instável abriu-se por {0}. Os guardiões surgirão dentro de uma hora de jogo.</TM_ClassTomeRiftOpenedText>
+  <TM_ClassTomeRaidArrivedTitle>Atacantes da missão do tomo</TM_ClassTomeRaidArrivedTitle>
+  <TM_ClassTomeRaidArrivedText>{1} atacantes de {0} chegaram para disputar {2}.</TM_ClassTomeRaidArrivedText>
+  <TM_ClassTomeRiftArrivedText>{0} guardiões elementais surgiram da fenda para proteger {1}.</TM_ClassTomeRiftArrivedText>
+  <TM_ClassTomeReadyTitle>Tomo de maestria pronto</TM_ClassTomeReadyTitle>
+  <TM_ClassTomeReadyText>A ameaça foi repelida. Selecione um colono e use Reivindicar tomo de maestria para entregar {0}.</TM_ClassTomeReadyText>
+  <TM_ClassTomeDeliveredTitle>Tomo de maestria entregue</TM_ClassTomeDeliveredTitle>
+  <TM_ClassTomeDeliveredText>{0} foi entregue em {1}.</TM_ClassTomeDeliveredText>
 </LanguageData>

@@ -76,7 +76,7 @@ internal static class OdysseyCombatDefinitionTests
                 string Value(string path)=>resolved.SelectSingleNode(path)!.InnerText;
                 bool main=Value("defName")=="TM_CombatShieldGenerator";
                 Check.Equal(main?"TM_CombatShieldGenerator":"TM_CombatShieldBooster",Value("defName"),"known combat building");
-                foreach(var pair in new Dictionary<string,string>{{"thingClass","Building"},{"designationCategory","TM_RWoM"},{"minifiedDef","MinifiedThing"},{"thingCategories/li","BuildingsMisc"},{"passability","Impassable"},{"fillPercent","1"},{"rotatable",main?"true":"false"},{"size",main?"(2,2)":"(1,1)"}})
+                foreach(var pair in new Dictionary<string,string>{{"thingClass","Building"},{"designationCategory","TM_RWoM_Odyssey"},{"minifiedDef","MinifiedThing"},{"thingCategories/li","BuildingsMisc"},{"passability","Impassable"},{"fillPercent","1"},{"rotatable",main?"true":"false"},{"size",main?"(2,2)":"(1,1)"}})
                     Check.Equal(pair.Value,Value(pair.Key),Value("defName")+" "+pair.Key);
                 Check.Equal(true,resolved.SelectNodes("researchPrerequisites/li")!.Cast<XmlNode>().Select(n=>n.InnerText).ToHashSet().SetEquals(new[]{"TM_MagofuelRefining","OrbitalTech"}),"research gates");
                 foreach(var pair in new[]{("designationCategory","DesignationCategoryDef"),("minifiedDef","ThingDef"),("thingCategories/li","ThingCategoryDef"),("researchPrerequisites/li","ResearchProjectDef")})

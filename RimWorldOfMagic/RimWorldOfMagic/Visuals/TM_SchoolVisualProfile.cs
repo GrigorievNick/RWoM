@@ -172,41 +172,160 @@ namespace TorannMagic.Visuals
             return TM_VisualSchool.Arcane;
         }
 
+        public static TM_VisualPalette ResolvePaletteForSchool(Pawn caster, TM_VisualSchool school)
+        {
+            GetDefaultSchoolColors(school, out Color primary, out Color glow, out string flightDef, out string impactDef);
+
+            string aspectId = null;
+            if (caster != null && AspectOverrideHook != null &&
+                AspectOverrideHook(caster, school, out Color ovPrimary, out Color ovGlow, out string ovId))
+            {
+                primary = ovPrimary;
+                glow = ovGlow;
+                aspectId = ovId;
+            }
+
+            return new TM_VisualPalette(school, primary, glow, flightDef, impactDef, aspectId);
+        }
+
+        public static bool TryClassifyDisciplineSchool(string id, out TM_VisualSchool school)
+        {
+            school = TM_VisualSchool.Arcane;
+            if (string.IsNullOrEmpty(id)) return false;
+
+            switch (id)
+            {
+                case "rwom.arcanist":
+                case "Arcanist":
+                case "rwom.summoner":
+                case "Summoner":
+                case "rwom.enchanter":
+                case "Enchanter":
+                case "rwom.golemancer":
+                case "TM_Golemancer":
+                case "rwom.chaos":
+                case "ChaosMage":
+                    school = TM_VisualSchool.Arcane;
+                    return true;
+                case "rwom.fire":
+                case "InnerFire":
+                    school = TM_VisualSchool.Fire;
+                    return true;
+                case "rwom.ice":
+                case "HeartOfFrost":
+                    school = TM_VisualSchool.Ice;
+                    return true;
+                case "rwom.lightning":
+                case "StormBorn":
+                case "rwom.weather":
+                case "TM_WeatherMage":
+                case "rwom.shaman":
+                case "TM_Shaman":
+                    school = TM_VisualSchool.Lightning;
+                    return true;
+                case "rwom.priest":
+                case "Priest":
+                case "rwom.paladin":
+                case "Paladin":
+                case "rwom.brightmage":
+                case "TM_Brightmage":
+                    school = TM_VisualSchool.Holy;
+                    return true;
+                case "rwom.necromancer":
+                case "Necromancer":
+                case "Lich":
+                case "rwom.shadow":
+                case "rwom.shadowwalker":
+                case "TM_TheShadow":
+                case "rwom.warlock":
+                case "Warlock":
+                case "rwom.succubus":
+                case "Succubus":
+                    school = TM_VisualSchool.Shadow;
+                    return true;
+                case "rwom.bloodmage":
+                case "BloodMage":
+                    school = TM_VisualSchool.Blood;
+                    return true;
+                case "rwom.druid":
+                case "Druid":
+                case "rwom.geomancer":
+                case "Geomancer":
+                case "rwom.apothecary":
+                case "TM_Apothecary":
+                    school = TM_VisualSchool.Nature;
+                    return true;
+                case "rwom.chronomancer":
+                case "Chronomancer":
+                case "rwom.technomancer":
+                case "Technomancer":
+                    school = TM_VisualSchool.Chrono;
+                    return true;
+                case "rwom.bard":
+                case "TM_Bard":
+                case "rwom.empath":
+                case "TM_Empath":
+                case "rwom.psionic":
+                case "TM_Psionic":
+                    school = TM_VisualSchool.Mind;
+                    return true;
+                case "rwom.gladiator":
+                case "Gladiator":
+                case "rwom.bladedancer":
+                case "Bladedancer":
+                case "rwom.sniper":
+                case "TM_Sniper":
+                case "rwom.ranger":
+                case "Ranger":
+                case "rwom.commander":
+                case "TM_Commander":
+                case "rwom.deathknight":
+                case "DeathKnight":
+                case "rwom.monk":
+                case "TM_Monk":
+                case "rwom.faceless":
+                case "Faceless":
+                case "rwom.supersoldier":
+                case "TM_SuperSoldier":
+                    school = TM_VisualSchool.Martial;
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
         public static TM_VisualSchool ClassifyPawnSchool(Pawn pawn)
         {
             if (pawn == null) return TM_VisualSchool.Arcane;
+
+            if (ClassAuraPreference.TryResolveSelectedSchool(pawn, out TM_VisualSchool chosen))
+                return chosen;
 
             if (ClassIdentity.TryGetState(pawn, out var state))
             {
                 foreach (var d in state.Disciplines)
                 {
                     if (d?.ClassId == null) continue;
-                    string cid = d.ClassId;
-                    if (cid == "rwom.fire") return TM_VisualSchool.Fire;
-                    if (cid == "rwom.ice") return TM_VisualSchool.Ice;
-                    if (cid == "rwom.lightning" || cid == "rwom.weather" || cid == "rwom.shaman") return TM_VisualSchool.Lightning;
-                    if (cid == "rwom.priest" || cid == "rwom.paladin" || cid == "rwom.brightmage") return TM_VisualSchool.Holy;
-                    if (cid == "rwom.necromancer" || cid == "rwom.shadow" || cid == "rwom.shadowwalker" || cid == "rwom.warlock") return TM_VisualSchool.Shadow;
-                    if (cid == "rwom.bloodmage") return TM_VisualSchool.Blood;
-                    if (cid == "rwom.druid" || cid == "rwom.geomancer" || cid == "rwom.apothecary") return TM_VisualSchool.Nature;
-                    if (cid == "rwom.chronomancer" || cid == "rwom.technomancer") return TM_VisualSchool.Chrono;
-                    if (cid == "rwom.bard" || cid == "rwom.empath" || cid == "rwom.psionic") return TM_VisualSchool.Mind;
-                    if (d.Domain != DisciplineDomain.Magic && d.Domain != DisciplineDomain.WarriorMage) return TM_VisualSchool.Martial;
+                    if (TryClassifyDisciplineSchool(d.ClassId, out TM_VisualSchool s))
+                        return s;
+                    if (d.Domain != DisciplineDomain.Magic && d.Domain != DisciplineDomain.WarriorMage)
+                        return TM_VisualSchool.Martial;
                 }
             }
 
             var traits = pawn.story?.traits;
             if (traits != null)
             {
-                if (traits.HasTrait(TorannMagicDefOf.InnerFire)) return TM_VisualSchool.Fire;
-                if (traits.HasTrait(TorannMagicDefOf.HeartOfFrost)) return TM_VisualSchool.Ice;
-                if (traits.HasTrait(TorannMagicDefOf.StormBorn) || traits.HasTrait(TorannMagicDefOf.TM_Shaman)) return TM_VisualSchool.Lightning;
-                if (traits.HasTrait(TorannMagicDefOf.Priest) || traits.HasTrait(TorannMagicDefOf.Paladin) || traits.HasTrait(TorannMagicDefOf.TM_Brightmage)) return TM_VisualSchool.Holy;
-                if (traits.HasTrait(TorannMagicDefOf.Necromancer) || traits.HasTrait(TorannMagicDefOf.Lich) || traits.HasTrait(TorannMagicDefOf.Warlock) || traits.HasTrait(TorannMagicDefOf.TM_TheShadow)) return TM_VisualSchool.Shadow;
-                if (traits.HasTrait(TorannMagicDefOf.BloodMage)) return TM_VisualSchool.Blood;
-                if (traits.HasTrait(TorannMagicDefOf.Druid) || traits.HasTrait(TorannMagicDefOf.Geomancer)) return TM_VisualSchool.Nature;
-                if (traits.HasTrait(TorannMagicDefOf.Chronomancer) || traits.HasTrait(TorannMagicDefOf.Technomancer)) return TM_VisualSchool.Chrono;
-                if (traits.HasTrait(TorannMagicDefOf.TM_Bard) || traits.HasTrait(TorannMagicDefOf.TM_Empath) || traits.HasTrait(TorannMagicDefOf.TM_Psionic)) return TM_VisualSchool.Mind;
+                var all = traits.allTraits;
+                if (all != null)
+                {
+                    for (int i = 0; i < all.Count; i++)
+                    {
+                        string defName = all[i]?.def?.defName;
+                        if (TryClassifyDisciplineSchool(defName, out TM_VisualSchool s))
+                            return s;
+                    }
+                }
             }
 
             var might = pawn.GetCompAbilityUserMight();

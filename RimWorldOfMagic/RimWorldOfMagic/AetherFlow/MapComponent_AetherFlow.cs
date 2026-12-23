@@ -1462,7 +1462,7 @@ namespace TorannMagic.AetherFlow
         {
             try
             {
-                return RimWorld.Planet.WorldRendererUtility.WorldRendered;
+                return RimWorld.Planet.WorldRendererUtility.CurrentWorldRenderMode == RimWorld.Planet.WorldRenderMode.Planet;
             }
             catch
             {
@@ -1675,6 +1675,8 @@ namespace TorannMagic.AetherFlow
                 if (tile.Valid)
                 {
                     WorldAetherSample sample = wc.SampleTile(tile, 0);
+                    if (SafeIsVacuumMap(map) && !WorldComponent_AetherCurrents.IsOrbitTile(tile))
+                        sample = WorldComponent_AetherCurrents.ApplyOrbitAttenuation(sample);
                     if (relativeFloor < 0)
                     {
                         // MultiFloors / Z-Levels: Living World subterranean floor maps are naturally sheltered from surface gales
@@ -1767,7 +1769,7 @@ namespace TorannMagic.AetherFlow
             Vector2 wind = isVacuum ? ws.LocalWind2D : EvaluateLocalWeatherModulatedWind(ws.LocalWind2D, nowTicks);
 
             if (isVacuum)
-                boundaryDensity = Mathf.Min(boundaryDensity, 0.12f);
+                boundaryDensity = Mathf.Min(boundaryDensity, 0.15f);
 
             var gcm = map?.gameConditionManager;
             if (gcm != null)
@@ -2381,17 +2383,35 @@ namespace TorannMagic.AetherFlow
             }
         }
 
+        private bool exposureHediffsCached;
+        private HediffDef cachedOverloadHd;
+        private HediffDef cachedVacuumSilenceHd;
+        private HediffDef cachedAntimagicClarityHd;
+        private HediffDef cachedNecroChillHd;
+        private HediffDef cachedAnimaGraceHd;
+        private HediffDef cachedVoidDreadHd;
+
         private void ApplyPawnAetherAndImpurityExposure()
         {
             var pawns = map?.mapPawns?.AllPawnsSpawned;
             if (pawns == null || solver == null) return;
 
-            HediffDef overloadHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AetherOverloadHD");
-            HediffDef vacuumSilenceHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AetherSilenceHD");
-            HediffDef antimagicClarityHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AntimagicClarityHD");
-            HediffDef necroChillHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AetherNecroticChillHD");
-            HediffDef animaGraceHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AetherAnimaGraceHD");
-            HediffDef voidDreadHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AetherVoidDreadHD");
+            if (!exposureHediffsCached)
+            {
+                cachedOverloadHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AetherOverloadHD");
+                cachedVacuumSilenceHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AetherSilenceHD");
+                cachedAntimagicClarityHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AntimagicClarityHD");
+                cachedNecroChillHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AetherNecroticChillHD");
+                cachedAnimaGraceHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AetherAnimaGraceHD");
+                cachedVoidDreadHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AetherVoidDreadHD");
+                exposureHediffsCached = true;
+            }
+            HediffDef overloadHd = cachedOverloadHd;
+            HediffDef vacuumSilenceHd = cachedVacuumSilenceHd;
+            HediffDef antimagicClarityHd = cachedAntimagicClarityHd;
+            HediffDef necroChillHd = cachedNecroChillHd;
+            HediffDef animaGraceHd = cachedAnimaGraceHd;
+            HediffDef voidDreadHd = cachedVoidDreadHd;
 
             for (int i = 0; i < pawns.Count; i++)
             {
@@ -2402,13 +2422,24 @@ namespace TorannMagic.AetherFlow
 
                 LocalAetherCellSample s = solver.SampleIndex(solver.CellToIndex(p.Position.x, p.Position.z));
                 bool isUndead = TM_Calc.IsUndead(p);
-                bool isNonGiftedOrdinaryPawn = !isUndead && AetherTacticalCombatUtility.IsNonGiftedPawn(p);
 
                 Faction playerFac = Verse.Current.Game?.World != null ? Find.FactionManager?.OfPlayer : null;
                 if ((playerFac != null && (p.Faction == playerFac || p.HostFaction == playerFac)) || isUndead)
                 {
                     AmbientAetherInfluenceUtility.EnsureOnPawn(p);
                 }
+
+                // Fast-skip completely neutral air (no vacuum, overload, or active impurity) unless the
+                // pawn already carries an overload hediff that Runic Modulation can decay.
+                bool neutralAir = s.Density >= 0.20f && s.Density <= 2.15f
+                    && (isUndead ? s.Impurity0 < 0.05f : s.Impurity0 < 0.20f)
+                    && s.Impurity1 <= 0.25f && s.Impurity2 < 0.18f && s.Impurity3 < 0.22f;
+                if (neutralAir && (isUndead || overloadHd == null || !p.health.hediffSet.HasHediff(overloadHd)))
+                {
+                    continue;
+                }
+
+                bool isNonGiftedOrdinaryPawn = !isUndead && AetherTacticalCombatUtility.IsNonGiftedPawn(p);
 
                 // 1. Anti-Magic Vacuum (< 20% density):
                 //    - Grants Aether Silence relief to Mana Allergy pawns!

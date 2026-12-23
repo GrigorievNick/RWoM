@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BattleBranding>Savaş damgalama</TM_BattleBranding>
+  <TM_BattleBrandingDesc>Silah altındayken 2 sn'de bir {0} kare içindeki müttefiklere seçili damgaları uygular. Mana %20 altına inerse veya mana yenilenmesi çok düşerse durur.\n\nDamga seçmek için sağ tıklayın.\n\nSeçili: {1}</TM_BattleBrandingDesc>
+  <TM_BattleBrandingNone>yok (seçmek için sağ tıklayın)</TM_BattleBrandingNone>
+  <TM_BattleBrandingPaused>Savaş damgalama (duraklatıldı)</TM_BattleBrandingPaused>
+  <TM_BattleBrandingRegen>Mana yenilenmesi: %{0}. Her yeni damga: %{1}. Sınır: %{2}.</TM_BattleBrandingRegen>
+  <TM_BattleBrandBlockedRegenShort>Duraklatıldı: bir damga daha mana yenilenmesini %{0} altına düşürür.</TM_BattleBrandBlockedRegenShort>
+  <TM_BattleBrandBlockedManaShort>Duraklatıldı: mana %{0} rezervinin altında.</TM_BattleBrandBlockedManaShort>
+  <TM_BattleBrandBlockedRegen>{0} savaş damgalamayı atladı: yenilenme %{1}, yeni damgayla %{2} (sınır %{3}).</TM_BattleBrandBlockedRegen>
+  <TM_BattleBrandBlockedMana>{0} savaş damgalamayı duraklattı: mana %{1} rezervinin altında.</TM_BattleBrandBlockedMana>
+  <TM_BattleBrandMoteRegen>Damga yok: düşük yenilenme</TM_BattleBrandMoteRegen>
+  <TM_BattleBrandMoteMana>Damga yok: düşük mana</TM_BattleBrandMoteMana>
+  <TM_BrandBlockedRegen>{0} başka damga tutamaz: mana yenilenmesi %{1} değerinden %{2} değerine düşer (sınır %{3}).</TM_BrandBlockedRegen>
+</LanguageData>

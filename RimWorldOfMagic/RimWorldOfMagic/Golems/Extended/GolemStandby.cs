@@ -36,6 +36,7 @@ namespace TorannMagic.Golems.Extended
         private Dictionary<string, float> savedAwaken = new Dictionary<string, float>();
         private readonly Dictionary<int, int> idleSince = new Dictionary<int, int>();
         private readonly HashSet<int> sentToRest = new HashSet<int>();
+        private readonly List<Pawn> tmpGolems = new List<Pawn>();
 
         public GolemStandbyState(Game game) { }
 
@@ -126,9 +127,8 @@ namespace TorannMagic.Golems.Extended
             catch (Exception e) { GolemLog.ErrorOnce("golem-caravan-dormant", "Checking forming caravans for dormant golems failed; no warning shown.", e); }
 
             // dormant golems: wake when called
-            foreach (Building b in map.listerBuildings.allBuildingsColonist.ToList())
+            foreach (Building_TMGolemBase ws in map.listerBuildings.AllBuildingsColonistOfClass<Building_TMGolemBase>())
             {
-                if (!(b is Building_TMGolemBase ws)) continue;
                 try
                 {
                     Pawn g = ws.GolemPawn;
@@ -138,19 +138,25 @@ namespace TorannMagic.Golems.Extended
                     if (!IsOn(g)) continue;
                     ForceIdleAwaken(g, comp);
                     if (ws.activating || !MasterCalls(comp, map)) continue;
-                    CompFlickable flick = ws.GetComp<CompFlickable>();
+                    CompFlickable flick = ws.Flickable;
                     if (flick != null && !flick.SwitchIsOn) continue;
                     if (ws.GolemDef != null && ws.Energy != null && ws.Energy.StoredEnergyPct < ws.GolemDef.minimumEnergyPctToActivate) continue;
                     if (!ws.CanActivate(out _)) continue;
                     ws.activating = true;
                 }
-                catch (Exception e) { GolemLog.ErrorOnce("golem-standby-wake-" + b.ThingID, "Golem rest-when-idle wake check failed for " + b.LabelShort + "; skipped.", e); }
+                catch (Exception e) { GolemLog.ErrorOnce("golem-standby-wake-" + ws.ThingID, "Golem rest-when-idle wake check failed for " + ws.LabelShort + "; skipped.", e); }
             }
 
             // awake golems: join the golemancer's caravan, or go to sleep when idle
-            foreach (Pawn p in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).ToList())
+            tmpGolems.Clear();
+            List<Pawn> playerPawns = map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
+            for (int i = 0; i < playerPawns.Count; i++)
             {
-                if (!(p is TMPawnGolem)) continue;
+                if (playerPawns[i] is TMPawnGolem) tmpGolems.Add(playerPawns[i]);
+            }
+            for (int i = 0; i < tmpGolems.Count; i++)
+            {
+                Pawn p = tmpGolems[i];
                 try
                 {
                     CompGolem comp = p.TryGetComp<CompGolem>();

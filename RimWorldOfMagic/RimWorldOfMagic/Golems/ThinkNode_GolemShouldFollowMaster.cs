@@ -37,14 +37,14 @@ namespace TorannMagic.Golems
             {
                 if (cg.followsMasterDrafted)
                 {
-                    if (respectedMaster.Drafted && pawn.CanReach(respectedMaster, PathEndMode.OnCell, Danger.Deadly))
+                    if (respectedMaster.Drafted && (pawn.Position == respectedMaster.Position || pawn.CanReach(respectedMaster, PathEndMode.OnCell, Danger.Deadly)))
                     {
                         return true;
                     }
                 }
                 else
                 {
-                    if (pawn.CanReach(respectedMaster, PathEndMode.OnCell, Danger.Deadly))
+                    if (pawn.Position == respectedMaster.Position || pawn.CanReach(respectedMaster, PathEndMode.OnCell, Danger.Deadly))
                     {
                         return true;
                     }

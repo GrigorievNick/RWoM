@@ -48,13 +48,16 @@ namespace TorannMagic
                 foreach (Pawn pawn in worldPawns) InjectKnowledgeComp(pawn);
             }
             var maps = game?.Maps;
-            if (maps == null) return;
-            foreach (Map map in maps)
+            if (maps != null)
             {
-                var pawns = map?.mapPawns?.AllPawns;
-                if (pawns == null) continue;
-                foreach (Pawn pawn in pawns) InjectKnowledgeComp(pawn);
+                foreach (Map map in maps)
+                {
+                    var pawns = map?.mapPawns?.AllPawns;
+                    if (pawns == null) continue;
+                    foreach (Pawn pawn in pawns) InjectKnowledgeComp(pawn);
+                }
             }
+            ClassProgression.SpiritRebirthIndex.EnsureTopLevelPawns(game);
         }
 
         public static void Sync(Pawn pawn)

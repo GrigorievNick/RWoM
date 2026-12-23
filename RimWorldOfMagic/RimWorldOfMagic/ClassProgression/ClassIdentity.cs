@@ -38,6 +38,12 @@ namespace TorannMagic.ClassProgression
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, CompLookupEntry> PawnCompCache =
             new System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, CompLookupEntry>();
 
+        [System.ThreadStatic] private static Pawn hotPawn;
+        [System.ThreadStatic] private static int hotCount;
+        [System.ThreadStatic] private static ThingComp hotFirst;
+        [System.ThreadStatic] private static ThingComp hotLast;
+        [System.ThreadStatic] private static CompClassProgression hotComp;
+
         private static System.Collections.Generic.Dictionary<string, ClassDisciplineDef> cachedProfilesById;
         private static int cachedProfileDbCount = -1;
         private static ClassDisciplineDef cachedFirstProfile;
@@ -58,10 +64,20 @@ namespace TorannMagic.ClassProgression
             ThingComp first = comps[0];
             ThingComp last = comps[count - 1];
 
+            // Single-slot thread-local hot cache avoids ConditionalWeakTable hash lookups during
+            // back-to-back checks on the same pawn inside a single tick.
+            if (ReferenceEquals(pawn, hotPawn) && count == hotCount
+                && ReferenceEquals(first, hotFirst) && ReferenceEquals(last, hotLast)
+                && (hotComp == null || hotComp.parent == pawn))
+            {
+                return hotComp;
+            }
+
             var entry = PawnCompCache.GetOrCreateValue(pawn);
             if (entry.SeenCount == count && ReferenceEquals(entry.First, first) && ReferenceEquals(entry.Last, last)
                 && (entry.Comp == null || entry.Comp.parent == pawn))
             {
+                hotPawn = pawn; hotCount = count; hotFirst = first; hotLast = last; hotComp = entry.Comp;
                 return entry.Comp;
             }
 
@@ -78,6 +94,7 @@ namespace TorannMagic.ClassProgression
             entry.First = first;
             entry.Last = last;
             entry.Comp = found;
+            hotPawn = pawn; hotCount = count; hotFirst = first; hotLast = last; hotComp = found;
             return found;
         }
 

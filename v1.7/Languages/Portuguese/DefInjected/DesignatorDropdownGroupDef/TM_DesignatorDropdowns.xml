@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_DD_AetherWalls.label>paredes de éter</TM_DD_AetherWalls.label>
+  <TM_DD_AetherDoors.label>portas de éter</TM_DD_AetherDoors.label>
+  <TM_DD_AetherPumps.label>bombas de éter</TM_DD_AetherPumps.label>
+  <TM_DD_AetherConduits.label>condutos de éter</TM_DD_AetherConduits.label>
+  <TM_DD_AetherOutlets.label>saídas de éter</TM_DD_AetherOutlets.label>
+  <TM_DD_AetherCrystallizers.label>cristalizadores de éter</TM_DD_AetherCrystallizers.label>
+  <TM_DD_AetherAstrolabes.label>astrolábios de éter</TM_DD_AetherAstrolabes.label>
+  <TM_DD_ManaCrucibles.label>cadinhos de mana</TM_DD_ManaCrucibles.label>
+  <TM_DD_ManaStorage.label>armazenamento de mana</TM_DD_ManaStorage.label>
+</LanguageData>

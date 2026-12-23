@@ -22,7 +22,7 @@
     <pathCost>50</pathCost>
     <fillPercent>0.4</fillPercent>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
-    <designationCategory>TM_RWoM</designationCategory>
+    <designationCategory>TM_RWoM_Odyssey</designationCategory>
     <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
     <statBases>
       <MaxHitPoints>180</MaxHitPoints>
