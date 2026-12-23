@@ -38,12 +38,21 @@ namespace TorannMagic.Golems.Extended
     // crab instead of the golemancer. Dead wing spheres are picked up and rebuilt; new ones can be assembled.
     public class CompCrabCarrier : ThingComp, IThingHolder
     {
+        private static Game trackedGame;
         private static readonly List<CompCrabCarrier> all = new List<CompCrabCarrier>();
+        private static readonly Dictionary<int, CompCrabCarrier> bySphereId = new Dictionary<int, CompCrabCarrier>();
+        private static readonly HashSet<ThingDef> carrierPawnDefs = new HashSet<ThingDef>();
+        private static readonly Dictionary<ThingDef, int> tmpNeed = new Dictionary<ThingDef, int>();
 
         private ThingOwner<Pawn> dock;
         private List<Pawn> wing = new List<Pawn>();
         private CarrierMode mode = CarrierMode.Auto;
         private int lastThreatTick = -99999;
+        private int lastPulseTick = -99999;
+        private int cachedLevel = -1;
+        private int cachedRunesLevel = -1;
+        private int cachedLevelsTick = -99999;
+        private CompGolem cachedGolem;
         // sphere assembly
         private ThingDef buildDef;
         private ThingDef buildStuff;
@@ -53,10 +62,111 @@ namespace TorannMagic.Golems.Extended
         public CompProperties_CrabCarrier Props => (CompProperties_CrabCarrier)props;
         private Pawn Crab => parent as Pawn;
 
-        public int Level => Crab == null ? 0 : SphereUtil.UpgradeLevel(Crab, Props.upgradeDef);
-        public bool Active => Level > 0;
-        public int Capacity => Active ? Props.baseCapacity + Level : 0;
-        public int RunesLevel => Crab == null ? 0 : SphereUtil.UpgradeLevel(Crab, Props.runesUpgradeDef);
+        private static void EnsureGameScope()
+        {
+            Game game = Current.Game;
+            if (ReferenceEquals(game, trackedGame)) return;
+            trackedGame = game;
+            all.Clear();
+            bySphereId.Clear();
+            carrierPawnDefs.Clear();
+        }
+
+        internal static bool HasAnyCarrier
+        {
+            get
+            {
+                EnsureGameScope();
+                return all.Count > 0;
+            }
+        }
+
+        internal static bool IsCarrierPawnDef(ThingDef def)
+        {
+            if (def == null) return false;
+            EnsureGameScope();
+            return carrierPawnDefs.Contains(def);
+        }
+
+        private void RegisterSelf()
+        {
+            EnsureGameScope();
+            if (!all.Contains(this)) all.Add(this);
+            if (parent?.def != null) carrierPawnDefs.Add(parent.def);
+            IndexWing();
+        }
+
+        private void UnregisterSelf()
+        {
+            EnsureGameScope();
+            UnindexWing();
+            all.Remove(this);
+        }
+
+        private void IndexWing()
+        {
+            if (wing == null) return;
+            for (int i = 0; i < wing.Count; i++)
+            {
+                Pawn p = wing[i];
+                if (p != null) bySphereId[p.thingIDNumber] = this;
+            }
+        }
+
+        private void UnindexWing()
+        {
+            if (wing == null) return;
+            for (int i = 0; i < wing.Count; i++)
+            {
+                Pawn p = wing[i];
+                if (p != null && bySphereId.TryGetValue(p.thingIDNumber, out CompCrabCarrier cur) && cur == this)
+                    bySphereId.Remove(p.thingIDNumber);
+            }
+        }
+
+        private CompGolem GolemComp => cachedGolem ??= parent?.TryGetComp<CompGolem>();
+
+        private void RefreshLevels()
+        {
+            Pawn crab = Crab;
+            cachedLevel = crab == null ? 0 : SphereUtil.UpgradeLevel(crab, Props.upgradeDef);
+            cachedRunesLevel = crab == null ? 0 : SphereUtil.UpgradeLevel(crab, Props.runesUpgradeDef);
+            cachedLevelsTick = Find.TickManager?.TicksGame ?? 0;
+        }
+
+        private int CachedLevel
+        {
+            get
+            {
+                int now = Find.TickManager?.TicksGame ?? 0;
+                if (cachedLevel < 0 || now < cachedLevelsTick || now - cachedLevelsTick >= 250)
+                    RefreshLevels();
+                return cachedLevel;
+            }
+        }
+
+        private int CachedRunesLevel
+        {
+            get
+            {
+                int now = Find.TickManager?.TicksGame ?? 0;
+                if (cachedRunesLevel < 0 || now < cachedLevelsTick || now - cachedLevelsTick >= 250)
+                    RefreshLevels();
+                return cachedRunesLevel;
+            }
+        }
+
+        public int Level
+        {
+            get
+            {
+                RefreshLevels();
+                return cachedLevel;
+            }
+        }
+        public bool Active => CachedLevel > 0;
+        public int Capacity => Active ? Props.baseCapacity + CachedLevel : 0;
+        public int RunesLevel => CachedRunesLevel;
         public int DockedCount => dock?.Count ?? 0;
         // wing slots in use: members, spheres waiting for activation, and the one being assembled
         public int Reserved => wing.Count + pending.Count + (buildDef != null ? 1 : 0);
@@ -66,23 +176,39 @@ namespace TorannMagic.Golems.Extended
         {
             base.Initialize(props);
             dock = new ThingOwner<Pawn>(this);
-            all.Add(this);
+            RegisterSelf();
+        }
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            cachedGolem = null;
+            cachedLevel = -1;
+            cachedRunesLevel = -1;
+            RegisterSelf();
         }
 
         public static CompCrabCarrier CarrierOf(Pawn sphere)
         {
             if (sphere == null) return null;
-            for (int i = all.Count - 1; i >= 0; i--)
+            EnsureGameScope();
+            if (!bySphereId.TryGetValue(sphere.thingIDNumber, out CompCrabCarrier c)) return null;
+            if (c?.parent == null || c.parent.Discarded || c.wing == null || !c.wing.Contains(sphere))
             {
-                CompCrabCarrier c = all[i];
-                if (c?.parent == null || c.parent.Discarded)
-                {
-                    all.RemoveAt(i);
-                    continue;
-                }
-                if (c.wing != null && c.wing.Contains(sphere)) return c;
+                bySphereId.Remove(sphere.thingIDNumber);
+                return null;
             }
-            return null;
+            return c;
+        }
+
+        internal bool HasDeadWingSphere()
+        {
+            for (int i = 0; i < wing.Count; i++)
+            {
+                Pawn p = wing[i];
+                if (p != null && p.Dead && p.Corpse != null && !p.Corpse.Destroyed) return true;
+            }
+            return false;
         }
 
         // The crab a wing sphere guards, if it is here; otherwise null
@@ -130,6 +256,11 @@ namespace TorannMagic.Golems.Extended
                 if (dock == null) dock = new ThingOwner<Pawn>(this);
                 if (wing == null) wing = new List<Pawn>();
                 wing.RemoveAll(p => p == null);
+                cachedGolem = null;
+                cachedLevel = -1;
+                cachedRunesLevel = -1;
+                lastPulseTick = -99999;
+                RegisterSelf();
             }
         }
 
@@ -174,11 +305,14 @@ namespace TorannMagic.Golems.Extended
                 return;
             }
             wing.Add(p);
+            EnsureGameScope();
+            bySphereId[p.thingIDNumber] = this;
         }
 
         public void ReleaseAll()
         {
             LaunchAll(false);
+            UnindexWing();
             wing.Clear();
         }
 
@@ -220,14 +354,16 @@ namespace TorannMagic.Golems.Extended
         {
             if (crab.mindState != null && Find.TickManager.TicksGame - crab.mindState.lastHarmTick < 300) return true;
             Map map = crab.Map;
-            float r = Props.launchRadius;
+            float rSq = Props.launchRadius * Props.launchRadius;
+            IntVec3 pos = crab.Position;
             foreach (IAttackTarget at in map.attackTargetsCache.TargetsHostileToFaction(Faction.OfPlayer))
             {
                 Thing t = at?.Thing;
                 if (t == null || !t.Spawned || t.Map != map || at.ThreatDisabled(null)) continue;
                 if (t is Pawn hp && (hp.Dead || hp.Downed)) continue;
+                if ((t.Position - pos).LengthHorizontalSquared > rSq) continue;
                 if (t.Position.Fogged(map)) continue;
-                if (t.Position.DistanceTo(crab.Position) <= r) return true;
+                return true;
             }
             return false;
         }
@@ -249,43 +385,68 @@ namespace TorannMagic.Golems.Extended
         {
             Pawn crab = Crab;
             if (crab == null || crab.Faction != Faction.OfPlayer) return;
-            wing.RemoveAll(p => p == null || p.Discarded || p.Faction != Faction.OfPlayer
-                                || (p.Dead && (p.Corpse == null || p.Corpse.Destroyed)));
+            for (int i = wing.Count - 1; i >= 0; i--)
+            {
+                Pawn p = wing[i];
+                if (p == null || p.Discarded || p.Faction != Faction.OfPlayer
+                    || (p.Dead && (p.Corpse == null || p.Corpse.Destroyed)))
+                {
+                    if (p != null && bySphereId.TryGetValue(p.thingIDNumber, out CompCrabCarrier cur) && cur == this)
+                        bySphereId.Remove(p.thingIDNumber);
+                    wing.RemoveAt(i);
+                }
+            }
             if (!crab.Spawned || crab.Dead) return;
+
+            int now = Find.TickManager.TicksGame;
+            bool pulse250 = now < lastPulseTick || now - lastPulseTick >= 250;
+            if (pulse250)
+            {
+                lastPulseTick = now;
+                RefreshLevels();
+            }
 
             if (!Active)
             {
                 if (dock.Count > 0) LaunchAll();
-                wing.Clear();
+                if (wing.Count > 0)
+                {
+                    UnindexWing();
+                    wing.Clear();
+                }
                 pending.Clear();
                 if (buildDef != null) CancelBuild(false);
                 return;
             }
 
-            CheckPending();
-            TickAssembly(crab);
+            if (pending.Count > 0) CheckPending();
+            if (buildDef != null) TickAssembly(crab);
 
-            int now = Find.TickManager.TicksGame;
-            if (ThreatNear(crab)) lastThreatTick = now;
-            bool wantOut = mode == CarrierMode.Launched || crab.Downed
-                           || (mode == CarrierMode.Auto && now - lastThreatTick < Props.calmTicks);
+            if (wing.Count > 0 || dock.Count > 0)
+            {
+                if (mode == CarrierMode.Auto && ThreatNear(crab)) lastThreatTick = now;
+                bool wantOut = mode == CarrierMode.Launched || crab.Downed
+                               || (mode == CarrierMode.Auto && now - lastThreatTick < Props.calmTicks);
 
-            if (wantOut)
-            {
-                if (dock.Count > 0) LaunchAll();
-            }
-            else
-            {
-                for (int i = 0; i < wing.Count; i++)
+                if (wantOut)
                 {
-                    Pawn p = wing[i];
-                    if (p == null || p.Dead || !p.Spawned || p.Map != crab.Map) continue;
-                    if (p.Position.DistanceTo(crab.Position) > Props.dockDistance) continue;
-                    if (!Dock(p)) break;
+                    if (dock.Count > 0) LaunchAll();
+                }
+                else if (wing.Count > 0)
+                {
+                    float dockSq = Props.dockDistance * Props.dockDistance;
+                    IntVec3 cPos = crab.Position;
+                    for (int i = 0; i < wing.Count; i++)
+                    {
+                        Pawn p = wing[i];
+                        if (p == null || p.Dead || !p.Spawned || p.Map != crab.Map) continue;
+                        if ((p.Position - cPos).LengthHorizontalSquared > dockSq) continue;
+                        if (!Dock(p)) break;
+                    }
                 }
             }
 
-            if (crab.IsHashIntervalTick(250))
+            if (pulse250)
             {
                 Recharge(crab);
                 TryRebuild(crab);
@@ -295,7 +456,7 @@ namespace TorannMagic.Golems.Extended
         private void Recharge(Pawn crab)
         {
             if (dock.Count == 0) return;
-            Need_GolemEnergy own = crab.TryGetComp<CompGolem>()?.Energy;
+            Need_GolemEnergy own = GolemComp?.Energy;
             float available = own == null ? 0f : own.CurLevel - own.MaxLevel * Props.reserveFraction;
             float given = 0f;
             for (int i = 0; i < dock.Count; i++)
@@ -398,7 +559,12 @@ namespace TorannMagic.Golems.Extended
             Need_GolemEnergy e = p.TryGetComp<CompGolem>()?.Energy;
             if (e != null) e.CurLevel = Math.Max(e.CurLevel, e.MaxLevel * 0.5f);
 
-            if (!wing.Contains(p)) wing.Add(p);
+            if (!wing.Contains(p))
+            {
+                wing.Add(p);
+                EnsureGameScope();
+                bySphereId[p.thingIDNumber] = this;
+            }
             if (p.holdingOwner != null) p.holdingOwner.Remove(p);
             if (dock.Count >= Capacity || !dock.TryAdd(p, false))
                 GenSpawn.Spawn(p, CellFinder.StandableCellNear(crab.Position, crab.Map, 2f), crab.Map);
@@ -501,18 +667,46 @@ namespace TorannMagic.Golems.Extended
             return list;
         }
 
+        private bool HasAllMaterials()
+        {
+            ThingOwner inv = Crab?.inventory?.innerContainer;
+            if (buildDef == null || inv == null) return false;
+            tmpNeed.Clear();
+            if (buildDef.costList != null)
+            {
+                for (int i = 0; i < buildDef.costList.Count; i++)
+                {
+                    ThingDefCountClass c = buildDef.costList[i];
+                    tmpNeed[c.thingDef] = (tmpNeed.TryGetValue(c.thingDef, out int n) ? n : 0) + c.count;
+                }
+            }
+            if (buildStuff != null && buildDef.costStuffCount > 0)
+                tmpNeed[buildStuff] = (tmpNeed.TryGetValue(buildStuff, out int m) ? m : 0) + buildDef.costStuffCount;
+            foreach (var kv in tmpNeed)
+            {
+                if (inv.TotalStackCountOfDef(kv.Key) < kv.Value)
+                {
+                    tmpNeed.Clear();
+                    return false;
+                }
+            }
+            tmpNeed.Clear();
+            return true;
+        }
+
         private Pawn Assistant(Pawn crab)
         {
             Pawn m = GolemStanceUtil.Master(crab);
             if (m == null || m.Dead || m.Downed || !m.Spawned || m.Map != crab.Map || !m.Awake()) return null;
-            if (m.Position.DistanceTo(crab.Position) > Props.assistRadius) return null;
+            float rSq = Props.assistRadius * Props.assistRadius;
+            if ((m.Position - crab.Position).LengthHorizontalSquared > rSq) return null;
             return m;
         }
 
         private void TickAssembly(Pawn crab)
         {
             if (buildDef == null) return;
-            if (MissingMaterials().Count > 0) return;
+            if (!HasAllMaterials()) return;
             Pawn m = Assistant(crab);
             if (m == null || !MasterSkilled(m, buildDef)) return;
 
@@ -599,7 +793,12 @@ namespace TorannMagic.Golems.Extended
                 Pawn g = b.GolemPawn;
                 if (g == null || g.Dead || !g.Spawned || g.Faction != Faction.OfPlayer) continue;
                 pending.RemoveAt(i);
-                if (!wing.Contains(g) && CarrierOf(g) == null && wing.Count < Capacity) wing.Add(g);
+                if (!wing.Contains(g) && CarrierOf(g) == null && wing.Count < Capacity)
+                {
+                    wing.Add(g);
+                    EnsureGameScope();
+                    bySphereId[g.thingIDNumber] = this;
+                }
             }
         }
 
@@ -731,14 +930,20 @@ namespace TorannMagic.Golems.Extended
         {
             try
             {
-                if (dock == null || dock.Count == 0 || prevMap == null) return;
-                IntVec3 at = parent.PositionHeld.IsValid ? parent.PositionHeld : prevMap.Center;
-                for (int i = dock.Count - 1; i >= 0; i--)
-                    dock.TryDrop(dock[i], at, prevMap, ThingPlaceMode.Near, out Thing _);
+                if (dock != null && dock.Count > 0 && prevMap != null)
+                {
+                    IntVec3 at = parent.PositionHeld.IsValid ? parent.PositionHeld : prevMap.Center;
+                    for (int i = dock.Count - 1; i >= 0; i--)
+                        dock.TryDrop(dock[i], at, prevMap, ThingPlaceMode.Near, out Thing _);
+                }
             }
             catch (Exception e)
             {
                 GolemLog.ErrorOnce("crab-carrier-killed", "Crab carrier could not release its wing on death.", e);
+            }
+            finally
+            {
+                UnregisterSelf();
             }
         }
     }
@@ -746,6 +951,18 @@ namespace TorannMagic.Golems.Extended
     // Crab behavior: fetch dead wing spheres and the stone blocks + silver to rebuild them, then sphere materials
     public class JobGiver_CrabSalvage : ThinkNode_JobGiver
     {
+        private static bool AnyCandidateWreck(Map map, CompCrabCarrier c)
+        {
+            if (c.HasDeadWingSphere()) return true;
+            if (c.Reserved >= c.Capacity || map?.listerThings == null) return false;
+            List<Thing> corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+            for (int i = 0; i < corpses.Count; i++)
+            {
+                if (CompCrabCarrier.IsWreck(corpses[i], c)) return true;
+            }
+            return false;
+        }
+
         protected override Job TryGiveJob(Pawn pawn)
         {
             try
@@ -766,6 +983,7 @@ namespace TorannMagic.Golems.Extended
                     return FetchBuildMaterials(pawn, c);
                 }
 
+                if (!AnyCandidateWreck(pawn.Map, c)) return FetchBuildMaterials(pawn, c);
                 Thing wreck = GenClosest.ClosestThingReachable(pawn.Position, pawn.Map, ThingRequest.ForGroup(ThingRequestGroup.Corpse),
                     PathEndMode.ClosestTouch, TraverseParms.For(pawn), 9999f,
                     t => CompCrabCarrier.IsWreck(t, c) && !t.IsForbidden(pawn) && pawn.CanReserve(t));
@@ -809,10 +1027,11 @@ namespace TorannMagic.Golems.Extended
         // postfix on Pawn.GetChildHolders: docked spheres are part of the crab (saving, caravans, map lookups)
         public static void ChildHolders_Postfix(Pawn __instance, List<IThingHolder> __0)
         {
+            if (__instance == null || __0 == null || !CompCrabCarrier.HasAnyCarrier || !CompCrabCarrier.IsCarrierPawnDef(__instance.def)) return;
             try
             {
                 CompCrabCarrier c = __instance.TryGetComp<CompCrabCarrier>();
-                if (c != null) __0?.Add(c);
+                if (c != null) __0.Add(c);
             }
             catch (Exception e)
             {

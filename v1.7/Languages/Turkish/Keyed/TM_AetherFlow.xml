@@ -326,4 +326,6 @@ Yalnızca yeteneksiz savaşçılar tarafından kullanılabilir (büyü/kudret s�
   <TM_NecroObelisk_InspectOffline>Pasif: kapalı</TM_NecroObelisk_InspectOffline>
   <TM_NecroObelisk_InspectNeedsOwner>Pasif: bir Nekromanser bağlayın</TM_NecroObelisk_InspectNeedsOwner>
   <TM_NecroObelisk_InspectOffMap>Pasif: bağlı Nekromanser bu haritada değil</TM_NecroObelisk_InspectOffMap>
+  <TM_MedievalAtlasRecipes>Orta çağ dostu Koloni Atlası tarifleri</TM_MedievalAtlasRecipes>
+  <TM_MedievalAtlasRecipesDesc>Koloni Kalbi ve Atlas Alt Çekirdeği inşa maliyetlerindeki Plasteel ve Endüstriyel/İleri Bileşenleri fazladan Çelik (Medieval Overhaul ile Demir Külçesi), Altın, Bilgi Odunu, Ham Majisit ve Saf Mana Kristalleri ile değiştirir.</TM_MedievalAtlasRecipesDesc>
 </LanguageData>

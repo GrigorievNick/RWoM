@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_DD_AetherWalls.label>以太墙</TM_DD_AetherWalls.label>
+  <TM_DD_AetherDoors.label>以太门</TM_DD_AetherDoors.label>
+  <TM_DD_AetherPumps.label>以太泵</TM_DD_AetherPumps.label>
+  <TM_DD_AetherConduits.label>以太管道</TM_DD_AetherConduits.label>
+  <TM_DD_AetherOutlets.label>以太排放口</TM_DD_AetherOutlets.label>
+  <TM_DD_AetherCrystallizers.label>以太结晶器</TM_DD_AetherCrystallizers.label>
+  <TM_DD_AetherAstrolabes.label>以太星盘</TM_DD_AetherAstrolabes.label>
+  <TM_DD_ManaCrucibles.label>魔力坩埚</TM_DD_ManaCrucibles.label>
+  <TM_DD_ManaStorage.label>魔力储存</TM_DD_ManaStorage.label>
+</LanguageData>

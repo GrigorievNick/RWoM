@@ -27,13 +27,36 @@ namespace TorannMagic.Golems.Extended
     // Idle mages near it with spare mana slowly fill it; drafted mages below 90% and idle mages below 40% are fed from it.
     public class CompCrabManaWell : ThingComp
     {
+        private static readonly System.Collections.Generic.List<Pawn> tmpMages = new System.Collections.Generic.List<Pawn>();
+
         private float stored;
         private bool followSet;
+        private int cachedLevel = -1;
+        private int cachedLevelTick = -99999;
 
         public CompProperties_CrabManaWell Props => (CompProperties_CrabManaWell)props;
-        public int Level => parent is Pawn p ? SphereUtil.UpgradeLevel(p, Props.upgradeDef) : 0;
-        public bool Active => Level > 0;
-        public float Capacity => Props.capacityPerLevel * Level;
+        public int Level
+        {
+            get
+            {
+                int level = parent is Pawn p ? SphereUtil.UpgradeLevel(p, Props.upgradeDef) : 0;
+                cachedLevel = level;
+                cachedLevelTick = Find.TickManager?.TicksGame ?? 0;
+                return level;
+            }
+        }
+        private int CachedLevel
+        {
+            get
+            {
+                int now = Find.TickManager?.TicksGame ?? 0;
+                if (cachedLevel < 0 || now < cachedLevelTick || now - cachedLevelTick >= 250)
+                    return Level;
+                return cachedLevel;
+            }
+        }
+        public bool Active => CachedLevel > 0;
+        public float Capacity => Props.capacityPerLevel * CachedLevel;
 
         public static bool HasWell(Pawn p)
         {
@@ -41,11 +64,18 @@ namespace TorannMagic.Golems.Extended
             return c != null && c.Active;
         }
 
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            cachedLevel = -1;
+        }
+
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Values.Look(ref stored, "manaWellStored", 0f);
             Scribe_Values.Look(ref followSet, "manaWellFollowSet", false);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) cachedLevel = -1;
         }
 
         public override void CompTick()
@@ -74,10 +104,13 @@ namespace TorannMagic.Golems.Extended
                     followSet = true;
                 }
             }
-            stored = Mathf.Min(stored, Capacity);
+            float cap = Capacity;
+            stored = Mathf.Min(stored, cap);
 
-            foreach (Pawn mage in ManaUtil.MagesNear(crab.Map, crab.Position, Props.radius))
+            ManaUtil.CollectMagesNear(crab.Map, crab.Position, Props.radius, tmpMages);
+            for (int i = 0; i < tmpMages.Count; i++)
             {
+                Pawn mage = tmpMages[i];
                 Need_Mana m = ManaUtil.ManaOf(mage);
                 if (m == null) continue;
                 float pct = m.CurLevelPercentage;
@@ -90,15 +123,16 @@ namespace TorannMagic.Golems.Extended
                     stored -= give / Props.efficiency;
                     ManaUtil.Fx(crab, mage);
                 }
-                else if (!mage.Drafted && pct >= Props.collectAbove && stored < Capacity)
+                else if (!mage.Drafted && pct >= Props.collectAbove && stored < cap)
                 {
-                    float take = Mathf.Min(Props.collectPerPulse, Capacity - stored);
+                    float take = Mathf.Min(Props.collectPerPulse, cap - stored);
                     if (take <= 0.001f) continue;
                     m.CurLevel -= take;
                     stored += take;
                 }
             }
-            stored = Mathf.Clamp(stored, 0f, Capacity);
+            tmpMages.Clear();
+            stored = Mathf.Clamp(stored, 0f, cap);
         }
 
         public override string CompInspectStringExtra()

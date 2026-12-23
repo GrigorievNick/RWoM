@@ -30,7 +30,7 @@
     <castEdgeShadows>true</castEdgeShadows>
     <canOverlapZones>false</canOverlapZones>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
-    <designationCategory>TM_RWoM</designationCategory>
+    <designationCategory>TM_RWoM_Odyssey</designationCategory>
     <hasInteractionCell>true</hasInteractionCell>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <statBases>
@@ -106,7 +106,7 @@
     <castEdgeShadows>true</castEdgeShadows>
     <canOverlapZones>false</canOverlapZones>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
-    <designationCategory>TM_RWoM</designationCategory>
+    <designationCategory>TM_RWoM_Odyssey</designationCategory>
     <hasInteractionCell>false</hasInteractionCell>
     <statBases>
       <MaxHitPoints>300</MaxHitPoints>

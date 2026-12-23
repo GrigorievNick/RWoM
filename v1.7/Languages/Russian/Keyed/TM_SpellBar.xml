@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellBar_Show>Заклинания ({0}) ▸</TM_SpellBar_Show>
+  <TM_SpellBar_Hide>Заклинания ({0}) ◂</TM_SpellBar_Hide>
+  <TM_SpellBar_Desc>Показать или скрыть все кнопки заклинаний и умений. В свёрнутом виде остаются {0} последних использованных.\n\nПКМ — список всех заклинаний для быстрого применения.</TM_SpellBar_Desc>
+  <TM_CollapsibleSpellBar>Сворачиваемая панель заклинаний (кнопка «Заклинания (N)»)</TM_CollapsibleSpellBar>
+  <TM_CollapsibleSpellBarDesc>Если включено, у колонистов с более чем 3 заклинаниями появляется фиолетовая кнопка «Заклинания (N)» для сворачивания панели. Отключите, чтобы всегда показывать все заклинания без этой кнопки.</TM_CollapsibleSpellBarDesc>
+</LanguageData>

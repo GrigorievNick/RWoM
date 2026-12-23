@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellBar_Show>Feitiços ({0}) ▸</TM_SpellBar_Show>
+  <TM_SpellBar_Hide>Feitiços ({0}) ◂</TM_SpellBar_Hide>
+  <TM_SpellBar_Desc>Mostra ou oculta todos os botões de feitiços e habilidades. Oculto, permanecem os {0} usados mais recentemente.\n\nBotão direito para a lista rápida de lançamento.</TM_SpellBar_Desc>
+  <TM_CollapsibleSpellBar>Barra de feitiços recolhível (botão Feitiços (N))</TM_CollapsibleSpellBar>
+  <TM_CollapsibleSpellBarDesc>Quando ativo, colonos com mais de 3 feitiços exibem o botão roxo Feitiços (N) para recolher a barra. Desative para mostrar sempre todos os feitiços sem o botão.</TM_CollapsibleSpellBarDesc>
+</LanguageData>

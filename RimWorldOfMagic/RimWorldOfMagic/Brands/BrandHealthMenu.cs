@@ -27,15 +27,16 @@ namespace TorannMagic.Brands
                 {
                     return;
                 }
-                List<Hediff> brands = null;
+                bool hasBrand = false;
                 foreach (Hediff h in diffs)
                 {
-                    if (h is HediffWithComps && h.TryGetComp<HediffComp_BrandingBase>() != null)
+                    if (h != null && BrandOps.IsBrandHediffDef(h.def))
                     {
-                        (brands ?? (brands = new List<Hediff>())).Add(h);
+                        hasBrand = true;
+                        break;
                     }
                 }
-                if (brands == null)
+                if (!hasBrand)
                 {
                     return;
                 }
@@ -49,8 +50,9 @@ namespace TorannMagic.Brands
                 }
 
                 var options = new List<FloatMenuOption>();
-                foreach (Hediff h in brands)
+                foreach (Hediff h in diffs)
                 {
+                    if (h == null || !BrandOps.IsBrandHediffDef(h.def)) continue;
                     Pawn brander = h.TryGetComp<HediffComp_BrandingBase>()?.BranderPawn;
                     bool mine = pawn.Faction == Faction.OfPlayer || brander == null || brander.Faction == Faction.OfPlayer;
                     string label = brander != null

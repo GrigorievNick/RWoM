@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_DD_AetherWalls.label>eter duvarları</TM_DD_AetherWalls.label>
+  <TM_DD_AetherDoors.label>eter kapıları</TM_DD_AetherDoors.label>
+  <TM_DD_AetherPumps.label>eter pompaları</TM_DD_AetherPumps.label>
+  <TM_DD_AetherConduits.label>eter hatları</TM_DD_AetherConduits.label>
+  <TM_DD_AetherOutlets.label>eter çıkışları</TM_DD_AetherOutlets.label>
+  <TM_DD_AetherCrystallizers.label>eter kristalleştiricileri</TM_DD_AetherCrystallizers.label>
+  <TM_DD_AetherAstrolabes.label>eter usturlapları</TM_DD_AetherAstrolabes.label>
+  <TM_DD_ManaCrucibles.label>mana potaları</TM_DD_ManaCrucibles.label>
+  <TM_DD_ManaStorage.label>mana depolama</TM_DD_ManaStorage.label>
+</LanguageData>

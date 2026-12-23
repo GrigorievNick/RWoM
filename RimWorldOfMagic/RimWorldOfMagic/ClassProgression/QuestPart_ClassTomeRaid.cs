@@ -78,6 +78,21 @@ namespace TorannMagic.ClassProgression
             return pawn.Dead || pawn.Downed || pawn.IsPrisonerOfColony || pawn.MapHeld != map || !pawn.HostileTo(Faction.OfPlayer);
         }
 
+        private static void SendSafeLetter(Func<string> labelFactory, Func<string> textFactory, Func<LetterDef> defFactory, LookTargets targets)
+        {
+            if (Find.LetterStack == null || labelFactory == null || textFactory == null || defFactory == null) return;
+            try
+            {
+                LetterDef def = defFactory();
+                if (def == null) return;
+                Find.LetterStack.ReceiveLetter(labelFactory(), textFactory(), def, targets);
+            }
+            catch (Exception e)
+            {
+                Compatibility.TM_Log.Warning("Class tome quest letter failed: " + e);
+            }
+        }
+
         private bool OpenRift()
         {
             Map map=mapParent?.Map;
@@ -91,6 +106,12 @@ namespace TorannMagic.ClassProgression
             {
                 riftMarker=ThingMaker.MakeThing(def);
                 GenSpawn.Spawn(riftMarker,cells[0],map);
+                if (riftMarker.Spawned)
+                    SendSafeLetter(
+                        () => "TM_ClassTomeRiftOpenedTitle".Translate(),
+                        () => "TM_ClassTomeRiftOpenedText".Translate(rewardDef?.LabelCap ?? (TaggedString)"mastery tome"),
+                        () => LetterDefOf.ThreatSmall,
+                        riftMarker);
                 return riftMarker.Spawned;
             }
             catch (Exception e) { Compatibility.TM_Log.Warning("Mastery rift placement interrupted: "+e); return false; }
@@ -139,9 +160,10 @@ namespace TorannMagic.ClassProgression
             }
             catch (Exception e) { Log.Error("[RWoM] Tome raid arrival failed: " + e); }
             // Even a partial arrival leaves actual hostile survivors with normal assault AI.
+            List<Pawn> spawned = new List<Pawn>();
             try
             {
-                var spawned = attackers.Where(p => p != null && p.Spawned && p.Map == map && p.GetLord() == null).ToList();
+                spawned = attackers.Where(p => p != null && p.Spawned && p.Map == map && p.GetLord() == null).ToList();
                 if (spawned.Count != 0)
                     LordMaker.MakeNewLord(parms.faction, new LordJob_AssaultColony(parms.faction, canTimeoutOrFlee: true), map, spawned);
             }
@@ -149,6 +171,16 @@ namespace TorannMagic.ClassProgression
             if (!arrived) { Fail(); return; }
             deadlineTick = now + CombatTicks;
             phase = RaidPhase.Active;
+            var targets = spawned.Count > 0 ? new LookTargets(spawned) : (LookTargets)mapParent;
+            int arrivedCount = spawned.Count;
+            string factionName = parms.faction?.Name ?? "hostile raiders";
+            SendSafeLetter(
+                () => "TM_ClassTomeRaidArrivedTitle".Translate(),
+                () => ElementalRift
+                    ? "TM_ClassTomeRiftArrivedText".Translate(arrivedCount, rewardDef?.LabelCap ?? (TaggedString)"mastery tome")
+                    : "TM_ClassTomeRaidArrivedText".Translate(factionName, arrivedCount, rewardDef?.LabelCap ?? (TaggedString)"mastery tome"),
+                () => LetterDefOf.ThreatBig,
+                targets);
         }
 
         private void EarnReward()
@@ -158,6 +190,14 @@ namespace TorannMagic.ClassProgression
             combatResolved = true;
             phase = RaidPhase.RewardPending;
             EnsureReward();
+            LookTargets readyTarget = initiator != null && initiator.Spawned
+                ? new LookTargets(initiator)
+                : (mapParent != null ? new LookTargets(mapParent) : LookTargets.Invalid);
+            SendSafeLetter(
+                () => "TM_ClassTomeReadyTitle".Translate(),
+                () => "TM_ClassTomeReadyText".Translate(rewardDef?.LabelCap ?? (TaggedString)"mastery tome"),
+                () => LetterDefOf.PositiveEvent,
+                readyTarget);
         }
 
         private void EnsureReward()
@@ -193,7 +233,11 @@ namespace TorannMagic.ClassProgression
             }
             if (!cell.IsValid) return false;
             if (!TransferReward(destination, cell)) return false;
-            Messages.Message("TM_ClassTomeDelivered".Translate(), book, MessageTypeDefOf.PositiveEvent);
+            SendSafeLetter(
+                () => "TM_ClassTomeDeliveredTitle".Translate(),
+                () => "TM_ClassTomeDeliveredText".Translate(book.LabelCap, destination.Parent.LabelCap),
+                () => LetterDefOf.PositiveEvent,
+                book);
             return true;
         }
 

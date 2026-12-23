@@ -65,6 +65,45 @@
 		<li>TM_Portals</li>
     </researchPrerequisites>
   </ThingDef>
+
+  <ThingDef ParentName="TM_BuildingBase">
+    <defName>TM_InfernalRift</defName>
+    <label>infernal rift</label>
+    <thingClass>TorannMagic.Building_TMInfernalRift</thingClass>
+    <graphicData>
+      <texPath>Other/riftbldg</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+      <color>(245, 70, 58)</color>
+    </graphicData>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <fillPercent>1</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <statBases>
+      <MaxHitPoints>650</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <description>An unstable tear into the infernal plane sustaining a demon assault. Destroy it to stop the firestorm, dispel the dark sky, and stun and weaken the remaining demons. Vulnerable to light, holy, frost, and water magic.</description>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <size>(1,1)</size>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+    </building>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255, 75, 45, 0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
   
   <ThingDef Name="TM_ElementalRift" ParentName="TM_BuildingBase">
     <defName>TM_ElementalRift</defName>

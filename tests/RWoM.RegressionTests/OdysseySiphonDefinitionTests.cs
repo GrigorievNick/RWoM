@@ -29,7 +29,7 @@ internal static class OdysseySiphonDefinitionTests
             var node=doc.SelectSingleNode("Defs/ThingDef[defName='TM_ManaSiphon']")!;
             XmlInheritance.TryRegister(node,null); XmlInheritance.Resolve();
             var resolved=XmlInheritance.GetResolvedNodeFor(node);
-            foreach(var pair in new[]{("thingClass","Building"),("category","Building"),("minifiedDef","MinifiedThing"),("size","(1,1)"),("rotatable","false"),("designationCategory","TM_RWoM"),("thingCategories/li","BuildingsMisc"),("fillPercent","1"),("passability","Impassable"),("interactionCellOffset","(0,0,-1)"),("researchPrerequisites/li","TM_MagofuelRefining"),("costList/Steel","80"),("costList/RawMagicyte","60"),("costList/ComponentIndustrial","2"),("statBases/WorkToBuild","6000")})
+            foreach(var pair in new[]{("thingClass","Building"),("category","Building"),("minifiedDef","MinifiedThing"),("size","(1,1)"),("rotatable","false"),("designationCategory","TM_RWoM_Odyssey"),("thingCategories/li","BuildingsMisc"),("fillPercent","1"),("passability","Impassable"),("interactionCellOffset","(0,0,-1)"),("researchPrerequisites/li","TM_MagofuelRefining"),("costList/Steel","80"),("costList/RawMagicyte","60"),("costList/ComponentIndustrial","2"),("statBases/WorkToBuild","6000")})
                 Check.Equal(pair.Item2,resolved.SelectSingleNode(pair.Item1)!.InnerText,pair.Item1);
             Check.Equal(1,resolved.SelectNodes("researchPrerequisites/li")!.Count,"no advanced research gate");
             var footprint=(ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));

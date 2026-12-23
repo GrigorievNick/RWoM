@@ -8,7 +8,8 @@ namespace TorannMagic.ClassProgression
     internal static class SpiritRebirthEnergy
     {
         private static readonly HashSet<Pawn> collapsing = new HashSet<Pawn>();
-        internal static bool Marked(Pawn pawn) => ClassIdentity.Component(pawn)?.SpiritRebirth != null;
+        internal static bool Marked(Pawn pawn)
+            => SpiritRebirthIndex.IsMaybeMarked(pawn) && ClassIdentity.Component(pawn)?.SpiritRebirth != null;
         internal static Need_Spirit Need(Pawn pawn) => pawn?.needs?.TryGetNeed(TorannMagicDefOf.TM_SpiritND) as Need_Spirit;
         internal static bool CanCast(Pawn pawn) => SpiritRebirthFormPolicy.IsEthereal(pawn)
             && SpiritRebirthState.TryGet(pawn, out var state) && !state.DepletionPending

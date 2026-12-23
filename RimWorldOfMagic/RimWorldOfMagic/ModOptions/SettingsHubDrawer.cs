@@ -498,6 +498,10 @@ namespace TorannMagic.ModOptions
                 w, ref y, q, (float x, float iw, ref float cy) =>
             {
                 DrawCheckbox("TM_HardcoreAetherConservation", "Physical 1:1 Cell Mana Depletion (mages consume local room mana when regenerating)", "TM_HardcoreAetherConservationDesc", ref s.hardcoreAetherConservation, x, iw, ref cy, q);
+                bool prevMedievalAtlas = s.medievalAtlasRecipes;
+                DrawCheckbox("TM_MedievalAtlasRecipes", "Medieval-friendly Colony Atlas recipes (no Plasteel or Industrial/Spacer Components)", "TM_MedievalAtlasRecipesDesc", ref s.medievalAtlasRecipes, x, iw, ref cy, q);
+                if (prevMedievalAtlas != s.medievalAtlasRecipes)
+                    ColonyAtlas.ColonyAtlasRecipeUtility.ApplyRecipeMode(s.medievalAtlasRecipes);
                 s.aetherViscosity = Settings.ClampAetherViscosity(DrawSlider(
                     "TM_AetherViscosity", "Local Aether viscosity (syrupy resistance):",
                     Settings.ClampAetherViscosity(s.aetherViscosity).ToString("P0"), "TM_AetherViscosityDesc",
@@ -638,6 +642,7 @@ namespace TorannMagic.ModOptions
                 DrawCheckbox("TM_ShowEnhancedGizmoFrames", "Show ability gizmo rank pips, resource cost badge & cooldown seconds", "TM_ShowEnhancedGizmoFramesDesc", ref s.showEnhancedGizmoFrames, x, iw, ref cy, q);
                 DrawCheckbox("TM_shrinkIcons", "Shrink ability icons when gizmo bar wraps", "TM_shrinkIconsDesc", ref s.shrinkIcons, x, iw, ref cy, q);
                 DrawCheckbox("TM_GrimoireTabMode", "Show Grimoire button on Ability Bar (uncheck for Inspect Tab)", "TM_GrimoireTabModeDesc", ref s.grimoireOnAbilityBar, x, iw, ref cy, q);
+                DrawCheckbox("TM_CollapsibleSpellBar", "Collapsible spell bar (show purple Spells (N) toggle button)", "TM_CollapsibleSpellBarDesc", ref s.enableCollapsibleSpellBar, x, iw, ref cy, q);
                 s.atlasWidthFactor = Settings.ClampAtlasWidthFactor(DrawSlider("TM_AtlasWidthSlider", "Colony Atlas window width:",
                     Settings.ClampAtlasWidthFactor(s.atlasWidthFactor).ToString("P0"), "TM_AtlasWidthSliderDesc",
                     Settings.ClampAtlasWidthFactor(s.atlasWidthFactor), 0.35f, 1f, "35%", "100%", 0.01f, x, iw, ref cy, q));
@@ -1251,6 +1256,8 @@ namespace TorannMagic.ModOptions
             TMAbilityIconTheme.ApplyActiveTheme();
             s.enableElementalReactions = true;
             s.enableAetherFlow = true;
+            s.medievalAtlasRecipes = false;
+            ColonyAtlas.ColonyAtlasRecipeUtility.ApplyRecipeMode(false);
             s.autoShowAetherOverlayOnBuild = true;
             s.hardcoreAetherConservation = false;
             s.aetherViscosity = 1.0f;

@@ -245,11 +245,26 @@ namespace TorannMagic.Visuals
                 if (!p.RaceProps.Humanlike) continue;
 
                 bool isDraftedOrHostile = p.Drafted || (p.Faction != null && p.HostileTo(Faction.OfPlayer));
+                if (ClassAuraPreference.IsHidden(p)) continue;
+
+                bool hasExplicitAura = ClassAuraPreference.TryResolveSelectedSchool(p, out TM_VisualSchool explicitSchool);
 
                 // A. Under-pawn Sanctuary / Harmonic / Ascended Ground Floors (renderQueue 2900)
                 if (isDraftedOrHostile)
                 {
-                    if (IsPriestOrPaladin(p))
+                    if (hasExplicitAura && (IsAscendedMage(p) || IsPriestOrPaladin(p) || IsBard(p)))
+                    {
+                        TM_VisualPalette pal = TM_SchoolVisualProfile.ResolvePaletteForSchool(p, explicitSchool);
+                        DrawWorldGroundDisc(
+                            p.thingIDNumber ^ 0xA5CE,
+                            p.DrawPos,
+                            radius: 2.55f,
+                            floorColor: new Color(pal.Primary.r, pal.Primary.g, pal.Primary.b, 0.23f * intensity),
+                            glowColor: new Color(pal.Glow.r, pal.Glow.g, pal.Glow.b, 0.17f * intensity),
+                            time: time,
+                            slotOffset: i & 7);
+                    }
+                    else if (IsPriestOrPaladin(p))
                     {
                         TM_VisualPalette pal = TM_SchoolVisualProfile.ResolvePalette(p);
                         DrawWorldGroundDisc(

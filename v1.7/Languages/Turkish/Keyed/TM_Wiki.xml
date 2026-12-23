@@ -197,4 +197,59 @@ Yenilikler: Eter Tuzağı, Kristalleştirici 5x Eter (500/600/700) ve 1 oyun gü
 Artan Vergi: Temel güvenli sınır 5 yuvadır (1.5+ boyutlu canavarlar 2 yuva kaplar). Sınır üstündeki her 5 yuva kişisel mana payını katlar: x1, x2, x2.5, x3, x3.5…
 
 Nekromantik Kontrol Dikilitaşı: Koloni Kalbi araştırması gerekir (harita/büyücü başına maks. 4, Kalbe 8.9 kare mesafede). 2 günde 1 Nekrotik Kristal tüketir (maks. 5) ve +5 güvenli yuva ekler (toplam 25).</TM_WikiMech_NecroControl_Body>
+  <TM_WikiMech_AetherAppliances_Title>Eklenti: RWoM — Aether Appliances</TM_WikiMech_AetherAppliances_Title>
+  <TM_WikiMech_AetherAppliances_Body>Vanilla elektrikli tezgâhlar, aydınlatma, iklimlendirme, tarayıcılar, derin matkap, tefekkür küresi, gemi iniş feneri ve bir Eter Jeneratörü (Saf Manada 1200 W temel çıkış) için güneş patlamasına ve EMP'ye bağışıklı Eterle çalışan muadiller.
+
+Ağ ve Uyumluluk: 21 cihazın tamamı doğrudan basınçlı RWoM Eter borularına bağlanır (veya borusuzken ortamdan hafifçe mana çeker) ve vanilla elektrikli tezgâhları hedefleyen modlu tarifler dâhil tüm vanilla tezgâh tarif listelerini yansıtır. enableAetherFlow ayarını dikkate alır.
+
+Safsızlık Tepkimeleri: Çözünmüş öz safsızlıkları verimliliği, tüketimi, parıltı rengini ve yan etkileri değiştirir — aşağıdaki tabloya bakın.</TM_WikiMech_AetherAppliances_Body>
+  <TM_WikiAA_ImpTableCaption>Öz Safsızlık Değiştiricileri (Eter Cihazları)</TM_WikiAA_ImpTableCaption>
+  <TM_WikiAA_ColAspect>Öz</TM_WikiAA_ColAspect>
+  <TM_WikiAA_ColEff>Verimlilik</TM_WikiAA_ColEff>
+  <TM_WikiAA_ColCrem>Krematoryum</TM_WikiAA_ColCrem>
+  <TM_WikiAA_ColDrain>Tüketim</TM_WikiAA_ColDrain>
+  <TM_WikiAA_ColSpecial>Yan Etkiler</TM_WikiAA_ColSpecial>
+  <TM_WikiAA_Eff_Pure>Temel (1200 W jeneratör), salınım veya aşırı yük riski yok</TM_WikiAA_Eff_Pure>
+  <TM_WikiAA_Eff_Anima>Daha yüksek verimlilik ve daha düşük tüketim; hafif Anima salınımı (0.02/nabız)</TM_WikiAA_Eff_Anima>
+  <TM_WikiAA_Eff_Wild>En güçlü takviye; nabız başına %8 aşırı yük ihtimali ve Vahşi salınım (0.025/nabız)</TM_WikiAA_Eff_Wild>
+  <TM_WikiAA_Eff_Necrotic>Standart tezgâhlar daha yavaş, en hızlı krematoryum (+%40); miazma sızdırır (0.035/nabız)</TM_WikiAA_Eff_Necrotic>
+  <TM_WikiAA_Eff_Void>Yüksek çıkış ve tüketim; Hiçlik Sisi sızdırır (0.035/nabız)</TM_WikiAA_Eff_Void>
+  <TM_WikiMech_AetherRealms_Title>Eklenti: RWoM — Aether Realms ve Ganimet Tablosu</TM_WikiMech_AetherRealms_Title>
+  <TM_WikiMech_AetherRealms_Body>Yerel RimWorld 1.7 MapPortal ve basınçlı RWoM Eter boruları üzerine kurulu cep boyutu keşifleri.
+
+Yarık Kapısı Kuralları: Yüzey haritası başına maks. 1 kapı (yörüngede yasak). Borular veya eşleşen öz Mana Kristalleriyle (+375 her biri, 500 üretim maliyetinden %25 daha düşük) 2.000 Eter (2.500 tampon) yükleyin. Açmak 24 saatlik dengeleme ritüelini başlatır (%50 iade = +1.000 Eter ile iptal edilebilir). Girilmemiş açık yarıklar 2 gün sonra %0 iade ile çöker ve başka bir ihlal dalgası çıkarır.
+
+İhlal ve Yaratık YZ'si: Bir yarık açıldığında, mutasyonlu yerli yaratıklar (vanilla baskın tehdit puanları × Mod Ayarları çarpanı 0.5x–5.0x ile ölçeklenir; boss yok) çevreleyen duvarların 15–30 kare ötesinde, lavdan kaçınarak belirir. İhlalciler duvarların arkasını göremez, görülen piyonları hatırlar, kovalamak için kapıları kırar ve kimseyi görmezken Koloni Kalbine yürür (veya portal yakınında dolaşır). Tüm diyar mutantları ve boss'ların ihtiyaçları kapalıdır ve soğuğa bağışıklıdır (-200 °C).
+
+200×200 Diyar İçinde: Kolonistler, herhangi bir kolonist çıkana kadar düşmanlığı ve hasarı engelleyen 5 karelik Portal Güvenli Bölgesi içinde seferber biçimde varır; korumayı yenilemek için TÜM kolonistleri döndürün ve hasarsız 30 oyun dakikası bekleyin. 1–2 Diyar Boss'u ve Mühürlü Emanetlikler uyandırmak için başlangıç yaratıklarının %85'ini temizleyin (%5 Güçlendirilmiş İkiz Yarık 2 boss + 2 emanetlik çıkarır). Kalan tek tük yaratıklar ekibinizi avlar.
+
+Geri Dönüşü Olmayan Nokta ve Otomatik Tahliye: Çıkış, çökertme ve sökme TÜM boss'lar düşene kadar kilitlidir. Çıkışta veya çöküşte TÜM eşyalar ve cesetler (kazılan majisit, öz kristalleri, emanetlik ganimeti, hayvan, boss ve düşen kolonist cesetleri) otomatik olarak ana kapının çevresine fırlatılır — canlı canavarlar asla aktarılmaz.</TM_WikiMech_AetherRealms_Body>
+  <TM_WikiAR_LootTableCaption>Diyarlara Göre Ganimet Tablosu (Emanetlik ve Boss Düşüşleri)</TM_WikiAR_LootTableCaption>
+  <TM_WikiAR_ColRealm>Diyar (Öz)</TM_WikiAR_ColRealm>
+  <TM_WikiAR_ColReliquary>Emanetlik (%100)</TM_WikiAR_ColReliquary>
+  <TM_WikiAR_ColBooks>Nadir Büyü Kitabı (%45)</TM_WikiAR_ColBooks>
+  <TM_WikiAR_ColBoss>Boss Ganimeti (%100)</TM_WikiAR_ColBoss>
+  <TM_WikiAR_Realm_Pure>Lacivert Mabet (Saf)</TM_WikiAR_Realm_Pure>
+  <TM_WikiAR_Realm_Anima>Yeşil Koru (Anima)</TM_WikiAR_Realm_Anima>
+  <TM_WikiAR_Realm_Wild>Fırtına Parçası (Vahşi)</TM_WikiAR_Realm_Wild>
+  <TM_WikiAR_Realm_Necrotic>Kül Emanetliği (Nekrotik)</TM_WikiAR_Realm_Necrotic>
+  <TM_WikiAR_Realm_Void>Uçurum Kıvrımı (Hiçlik)</TM_WikiAR_Realm_Void>
+  <TM_WikiAR_DropRatesCaption>Tüm Ganimet Kaynakları ve Özel Olasılıklar</TM_WikiAR_DropRatesCaption>
+  <TM_WikiAR_ColSource>Kaynak / Olay</TM_WikiAR_ColSource>
+  <TM_WikiAR_ColChance>Şans</TM_WikiAR_ColChance>
+  <TM_WikiAR_ColDrop>Sonuç / Verim</TM_WikiAR_ColDrop>
+  <TM_WikiAR_Src_TwinRift>Güçlendirilmiş İkiz Yarık (açılışta)</TM_WikiAR_Src_TwinRift>
+  <TM_WikiAR_Drop_TwinRift>2 Diyar Boss'u + 2 Mühürlü Emanetlik (çift boss ve mahzen ganimeti; iki boss da ölmeli)</TM_WikiAR_Drop_TwinRift>
+  <TM_WikiAR_Src_ReliquaryBook>Emanetlik bonus büyü kitabı</TM_WikiAR_Src_ReliquaryBook>
+  <TM_WikiAR_Drop_ReliquaryBook>1 rastgele temalı BookOf* (3 kitaplı diyarlarda her biri %15; Hiçlikte her biri %11.25)</TM_WikiAR_Drop_ReliquaryBook>
+  <TM_WikiAR_Src_Outcrop>Parlayan Kristal Çıkıntısı (kazıldığında)</TM_WikiAR_Src_Outcrop>
+  <TM_WikiAR_Drop_Outcrop>20x Ham Majisit + 1x eşleşen öz Mana Kristali (5 kare parıltı)</TM_WikiAR_Drop_Outcrop>
+  <TM_WikiAR_Src_Magicyte>Majisit Cevheri Damarı (kazıldığında)</TM_WikiAR_Src_Magicyte>
+  <TM_WikiAR_Drop_Magicyte>15–100x Ham Majisit (%100) + Efsun Taşı (%1)</TM_WikiAR_Drop_Magicyte>
+  <TM_WikiAR_Src_Bloom>Dinamik Diyar Olayı</TM_WikiAR_Src_Bloom>
+  <TM_WikiAR_Drop_Bloom>%50: Kararsız Kristal Patlaması (2–4x öz kristali) / %50: Eter Dalgası (+%25 yoğunluk, +%12 safsızlık)</TM_WikiAR_Drop_Bloom>
+  <TM_WikiAR_Src_Cancel>24 sa dengelemeyi iptal et</TM_WikiAR_Src_Cancel>
+  <TM_WikiAR_Drop_Cancel>Kapı tamponuna 1.000 Eter geri iade eder</TM_WikiAR_Drop_Cancel>
+  <TM_WikiAR_Src_Expire>Girilmeden çöküş (2 gün)</TM_WikiAR_Src_Expire>
+  <TM_WikiAR_Drop_Expire>Eter iadesi yok + kapı yanında ekstra ihlal dalgası</TM_WikiAR_Drop_Expire>
 </LanguageData>

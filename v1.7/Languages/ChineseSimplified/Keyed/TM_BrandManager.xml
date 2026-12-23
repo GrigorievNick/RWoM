@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BrandsButton>烙印</TM_BrandsButton>
+  <TM_BrandsButtonTip>查看此殖民者的烙印连接：各目标所在位置，并可按单个、按目标或全部解除。</TM_BrandsButtonTip>
+  <TM_BrandsTitle>烙印 — {0}</TM_BrandsTitle>
+  <TM_BrandsRegenLine>法力回复 {0}%（连接数：{1}）</TM_BrandsRegenLine>
+  <TM_BrandsSicknessWarn>⚠ 法力病风险</TM_BrandsSicknessWarn>
+  <TM_BrandsDispelAll>全部解除</TM_BrandsDispelAll>
+  <TM_BrandsNone>没有激活的烙印。</TM_BrandsNone>
+  <TM_BrandsJumpTip>点击跳转至该单位。</TM_BrandsJumpTip>
+  <TM_BrandsDispel>解除</TM_BrandsDispel>
+  <TM_BrandsDispelPawnAll>全部解除</TM_BrandsDispelPawnAll>
+  <TM_BrandsDispelOneTip>解除 {1} 身上的 {0}。</TM_BrandsDispelOneTip>
+  <TM_BrandsStatusActive>激活</TM_BrandsStatusActive>
+  <TM_BrandsStatusDormant>休眠</TM_BrandsStatusDormant>
+  <TM_BrandsStatusMissing>缺失</TM_BrandsStatusMissing>
+  <TM_BrandsWhereDead>已死亡</TM_BrandsWhereDead>
+  <TM_BrandsWhereHere>此处，{0} 格</TM_BrandsWhereHere>
+  <TM_BrandsWhereInside>在 {0} 内</TM_BrandsWhereInside>
+  <TM_BrandsWhereOtherMap>其他地图</TM_BrandsWhereOtherMap>
+  <TM_BrandsWhereCaravan>在 {0}</TM_BrandsWhereCaravan>
+  <TM_BrandsWhereAway>离开</TM_BrandsWhereAway>
+  <TM_BrandAutoDispelApart>{1} 身上的 {0} 已消散：{1} 与 {2} 分开已满一小时。</TM_BrandAutoDispelApart>
+  <TM_BrandRightClickTip>右键点击以解除此烙印。</TM_BrandRightClickTip>
+  <TM_BrandDispelMenu>解除 {0}（{1}）</TM_BrandDispelMenu>
+  <TM_BrandDispelMenuNoBrander>解除 {0}</TM_BrandDispelMenuNoBrander>
+  <TM_BrandDispelNotYours>其他派系的烙印</TM_BrandDispelNotYours>
+</LanguageData>

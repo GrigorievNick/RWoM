@@ -6,4 +6,13 @@
       <li>TorannMagic.AetherFlow.WorldLayer_AetherCurrents</li>
     </value>
   </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PlanetLayerDef[@Name="OrbitLayer"]/worldDrawLayers</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PlanetLayerDef[@Name="OrbitLayer"]/worldDrawLayers</xpath>
+      <value>
+        <li>TorannMagic.AetherFlow.WorldLayer_AetherCurrents</li>
+      </value>
+    </match>
+  </Operation>
 </Patch>

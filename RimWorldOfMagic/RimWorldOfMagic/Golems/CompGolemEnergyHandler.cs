@@ -16,6 +16,7 @@ namespace TorannMagic.Golems
         private static readonly AccessTools.FieldRef<CompPowerBattery, float> StoredEnergyFieldRef =
             AccessTools.FieldRefAccess<CompPowerBattery, float>("storedEnergy");
         private Material cachedFilledMat;
+        private CompFlickable cachedFlickable;
 
         [StaticConstructorOnStartup]
         private static class EnergyBarMaterials
@@ -147,10 +148,13 @@ namespace TorannMagic.Golems
         public override void CompTick()
         {
             if (CanDrawPower)
-            {                
-                base.CompTick();              
+            {
+                base.CompTick();
             }
-            RegenPowerSelf();
+            if (parent == null || parent.IsHashIntervalTick(30))
+            {
+                RegenPowerSelf(parent != null ? 30f : 1f);
+            }
             Extended.VesselUtil.OnStationTick(this);
         }
 
@@ -170,7 +174,8 @@ namespace TorannMagic.Golems
                     parent.Map.powerNetManager.Notfiy_TransmitterTransmitsPowerNowChanged(this);
                 }
             }
-            if(!parent.GetComp<CompFlickable>().SwitchIsOn)
+            cachedFlickable ??= parent?.GetComp<CompFlickable>();
+            if (cachedFlickable != null && !cachedFlickable.SwitchIsOn)
             {
                 if (this.canDrawPower)
                 {
@@ -182,8 +187,13 @@ namespace TorannMagic.Golems
 
         public void RegenPowerSelf()
         {
-            if (StoredEnergy >= StoredEnergyMax - 0.001f) return;
-            float baseStep = ChargePerHour / 2500f;
+            RegenPowerSelf(1f);
+        }
+
+        public void RegenPowerSelf(float ticks)
+        {
+            if (ticks <= 0f || StoredEnergy >= StoredEnergyMax - 0.001f) return;
+            float baseStep = (ChargePerHour / 2500f) * ticks;
             if (baseStep <= 0f) return;
             float aetherMult = 1f;
             if (parent != null && parent.Spawned && parent.Map != null)

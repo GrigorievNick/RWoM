@@ -10,11 +10,34 @@ namespace TorannMagic
     // material variants and corpse rendering remain owned by the vanilla render tree.
     public class PawnRenderNode_ElementalBody : PawnRenderNode_AnimalPart_Body
     {
+        private static readonly Color DessicatedFallbackTint = new Color(0.58f, 0.58f, 0.55f);
+
         public PawnRenderNode_ElementalBody(Pawn pawn, PawnRenderNodeProperties props, PawnRenderTree tree) : base(pawn, props, tree) { }
         protected override void EnsureMeshesInitialized()
         {
             base.EnsureMeshesInitialized();
             ElementalVisuals.EnsureAssets(); // Main-thread initialization, before ParallelPreDraw.
+        }
+
+        // Elemental defs intentionally omit dessicatedBodyGraphicData. When a rotting elemental
+        // corpse is reloaded in RotDrawMode.Dessicated, vanilla PawnRenderNode_AnimalPart.GraphicFor
+        // returns null, which later NREs in PawnRenderNodeWorker_AnimalBody.OffsetFor and leaves
+        // the corpse invisible. Fall back to a faded/desaturated body graphic.
+        public override Graphic GraphicFor(Pawn pawn)
+        {
+            Graphic graphic = base.GraphicFor(pawn);
+            if (graphic != null) return graphic;
+            if (pawn?.Drawer?.renderer?.CurRotDrawMode != RotDrawMode.Dessicated) return null;
+
+            PawnKindLifeStage lifeStage = pawn.ageTracker?.CurKindLifeStage;
+            GraphicData data = (pawn.gender == Gender.Female && lifeStage?.femaleGraphicData != null)
+                ? lifeStage.femaleGraphicData
+                : lifeStage?.bodyGraphicData;
+            Graphic fallback = data?.Graphic;
+            if (fallback == null) return null;
+
+            Shader shader = fallback.Shader == ShaderDatabase.CutoutComplex ? ShaderDatabase.Cutout : fallback.Shader;
+            return fallback.GetColoredVersion(shader, fallback.Color * DessicatedFallbackTint, fallback.ColorTwo * DessicatedFallbackTint);
         }
     }
 
@@ -31,14 +54,26 @@ namespace TorannMagic
         // Native request recaching may ask again when animation graphics exist.
         public override Material GetFinalizedMaterial(PawnRenderNode node, PawnDrawParms parms) => null;
 
+        public override Vector3 OffsetFor(PawnRenderNode node, PawnDrawParms parms, out Vector3 pivot)
+        {
+            if (node?.PrimaryGraphic == null)
+            {
+                pivot = Vector3.zero;
+                return Vector3.zero;
+            }
+            return base.OffsetFor(node, parms, out pivot);
+        }
+
         public override void PostDraw(PawnRenderNode node, PawnDrawParms parms, Mesh mesh, Matrix4x4 matrix)
         {
             Material material = base.GetFinalizedMaterial(node, parms);
             if (material == null) return;
+            Graphic graphic = GetGraphic(node, parms);
+            if (graphic == null) return;
             bool animate = ElementalVisuals.CanAnimate(parms);
             int family = ElementalVisuals.Family(parms.pawn.def.defName);
             float time = Find.TickManager == null ? 0f : Find.TickManager.TicksGame / 60f;
-            Vector2 size = GetGraphic(node, parms).drawSize;
+            Vector2 size = graphic.drawSize;
             Matrix4x4 scaled = matrix * Matrix4x4.Scale(new Vector3(size.x, 1f, size.y));
             PreDraw(node, material, parms);
             MaterialPropertyBlock block = GetMaterialPropertyBlock(node, material, parms);

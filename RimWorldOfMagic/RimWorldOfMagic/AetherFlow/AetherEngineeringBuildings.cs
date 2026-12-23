@@ -705,6 +705,13 @@ namespace TorannMagic.AetherFlow
             return null;
         }
 
+        public override void PostDrawExtraSelectionOverlays()
+        {
+            base.PostDrawExtraSelectionOverlays();
+            if (parent?.Map != null)
+                MapComponent_AetherFlow.For(parent.Map)?.DrawPipeConduitHighlights();
+        }
+
         public override string CompInspectStringExtra()
         {
             string filt = AetherFluidUtility.GetSelectionLabel(selectedFluid);
@@ -1052,6 +1059,13 @@ namespace TorannMagic.AetherFlow
                     action = PurgeTank
                 };
             }
+        }
+
+        public override void PostDrawExtraSelectionOverlays()
+        {
+            base.PostDrawExtraSelectionOverlays();
+            if (parent?.Map != null)
+                MapComponent_AetherFlow.For(parent.Map)?.DrawPipeConduitHighlights();
         }
 
         public override string CompInspectStringExtra()

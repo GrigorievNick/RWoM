@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneResistanceLabel>Gizemli Direnç</TM_ArcaneResistanceLabel>
+  <TM_ArcaneResistanceTooltip>Büyü hasarı azaltma: {0}\nBüyü etkisi direnci: {1}\n(Değer {2}, Ekipman/Sınıf {3}, Psişik etkiler {4})</TM_ArcaneResistanceTooltip>
+  <TM_ArcaneResistanceAetherLine>Yerel Eter: {0}</TM_ArcaneResistanceAetherLine>
+  <TM_ArcaneResistanceStuffHeader>Gizemli direnç (malzemeler):</TM_ArcaneResistanceStuffHeader>
+</LanguageData>

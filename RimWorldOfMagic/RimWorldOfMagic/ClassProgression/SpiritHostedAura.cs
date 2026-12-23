@@ -37,18 +37,78 @@ namespace TorannMagic.ClassProgression
             return togglingOff || soul.GetCompAbilityUserMagic().maxMP >= def.upkeepEnergyCost;
         }
 
+        private sealed class AuraSnapshot
+        {
+            public int seenCount = -1;
+            public Hediff seenFirst;
+            public Hediff seenLast;
+            public int lastFullScanTick = -99999;
+            public bool hasCommander;
+            public bool hasRayOfHope;
+            public bool hasInnerFire;
+            public bool hasShadow;
+            public bool hasSoothingBreeze;
+            public bool hasAny;
+        }
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, AuraSnapshot> Snapshots =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, AuraSnapshot>();
+
+        private static AuraSnapshot GetSnapshot(Pawn soul)
+        {
+            var hediffs = soul?.health?.hediffSet?.hediffs;
+            if (hediffs == null) return null;
+            int count = hediffs.Count;
+            Hediff first = count > 0 ? hediffs[0] : null;
+            Hediff last = count > 0 ? hediffs[count - 1] : null;
+            int now = Find.TickManager?.TicksGame ?? 0;
+
+            AuraSnapshot snap = Snapshots.GetOrCreateValue(soul);
+            if (snap.seenCount == count && ReferenceEquals(snap.seenFirst, first) && ReferenceEquals(snap.seenLast, last)
+                && now >= snap.lastFullScanTick && now - snap.lastFullScanTick < 250)
+            {
+                return snap;
+            }
+
+            bool cmd = false, roh = false, inf = false, shd = false, sb = false;
+            for (int i = 0; i < count; i++)
+            {
+                HediffDef def = hediffs[i]?.def;
+                if (def == null) continue;
+                if (def == TorannMagicDefOf.TM_ProvisionerAuraHD || def == TorannMagicDefOf.TM_TaskMasterAuraHD || def == TorannMagicDefOf.TM_CommanderAuraHD)
+                    cmd = true;
+                else if (def == TorannMagicDefOf.TM_RayOfHope_AuraHD) roh = true;
+                else if (def == TorannMagicDefOf.TM_InnerFire_AuraHD) inf = true;
+                else if (def == TorannMagicDefOf.TM_Shadow_AuraHD) shd = true;
+                else if (def == TorannMagicDefOf.TM_SoothingBreeze_AuraHD) sb = true;
+            }
+            snap.seenCount = count;
+            snap.seenFirst = first;
+            snap.seenLast = last;
+            snap.lastFullScanTick = now;
+            snap.hasCommander = cmd;
+            snap.hasRayOfHope = roh;
+            snap.hasInnerFire = inf;
+            snap.hasShadow = shd;
+            snap.hasSoothingBreeze = sb;
+            snap.hasAny = cmd || roh || inf || shd || sb;
+            return snap;
+        }
+
         internal static void TickAuras(Pawn soul)
         {
-            SpiritHostedCommander.VisitAuras(soul,false);
             if (Find.TickManager.TicksGame % 60 == 0)
             {
-                EmpathLifecycle.UpdateProjectedEmpathy(soul,false);
-                DemonSoulBond.UpdateProjection(soul,false);
+                EmpathLifecycle.UpdateProjectedEmpathy(soul, false);
+                DemonSoulBond.UpdateProjection(soul, false);
             }
-            Visit(soul, TorannMagicDefOf.TM_RayOfHope_AuraHD, false);
-            Visit(soul, TorannMagicDefOf.TM_InnerFire_AuraHD, false);
-            Visit(soul, TorannMagicDefOf.TM_Shadow_AuraHD, false);
-            Visit(soul, TorannMagicDefOf.TM_SoothingBreeze_AuraHD, false);
+            AuraSnapshot snap = GetSnapshot(soul);
+            if (snap == null || !snap.hasAny) return;
+            if (snap.hasCommander) SpiritHostedCommander.VisitAuras(soul, false);
+            if (snap.hasRayOfHope) Visit(soul, TorannMagicDefOf.TM_RayOfHope_AuraHD, false);
+            if (snap.hasInnerFire) Visit(soul, TorannMagicDefOf.TM_InnerFire_AuraHD, false);
+            if (snap.hasShadow) Visit(soul, TorannMagicDefOf.TM_Shadow_AuraHD, false);
+            if (snap.hasSoothingBreeze) Visit(soul, TorannMagicDefOf.TM_SoothingBreeze_AuraHD, false);
         }
 
         internal static void EndAuras(Pawn soul)

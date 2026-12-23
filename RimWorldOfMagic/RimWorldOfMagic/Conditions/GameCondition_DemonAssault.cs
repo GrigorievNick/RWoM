@@ -2,62 +2,124 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using AbilityUser;
+using RimWorld;
 using UnityEngine;
 using Verse;
-using RimWorld;
-using AbilityUser;
-using Verse.AI.Group;
-using HarmonyLib;
 
 namespace TorannMagic.Conditions
 {
-    class GameCondition_DemonAssault : GameCondition
+    public class GameCondition_DemonAssault : GameCondition
     {
+        public struct PendingFireStrike : IExposable
+        {
+            public IntVec3 cell;
+            public int executeTick;
+            public int tier;
+
+            public void ExposeData()
+            {
+                Scribe_Values.Look(ref cell, "cell");
+                Scribe_Values.Look(ref executeTick, "executeTick");
+                Scribe_Values.Look(ref tier, "tier");
+            }
+        }
+
+        public const int DefaultSummoningDurationTicks = 1800; // ~30s prep window before demons emerge
+        public const int FireStrikeTelegraphTicks = 120;       // 2s ground telegraph before impact
+        public const int MinEventSpawnPoints = 42000;          // 1 Lesser Demon (cp=1400 * 30)
+        public const int MaxEventSpawnPoints = 350000;
+
         public IntVec2 centerLocation;
         public IntVec2 edgeLocation;
-        List<IntVec3> summoningCircle = new List<IntVec3>();
-        private int summoningDuration = 300;
-        private int nextBlackLightning = 300;
+        private List<IntVec3> summoningCircle = new List<IntVec3>();
+        private int summoningDuration = DefaultSummoningDurationTicks;
+        private int nextBlackLightning = DefaultSummoningDurationTicks;
         public LookTargets lookTarget;
         private int areaRadius = 4;
-        bool initialized = false;
-        bool disabled = false;
+        private bool initialized = false;
+        private bool disabled = false;
+        private bool endedByRift = false;
         public List<Pawn> spawnedThings;
         private int nextEventTick = 0;
-        private int ticksBetweenEvents = 4000;
-        IntVec3 rndTarg = default(IntVec3);
+        private int ticksBetweenEvents = 1200;
         private bool doEventAction = false;
-        float wealth = 0;
-        float wealthMultiplier = 1f;
-        float storytellerThreat = 1f;
-        int eventDifficulty = 1;
-        int minPointsForSpawn = 75000;
-        int eventSpawnPoints = 75000;
+        private float wealth = 0;
+        private float wealthMultiplier = 1f;
+        private float storytellerThreat = 1f;
+        private int eventDifficulty = 1;
+        private int minPointsForSpawn = MinEventSpawnPoints;
+        private int eventSpawnPoints = MinEventSpawnPoints;
+        private Building rift;
+        private GameCondition ownVolcanicWinter;
+        private GameCondition ownDarkClouds;
+        private List<PendingFireStrike> pendingStrikes = new List<PendingFireStrike>();
+
+        public Building Rift => rift;
+        public int SummoningDuration => summoningDuration;
+        public int TicksBetweenEvents => ticksBetweenEvents;
+        public int PendingStrikeCount => pendingStrikes?.Count ?? 0;
+
+        public bool MatchesRift(Building candidate)
+            => candidate != null && (rift == candidate || (rift == null && candidate.Position == centerLocation.ToIntVec3));
+
+        public void NotifyRiftDestroyed()
+        {
+            if (endedByRift || this.Expired) return;
+            endedByRift = true;
+            rift = null;
+            pendingStrikes?.Clear();
+
+            if (spawnedThings != null)
+            {
+                for (int i = 0; i < spawnedThings.Count; i++)
+                {
+                    DemonWeaknessUtility.WeakenDemonOnRiftCollapse(spawnedThings[i]);
+                }
+            }
+            if (this.SingleMap != null)
+            {
+                string msg = "TM_InfernalRiftClosed".CanTranslate()
+                    ? "TM_InfernalRiftClosed".Translate().ToString()
+                    : "The infernal rift has collapsed! The firestorm ends and remaining demons are stunned and weakened.";
+                Messages.Message(msg, new TargetInfo(centerLocation.ToIntVec3, this.SingleMap), MessageTypeDefOf.PositiveEvent);
+            }
+            this.End();
+        }
 
         public override void GameConditionTick()
         {
-            base.GameConditionTick();  
-            if(!initialized)
+            base.GameConditionTick();
+            if (this.SingleMap == null) return;
+
+            if (!initialized)
             {
                 initialized = true;
-                TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_SummoningCircle, this.summoningCircle[0].ToVector3Shifted(), this.SingleMap, 3f, 2f, 1f, 2f, 0, 0, 0, Rand.Range(0, 360));
+                if (summoningCircle != null && summoningCircle.Count > 0)
+                {
+                    TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_SummoningCircle, summoningCircle[0].ToVector3Shifted(), this.SingleMap, 3.2f, 2f, 1f, 2f, 0, 0, 0, Rand.Range(0, 360));
+                }
             }
-            if(summoningDuration > 0)
+
+            if (summoningDuration > 0)
             {
                 summoningDuration--;
                 DoSummoningCircle();
-                if(summoningDuration == 0)
+                if (summoningDuration == 0)
                 {
                     SpawnDemons();
                 }
             }
 
-            if (Find.TickManager.TicksGame % 60 == 0)
+            ProcessPendingStrikes();
+
+            int tick = Find.TickManager.TicksGame;
+            if (tick % 60 == 0)
             {
-                if (spawnedThings != null)
+                if (spawnedThings != null && summoningDuration <= 0)
                 {
                     bool anySpawnedThingsRemaining = spawnedThings.Any(p => !p.DestroyedOrNull() && !p.Dead && !p.Downed);
-                    if (!anySpawnedThingsRemaining && summoningDuration <= 0)
+                    if (!anySpawnedThingsRemaining && (rift == null || rift.Destroyed))
                     {
                         this.End();
                         return;
@@ -65,70 +127,121 @@ namespace TorannMagic.Conditions
                 }
             }
 
-            if (doEventAction && Find.TickManager.TicksGame >= nextEventTick)
+            if (doEventAction && summoningDuration <= 0 && (rift == null || !rift.Destroyed) && tick >= nextEventTick)
             {
-                nextEventTick = Find.TickManager.TicksGame + Math.Max(60, ticksBetweenEvents);
-                DoEvent();
+                nextEventTick = tick + Math.Max(180, ticksBetweenEvents);
+                QueueTelegraphedStrike();
             }
         }
 
-        private void DoEvent()
+        private void QueueTelegraphedStrike()
         {
             if (this.SingleMap == null) return;
-            IntVec3 rndTarg = new IntVec3(Rand.Range(16, this.SingleMap.Size.x - 16), 0, Rand.Range(16, this.SingleMap.Size.z - 16));
-            if (Rand.Chance(.1f * eventDifficulty))
+            IntVec3 target = PickFairStrikeCell();
+            if (!target.IsValid || !target.InBoundsWithNullCheck(this.SingleMap) || target.DistanceToEdge(this.SingleMap) <= 6 || target.Roofed(this.SingleMap))
             {
-                rndTarg = FindEnemyPawnOrBuilding(rndTarg);
+                return;
             }
-            IntVec3 rndPos = rndTarg;
-            int accuracy = Math.Max(1, 5 - eventDifficulty);
-            rndPos.x += Rand.Range(-accuracy, accuracy);
-            rndPos.z += Rand.Range(-accuracy, accuracy);
-            if (rndPos.IsValid && rndPos.InBoundsWithNullCheck(this.SingleMap) && rndPos.DistanceToEdge(this.SingleMap) > 6 && !rndPos.Roofed(this.SingleMap))
+            int tier = 0;
+            if (eventDifficulty > 2 && Rand.Chance(0.15f)) tier = 2;
+            else if (eventDifficulty > 1 && Rand.Chance(0.25f)) tier = 1;
+
+            pendingStrikes ??= new List<PendingFireStrike>();
+            pendingStrikes.Add(new PendingFireStrike
             {
-                if (eventDifficulty > 2 && Rand.Chance(eventDifficulty * .05f))
+                cell = target,
+                executeTick = Find.TickManager.TicksGame + FireStrikeTelegraphTicks,
+                tier = tier
+            });
+            TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_SummoningCircle, target.ToVector3Shifted(), this.SingleMap, tier >= 2 ? 2.4f : 1.7f, 0.2f, 1.6f, 0.25f, 90, 0f, 0f, Rand.Range(0, 360));
+        }
+
+        private void ProcessPendingStrikes()
+        {
+            if (pendingStrikes == null || pendingStrikes.Count == 0 || this.SingleMap == null) return;
+            int now = Find.TickManager.TicksGame;
+            for (int i = pendingStrikes.Count - 1; i >= 0; i--)
+            {
+                PendingFireStrike strike = pendingStrikes[i];
+                if (now < strike.executeTick) continue;
+                pendingStrikes.RemoveAt(i);
+                if (!strike.cell.IsValid || !strike.cell.InBoundsWithNullCheck(this.SingleMap) || strike.cell.Roofed(this.SingleMap)) continue;
+                ThingDef stormDef = strike.tier >= 2
+                    ? TorannMagicDefOf.TM_Firestorm_Large
+                    : strike.tier == 1
+                        ? TorannMagicDefOf.TM_Firestorm_Small
+                        : TorannMagicDefOf.TM_Firestorm_Tiny;
+                if (stormDef != null)
                 {
-                    SkyfallerMaker.SpawnSkyfaller(TorannMagicDefOf.TM_Firestorm_Large, rndPos, this.SingleMap);
-                }
-                else if (eventDifficulty > 1 && Rand.Chance(eventDifficulty * .1f))
-                {
-                    SkyfallerMaker.SpawnSkyfaller(TorannMagicDefOf.TM_Firestorm_Small, rndPos, this.SingleMap);
-                }
-                else
-                {
-                    SkyfallerMaker.SpawnSkyfaller(TorannMagicDefOf.TM_Firestorm_Tiny, rndPos, this.SingleMap);
+                    SkyfallerMaker.SpawnSkyfaller(stormDef, strike.cell, this.SingleMap);
                 }
             }
+        }
+
+        private IntVec3 PickFairStrikeCell()
+        {
+            if (this.SingleMap == null) return IntVec3.Invalid;
+            // Anchor strikes loosely near the active rift or open ground near colonists (no sniping random solar panels/crops across the map).
+            IntVec3 anchor = rift != null && !rift.Destroyed
+                ? rift.Position
+                : centerLocation.ToIntVec3;
+
+            if (Rand.Chance(0.55f) && this.SingleMap.mapPawns?.FreeColonistsSpawnedCount > 0)
+            {
+                Pawn colonist = this.SingleMap.mapPawns.FreeColonistsSpawned.Where(p => p != null && !p.Dead && !p.Position.Roofed(this.SingleMap)).RandomElementWithFallback();
+                if (colonist != null)
+                {
+                    anchor = colonist.Position;
+                    int scatter = Math.Max(4, 10 - eventDifficulty);
+                    return new IntVec3(
+                        Mathf.Clamp(anchor.x + Rand.Range(-scatter, scatter), 8, this.SingleMap.Size.x - 9),
+                        0,
+                        Mathf.Clamp(anchor.z + Rand.Range(-scatter, scatter), 8, this.SingleMap.Size.z - 9));
+                }
+            }
+            return new IntVec3(
+                Mathf.Clamp(anchor.x + Rand.Range(-16, 16), 8, this.SingleMap.Size.x - 9),
+                0,
+                Mathf.Clamp(anchor.z + Rand.Range(-16, 16), 8, this.SingleMap.Size.z - 9));
         }
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Collections.Look<Pawn>(ref this.spawnedThings, "spawnedThings", LookMode.Reference);
+            Scribe_Collections.Look(ref this.pendingStrikes, "TM_pendingFireStrikes", LookMode.Deep);
+            Scribe_References.Look(ref this.rift, "TM_infernalRift");
+            Scribe_References.Look(ref this.ownVolcanicWinter, "TM_ownVolcanicWinter");
+            Scribe_References.Look(ref this.ownDarkClouds, "TM_ownDarkClouds");
             Scribe_Values.Look<bool>(ref this.initialized, "initialized", true, false);
+            Scribe_Values.Look<bool>(ref this.endedByRift, "TM_endedByRift", false, false);
             Scribe_Values.Look<IntVec2>(ref this.centerLocation, "centerLocation", default(IntVec2), false);
             Scribe_Values.Look<IntVec2>(ref this.edgeLocation, "edgeLocation", default(IntVec2), false);
             Scribe_Values.Look<bool>(ref this.disabled, "disabled", false, false);
             Scribe_Values.Look<bool>(ref this.doEventAction, "doEventAction", false, false);
             Scribe_Values.Look<int>(ref this.eventDifficulty, "eventDifficulty", 1, false);
             Scribe_Values.Look<int>(ref this.eventSpawnPoints, "eventSpawnPoints", 0, false);
-            Scribe_Values.Look<int>(ref this.ticksBetweenEvents, "ticksBetweenEvents", 4000, false);
+            Scribe_Values.Look<int>(ref this.ticksBetweenEvents, "ticksBetweenEvents", 1200, false);
             Scribe_Values.Look<int>(ref this.nextEventTick, "nextEventTick", 0, false);
-            Scribe_Values.Look<int>(ref this.summoningDuration, "summoningDuration", 300, false);
+            Scribe_Values.Look<int>(ref this.summoningDuration, "summoningDuration", DefaultSummoningDurationTicks, false);
             Scribe_Collections.Look<IntVec3>(ref this.summoningCircle, "summoningCircle", LookMode.Value);
+            pendingStrikes ??= new List<PendingFireStrike>();
         }
 
         public override void Init()
-        {           
+        {
             base.Init();
             this.disabled = false;
+            this.endedByRift = false;
+            this.pendingStrikes ??= new List<PendingFireStrike>();
             this.FindGoodEdgeLocation();
             lookTarget = new LookTargets(centerLocation.ToIntVec3, this.SingleMap);
             this.CalculateDifficultyModifiers();
             this.SetEventParameters();
-            this.summoningCircle = new List<IntVec3>();
-            this.summoningCircle.Clear();
-            this.summoningCircle = GenRadial.RadialCellsAround(this.centerLocation.ToIntVec3, 5, false).ToList();                  
+            this.summoningCircle = GenRadial.RadialCellsAround(this.centerLocation.ToIntVec3, 5, false).ToList();
+            this.summoningDuration = DefaultSummoningDurationTicks;
+            this.nextBlackLightning = DefaultSummoningDurationTicks;
+            SpawnInfernalRift();
             InitializeVolcanicWinter();
             if (eventDifficulty >= 2)
             {
@@ -136,54 +249,71 @@ namespace TorannMagic.Conditions
             }
         }
 
+        private void SpawnInfernalRift()
+        {
+            if (this.SingleMap == null) return;
+            ThingDef riftDef = DefDatabase<ThingDef>.GetNamedSilentFail("TM_InfernalRift");
+            if (riftDef == null) return;
+            IntVec3 pos = centerLocation.ToIntVec3;
+            if (!pos.InBoundsWithNullCheck(this.SingleMap)) return;
+            Building b = ThingMaker.MakeThing(riftDef) as Building;
+            if (b == null) return;
+            Faction faction = IncidentWorker_DemonAssault.ResolveDemonFaction();
+            rift = (Building)GenSpawn.Spawn(b, pos, this.SingleMap, Rot4.North, WipeMode.Vanish, false);
+            if (faction != null)
+            {
+                rift.SetFaction(faction, null);
+            }
+            lookTarget = new LookTargets(rift);
+        }
+
         private void InitializeVolcanicWinter()
         {
-            GameConditionManager gameConditionManager = this.gameConditionManager;
             int duration = Mathf.RoundToInt(this.Duration);
-            GameCondition cond = GameConditionMaker.MakeCondition(GameConditionDefOf.VolcanicWinter, duration);
-            gameConditionManager.RegisterCondition(cond);
+            ownVolcanicWinter = GameConditionMaker.MakeCondition(GameConditionDefOf.VolcanicWinter, duration);
+            this.gameConditionManager.RegisterCondition(ownVolcanicWinter);
         }
 
         private void InitializeDeathSkies()
         {
-            GameConditionManager gameConditionManager = this.gameConditionManager;
             int duration = Mathf.RoundToInt(this.Duration);
-            GameCondition cond2 = GameConditionMaker.MakeCondition(TorannMagicDefOf.DarkClouds, duration);
-            gameConditionManager.RegisterCondition(cond2);
+            ownDarkClouds = GameConditionMaker.MakeCondition(TorannMagicDefOf.DarkClouds, duration);
+            this.gameConditionManager.RegisterCondition(ownDarkClouds);
+        }
+
+        public static int ComputeStrikeIntervalTicks(int durationTicks, int difficulty)
+        {
+            int totalStrikes = Math.Max(8, 12 + 4 * Math.Max(1, difficulty));
+            return Math.Max(360, Mathf.RoundToInt((float)durationTicks / totalStrikes));
         }
 
         private void SetEventParameters()
         {
-            
-            int pts = (int)(Rand.Range(.7f, .9f) * wealth * wealthMultiplier * storytellerThreat);
-            pts += 50000 * eventDifficulty;
-            pts = Mathf.Clamp(pts, eventSpawnPoints, 1250000);
-            //Log.Message("demon assault has pts: " + pts);
-            if(eventSpawnPoints <= pts)
-            {
-                eventSpawnPoints = pts;
-            }
+            int pts = (int)(Rand.Range(0.55f, 0.75f) * wealth * wealthMultiplier * storytellerThreat);
+            pts += 32000 * eventDifficulty;
+            eventSpawnPoints = Mathf.Clamp(pts, MinEventSpawnPoints, MaxEventSpawnPoints);
+
             if (eventDifficulty > 0)
             {
                 this.doEventAction = true;
-                this.nextEventTick = Find.TickManager.TicksGame + 200;
-                this.ticksBetweenEvents = Mathf.RoundToInt((float)this.Duration / (110f * eventDifficulty));
+                this.ticksBetweenEvents = ComputeStrikeIntervalTicks(this.Duration, eventDifficulty);
+                this.nextEventTick = Find.TickManager.TicksGame + DefaultSummoningDurationTicks + 240;
             }
         }
 
         private void DoSummoningCircle()
-        {                  
-            if(Find.TickManager.TicksGame % 2 ==0)
+        {
+            if (summoningCircle == null || summoningCircle.Count == 0 || this.SingleMap == null) return;
+            if (Find.TickManager.TicksGame % 6 == 0)
             {
                 IntVec3 randomCircleCell = this.summoningCircle.RandomElement();
                 TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Demon_Flame, randomCircleCell.ToVector3Shifted(), this.SingleMap, Rand.Range(.5f, .9f), Rand.Range(.2f, .3f), .05f, Rand.Range(.2f, .4f), Rand.Range(-400, 400), Rand.Range(.8f, 1.2f) * (randomCircleCell - this.centerLocation.ToIntVec3).LengthHorizontal, (Quaternion.AngleAxis(90, Vector3.up) * TM_Calc.GetVector(randomCircleCell.ToVector3Shifted(), this.centerLocation.ToIntVec3.ToVector3Shifted())).ToAngleFlat(), Rand.Range(0, 359));
             }
-
-            if(this.nextBlackLightning > this.summoningDuration)
+            if (this.nextBlackLightning > this.summoningDuration)
             {
                 DoLightningStrike();
-                this.nextBlackLightning = this.summoningDuration - Rand.Range(25, 50);
-            }            
+                this.nextBlackLightning = this.summoningDuration - Rand.Range(90, 150);
+            }
         }
 
         public void SpawnDemons()
@@ -191,30 +321,24 @@ namespace TorannMagic.Conditions
             int ptsForDemon = (int)(TorannMagicDefOf.TM_Demon.combatPower * 30);
             int ptsForLesserDemon = (int)(TorannMagicDefOf.TM_LesserDemon.combatPower * 30);
             minPointsForSpawn = ptsForLesserDemon;
-            float chanceForDemon = (float)(.2f * (float)eventDifficulty);
+            float chanceForDemon = Mathf.Clamp(0.18f * eventDifficulty, 0.15f, 0.50f);
             this.spawnedThings = new List<Pawn>();
             spawnedThings.Clear();
 
-            Faction faction = Find.FactionManager.FirstFactionOfDef(TorannMagicDefOf.TM_SkeletalFaction);
-            if (faction != null)
+            Faction faction = IncidentWorker_DemonAssault.ResolveDemonFaction();
+            if (faction != null && !faction.HostileTo(Faction.OfPlayer))
             {
-                if (!faction.HostileTo(Faction.OfPlayer))
-                {
-                    faction.TryAffectGoodwillWith(Faction.OfPlayerSilentFail, -200, false, false, null, null);
-                }
-            }
-            else
-            {
-                faction = Find.FactionManager.RandomEnemyFaction(true, true, true, TechLevel.Undefined);
+                faction.TryAffectGoodwillWith(Faction.OfPlayerSilentFail, -200, false, false, null, null);
             }
 
-            while (eventSpawnPoints >= minPointsForSpawn)
+            int maxDemons = 2 + eventDifficulty * 2;
+            while (eventSpawnPoints >= minPointsForSpawn && spawnedThings.Count < maxDemons)
             {
                 AbilityUser.SpawnThings spawnables = new SpawnThings();
-                if(Rand.Chance(chanceForDemon) && eventSpawnPoints >= ptsForDemon)
+                if (Rand.Chance(chanceForDemon) && eventSpawnPoints >= ptsForDemon)
                 {
                     spawnables.def = TorannMagicDefOf.TM_DemonR;
-                    spawnables.kindDef = TorannMagicDefOf.TM_Demon;                                       
+                    spawnables.kindDef = TorannMagicDefOf.TM_Demon;
                 }
                 else
                 {
@@ -224,19 +348,20 @@ namespace TorannMagic.Conditions
                 spawnables.temporary = false;
                 eventSpawnPoints -= (int)(spawnables.kindDef.combatPower * 30);
 
-                spawnedThings.Add(TM_Action.SingleSpawnLoop(null, spawnables, summoningCircle.RandomElement(), this.SingleMap, 0, false, false, faction) as Pawn);
+                Pawn spawned = TM_Action.SingleSpawnLoop(null, spawnables, summoningCircle.RandomElement(), this.SingleMap, 0, false, false, faction) as Pawn;
+                if (spawned != null) spawnedThings.Add(spawned);
             }
         }
 
         public override void End()
         {
-            if (spawnedThings != null)
+            pendingStrikes?.Clear();
+            // When collapsed early by destroying the rift, demons stay stunned & weakened so players can finish/loot them.
+            if (!endedByRift && spawnedThings != null)
             {
                 for (int i = 0; i < spawnedThings.Count; i++)
                 {
                     Pawn p = spawnedThings[i];
-                    // Preserve defeated (Dead or Downed) demons so players can harvest Demonhide / Demonscale;
-                    // only banish active undefeated demons if the condition ends by timer expiration.
                     if (!p.DestroyedOrNull() && !p.Dead && !p.Downed)
                     {
                         if (p.Map != null)
@@ -247,85 +372,95 @@ namespace TorannMagic.Conditions
                     }
                 }
             }
-            List<GameCondition> gcs = new List<GameCondition>();
-            GameCondition gcClouds = null;
-            GameCondition gcVW = null;
-            gcs = this.SingleMap.GameConditionManager.ActiveConditions;
-            for(int i = 0; i < gcs.Count; i++)
+            if (!endedByRift && rift != null && !rift.Destroyed)
             {
-                if(gcs[i].def == TorannMagicDefOf.DarkClouds)
+                rift.Destroy(DestroyMode.Vanish);
+                rift = null;
+            }
+            // Only end weather conditions created by THIS assault (never touch unrelated VolcanicWinter / DarkClouds!).
+            if (ownDarkClouds != null && !ownDarkClouds.Expired)
+            {
+                ownDarkClouds.End();
+                ownDarkClouds = null;
+            }
+            if (ownVolcanicWinter != null && !ownVolcanicWinter.Expired)
+            {
+                ownVolcanicWinter.End();
+                ownVolcanicWinter = null;
+            }
+            if (this.SingleMap != null)
+            {
+                MagicMapComponent mmc = this.SingleMap.GetComponent<MagicMapComponent>();
+                if (mmc != null)
                 {
-                    gcClouds = gcs[i];
+                    mmc.allowAllIncidents = false;
                 }
-                else if(gcs[i].def == GameConditionDefOf.VolcanicWinter)
-                {
-                    gcVW = gcs[i];
-                }
-            }
-            if(gcClouds != null)
-            {
-                gcClouds.End();
-            }
-            if(gcVW != null)
-            {
-                gcVW.End();
-            }
-            MagicMapComponent mmc = this.SingleMap.GetComponent<MagicMapComponent>();
-            if(mmc != null)
-            {
-                mmc.allowAllIncidents = false;
             }
             base.End();
         }
 
-        private IntVec3 FindEnemyPawnOrBuilding(IntVec3 initialPos)
-        {
-            Faction demonFaction = spawnedThings?.FirstOrDefault(p => !p.DestroyedOrNull() && p.Faction != null)?.Faction;
-            if (demonFaction == null || this.SingleMap?.listerThings?.AllThings == null) return initialPos;
-            var list = (from x in this.SingleMap.listerThings.AllThings
-                        where x != null && x.Spawned && !x.Position.Roofed(this.SingleMap)
-                              && x.Faction != null && x.Faction.HostileTo(demonFaction)
-                        select x).ToList();
-            if (list.Count > 0)
-                return list.RandomElement().Position;
-            return initialPos;
-        }
-
         public void DoLightningStrike()
         {
+            if (summoningCircle == null || summoningCircle.Count == 0 || this.SingleMap == null) return;
             this.SingleMap.weatherManager.eventHandler.AddEvent(new TM_WeatherEvent_MeshFlash(this.SingleMap, this.summoningCircle.RandomElement(), TM_MatPool.redLightning));
+        }
+
+        private float MinDistanceToColonists(IntVec2 candidate)
+        {
+            var colonists = this.SingleMap?.mapPawns?.FreeColonistsSpawned;
+            if (colonists == null || colonists.Count == 0) return float.MaxValue;
+            float best = float.MaxValue;
+            IntVec3 c = candidate.ToIntVec3;
+            for (int i = 0; i < colonists.Count; i++)
+            {
+                Pawn p = colonists[i];
+                if (p == null || p.Dead) continue;
+                float d = (p.Position - c).LengthHorizontalSquared;
+                if (d < best) best = d;
+            }
+            return best;
         }
 
         private void FindGoodEdgeLocation()
         {
-            bool centerLocFound = false;
             if (this.SingleMap.Size.x <= 32 || this.SingleMap.Size.z <= 32)
             {
                 throw new Exception("Map too small for a demon assault");
             }
-            for (int i = 0; i < 20; i++)
+            bool found = false;
+            float bestDistSq = -1f;
+            IntVec2 bestLoc = default;
+            for (int i = 0; i < 24; i++)
             {
-                int xVar = 0;
-                int zVar = 0;
-                if (Rand.Chance(.5f)) 
+                int xVar, zVar;
+                if (Rand.Chance(0.5f))
                 {
-                    xVar = Rand.Range(8, base.SingleMap.Size.x - 8);
-                    zVar = Rand.Chance(.5f) ? Rand.Range(8, 16) : Rand.Range(base.SingleMap.Size.z - 16, base.SingleMap.Size.z - 8);
+                    xVar = Rand.Range(8, this.SingleMap.Size.x - 8);
+                    zVar = Rand.Chance(0.5f) ? Rand.Range(8, 16) : Rand.Range(this.SingleMap.Size.z - 16, this.SingleMap.Size.z - 8);
                 }
                 else
                 {
-                    xVar = Rand.Chance(.5f) ? Rand.Range(8, 16) : Rand.Range(base.SingleMap.Size.x - 16, base.SingleMap.Size.x - 8);
-                    zVar = Rand.Range(8, base.SingleMap.Size.z - 8);
+                    xVar = Rand.Chance(0.5f) ? Rand.Range(8, 16) : Rand.Range(this.SingleMap.Size.x - 16, this.SingleMap.Size.x - 8);
+                    zVar = Rand.Range(8, this.SingleMap.Size.z - 8);
                 }
-                this.edgeLocation = new IntVec2(xVar, zVar);
-                if (this.IsGoodCenterLocation(this.edgeLocation))
+                IntVec2 candidate = new IntVec2(xVar, zVar);
+                if (IsGoodCenterLocation(candidate))
                 {
-                    this.centerLocation = this.edgeLocation;
-                    centerLocFound = true;
-                    break;
+                    float distSq = MinDistanceToColonists(candidate);
+                    if (distSq > bestDistSq)
+                    {
+                        bestDistSq = distSq;
+                        bestLoc = candidate;
+                        found = true;
+                    }
                 }
             }
-            if(!centerLocFound)
+            if (found)
+            {
+                this.edgeLocation = bestLoc;
+                this.centerLocation = bestLoc;
+            }
+            else
             {
                 FindGoodCenterLocation();
             }
@@ -337,14 +472,22 @@ namespace TorannMagic.Conditions
             {
                 throw new Exception("Map too small for a demon assault");
             }
-            for (int i = 0; i < 10; i++)
+            float bestDistSq = -1f;
+            IntVec2 bestLoc = new IntVec2(this.SingleMap.Size.x / 2, this.SingleMap.Size.z / 2);
+            for (int i = 0; i < 20; i++)
             {
-                this.centerLocation = new IntVec2(Rand.Range(8, base.SingleMap.Size.x - 8), Rand.Range(8, base.SingleMap.Size.z - 8));
-                if (this.IsGoodCenterLocation(this.centerLocation))
+                IntVec2 candidate = new IntVec2(Rand.Range(8, this.SingleMap.Size.x - 8), Rand.Range(8, this.SingleMap.Size.z - 8));
+                if (IsGoodCenterLocation(candidate))
                 {
-                    break;
+                    float distSq = MinDistanceToColonists(candidate);
+                    if (distSq > bestDistSq)
+                    {
+                        bestDistSq = distSq;
+                        bestLoc = candidate;
+                    }
                 }
             }
+            this.centerLocation = bestLoc;
         }
 
         private bool IsGoodLocationForSpawn(IntVec3 loc)
@@ -367,8 +510,7 @@ namespace TorannMagic.Conditions
                     break;
                 }
             }
-            
-            return num >= num2 && (IsGoodLocationForSpawn(loc.ToIntVec3));
+            return num >= num2 && IsGoodLocationForSpawn(loc.ToIntVec3);
         }
 
         [DebuggerHidden]
@@ -388,32 +530,15 @@ namespace TorannMagic.Conditions
 
         public void CalculateDifficultyModifiers()
         {
-            wealthMultiplier = .7f;
+            wealthMultiplier = 0.7f;
             wealth = this.SingleMap.PlayerWealthForStoryteller;
-            if (wealth > 20000)
-            {
-                wealthMultiplier = .8f;
-            }
-            if (wealth > 50000)
-            {
-                wealthMultiplier = 1f;
-            }
-            if (wealth > 100000)
-            {
-                wealthMultiplier = 1.25f;
-            }
-            if (wealth > 250000)
-            {
-                wealthMultiplier = 1.5f;
-            }
-            if (wealth > 500000)
-            {
-                wealthMultiplier = 2f;
-            }
+            if (wealth > 20000) wealthMultiplier = 0.8f;
+            if (wealth > 50000) wealthMultiplier = 1f;
+            if (wealth > 100000) wealthMultiplier = 1.15f;
+            if (wealth > 250000) wealthMultiplier = 1.3f;
+            if (wealth > 500000) wealthMultiplier = 1.5f;
             storytellerThreat = Mathf.Max(Find.Storyteller.difficulty.threatScale, 1f);
-            
             eventDifficulty = Mathf.RoundToInt(ModOptions.Settings.Instance.demonAssaultChallenge);
-            //Log.Message("wealth: " + wealth + " w_mult: " + wealthMultiplier + " threat scale: " + storytellerThreat + " event difficulty " + eventDifficulty);
         }
     }
 }

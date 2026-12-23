@@ -46,7 +46,7 @@ namespace TorannMagic.ModOptions
             cloakNorthVal = Settings.Instance.cloakDepthNorth.ToString();
 
             //GUI.BeginGroup(inRect);
-            Rect sRect = new Rect(inRect.x, inRect.y, inRect.width - 36f, inRect.height + 480f);
+            Rect sRect = new Rect(inRect.x, inRect.y, inRect.width - 36f, inRect.height + 515f);
             scrollPosition = GUI.BeginScrollView(inRect, scrollPosition, sRect, false, true);
 
             Text.Font = GameFont.Medium;
@@ -68,6 +68,11 @@ namespace TorannMagic.ModOptions
             Rect rowRectGrimoire = UIHelper.GetRowRect(rect1, rowHeight, num);
             Widgets.CheckboxLabeled(rowRectGrimoire, "TM_GrimoireTabMode".Translate(), ref Settings.Instance.grimoireOnAbilityBar, false);
             TooltipHandler.TipRegion(rowRectGrimoire, "TM_GrimoireTabModeDesc".Translate());
+            num++;
+            Rect rowRectSpellBar = UIHelper.GetRowRect(rect1, rowHeight, num);
+            Widgets.CheckboxLabeled(rowRectSpellBar, "TM_CollapsibleSpellBar".CanTranslate() ? "TM_CollapsibleSpellBar".Translate().ToString() : "Collapsible spell bar (Spells (N) button)", ref Settings.Instance.enableCollapsibleSpellBar, false);
+            if ("TM_CollapsibleSpellBarDesc".CanTranslate())
+                TooltipHandler.TipRegion(rowRectSpellBar, "TM_CollapsibleSpellBarDesc".Translate());
             num++;
             Rect rowRectAtlasW = UIHelper.GetRowRect(rect1, rowHeight, num);
             Settings.Instance.atlasWidthFactor = Settings.ClampAtlasWidthFactor(Widgets.HorizontalSlider(rowRectAtlasW, Settings.ClampAtlasWidthFactor(Settings.Instance.atlasWidthFactor), .35f, 1f, false, "TM_AtlasWidthSlider".Translate() + " " + Settings.ClampAtlasWidthFactor(Settings.Instance.atlasWidthFactor).ToString("P0"), "35%", "100%", .01f));
@@ -226,6 +231,7 @@ namespace TorannMagic.ModOptions
                 Settings.Instance.animaMeditationMotes = AnimaMeditationMoteMode.Everyone;
                 Settings.Instance.vfxQualityTier = VfxQualityTier.Ultra;
                 Settings.Instance.grimoireOnAbilityBar = true;
+                Settings.Instance.enableCollapsibleSpellBar = true;
                 Settings.Instance.classIconSize = 1f;
                 Settings.Instance.atlasWidthFactor = 1f;
                 Settings.Instance.shrinkIcons = false;

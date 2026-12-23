@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_DD_AetherWalls.label>aether walls</TM_DD_AetherWalls.label>
+  <TM_DD_AetherDoors.label>aether doors</TM_DD_AetherDoors.label>
+  <TM_DD_AetherPumps.label>aether pumps</TM_DD_AetherPumps.label>
+  <TM_DD_AetherConduits.label>aether conduits</TM_DD_AetherConduits.label>
+  <TM_DD_AetherOutlets.label>aether outlets</TM_DD_AetherOutlets.label>
+  <TM_DD_AetherCrystallizers.label>aether crystallizers</TM_DD_AetherCrystallizers.label>
+  <TM_DD_AetherAstrolabes.label>aether astrolabes</TM_DD_AetherAstrolabes.label>
+  <TM_DD_ManaCrucibles.label>mana crucibles</TM_DD_ManaCrucibles.label>
+  <TM_DD_ManaStorage.label>mana storage</TM_DD_ManaStorage.label>
+</LanguageData>
