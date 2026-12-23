@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Arcane Aristocracy: Ideology only. Logic in RimWorldOfMagic/Ideology/TM_ArcaneAristocracy.cs. Golems and mechs get none of these moods. -->
+
+  <!-- Meme -->
+
+  <MemeDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_ArcaneAristocracy</defName>
+    <label>arcane aristocracy</label>
+    <description>We are a nobility of mind. Science and magic lift society; golems, machines and trained beasts carry its burdens. Our hands are for the forge, the book, the spell and the blade, not the mop or the plough. One of our own dying is a catastrophe; the rest of the world's dead are not our concern.</description>
+    <iconPath>UI/Memes/Transhumanist</iconPath>
+    <impact>2</impact>
+    <groupDef>Misc</groupDef>
+    <requireOne>
+      <li><li>TM_AA_Automation_Required</li></li>
+      <li><li>TM_AA_Servants_Required</li></li>
+      <li><li>TM_AA_Labor_Required</li></li>
+      <li><li>TM_AA_Blade_Required</li></li>
+      <li><li>TM_AA_Kin_Required</li></li>
+      <li><li>Cannibalism_Horrible</li></li>
+    </requireOne>
+    <generalRules>
+      <rulesStrings>
+        <li>memeAdjective->arcane</li>
+        <li>memeAdjective->noble</li>
+        <li>memeConcept->arcane nobility</li>
+        <li>memeHyphenPrefix->arcano</li>
+      </rulesStrings>
+    </generalRules>
+    <descriptionMaker>
+      <rules>
+        <rulesStrings>
+          <li>creation(tag=meme_ArcaneAristocracy)->[deity0_name] taught the first golemancers to shape servants from clay and stone, so that the wise need never stoop.</li>
+          <li>episode(uses=1,tag=meme_ArcaneAristocracy)->When the first of the circle fell, [deity0_name] grieved for a year and swore that none of the circle would be wasted again.</li>
+        </rulesStrings>
+      </rules>
+    </descriptionMaker>
+  </MemeDef>
+
+  <!-- Issues -->
+
+  <IssueDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Automation</defName>
+    <label>automation</label>
+    <iconPath>UI/Memes/Transhumanist</iconPath>
+  </IssueDef>
+  <IssueDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Servants</defName>
+    <label>bonded servants</label>
+    <iconPath>UI/Memes/Transhumanist</iconPath>
+  </IssueDef>
+  <IssueDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Labor</defName>
+    <label>noble labor</label>
+    <iconPath>UI/Memes/Transhumanist</iconPath>
+  </IssueDef>
+  <IssueDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Blade</defName>
+    <label>blade culture</label>
+    <iconPath>UI/Memes/Transhumanist</iconPath>
+  </IssueDef>
+  <IssueDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Kin</defName>
+    <label>our dead</label>
+    <iconPath>UI/Memes/Transhumanist</iconPath>
+  </IssueDef>
+
+  <!-- Precepts -->
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Automation_Required</defName>
+    <issue>TM_AA_Automation</issue>
+    <label>required</label>
+    <description>A civilised colony runs on automatons: golems, mechanoids and animals trained to haul or rescue. Living without them is barbaric.</description>
+    <impact>Medium</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <defaultSelectionWeight>0</defaultSelectionWeight>
+    <classic>false</classic>
+    <requiredMemes><li>TM_ArcaneAristocracy</li></requiredMemes>
+    <comps>
+      <li Class="PreceptComp_SituationalThought"><thought>TM_AA_Automation</thought></li>
+    </comps>
+  </PreceptDef>
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Servants_Required</defName>
+    <issue>TM_AA_Servants</issue>
+    <label>exalted</label>
+    <description>A golemancer bound to a golem, or a mechanitor linked to a mechanoid, embodies our ideal.</description>
+    <impact>Low</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <defaultSelectionWeight>0</defaultSelectionWeight>
+    <classic>false</classic>
+    <requiredMemes><li>TM_ArcaneAristocracy</li></requiredMemes>
+    <comps>
+      <li Class="PreceptComp_SituationalThought"><thought>TM_AA_BondedServant</thought></li>
+    </comps>
+  </PreceptDef>
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Labor_Required</defName>
+    <issue>TM_AA_Labor</issue>
+    <label>noble work only</label>
+    <description>Hauling, cleaning, field work, animal chores, plain cooking and plain tailoring are beneath us. Crafting, building, research, taming and training, spellcasting, swordplay, lavish cooking and magical tailoring ennoble us. Each job leaves a mood for a day; they stack up to a limit.</description>
+    <impact>High</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <defaultSelectionWeight>0</defaultSelectionWeight>
+    <classic>false</classic>
+    <requiredMemes><li>TM_ArcaneAristocracy</li></requiredMemes>
+  </PreceptDef>
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Blade_Required</defName>
+    <issue>TM_AA_Blade</issue>
+    <label>blade culture</label>
+    <description>A noble carries a blade and knows how to use it. Guns are for servants.</description>
+    <impact>Medium</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <defaultSelectionWeight>0</defaultSelectionWeight>
+    <classic>false</classic>
+    <requiredMemes><li>TM_ArcaneAristocracy</li></requiredMemes>
+    <comps>
+      <li Class="PreceptComp_SituationalThought"><thought>TM_AA_Blade</thought></li>
+    </comps>
+  </PreceptDef>
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Kin_Required</defName>
+    <issue>TM_AA_Kin</issue>
+    <label>kin are sacred</label>
+    <description>The death of one who shares our faith is a catastrophe, wherever they came from. Converts-to-be among us are mourned the ordinary way. Enemies and outsiders' dead mean nothing to us. Wearing human leather is as vile as cannibalism.</description>
+    <impact>High</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <defaultSelectionWeight>0</defaultSelectionWeight>
+    <classic>false</classic>
+    <requiredMemes><li>TM_ArcaneAristocracy</li></requiredMemes>
+    <comps>
+      <li Class="PreceptComp_SituationalThought"><thought>TM_AA_HumanLeather</thought></li>
+      <li Class="PreceptComp_SelfTookMemoryThought">
+        <eventDef>TM_AA_ObservedKinCorpse</eventDef>
+        <thought>TM_AA_ObservedKinCorpse</thought>
+      </li>
+      <li Class="PreceptComp_SelfTookMemoryThought">
+        <eventDef>TM_AA_ObservedRottingKinCorpse</eventDef>
+        <thought>TM_AA_ObservedRottingKinCorpse</thought>
+      </li>
+      <li Class="TorannMagic.Ideology.PreceptComp_AA_KinSelfTook">
+        <eventDef>ButcheredHuman</eventDef>
+        <thought>TM_AA_ButcheredKin</thought>
+      </li>
+      <li Class="TorannMagic.Ideology.PreceptComp_AA_KinKnows">
+        <eventDef>ButcheredHuman</eventDef>
+        <thought>TM_AA_KnowButcheredKin</thought>
+      </li>
+      <li Class="TorannMagic.Ideology.PreceptComp_AA_KinKnows">
+        <eventDef>ExecutedPrisoner</eventDef>
+        <thought>TM_AA_KinExecuted</thought>
+      </li>
+      <li Class="TorannMagic.Ideology.PreceptComp_AA_KinKnows">
+        <eventDef>ExecutedGuest</eventDef>
+        <thought>TM_AA_KinExecuted</thought>
+      </li>
+      <li Class="TorannMagic.Ideology.PreceptComp_AA_KinKnows">
+        <eventDef>ExecutedColonist</eventDef>
+        <thought>TM_AA_KinExecuted</thought>
+      </li>
+    </comps>
+  </PreceptDef>
+
+  <!-- History events -->
+
+  <HistoryEventDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_ObservedKinCorpse</defName>
+    <label>observed corpse of kin</label>
+  </HistoryEventDef>
+  <HistoryEventDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_ObservedRottingKinCorpse</defName>
+    <label>observed rotting corpse of kin</label>
+  </HistoryEventDef>
+
+  <!-- Situational thoughts -->
+
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Automation</defName>
+    <workerClass>TorannMagic.Ideology.ThoughtWorker_AA_Automation</workerClass>
+    <stages>
+      <li>
+        <label>no automatons</label>
+        <description>We do our own drudgery like peasants. Where are the golems?</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>some automatons</label>
+        <description>A golem or two carries the colony's burdens. Civilisation begins.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>automated colony</label>
+        <description>Servants of clay, steel and fur do the work. This is how the wise should live.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_BondedServant</defName>
+    <workerClass>TorannMagic.Ideology.ThoughtWorker_AA_BondedServant</workerClass>
+    <stages>
+      <li>
+        <label>bonded servant</label>
+        <description>A golem or mechanoid answers to me alone.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Blade</defName>
+    <workerClass>TorannMagic.Ideology.ThoughtWorker_AA_Blade</workerClass>
+    <stages>
+      <li>
+        <label>blade mastery</label>
+        <description>A fine blade at my side and the skill to use it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>carrying a gun</label>
+        <description>A firearm. A servant's tool.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_HumanLeather</defName>
+    <workerClass>TorannMagic.Ideology.ThoughtWorker_AA_HumanLeather</workerClass>
+    <stages>
+      <li>
+        <label>wearing human leather</label>
+        <description>I am wearing someone's skin. This is no better than eating them.</description>
+        <baseMoodEffect>-20</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Work memories (1 day, stacking) -->
+
+  <ThoughtDef Name="TM_AA_WorkBase" Abstract="True">
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackedEffectMultiplier>1</stackedEffectMultiplier>
+    <nullifiedIfNotColonist>true</nullifiedIfNotColonist>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="TM_AA_WorkBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Chores</defName>
+    <stackLimit>4</stackLimit>
+    <stages><li><label>did menial chores</label><description>Hauling and scrubbing. Work for golems, not for me.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="TM_AA_WorkBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_FieldWork</defName>
+    <stackLimit>4</stackLimit>
+    <stages><li><label>did field work</label><description>Sowing, reaping, cutting. Peasant labor.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="TM_AA_WorkBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_AnimalChores</defName>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>did animal chores</label><description>Milking, shearing, slaughtering. Stable-hand work.</description><baseMoodEffect>-2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="TM_AA_WorkBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Craft</defName>
+    <stackLimit>4</stackLimit>
+    <stages><li><label>crafted or built</label><description>Creation is the noblest work.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="TM_AA_WorkBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Research</defName>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>did research</label><description>Knowledge lifts society.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="TM_AA_WorkBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_TameTrain</defName>
+    <stackLimit>2</stackLimit>
+    <stages><li><label>tamed or trained an animal</label><description>Another beast brought into service.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="TM_AA_WorkBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Spell</defName>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>cast a spell</label><description>Magic is our birthright.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="TM_AA_WorkBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_Melee</defName>
+    <stackLimit>3</stackLimit>
+    <stages><li><label>practised the blade</label><description>Steel sharpens the mind.</description><baseMoodEffect>2</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="TM_AA_WorkBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_CookedPlain</defName>
+    <stackLimit>2</stackLimit>
+    <stages><li><label>cooked plain food</label><description>Gruel and pemmican. Kitchen-maid work.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="TM_AA_WorkBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_CookedLavish</defName>
+    <stackLimit>2</stackLimit>
+    <stages><li><label>cooked a lavish meal</label><description>Fine cuisine is an art.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="TM_AA_WorkBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_TailoredPlain</defName>
+    <stackLimit>2</stackLimit>
+    <stages><li><label>sewed plain clothes</label><description>Seamstress work.</description><baseMoodEffect>-3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="TM_AA_WorkBase" MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_TailoredMagic</defName>
+    <stackLimit>2</stackLimit>
+    <stages><li><label>made magical garments</label><description>Woven power. Worthy work.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- Kin death memories -->
+
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_KinDied</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <nullifiedIfNotColonist>true</nullifiedIfNotColonist>
+    <stages><li><label>kin {0} died</label><description>One of us is gone. A mind and a soul, wasted.</description><baseMoodEffect>-15</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_WitnessedKinDeath</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <nullifiedIfNotColonist>true</nullifiedIfNotColonist>
+    <stages><li><label>saw kin {0} die</label><description>I watched one of us die.</description><baseMoodEffect>-20</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_KinLost</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <nullifiedIfNotColonist>true</nullifiedIfNotColonist>
+    <stages><li><label>kin {0} lost</label><description>One of us is gone and we could not stop it.</description><baseMoodEffect>-12</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_ObservedKinCorpse</defName>
+    <thoughtClass>Thought_MemoryObservation</thoughtClass>
+    <durationDays>0.5</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <nullifiedIfNotColonist>true</nullifiedIfNotColonist>
+    <stages><li><label>saw kin's corpse</label><description>One of us lies dead and unburied.</description><baseMoodEffect>-12</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_ObservedRottingKinCorpse</defName>
+    <thoughtClass>Thought_MemoryObservation</thoughtClass>
+    <durationDays>0.5</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <nullifiedIfNotColonist>true</nullifiedIfNotColonist>
+    <stages><li><label>saw kin's rotting corpse</label><description>One of us is rotting where they fell.</description><baseMoodEffect>-18</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_ButcheredKin</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>5</stackLimit>
+    <nullifiedIfNotColonist>true</nullifiedIfNotColonist>
+    <stages><li><label>butchered kin</label><description>I cut up one of our own like an animal.</description><baseMoodEffect>-30</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_KnowButcheredKin</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>5</stackLimit>
+    <nullifiedIfNotColonist>true</nullifiedIfNotColonist>
+    <stages><li><label>kin was butchered</label><description>One of us was butchered like an animal.</description><baseMoodEffect>-20</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>TM_AA_KinExecuted</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>5</stackLimit>
+    <nullifiedIfNotColonist>true</nullifiedIfNotColonist>
+    <stages>
+      <li><label>kin executed (justified)</label><description>One of us was executed. Even if they deserved it, it is a waste.</description><baseMoodEffect>-8</baseMoodEffect></li>
+      <li><label>kin euthanized</label><description>One of us was put down.</description><baseMoodEffect>-12</baseMoodEffect></li>
+      <li><label>kin executed</label><description>One of us was executed.</description><baseMoodEffect>-16</baseMoodEffect></li>
+      <li><label>kin executed brutally</label><description>One of us was executed, and not cleanly.</description><baseMoodEffect>-20</baseMoodEffect></li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

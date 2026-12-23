@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneAristocracyStart_Label>Arcane Aristocracy</TM_ArcaneAristocracyStart_Label>
+  <TM_ArcaneAristocracyStart_Text>As exiled golemancers, your colonists follow {0}, an ideoligion of the {1} memes. It was made for this start and replaces the ideoligion chosen before landing.\n\nSee its precepts on the Ideoligion tab.</TM_ArcaneAristocracyStart_Text>
+</LanguageData>
