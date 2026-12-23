@@ -325,6 +325,10 @@
 			<thingDef>TM_AtlasCoreShard</thingDef>
 			<countRange>1~2</countRange>
 		</li>
+		<li Class="StockGenerator_SingleDef">
+			<thingDef>TM_GolemEnergyCore</thingDef>
+			<countRange>0~1</countRange>
+		</li>
 	  <li Class="StockGenerator_Tag">
 		<tradeTag>Arcane</tradeTag>
 		<thingDefCountRange>5~10</thingDefCountRange>

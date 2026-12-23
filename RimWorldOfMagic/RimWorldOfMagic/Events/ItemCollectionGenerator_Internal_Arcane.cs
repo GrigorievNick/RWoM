@@ -16,6 +16,7 @@ namespace TorannMagic
         private const float SpellChance = 0.2f;
         private const float SkillChance = 0.2f;
         private const float MasterSpellChance = 0.1f;
+        private const float GolemEnergyCoreChance = 0.25f;
 
         private static readonly IntRange GemstoneCountRange = new IntRange(1, 2);
         private static readonly IntRange LuciferiumCountRange = new IntRange(8, 12);
@@ -25,12 +26,22 @@ namespace TorannMagic
         private static readonly IntRange SpellCountRange = new IntRange(1, 2);
         private static readonly IntRange SkillCountRange = new IntRange(1, 2);
 
-        private static float collectiveMarketValue = 0;
-
         public static List<Thing> Generate(int totalMarketValue)
         {
             List<Thing> outThings = new List<Thing>();
-            outThings.Clear();
+            float collectiveMarketValue = 0f;
+
+            ThingDef golemCoreDef = DefDatabase<ThingDef>.GetNamedSilentFail(Golems.Extended.GolemEnergyCore.CoreDefName);
+            if (golemCoreDef != null && totalMarketValue >= golemCoreDef.BaseMarketValue * 0.8f && Rand.Chance(GolemEnergyCoreChance))
+            {
+                Thing core = ThingMaker.MakeThing(golemCoreDef, null);
+                if (core != null)
+                {
+                    outThings.Add(core);
+                    collectiveMarketValue += core.MarketValue * core.stackCount;
+                }
+            }
+
             for (int j = 0; j < 10; j++)
             {
                 //Torn Scripts
