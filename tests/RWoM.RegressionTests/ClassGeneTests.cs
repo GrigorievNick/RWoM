@@ -103,9 +103,11 @@ internal static class ClassGeneTests
             Check.NotNull(gladiator, "gladiator trait present");
             var sprint = DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_Sprint");
             Check.NotNull(sprint, "gladiator classic ability def present");
-            sprint.abilityClass = typeof(AbilityUser.PawnAbility);
             var oldSprintClass = sprint.abilityClass;
             sprint.abilityClass = typeof(AbilityUser.PawnAbility);
+            var grapple = TorannMagicDefOf.TM_Grapple ?? DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_Grapple");
+            var oldGrappleClass = grapple?.abilityClass;
+            if (grapple != null) grapple.abilityClass = typeof(AbilityUser.PawnAbility);
             // The wrapper falls back to the classic overlay trait when the
             // foundation transaction refuses — a false must stay visible.
             var wrapper = typeof(TorannMagic.TorannMagicMod).GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic)
@@ -123,8 +125,11 @@ internal static class ClassGeneTests
                     "the chosen martial class consumes the hidden warrior gene");
                 Check.Equal(true, might.MightData.MightPowersG.Single(q => q.TMabilityDefs.Contains(TorannMagicDefOf.TM_Sprint)).learned,
                     "gladiator classic power learned inside the foundation");
+                if (grapple != null)
+                    Check.Equal(true, might.MightData.MightPowersG.Single(q => q.TMabilityDefs.Contains(grapple)).learned,
+                        "gladiator foundation Grapple learned");
             }
-            finally { sprint.abilityClass = oldSprintClass; Current.Game = previousGame; }
+            finally { sprint.abilityClass = oldSprintClass; if (grapple != null) grapple.abilityClass = oldGrappleClass; Current.Game = previousGame; }
         });
         yield return new("ClassGenes.NativePawnSave",r=>Run(r,p=>NativePawnSave(r,p)));
         yield return new("ClassGenes.ActiveNativePawnSave",r=>Run(r,p=>NativePawnSave(r,p,true)));

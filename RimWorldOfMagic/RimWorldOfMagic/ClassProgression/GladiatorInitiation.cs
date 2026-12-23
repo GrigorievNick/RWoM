@@ -228,6 +228,12 @@ namespace TorannMagic.ClassProgression
             }
             var chosenOwner = might.MightData.MightPowersG.FirstOrDefault(p => p.TMabilityDefs.Contains(def));
             if (chosenOwner != null) chosenOwner.learned = true;
+            if (id == ClassId && TorannMagicDefOf.TM_Grapple != null)
+            {
+                var grappleOwner = might.MightData.MightPowersG.FirstOrDefault(
+                    p => p?.TMabilityDefs?.Contains(TorannMagicDefOf.TM_Grapple) == true);
+                if (grappleOwner != null) grappleOwner.learned = true;
+            }
             ClassEnrollment.ConsumePotentials(pawn);
             ClassEnrollment.SyncVocationTrait(pawn, comp.State.Vocation);
             // The GainTrait hook usually syncs the class genes, but a pawn that

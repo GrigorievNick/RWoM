@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.116"
+      "version": "1.7.2.117"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.37"
+      "version": "1.7.2.38"
     }
   ],
   "history": [
@@ -1288,6 +1288,22 @@
         "content"
       ],
       "note": "Full early-game & cross-system overhaul (P0-P3 + Frost Tree & Knowledge Planter): P0 fixes (TM_InfernalRift void emitter, TM_GolemEnchant_arcaneRes -> TM_ArcaneResistance, ElementalRift Mathf.Max, TM_NecroControlObelisk aether slot tax & list, medievalAtlasRecipes/enableAetherFlow sync, ClassTomeLabels.Restore, WeatherMage guards, Wiki Aether hiding, TM_AtlasCoreShard contract); P1 early-game bridge (guaranteed starting magicyte vein, research-free weathervane/brazier, campfire/arcane stove mana recipes, TM_BrewManaPotion_ArcaneStove -> TM_Enchanting, pomana sowMinSkill 4, golem craft costs 20/60, tier-1 scroll/staff trade tags, Arcane Bandits 200, Colony Atlas MainButtonWorker); P2 cross-system synergy (ElementalReactionSystem expansion, TM_StuffPower_ArcaneResistance on 7 vanilla/DLC materials incl. Leather_Thrumbo + TM_KnowledgeWood, MageHunterSuppression + CompSpellItem, CompManaSiphon, trader stock updates incl. TM_GolemEnergyCore tradeable); Section 8 cold-biome Knowledge (6-stage Frost Tree of Knowledge, Knowledge Planter with centered tree rendering, Memory Crystal Node + 3 recipes, 8 custom PNG sprites, 9-language DefInjected); P3 storyline & toggles (GameComponent_RWoMCampaign & ChoiceLetter_RWoMStory covering Leyline Whispers, Academy, legacy MageTower, Worlds Collide, Spirit Covenant; Chronicle Wiki tab; 5 new Settings toggles; 9-language TM_Campaign.xml); Aether Reservoir AutoBuffer/VentOut external-consumer fix."
+    },
+    {
+      "date": "2026-12-23",
+      "version": "1.7.2.117",
+      "components": [
+        "content"
+      ],
+      "note": "Community PR #31-#37 by GrigorievNick (Exiled Golemancer scenario, Arcane Aristocracy ideoligion with auto-pick & forced overwrite off by default, optional Medieval mecha golem research, 2->5 golems alignment across 9 languages, 20 crab carapaces, extra wood-axe upgrade, Brand Manager / Battle Branding / Brand magic use, slim Spell Bar & extended settings with 9-language parity, AA static cache resets, ScenarioLister.MarkDirty, v1.6 Keyed stub cleanup); Necromancer undead management window, colonist bar toggle & external resource multiplier compatibility; improved As above, So below II v3.0.3 multi-level & AetherFlow support (AB_MountainTop walkable fix, projectile guard, AetherFlow level isolation/risers); fixed Gladiator missing Grapple in Beta Class Progression Foundation."
+    },
+    {
+      "date": "2026-12-23",
+      "version": "1.7.2.38",
+      "components": [
+        "integrations"
+      ],
+      "note": "Golems Extended mod integrations by GrigorievNick (PR #8-#9: Exiled Golemancer scenario with Medieval Overhaul & Epochs Golems; Brand: Melee raises Vanilla Melee Modes parry & counter); Isekai RPG Leveling RoM tree compatibility patches; added As above, So below II (astryl.AsAboveSoBelow2) to loadAfter."
     }
   ]
 }

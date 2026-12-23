@@ -96,7 +96,11 @@ internal static class ClassGrantToolTests
                 DefDatabase<TraitDef>.Add(new TraitDef { defName = "TM_VocationWarrior", degreeDatas = [new TraitDegreeData { degree = 0 }] });
             var sprint = DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_Sprint") ?? f.AddAbility( "TM_Sprint");
             Check.NotNull(sprint, "sprint ability present");
+            var oldSprintClass = sprint.abilityClass;
             sprint.abilityClass = typeof(AbilityUser.PawnAbility);
+            var grapple = TorannMagicDefOf.TM_Grapple ?? DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_Grapple");
+            var oldGrappleClass = grapple?.abilityClass;
+            if (grapple != null) grapple.abilityClass = typeof(AbilityUser.PawnAbility);
             if (DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_GladiatorSweep") == null)
             {
                 var sweepStub = (TMAbilityDef)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(TMAbilityDef));
@@ -105,13 +109,20 @@ internal static class ClassGrantToolTests
                 DefDatabase<TMAbilityDef>.Add(sweepStub);
             }
 
-            Check.Equal(true, ClassGrantTool.TryGrant(pawn, "Gladiator", out var error),
-                "martial grant commits: " + (error ?? "ok"));
-            var state = ClassIdentity.Component(pawn)!.State!;
-            Check.NotNull(state.Find("rwom.gladiator"), "gladiator discipline committed");
-            Check.Equal(true, might.MightData.MightPowersG.Single(q => q.TMabilityDefs.Contains(sprint)).learned,
-                "classic power learned inside the grant");
-            Check.Equal(true, pawn.story.traits.HasTrait(DefDatabase<TraitDef>.GetNamed("TM_VocationWarrior")), "warrior vocation trait granted");
+            try
+            {
+                Check.Equal(true, ClassGrantTool.TryGrant(pawn, "Gladiator", out var error),
+                    "martial grant commits: " + (error ?? "ok"));
+                var state = ClassIdentity.Component(pawn)!.State!;
+                Check.NotNull(state.Find("rwom.gladiator"), "gladiator discipline committed");
+                Check.Equal(true, might.MightData.MightPowersG.Single(q => q.TMabilityDefs.Contains(sprint)).learned,
+                    "classic power learned inside the grant");
+                if (grapple != null)
+                    Check.Equal(true, might.MightData.MightPowersG.Single(q => q.TMabilityDefs.Contains(grapple)).learned,
+                        "gladiator foundation Grapple learned inside the grant");
+                Check.Equal(true, pawn.story.traits.HasTrait(DefDatabase<TraitDef>.GetNamed("TM_VocationWarrior")), "warrior vocation trait granted");
+            }
+            finally { sprint.abilityClass = oldSprintClass; if (grapple != null) grapple.abilityClass = oldGrappleClass; }
         }
         finally { Current.Game = previousGame; }
     }

@@ -177,6 +177,7 @@ internal static class ClassEnrollmentTests
                     var ability = DefDatabase<TMAbilityDef>.GetNamedSilentFail(choice) ?? f.AddAbility(choice);
                     var oldType = ability.abilityClass;
                     var oldSprintType = TorannMagicDefOf.TM_Sprint.abilityClass;
+                    var oldGrappleType = TorannMagicDefOf.TM_Grapple?.abilityClass;
                     var sweep = DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_GladiatorSweep") ?? f.AddAbility("TM_GladiatorSweep");
                     var oldSweepType = sweep.abilityClass;
                     var extra = AdditionalProfiles.FirstOrDefault(x => x.Choices.Contains(gladiator));
@@ -193,6 +194,7 @@ internal static class ClassEnrollmentTests
                     {
                         if (friend != null) friend.abilityClass = typeof(PawnAbility);
                         if (passage != null) passage.abilityClass = typeof(PawnAbility);
+                        if (TorannMagicDefOf.TM_Grapple != null) TorannMagicDefOf.TM_Grapple.abilityClass = typeof(PawnAbility);
                         sweep.abilityClass = ability.abilityClass = TorannMagicDefOf.TM_Sprint.abilityClass = typeof(PawnAbility);
                         if (DefDatabase<TraitDef>.GetNamedSilentFail("TM_VocationWarrior") == null)
                             DefDatabase<TraitDef>.Add(new TraitDef { defName = "TM_VocationWarrior", degreeDatas = [new TraitDegreeData {degree=0}] });
@@ -205,6 +207,8 @@ internal static class ClassEnrollmentTests
                             Check.Equal(InitiationStage.Foundation, comp.State.Find("rwom.gladiator").Stage,"only foundation at generation");
                             Check.Equal(false,p.pawn.story.traits.HasTrait(TorannMagicDefOf.Gladiator),"no classic overlay");
                             Check.Equal(true,p.might.MightData.MightPowersG.Single(x=>x.TMabilityDefs.Contains(TorannMagicDefOf.TM_Sprint)).learned,"real owned ability");
+                            Check.Equal(true,p.might.MightData.MightPowersG.Single(x=>x.TMabilityDefs.Contains(TorannMagicDefOf.TM_Grapple)).learned,"generated gladiator learns foundation Grapple");
+                            Check.Equal(true,p.might.AbilityData.Powers.Any(a=>a.Def==TorannMagicDefOf.TM_Grapple),"generated gladiator Grapple usable");
                             return;
                         }
                         DefDatabase<DesignationDef>.Add(new DesignationDef {defName="GladiatorJobTest"});
@@ -251,6 +255,8 @@ internal static class ClassEnrollmentTests
                             return;
                         }
                         Check.Equal(true,p.might.AbilityData.Powers.Any(a => a.Def == ability),"selected technique usable");
+                        Check.Equal(true,p.might.MightData.MightPowersG.Single(x => x.TMabilityDefs.Contains(TorannMagicDefOf.TM_Grapple)).learned,"gladiator foundation Grapple learned");
+                        Check.Equal(true,p.might.AbilityData.Powers.Any(a => a.Def == TorannMagicDefOf.TM_Grapple),"gladiator foundation Grapple usable");
                         var scrollDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
                         scrollDef.defName = "SkillOf_Sprint"; scrollDef.destroyable = true; scrollDef.thingClass = typeof(ThingWithComps); scrollDef.drawerType = DrawerType.RealtimeOnly;
                         var scroll = new ThingWithComps { def = scrollDef, stackCount = 1 };
@@ -432,7 +438,7 @@ internal static class ClassEnrollmentTests
                             Check.Equal(Find.TickManager.TicksGame + 1800,(int)typeof(DisciplineProgress).GetField("CoverReadyAt",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(savedPath)!, "cooldown persists across Scribe");
                         Check.Equal(choice == "TM_GladiatorManeuver",(bool)typeof(DisciplineProgress).GetField("GladiatorManeuver", BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(saved.Find("rwom.gladiator"))!, "saved variant");
                     }
-                    finally { if (friend != null) friend.abilityClass=oldFriend; if (passage != null) passage.abilityClass=oldPassage; sweep.abilityClass=oldSweepType; ability.abilityClass=oldType; TorannMagicDefOf.TM_Sprint.abilityClass=oldSprintType; DefDatabase<DesignationDef>.Clear(); foreach (var d in defs) DefDatabase<DesignationDef>.Add(d); }
+                    finally { if (friend != null) friend.abilityClass=oldFriend; if (passage != null) passage.abilityClass=oldPassage; if (TorannMagicDefOf.TM_Grapple != null) TorannMagicDefOf.TM_Grapple.abilityClass=oldGrappleType; sweep.abilityClass=oldSweepType; ability.abilityClass=oldType; TorannMagicDefOf.TM_Sprint.abilityClass=oldSprintType; DefDatabase<DesignationDef>.Clear(); foreach (var d in defs) DefDatabase<DesignationDef>.Add(d); }
                     return;
                 }
                 var select = typeof(ClassEnrollment).GetMethod("ChooseWanderer", BindingFlags.Static | BindingFlags.NonPublic)!;

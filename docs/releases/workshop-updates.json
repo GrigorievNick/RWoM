@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.116",
+      "version": "1.7.2.117",
       "updatedDate": "2026-12-23",
       "changelog": [
+        {
+          "version": "1.7.2.117",
+          "date": "2026-12-23",
+          "note": "Community PR #31-#37 by GrigorievNick (Exiled Golemancer scenario, Arcane Aristocracy ideoligion with auto-pick & forced overwrite off by default, optional Medieval mecha golem research, 2->5 golems alignment across 9 languages, 20 crab carapaces, extra wood-axe upgrade, Brand Manager / Battle Branding / Brand magic use, slim Spell Bar & extended settings with 9-language parity, AA static cache resets, ScenarioLister.MarkDirty, v1.6 Keyed stub cleanup); Necromancer undead management window, colonist bar toggle & external resource multiplier compatibility; improved As above, So below II v3.0.3 multi-level & AetherFlow support (AB_MountainTop walkable fix, projectile guard, AetherFlow level isolation/risers); fixed Gladiator missing Grapple in Beta Class Progression Foundation."
+        },
         {
           "version": "1.7.2.116",
           "date": "2026-12-23",
@@ -64,11 +69,6 @@
           "version": "1.7.2.106",
           "date": "2026-12-20",
           "note": "Hotfix: fix NullReferenceException in Window_TMGrimoire.StatBlockHeight when switching pawns inside the Grimoire window"
-        },
-        {
-          "version": "1.7.2.105",
-          "date": "2026-12-20",
-          "note": "42 vanilla-style class icons (Colonist Bar & map labels), 14 Neolithic/Medieval Aether buildings for Medieval Overhaul, top-down Bell Dampener with dynamic crystal tint, Aether Trap, hidden conduits, Aether Filtering Wall & conservative impurity cloud drift fixes, Necromancer Control Obelisk & progressive upkeep, 5x/1-day Crystallizer, Pomana rebalance, Mod Settings Aether sliders & disable-notifications checkbox, Atlas quest hook, full Turkish localization (9 languages), expanded Grimoire Wiki & ICE: Codex, Aether Breeze texture & console fixes"
         }
       ]
     },
@@ -102,9 +102,14 @@
       "packageId": "huginn.rwom.integrations",
       "workshopId": 3833946677,
       "name": "RWoM Integrations",
-      "version": "1.7.2.37",
+      "version": "1.7.2.38",
       "updatedDate": "2026-12-23",
       "changelog": [
+        {
+          "version": "1.7.2.38",
+          "date": "2026-12-23",
+          "note": "Golems Extended mod integrations by GrigorievNick (PR #8-#9: Exiled Golemancer scenario with Medieval Overhaul & Epochs Golems; Brand: Melee raises Vanilla Melee Modes parry & counter); Isekai RPG Leveling RoM tree compatibility patches; added As above, So below II (astryl.AsAboveSoBelow2) to loadAfter."
+        },
         {
           "version": "1.7.2.37",
           "date": "2026-12-23",
