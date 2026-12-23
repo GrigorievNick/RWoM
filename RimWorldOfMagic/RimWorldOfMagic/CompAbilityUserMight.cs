@@ -4668,7 +4668,6 @@ namespace TorannMagic
             for (int i = 0; i < globStrength.Count; i++)
                 if (globStrength[i].label == "TM_global_strength_pwr") { _arcaneDmg += (.05f * globStrength[i].level); break; }
             float psychicSens = this.Pawn.GetStatValue(StatDefOf.PsychicSensitivity, false);
-            _arcaneRes += ((1f - psychicSens) / 2f);
             _arcaneDmg += ((psychicSens - 1f) / 4f);
             if (physicalBody)
             {
@@ -4707,7 +4706,7 @@ namespace TorannMagic
             this.coolDown = Mathf.Clamp(1f + _coolDown, .25f, 10f);
             this.xpGain = Mathf.Clamp(1f + _xpGain, 0.01f, 5f);
             this.spCost = Mathf.Clamp(1f + _spCost, 0.1f, 5f);
-            this.arcaneRes = 1 + _arcaneRes;
+            this.arcaneRes = DefenseResolution.ClampArcaneResMultiplier(1f + _arcaneRes);
             this.mightPwr = 1 + _arcaneDmg;
 
             if (physicalBody && this.IsMightUser && !TM_Calc.IsCrossClass(this.Pawn, false))

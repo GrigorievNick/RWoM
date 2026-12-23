@@ -7,6 +7,48 @@ internal static class DesignatorDropdownTests
     public static IEnumerable<TestCase> Cases()
     {
         yield return new("DesignatorDropdowns.CoreOdysseyAndAppliancesIntegrityAndParity", CoreOdysseyAndAppliancesIntegrityAndParity);
+        yield return new("DesignatorDropdowns.StuffPickerPatchAppliesAndScopes", StuffPickerPatchAppliesAndScopes);
+    }
+
+    private static void StuffPickerPatchAppliesAndScopes(RuntimeFixture fixture)
+    {
+        var patchType = typeof(TorannMagic.AetherFlow.AetherFlowToggleUtility).Assembly
+            .GetType("TorannMagic.AetherFlow.DesignatorDropdownStuffPatch");
+        Check.NotNull(patchType, "DesignatorDropdownStuffPatch type exists");
+        var target = typeof(RimWorld.Designator_Dropdown)
+            .GetMethod("GetDesignatorSelectAction", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        Check.NotNull(target, "Designator_Dropdown.GetDesignatorSelectAction exists");
+
+        var shouldOpen = patchType!.GetMethod("ShouldOpenStuffPicker", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!;
+
+        // Helper to build a Designator_Build without invoking graphics ctors
+        RimWorld.Designator_Build MakeBuild(string defName, bool madeFromStuff, string? ddName)
+        {
+            var td = (Verse.ThingDef)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(Verse.ThingDef));
+            td.defName = defName;
+            if (madeFromStuff)
+            {
+                var cat = (RimWorld.StuffCategoryDef)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(RimWorld.StuffCategoryDef));
+                cat.defName = "Metallic";
+                td.stuffCategories = [cat];
+                td.costStuffCount = 5;
+            }
+            if (ddName != null)
+            {
+                var dd = (Verse.DesignatorDropdownGroupDef)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(Verse.DesignatorDropdownGroupDef));
+                dd.defName = ddName;
+                td.designatorDropdown = dd;
+            }
+            var build = (RimWorld.Designator_Build)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(RimWorld.Designator_Build));
+            typeof(RimWorld.Designator_Build).GetField("entDef", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.SetValue(build, td);
+            return build;
+        }
+
+        Check.Equal(true, (bool)shouldOpen.Invoke(null, [MakeBuild("TM_AetherConductingWall", true, "TM_DD_AetherWalls")])!, "Stuffable TM_AetherConductingWall opens stuff picker");
+        Check.Equal(true, (bool)shouldOpen.Invoke(null, [MakeBuild("TM_AetherBlockingWall", true, "TM_DD_AetherWalls")])!, "Stuffable TM_AetherBlockingWall opens stuff picker");
+        Check.Equal(true, (bool)shouldOpen.Invoke(null, [MakeBuild("TM_AetherConductingDoor", true, "TM_DD_AetherDoors")])!, "Stuffable TM_AetherConductingDoor opens stuff picker");
+        Check.Equal(false, (bool)shouldOpen.Invoke(null, [MakeBuild("TM_AetherPump", false, "TM_DD_AetherPumps")])!, "Non-stuffable dropdown building skips stuff picker");
+        Check.Equal(false, (bool)shouldOpen.Invoke(null, [MakeBuild("OtherMod_Wall", true, "OtherMod_DD_Walls")])!, "Unrelated mod dropdown untouched");
     }
 
     private static void CoreOdysseyAndAppliancesIntegrityAndParity(RuntimeFixture fixture)

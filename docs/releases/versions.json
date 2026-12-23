@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.114"
+      "version": "1.7.2.115"
     },
     {
       "id": "core",
@@ -1272,6 +1272,14 @@
         "integrations"
       ],
       "note": "Register RWoM: Aether Appliances and RWoM: Aether Realms with In-game wiki when active."
+    },
+    {
+      "date": "2026-12-23",
+      "version": "1.7.2.115",
+      "components": [
+        "content"
+      ],
+      "note": "Demon Assault rework (TM_DemonFaction, Infernal Rift objective, rain/Light/Frost weaknesses, rebalanced lesser/greater demons, telegraphed strikes, AI cooldown/taunt fixes); unified Arcane Resistance & defense pipeline (patchable TM_ArcaneResistance stat for pawns/creatures/apparel and TM_StuffPower_ArcaneResistance for leathers/materials, fixed physical TM_* damage filter, deterministic Layer 0-3 priority, optional Aether Flow modifiers, visible Harmony/Arcane stats on Demons/Elementals/Skeletal/Sentinels/Spirit Animals/Hollow Golem, DamageDef & StuffPower_Armor_Harmony cleanup); Grimoire Class Aura selector (Auto/Hidden/owned class, saved per pawn, fixes Arcanist Auto priority); fix material (stuff) picker skipped inside RWoM Designator_Dropdown (Aether walls & doors). All new UI strings localized across 9 languages."
     }
   ]
 }

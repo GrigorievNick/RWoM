@@ -2056,30 +2056,7 @@ namespace TorannMagic
 
         public static float GetArcaneResistance(Pawn pawn, bool includePsychicSensitivity)
         {
-            float resistance = 0;
-            CompAbilityUserMagic compMagic = pawn.GetCompAbilityUserMagic();
-            if(compMagic != null)
-            {
-                resistance += (compMagic.arcaneRes - 1);
-            }
-
-            CompAbilityUserMight compMight = pawn.GetCompAbilityUserMight();
-            if(compMight != null && resistance == 0)
-            {
-                resistance += (compMight.arcaneRes - 1);
-            }
-
-            if (includePsychicSensitivity && resistance == 0f)
-            {
-                resistance += (1 - pawn.GetStatValue(StatDefOf.PsychicSensitivity, false))/2;
-            }
-
-            if (pawn.health != null && pawn.health.capacities != null)
-            {
-                resistance += (pawn.health.capacities.GetLevel(PawnCapacityDefOf.Consciousness) - 1);
-            }
-
-            return resistance + Factions.MageHunterSuppression.EquipmentResistance(pawn);
+            return DefenseResolution.GetTotalArcaneResistance(pawn, includePsychicSensitivity, includeConsciousness: true, includeAether: true);
         }
 
         public static float GetSpellPenetration(Pawn pawn)
@@ -2114,11 +2091,9 @@ namespace TorannMagic
 
         public static float GetSpellSuccessChance(Pawn caster, Pawn victim, bool usePsychicSensitivity = true)
         {
-            float successChance;
             float penetration = TM_Calc.GetSpellPenetration(caster);
             float resistance = TM_Calc.GetArcaneResistance(victim, usePsychicSensitivity);
-            successChance = 1f + penetration - resistance;
-            return successChance;
+            return DefenseResolution.ComputeSpellSuccessChance(penetration, resistance);
         }
 
         public static List<ThingDef> GetAllRaceBloodTypes()

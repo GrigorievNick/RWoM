@@ -289,7 +289,7 @@
 		<hediff>TM_MagicMissile</hediff>
 		<harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
 		<impactSoundType>Slice</impactSoundType>
-		<armorCategory>Sharp</armorCategory>
+		<armorCategory>Blunt</armorCategory>
 	</DamageDef>
 	
 	<DamageDef ParentName="TM_LocalInjuryBase">
@@ -985,7 +985,7 @@
     <hediffSolid>Crack</hediffSolid>
     <harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
     <impactSoundType>Blunt</impactSoundType>
-    <armorCategory>Light</armorCategory>
+    <armorCategory>Blunt</armorCategory>
 	<isExplosive>false</isExplosive>
   </DamageDef>
   
@@ -998,7 +998,7 @@
     <hediffSolid>Crack</hediffSolid>
     <harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
     <impactSoundType>Blunt</impactSoundType>
-    <armorCategory>Light</armorCategory>
+    <armorCategory>Blunt</armorCategory>
 	<isExplosive>false</isExplosive>
   </DamageDef>
   
@@ -1075,7 +1075,7 @@
 	<makesBlood>false</makesBlood>
 	<harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
 	<defaultDamage>6</defaultDamage>
-	<armorCategory>Heat</armorCategory>
+	<armorCategory>Light</armorCategory>
 	<plantDamageFactor>2</plantDamageFactor>
 	<explosionSnowMeltAmount>.9</explosionSnowMeltAmount>
 	<explosionHeatEnergyPerCell>25</explosionHeatEnergyPerCell>

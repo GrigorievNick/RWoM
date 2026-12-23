@@ -90,4 +90,31 @@
 
 	</FactionDef>
 
+	<FactionDef>
+		<defName>TM_DemonFaction</defName>
+		<label>Infernal Legion</label>
+		<description>Demons torn from the infernal plane through unstable rifts. Hostile to all mortal life.</description>
+		<pawnSingular>demon</pawnSingular>
+		<pawnsPlural>demons</pawnsPlural>
+		<requiredCountAtGameStart>1</requiredCountAtGameStart>
+		<maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+		<factionIconPath>PawnKind/demon_south</factionIconPath>
+		<canStageAttacks>false</canStageAttacks>
+		<fixedName>Infernal Legion</fixedName>
+		<humanlikeFaction>false</humanlikeFaction>
+		<techLevel>Neolithic</techLevel>
+		<hidden>true</hidden>
+		<rescueesCanJoin>false</rescueesCanJoin>
+		<autoFlee>false</autoFlee>
+		<naturalEnemy>true</naturalEnemy>
+		<permanentEnemy>true</permanentEnemy>
+		<raidLootValueFromPointsCurve>
+		  <points>
+			<li>(10,    200)</li>
+		  </points>
+		</raidLootValueFromPointsCurve>
+		<configurationListOrderPriority>7003</configurationListOrderPriority>
+		<displayInFactionSelection>false</displayInFactionSelection>
+	</FactionDef>
+
 </Defs>

@@ -6956,7 +6956,6 @@ namespace TorannMagic
             _maxMP += (.04f * (applyOriginalBody ? this.MagicData.MagicPowerSkill_global_spirit.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_global_spirit_pwr").level : ClassProgression.SpiritRebirthRuntime.SavedRank(this.MagicData, "TM_global_spirit_pwr")));
             _mpRegenRate += (.05f * (applyOriginalBody ? this.MagicData.MagicPowerSkill_global_regen.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_global_regen_pwr").level : ClassProgression.SpiritRebirthRuntime.SavedRank(this.MagicData, "TM_global_regen_pwr")));
             _mpCost -= (.025f * (applyOriginalBody ? this.MagicData.MagicPowerSkill_global_eff.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_global_eff_pwr").level : ClassProgression.SpiritRebirthRuntime.SavedRank(this.MagicData, "TM_global_eff_pwr")));
-            _arcaneRes += ((1f - this.Pawn.GetStatValue(StatDefOf.PsychicSensitivity, false)) / 2f);
             _arcaneDmg += ((this.Pawn.GetStatValue(StatDefOf.PsychicSensitivity, false) - 1f) / 4f);
 
             if (applyOriginalBody)
@@ -7008,7 +7007,7 @@ namespace TorannMagic
             this.coolDown = Mathf.Clamp(1f + _coolDown, 0.25f, 10f);
             this.xpGain = Mathf.Clamp(1f + _xpGain, 0.01f, 5f);
             this.mpCost = Mathf.Clamp(1f + _mpCost, 0.1f, 5f);
-            this.arcaneRes = Mathf.Clamp(1 + _arcaneRes, 0.01f, 5f);
+            this.arcaneRes = DefenseResolution.ClampArcaneResMultiplier(1f + _arcaneRes);
             this.arcaneDmg = 1 + _arcaneDmg;
 
             if (applyOriginalBody && this.IsMagicUser && !TM_Calc.IsCrossClass(this.Pawn, true))

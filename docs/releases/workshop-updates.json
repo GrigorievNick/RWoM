@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.114",
+      "version": "1.7.2.115",
       "updatedDate": "2026-12-23",
       "changelog": [
+        {
+          "version": "1.7.2.115",
+          "date": "2026-12-23",
+          "note": "Demon Assault rework (TM_DemonFaction, Infernal Rift objective, rain/Light/Frost weaknesses, rebalanced lesser/greater demons, telegraphed strikes, AI cooldown/taunt fixes); unified Arcane Resistance & defense pipeline (patchable TM_ArcaneResistance stat for pawns/creatures/apparel and TM_StuffPower_ArcaneResistance for leathers/materials, fixed physical TM_* damage filter, deterministic Layer 0-3 priority, optional Aether Flow modifiers, visible Harmony/Arcane stats on Demons/Elementals/Skeletal/Sentinels/Spirit Animals/Hollow Golem, DamageDef & StuffPower_Armor_Harmony cleanup); Grimoire Class Aura selector (Auto/Hidden/owned class, saved per pawn, fixes Arcanist Auto priority); fix material (stuff) picker skipped inside RWoM Designator_Dropdown (Aether walls & doors). All new UI strings localized across 9 languages."
+        },
         {
           "version": "1.7.2.114",
           "date": "2026-12-23",
@@ -64,11 +69,6 @@
           "version": "1.7.2.104",
           "date": "2026-12-19",
           "note": "Renamed to Aetheric and updated workshop preview artwork"
-        },
-        {
-          "version": "1.7.2.103",
-          "date": "2026-12-18",
-          "note": "Leyline Mana-Heart arcane weakness purge, Super Soldier specialty weapon indicator and label fallback, Witchfinder/Drillmaster ideology officiants with warrior opinion precepts and mod faction memes, Brightmage Light bar outlines and tooltip"
         }
       ]
     },

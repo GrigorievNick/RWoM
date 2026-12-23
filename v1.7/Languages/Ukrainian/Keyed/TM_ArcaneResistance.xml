@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneResistanceLabel>Опір магії</TM_ArcaneResistanceLabel>
+  <TM_ArcaneResistanceTooltip>Зменшення магічної шкоди: {0}\nОпір ефектам заклинань: {1}\n(Показник {2}, Спорядження/клас {3}, Псі-ефекти {4})</TM_ArcaneResistanceTooltip>
+  <TM_ArcaneResistanceAetherLine>Локальний ефір: {0}</TM_ArcaneResistanceAetherLine>
+  <TM_ArcaneResistanceStuffHeader>Опір магії (матеріали):</TM_ArcaneResistanceStuffHeader>
+</LanguageData>

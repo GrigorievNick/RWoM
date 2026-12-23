@@ -87,6 +87,15 @@ namespace TorannMagic
             base.SpawnSetup(map, respawningAfterLoad);
         }
 
+        public override void PreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
+        {
+            if (DemonWeaknessUtility.IsDemonDef(this.def))
+            {
+                DemonWeaknessUtility.ApplyDemonDamageVulnerability(this, ref dinfo);
+            }
+            base.PreApplyDamage(ref dinfo, out absorbed);
+        }
+
         public virtual void PostSummonSetup()
         {
             if (!this.validSummoning)

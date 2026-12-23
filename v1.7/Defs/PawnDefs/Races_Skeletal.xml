@@ -103,7 +103,9 @@
       <MoveSpeed>4.5</MoveSpeed>
       <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
       <ArmorRating_Sharp>0.7</ArmorRating_Sharp>
-      <ArmorRating_Heat>2.5</ArmorRating_Heat>      
+      <ArmorRating_Heat>2.5</ArmorRating_Heat>
+      <ArmorRating_Alignment>0.55</ArmorRating_Alignment>
+      <TM_ArcaneResistance>0.35</TM_ArcaneResistance>
     </statBases>
 	<tools>
       <li>
@@ -214,7 +216,9 @@
       <MoveSpeed>3.5</MoveSpeed>
       <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
       <ArmorRating_Sharp>0.9</ArmorRating_Sharp>
-      <ArmorRating_Heat>1.8</ArmorRating_Heat>      
+      <ArmorRating_Heat>1.8</ArmorRating_Heat>
+      <ArmorRating_Alignment>0.35</ArmorRating_Alignment>
+      <TM_ArcaneResistance>0.20</TM_ArcaneResistance>
     </statBases>
 	<tools>
       <li>
@@ -320,7 +324,9 @@
       <MoveSpeed>3.5</MoveSpeed>
       <ArmorRating_Blunt>0.1</ArmorRating_Blunt>
       <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
-      <ArmorRating_Heat>1.5</ArmorRating_Heat>      
+      <ArmorRating_Heat>1.5</ArmorRating_Heat>
+      <ArmorRating_Alignment>0.20</ArmorRating_Alignment>
+      <TM_ArcaneResistance>0.10</TM_ArcaneResistance>
     </statBases>
 	<tools>
       <li>

@@ -295,10 +295,13 @@ namespace TorannMagic.ClassProgression
         }
 
         internal int NecromancyConsentJob = -1;
+        internal string SelectedAuraClassId;
 
         public override void PostExposeData()
         {
             base.PostExposeData();
+            if (Scribe.mode != LoadSaveMode.Saving || !string.IsNullOrEmpty(SelectedAuraClassId))
+                Scribe_Values.Look(ref SelectedAuraClassId, "TM_selectedAuraClassId");
             if (Scribe.mode != LoadSaveMode.Saving || Lineage.Any) Lineage.ExposeData();
             if (Scribe.mode != LoadSaveMode.Saving || finiteSkills != null)
                 Scribe_Deep.Look(ref finiteSkills, "TM_finiteSkillLedger");

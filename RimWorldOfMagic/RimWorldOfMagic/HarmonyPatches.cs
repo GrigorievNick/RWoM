@@ -5193,11 +5193,14 @@ namespace TorannMagic
                 }
                 Thing instigator = dinfo.Instigator as Thing;
                 absorbed = false;
-                if (instigator != null && __instance?.health?.hediffSet != null)
-                {                    
-                    foreach (Hediff hd in __instance.health.hediffSet.hediffs)
+
+                // Layer 0: Absolute immunities (run regardless of instigator)
+                if (__instance?.health?.hediffSet != null)
+                {
+                    List<Hediff> hediffs = __instance.health.hediffSet.hediffs;
+                    for (int i = 0; i < hediffs.Count; i++)
                     {
-                        //invulnerability blocks all damage; different tracking mechanism (time vs severity)
+                        Hediff hd = hediffs[i];
                         if (hd.def == TorannMagicDefOf.TM_HediffInvulnerable || hd.def == TorannMagicDefOf.TM_HediffTimedInvulnerable)
                         {
                             absorbed = true;
@@ -5205,8 +5208,138 @@ namespace TorannMagic
                             dinfo.SetAmount(0);
                             return false;
                         }
+                        if (hd.def == TorannMagicDefOf.TM_PsionicHD && dinfo.Def == TMDamageDefOf.DamageDefOf.TM_PsionicInjury)
+                        {
+                            absorbed = true;
+                            dinfo.SetAmount(0);
+                            return false;
+                        }
+                    }
+                }
+
+                if (instigator != null && __instance?.health?.hediffSet != null)
+                {
+                    if (Verb_Reversal.TryReflect(__instance, dinfo))
+                    {
+                        absorbed = true;
+                        return false;
+                    }
+                    //checks pawn that dealt damage for damage increases, must apply before damage absorption
+                    if (dinfo.Instigator.Map != null && dinfo.Instigator is Pawn p && p.health?.hediffSet != null)
+                    {
+                        //flat amount instigator
+                        var monkTraining = ClassProgression.SpiritHostedMonk.BodyTraining(p);
+                        if (monkTraining != null && dinfo.Def == DamageDefOf.Blunt && dinfo.Weapon != null && dinfo.Weapon.defName == "Human")
+                        {
+                            Hediff hediff = monkTraining;
+                            dinfo.SetAmount(Mathf.RoundToInt(dinfo.Amount + hediff.Severity + Rand.Range(0f, 3f)));
+                            dinfo.Def = TMDamageDefOf.DamageDefOf.TM_ChiFist;
+                        }
+                        CompAbilityUserMight compMight = p.GetCompAbilityUserMight();
+                        if (p.IsPsychologicallyInvisible() && compMight != null && compMight.IsMightUser && compMight.MightData != null)
+                        {
+                            MightPowerSkill mps = compMight.MightData.GetSkill_Power(TorannMagicDefOf.TM_ShadowSlayer);
+                            if (mps != null)
+                            {
+                                int skillLevel = (2 * mps.level);
+                                dinfo.SetAmount(dinfo.Amount + skillLevel);
+                            }
+                        }
+                        //damage multiplier instigator
+                        if (p.story != null && p.story.traits != null)
+                        {
+                            if (p.story.traits.HasTrait(TorannMagicDefOf.TM_GiantsBloodTD) && TM_Calc.IsUsingMelee(p))
+                            {
+                                float amt = dinfo.Amount;
+                                amt *= 1.25f;
+                                dinfo.SetAmount(amt);
+                            }
+                        }
+                        if (p.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadShroudHD))
+                        {
+                            Hediff hd = p.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_UndeadShroudHD);
+                            dinfo.SetAmount(Mathf.RoundToInt(dinfo.Amount * (1f + hd.Severity)));
+                        }
+
+                        if (p.health.hediffSet.HasHediff(TorannMagicDefOf.TM_EnrageHD) && TM_Calc.IsUsingMelee(p))
+                        {
+                            Hediff hediff = p.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_EnrageHD);
+                            dinfo.SetAmount(Mathf.RoundToInt(dinfo.Amount * (1f + hediff.Severity)));
+                        }
+
+                        if (p.equipment != null && p.equipment.Primary != null)
+                        {
+                            if (p.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BowTrainingHD))
+                            {
+                                Thing wpn = p.equipment.Primary;
+                                if (TM_Data.BowList().Contains(wpn.def))
+                                {
+                                    Hediff hediff = p.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_BowTrainingHD);
+                                    float amt = dinfo.Amount;
+                                    if (hediff.Severity < 1)
+                                    {
+                                        amt = dinfo.Amount * 1.2f;
+                                    }
+                                    else if (hediff.Severity < 2)
+                                    {
+                                        amt = dinfo.Amount * 1.4f;
+                                    }
+                                    else if (hediff.Severity < 3)
+                                    {
+                                        amt = dinfo.Amount * 1.6f;
+                                    }
+                                    else
+                                    {
+                                        amt = dinfo.Amount * 1.8f;
+                                    }
+                                    dinfo.SetAmount(amt);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Layer 1: Receiver damage multipliers (always before free evasions & charge/resource shields)
+                if (__instance?.health?.hediffSet != null)
+                {
+                    List<Hediff> hediffs = __instance.health.hediffSet.hediffs;
+                    for (int i = 0; i < hediffs.Count; i++)
+                    {
+                        Hediff hd = hediffs[i];
+                        //frailty increases damage taken
+                        if (hd.def == TorannMagicDefOf.TM_FrailtyHD)
+                        {
+                            dinfo.SetAmount(dinfo.Amount + (dinfo.Amount * hd.Severity));
+                        }
+                        //spirit distortion increases damage taken
+                        else if (hd.def == TorannMagicDefOf.TM_SpiritDistortionHD)
+                        {
+                            dinfo.SetAmount(dinfo.Amount + (dinfo.Amount * hd.Severity));
+                        }
+                        //burning fury reduces damage taken
+                        else if (hd.def == TorannMagicDefOf.TM_BurningFuryHD)
+                        {
+                            dinfo.SetAmount(dinfo.Amount * 0.65f);
+                        }
+                    }
+                }
+
+                // Unified Arcane Resistance + optional AetherFlow Light/Dark modifiers (works on ALL pawns, creatures, and animals)
+                if (DefenseResolution.ApplyArcaneResistanceToDamage(__instance, ref dinfo))
+                {
+                    absorbed = true;
+                    return false;
+                }
+
+                if (instigator != null && __instance?.health?.hediffSet != null)
+                {
+                    List<Hediff> hediffs = __instance.health.hediffSet.hediffs;
+
+                    // Layer 2: Free chance-based evasion (never wastes resource/charge shields first)
+                    for (int i = 0; i < hediffs.Count; i++)
+                    {
                         //Phantom shift (from cloak) has a 20% chance to mitigate all damage
-                        if (hd.def == TorannMagicDefOf.TM_HediffEnchantment_phantomShift && Rand.Chance(.2f))
+                        if (hediffs[i].def == TorannMagicDefOf.TM_HediffEnchantment_phantomShift && Rand.Chance(.2f))
                         {
                             absorbed = true;
                             if (__instance.Map != null)
@@ -5217,393 +5350,260 @@ namespace TorannMagic
                             dinfo.SetAmount(0);
                             return false;
                         }
-                        //prevents psionic from taking psionic injuries
-                        if (hd.def == TorannMagicDefOf.TM_PsionicHD)
+                    }
+
+                    // Layer 3: Flat reductions & resource/charge shields
+                    if (dinfo.Instigator.Map != null && dinfo.Instigator is Pawn)
+                    {
+                        foreach (Hediff hd in hediffs)
                         {
-                            if (dinfo.Def == TMDamageDefOf.DamageDefOf.TM_PsionicInjury)
+                            //lich form reduces all damage by 4
+                            if (hd.def == TorannMagicDefOf.TM_LichHD)
                             {
+                                HediffComp_Lich hdc = hd.TryGetComp<HediffComp_Lich>();
+                                if (hdc != null && ((hdc.lastDamageTick + 6) <= Find.TickManager.TicksGame))
+                                {
+                                    float mitigationAmt = 4f;
+                                    float actualDmg = 0;
+                                    float dmgAmt = dinfo.Amount;
+                                    if (dmgAmt < mitigationAmt)
+                                    {
+                                        if (__instance.Map != null) MoteMaker.ThrowText(__instance.DrawPos, __instance.Map, "TM_DamageAbsorbedAll".Translate(), -1);
+                                        dinfo.SetAmount(0);
+                                        absorbed = true;
+                                        return false;
+                                    }
+                                    else
+                                    {
+                                        if (__instance.Map != null) MoteMaker.ThrowText(__instance.DrawPos, __instance.Map, "TM_DamageAbsorbed".Translate(
+                                            dmgAmt,
+                                            mitigationAmt
+                                        ), -1);
+                                        actualDmg = dmgAmt - mitigationAmt;
+                                    }
+                                    hdc.lastDamageTick = Find.TickManager.TicksGame;
+                                    dinfo.SetAmount(actualDmg);
+                                    continue;
+                                }
+                            }
+                            //monk reduces damage by a flat amount depending on hediff severity and clothing weight
+                            var projectedMonk = hd.def == TorannMagicDefOf.TM_SpiritPossessionHD
+                                ? ClassProgression.SpiritHostedMonk.ProjectedTraining(__instance, hd) : null;
+                            if (hd.def == TorannMagicDefOf.TM_MindOverBodyHD || projectedMonk != null)
+                            {
+                                CompAbilityUserMight comp = (projectedMonk?.pawn ?? __instance).GetCompAbilityUserMight();
+                                MightPowerSkill ver = comp?.MightData?.MightPowerSkill_MindOverBody.FirstOrDefault((MightPowerSkill x) => x.label == "TM_MindOverBody_ver");
+                                float apparelWeight = __instance.GetCompAbilityUserMight()?.totalApparelWeight ?? 0;
+                                int mitigationAmt = Mathf.Clamp((7 + (2 * (ver?.level ?? 0)) - Mathf.RoundToInt(apparelWeight / 2)), 0, 13);
+
+                                if (ModOptions.Settings.Instance.AIHardMode && !__instance.IsColonist)
+                                {
+                                    mitigationAmt = 10;
+                                }
+                                float actualDmg;
+                                float dmgAmt = dinfo.Amount;
+                                if (dmgAmt < mitigationAmt)
+                                {
+                                    Vector3 drawPos = __instance.DrawPos;
+                                    if (instigator.Map == __instance.Map)
+                                    {
+                                        float drawAngle = (instigator.DrawPos - drawPos).AngleFlat();
+                                        drawPos.x += Mathf.Clamp(((instigator.DrawPos.x - drawPos.x) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
+                                        drawPos.z += Mathf.Clamp(((instigator.DrawPos.z - drawPos.z) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
+                                        TM_MoteMaker.ThrowSparkFlashMote(drawPos, __instance.Map, 1f);
+                                    }
+                                    dinfo.SetAmount(0);
+                                    absorbed = true;
+                                    return false;
+                                }
+                                else
+                                {
+                                    actualDmg = dmgAmt - mitigationAmt;
+                                }
+                                dinfo.SetAmount(actualDmg);
+                                continue;
+                            }
+                            //gladiator reduces all damage by a flat amount based on toughness severity
+                            var projectedFortitude = hd.def == TorannMagicDefOf.TM_SpiritPossessionHD
+                                ? ClassProgression.SpiritHostedGladiator.FortitudeOwner(__instance, hd) : null;
+                            if (hd.def == TorannMagicDefOf.TM_HediffFortitude || projectedFortitude != null)
+                            {
+                                CompAbilityUserMight comp = projectedFortitude ?? __instance.GetCompAbilityUserMight();
+                                var skills = comp?.ExistingMightData?.MightPowerSkill_Fortitude;
+                                int power = skills?.FirstOrDefault(x => x.label == "TM_Fortitude_pwr")?.level ?? 0;
+                                int versatility = skills?.FirstOrDefault(x => x.label == "TM_Fortitude_ver")?.level ?? 0;
                                 absorbed = true;
-                                dinfo.SetAmount(0);
-                                return false;
+                                if (dinfo.Amount > 0) ClassProgression.GladiatorMastery.Defended(comp?.Pawn ?? __instance, dinfo.Instigator);
+                                float mitigationAmt = 5f + power;
+
+                                if (ModOptions.Settings.Instance.AIHardMode && !__instance.IsColonist)
+                                {
+                                    mitigationAmt = 8;
+                                }
+                                float actualDmg;
+                                float dmgAmt = dinfo.Amount;
+                                Need_Stamina stamina = comp?.Stamina;
+                                if (stamina != null)
+                                {
+                                    stamina.GainNeed((.01f * dmgAmt) + (.005f * versatility));
+                                }
+                                if (dmgAmt < mitigationAmt)
+                                {
+                                    dinfo.SetAmount(0);
+                                    absorbed = true;
+                                    return false;
+                                }
+                                else
+                                {
+                                    actualDmg = dmgAmt - mitigationAmt;
+                                }
+                                dinfo.SetAmount(actualDmg);
+                                continue;
+                            }
+                            //Shield (paladin shield) absorbs damage and reduces shield strength (severity) but can break and applies remaining damage to pawn
+                            if (hd.def == TorannMagicDefOf.TM_HediffShield && hd.Severity > 0)
+                            {
+                                float sev = hd.Severity;
+
+                                float dmgAmt = (float)dinfo.Amount;
+                                float dmgToSev = 0.004f;
+
+                                sev = sev - (dmgAmt * dmgToSev);
+                                TM_Action.DisplayShieldHit(__instance, dinfo);
+                                hd.Severity = sev;
+                                if (sev > 0)
+                                {
+                                    absorbed = true;
+                                    return false;
+                                }
+                                dinfo.SetAmount((int)Mathf.RoundToInt(Mathf.Abs(sev / dmgToSev)));
+                                TM_Action.BreakShield(__instance);
+                                continue;
+                            }
+                            //Scorn (succubus shield) also applies remaining damage to pawn
+                            if ((hd.def == TorannMagicDefOf.TM_DemonScornHD ||
+                                hd.def == TorannMagicDefOf.TM_DemonScornHD_I ||
+                                hd.def == TorannMagicDefOf.TM_DemonScornHD_II ||
+                                hd.def == TorannMagicDefOf.TM_DemonScornHD_III) && hd.Severity > 0)
+                            {
+                                float sev = hd.Severity;
+
+                                float dmgAmt = (float)dinfo.Amount;
+                                float dmgToSev = 1f;
+                                if (!__instance.IsColonist && ModOptions.Settings.Instance.AIHardMode) dmgToSev = 0.75f;
+
+                                sev = sev - (dmgAmt * dmgToSev);
+                                TM_Action.DisplayShieldHit(__instance, dinfo);
+                                hd.Severity = sev;
+                                if (sev > 0)
+                                {
+                                    absorbed = true;
+                                    return false;
+                                }
+                                dinfo.SetAmount((int)Mathf.RoundToInt(Mathf.Abs(sev / dmgToSev)));
+                                TM_Action.BreakShield(__instance);
+                                continue;
+                            }
+                            //mana shield - blocks damage using mana, flat damage reduction
+                            if (hd.def == TorannMagicDefOf.TM_ManaShieldHD)
+                            {
+                                bool canAbsorb = true;
+                                HediffComp_ManaShield hdc = hd.TryGetComp<HediffComp_ManaShield>();
+                                if (hdc != null)
+                                {
+                                    canAbsorb = (hdc.lastHitTick + 2) < Find.TickManager.TicksGame;
+                                    hdc.lastHitTick = Find.TickManager.TicksGame;
+                                }
+                                if (canAbsorb && __instance.GetCompAbilityUserMagic()?.Mana != null && __instance.GetCompAbilityUserMagic().MagicData != null)
+                                {
+                                    CompAbilityUserMagic comp = __instance.GetCompAbilityUserMagic();
+                                    float sev = comp.Mana.CurLevel;
+                                    if (sev < 0.1f)
+                                    {
+                                        continue;
+                                    }
+
+                                    int actualDmg = 0;
+                                    float dmgAmt = (float)dinfo.Amount;
+                                    float dmgToSev = 0.02f;
+                                    float maxDmg = 11f;
+
+                                    if (comp.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Cantrips_ver").level >= 3)
+                                    {
+                                        dmgToSev = 0.015f;
+                                        maxDmg = 14f;
+                                        if (comp.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Cantrips_ver").level >= 7)
+                                        {
+                                            dmgToSev = 0.012f;
+                                            maxDmg = 17f;
+                                        }
+                                    }
+                                    dmgToSev *= ClassProgression.FiniteSkillEffects.Factor(__instance, "TM_ManaShield", 0, -.03f);
+                                    TM_Action.DisplayShieldHit(__instance, dinfo);
+                                    if (dmgAmt >= maxDmg)
+                                    {
+                                        dinfo.SetAmount(Mathf.RoundToInt(dmgAmt - maxDmg));
+                                        sev = sev - (maxDmg * dmgToSev);
+                                    }
+                                    else
+                                    {
+                                        sev = sev - (dmgAmt * dmgToSev);
+                                    }
+                                    comp.Mana.CurLevel = sev;
+                                    if (sev < 0)
+                                    {
+                                        actualDmg = (int)Mathf.RoundToInt(Mathf.Abs(sev / dmgToSev));
+                                        TM_Action.BreakShield(__instance);
+                                        hd.Severity = sev;
+                                    }
+                                    dinfo.SetAmount(actualDmg);
+                                }
+                                continue;
                             }
                         }
                     }
-                    if (Verb_Reversal.TryReflect(__instance,dinfo))
+
+                    //spirit reduces all damage taken by 75% but applies it to spirit energy
+                    if (__instance.def == TorannMagicDefOf.TM_SpiritTD)
                     {
+                        float amt = dinfo.Amount * .25f;
+                        Need nd = __instance.needs.TryGetNeed(TorannMagicDefOf.TM_SpiritND);
+                        if (nd != null)
+                        {
+                            nd.CurLevel -= amt;
+                        }
                         absorbed = true;
                         return false;
                     }
-                    //checks pawn that dealt damage for damage increases, must apply before damage absorption
-                    if (dinfo.Instigator.Map != null && dinfo.Instigator is Pawn)
+
+                    //Unique placement for SoL deflection
+                    FlyingObject_SpiritOfLight sol = ClassProgression.BrightmageLifecycle.GuardFor(__instance);
+                    if (sol?.solAction == SoLAction.Hovering)
                     {
-                        Pawn p = dinfo.Instigator as Pawn;                                                
-                        if (p.health?.hediffSet != null)
+                        if (sol.LightEnergy > (dinfo.Amount / 10f) && Rand.Chance(sol.LightEnergy / 100f))
                         {
-                            //flat amount instigator
-                            var monkTraining = ClassProgression.SpiritHostedMonk.BodyTraining(p);
-                            if (monkTraining != null && dinfo.Def == DamageDefOf.Blunt && dinfo.Weapon != null && dinfo.Weapon.defName == "Human")
+                            if ((dinfo.Weapon != null && !dinfo.Def.isExplosive) || dinfo.WeaponBodyPartGroup != null)
                             {
-                                Hediff hediff = monkTraining;
-                                dinfo.SetAmount(Mathf.RoundToInt(dinfo.Amount + hediff.Severity + Rand.Range(0f, 3f)));
-                                dinfo.Def = TMDamageDefOf.DamageDefOf.TM_ChiFist;
-                            }
-                            CompAbilityUserMight compMight = p.GetCompAbilityUserMight();
-                            if (p.IsPsychologicallyInvisible() && compMight != null && compMight.IsMightUser && compMight.MightData != null)
-                            {
-                                MightPowerSkill mps = compMight.MightData.GetSkill_Power(TorannMagicDefOf.TM_ShadowSlayer);
-                                if (mps != null)
+                                if (__instance.Map != null)
                                 {
-                                    int skillLevel = (2 * mps.level);
-                                    dinfo.SetAmount(dinfo.Amount + skillLevel);
+                                    Vector3 drawPos = __instance.DrawPos;
+                                    float drawAngle = (instigator.DrawPos - drawPos).AngleFlat();
+                                    drawPos.x += Mathf.Clamp(((instigator.DrawPos.x - drawPos.x) / 20f) + Rand.Range(-.1f, .1f), -.75f, .75f);
+                                    drawPos.z += Mathf.Clamp(((instigator.DrawPos.z - drawPos.z) / 10f) + Rand.Range(-.1f, .1f), -1f, 1f);
+                                    FleckMaker.Static(drawPos, __instance.Map, TorannMagicDefOf.SparkFlash, 1f);
+                                    TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_LightShield_Glow, drawPos, __instance.Map, .65f, .27f, 0f, .13f, 0, 0, 0, drawAngle - 180);
+                                    SoundInfo info = SoundInfo.InMap(new TargetInfo(__instance.Position, __instance.Map, false), MaintenanceType.None);
+                                    info.volumeFactor = .5f;
+                                    info.pitchFactor = 3f;
+                                    TM_Action.DoReversalRandomTarget(dinfo, __instance, 0, 40f);
+                                    TorannMagicDefOf.TM_MetalImpact.PlayOneShot(info);
                                 }
-                            }
-                            //damage multiplier instigator
-                            if (p.story != null && p.story.traits != null)
-                            {
-                                if (p.story.traits.HasTrait(TorannMagicDefOf.TM_GiantsBloodTD) && TM_Calc.IsUsingMelee(p))
-                                {
-                                    float amt = dinfo.Amount;
-                                    amt *= 1.25f;
-                                    dinfo.SetAmount(amt);
-                                }
-                            }
-                            if (p.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadShroudHD))
-                            {
-                                Hediff hd = p.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_UndeadShroudHD);
-                                dinfo.SetAmount(Mathf.RoundToInt(dinfo.Amount * (1f + hd.Severity)));
-                            }
-
-                            if (p.health.hediffSet.HasHediff(TorannMagicDefOf.TM_EnrageHD) && TM_Calc.IsUsingMelee(p))
-                            {
-                                Hediff hediff = p.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_EnrageHD);
-                                dinfo.SetAmount(Mathf.RoundToInt(dinfo.Amount * (1f + hediff.Severity)));
-                            }
-
-                            if (p.equipment != null && p.equipment.Primary != null)
-                            {
-                                if (p.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BowTrainingHD))
-                                {
-                                    Thing wpn = p.equipment.Primary;
-                                    if (TM_Data.BowList().Contains(wpn.def))
-                                    {
-                                        Hediff hediff = p.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_BowTrainingHD);
-                                        float amt = dinfo.Amount;
-                                        if (hediff.Severity < 1)
-                                        {
-                                            amt = dinfo.Amount * 1.2f;
-                                        }
-                                        else if (hediff.Severity < 2)
-                                        {
-                                            amt = dinfo.Amount * 1.4f;
-                                        }
-                                        else if (hediff.Severity < 3)
-                                        {
-                                            amt = dinfo.Amount * 1.6f;
-                                        }
-                                        else
-                                        {
-                                            amt = dinfo.Amount * 1.8f;
-                                        }
-                                        dinfo.SetAmount(amt);
-                                    }
-                                }
-                            }
-                            //flat amount reciever
-                            //lich form reduces all damage by 4
-                            foreach (Hediff hd in __instance.health.hediffSet.hediffs)
-                            {
-                                if (hd.def == TorannMagicDefOf.TM_LichHD)
-                                {
-                                    HediffComp_Lich hdc = hd.TryGetComp<HediffComp_Lich>();
-                                    if (hdc != null && ((hdc.lastDamageTick + 6) <= Find.TickManager.TicksGame))
-                                    {
-                                        float mitigationAmt = 4f;
-                                        float actualDmg = 0;
-                                        float dmgAmt = dinfo.Amount;
-                                        if (dmgAmt < mitigationAmt)
-                                        {
-                                            if (__instance.Map != null) MoteMaker.ThrowText(__instance.DrawPos, __instance.Map, "TM_DamageAbsorbedAll".Translate(), -1);
-                                            dinfo.SetAmount(0);
-                                            absorbed = true;
-                                            return false;
-                                        }
-                                        else
-                                        {
-                                            if (__instance.Map != null) MoteMaker.ThrowText(__instance.DrawPos, __instance.Map, "TM_DamageAbsorbed".Translate(
-                                                dmgAmt,
-                                                mitigationAmt
-                                            ), -1);
-                                            actualDmg = dmgAmt - mitigationAmt;
-                                        }
-                                        hdc.lastDamageTick = Find.TickManager.TicksGame;
-                                        dinfo.SetAmount(actualDmg);
-                                        continue;
-                                    }
-                                }
-                                //monk reduces damage by a flat amount depending on hediff severity and clothing weight
-                                var projectedMonk = hd.def == TorannMagicDefOf.TM_SpiritPossessionHD
-                                    ? ClassProgression.SpiritHostedMonk.ProjectedTraining(__instance, hd) : null;
-                                if (hd.def == TorannMagicDefOf.TM_MindOverBodyHD || projectedMonk != null)
-                                {
-                                    CompAbilityUserMight comp = (projectedMonk?.pawn ?? __instance).GetCompAbilityUserMight();
-                                    MightPowerSkill ver = comp?.MightData?.MightPowerSkill_MindOverBody.FirstOrDefault((MightPowerSkill x) => x.label == "TM_MindOverBody_ver");
-                                    float apparelWeight = __instance.GetCompAbilityUserMight()?.totalApparelWeight ?? 0;
-                                    int mitigationAmt = Mathf.Clamp((7 + (2 * (ver?.level ?? 0)) - Mathf.RoundToInt(apparelWeight / 2)), 0, 13);
-
-                                    if (ModOptions.Settings.Instance.AIHardMode && !__instance.IsColonist)
-                                    {
-                                        mitigationAmt = 10;
-                                    }
-                                    float actualDmg;
-                                    float dmgAmt = dinfo.Amount;
-                                    if (dmgAmt < mitigationAmt)
-                                    {
-                                        Vector3 drawPos = __instance.DrawPos;
-                                        if (instigator.Map == __instance.Map)
-                                        {
-                                            float drawAngle = (instigator.DrawPos - drawPos).AngleFlat();
-                                            drawPos.x += Mathf.Clamp(((instigator.DrawPos.x - drawPos.x) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
-                                            drawPos.z += Mathf.Clamp(((instigator.DrawPos.z - drawPos.z) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
-                                            TM_MoteMaker.ThrowSparkFlashMote(drawPos, __instance.Map, 1f);
-                                        }
-                                        dinfo.SetAmount(0);
-                                        absorbed = true;
-                                        return false;
-                                    }
-                                    else
-                                    {
-                                        actualDmg = dmgAmt - mitigationAmt;
-                                    }
-                                    dinfo.SetAmount(actualDmg);
-                                    continue;
-                                }
-                                //gladiator reduces all damage by a flat amount based on toughness severity
-                                var projectedFortitude = hd.def == TorannMagicDefOf.TM_SpiritPossessionHD
-                                    ? ClassProgression.SpiritHostedGladiator.FortitudeOwner(__instance,hd) : null;
-                                if (hd.def == TorannMagicDefOf.TM_HediffFortitude || projectedFortitude != null)
-                                {
-                                    CompAbilityUserMight comp = projectedFortitude ?? __instance.GetCompAbilityUserMight();
-                                    var skills = comp?.ExistingMightData?.MightPowerSkill_Fortitude;
-                                    int power = skills?.FirstOrDefault(x => x.label == "TM_Fortitude_pwr")?.level ?? 0;
-                                    int versatility = skills?.FirstOrDefault(x => x.label == "TM_Fortitude_ver")?.level ?? 0;
-                                    absorbed = true;
-                                    if (dinfo.Amount > 0) ClassProgression.GladiatorMastery.Defended(comp?.Pawn ?? __instance, dinfo.Instigator);
-                                    float mitigationAmt = 5f + power;
-
-                                    if (ModOptions.Settings.Instance.AIHardMode && !__instance.IsColonist)
-                                    {
-                                        mitigationAmt = 8;
-                                    }
-                                    float actualDmg;
-                                    float dmgAmt = dinfo.Amount;
-                                    // Undead retain Fortitude, but the need policy forbids their stamina pool.
-                                    // Mitigation still applies; only restore stamina when that pool exists.
-                                    Need_Stamina stamina = comp?.Stamina;
-                                    if (stamina != null)
-                                    {
-                                        stamina.GainNeed((.01f * dmgAmt) + (.005f * versatility));
-                                    }
-                                    if (dmgAmt < mitigationAmt)
-                                    {
-                                        dinfo.SetAmount(0);
-                                        absorbed = true;
-                                        return false;
-                                    }
-                                    else
-                                    {
-                                        actualDmg = dmgAmt - mitigationAmt;
-                                    }
-                                    dinfo.SetAmount(actualDmg);
-                                    continue;
-                                }
-                                //Shield (paladin shield) absorbs damage and reduces shield strength (severity) but can break and applies remaining damage to pawn
-                                if (hd.def == TorannMagicDefOf.TM_HediffShield && hd.Severity > 0)
-                                {
-                                    float sev = hd.Severity;
-
-                                    float dmgAmt = (float)dinfo.Amount;
-                                    float dmgToSev = 0.004f;
-
-                                    sev = sev - (dmgAmt * dmgToSev);
-                                    TM_Action.DisplayShieldHit(__instance, dinfo);
-                                    hd.Severity = sev;
-                                    if (sev > 0)
-                                    {
-                                        absorbed = true;
-                                        return false;
-                                    }
-                                    dinfo.SetAmount((int)Mathf.RoundToInt(Mathf.Abs(sev / dmgToSev)));
-                                    TM_Action.BreakShield(__instance);
-                                    continue;
-                                }
-                                //Scorn (succubus shield) also applies remaining damage to pawn
-                                if ((hd.def == TorannMagicDefOf.TM_DemonScornHD ||
-                                    hd.def == TorannMagicDefOf.TM_DemonScornHD_I ||
-                                    hd.def == TorannMagicDefOf.TM_DemonScornHD_II ||
-                                    hd.def == TorannMagicDefOf.TM_DemonScornHD_III) && hd.Severity > 0)
-                                {
-                                    float sev = hd.Severity;
-
-                                    float dmgAmt = (float)dinfo.Amount;
-                                    float dmgToSev = 1f;
-                                    if (!__instance.IsColonist && ModOptions.Settings.Instance.AIHardMode) dmgToSev = 0.75f;
-
-                                    sev = sev - (dmgAmt * dmgToSev);
-                                    TM_Action.DisplayShieldHit(__instance, dinfo);
-                                    hd.Severity = sev;
-                                    if (sev > 0)
-                                    {
-                                        absorbed = true;
-                                        return false;
-                                    }
-                                    dinfo.SetAmount((int)Mathf.RoundToInt(Mathf.Abs(sev / dmgToSev)));
-                                    TM_Action.BreakShield(__instance);
-                                    continue;
-                                }
-                                //mana shield - blocks damage using mana, flat damage reduction
-                                if (hd.def == TorannMagicDefOf.TM_ManaShieldHD)
-                                {
-                                    bool canAbsorb = true;
-                                    HediffComp_ManaShield hdc = hd.TryGetComp<HediffComp_ManaShield>();
-                                    if (hdc != null)
-                                    {
-                                        canAbsorb = (hdc.lastHitTick + 2) < Find.TickManager.TicksGame;
-                                        hdc.lastHitTick = Find.TickManager.TicksGame;
-                                    }
-                                    if (canAbsorb && __instance.GetCompAbilityUserMagic()?.Mana != null && __instance.GetCompAbilityUserMagic().MagicData != null)
-                                    {
-                                        CompAbilityUserMagic comp = __instance.GetCompAbilityUserMagic();
-                                        float sev = comp.Mana.CurLevel;
-                                        if(sev < 0.1f)
-                                        {
-                                            continue;
-                                        }
-
-                                        int actualDmg = 0;
-                                        float dmgAmt = (float)dinfo.Amount;
-                                        float dmgToSev = 0.02f;
-                                        float maxDmg = 11f;
-
-                                        if (comp.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Cantrips_ver").level >= 3)
-                                        {
-                                            dmgToSev = 0.015f;
-                                            maxDmg = 14f;
-                                            if (comp.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Cantrips_ver").level >= 7)
-                                            {
-                                                dmgToSev = 0.012f;
-                                                maxDmg = 17f;
-                                            }
-                                        }
-                                        dmgToSev *= ClassProgression.FiniteSkillEffects.Factor(__instance, "TM_ManaShield", 0, -.03f);
-                                        TM_Action.DisplayShieldHit(__instance, dinfo);
-                                        if (dmgAmt >= maxDmg)
-                                        {
-                                            dinfo.SetAmount(Mathf.RoundToInt(dmgAmt - maxDmg));
-                                            sev = sev - (maxDmg * dmgToSev);
-                                        }
-                                        else
-                                        {
-
-                                            sev = sev - (dmgAmt * dmgToSev);
-                                        }
-                                        comp.Mana.CurLevel = sev;
-                                        if (sev < 0)
-                                        {
-                                            actualDmg = (int)Mathf.RoundToInt(Mathf.Abs(sev / dmgToSev));
-                                            TM_Action.BreakShield(__instance);
-                                            hd.Severity = sev;
-                                        }
-                                        dinfo.SetAmount(actualDmg);
-                                    }
-                                    continue;
-                                }
-                            }
-
-
-                            //mitigation multipliers
-                            //Arcane resistance can reduce damage as a multiplier like armor against magic damage types
-                            foreach (Hediff hd in __instance.health.hediffSet.hediffs)
-                            {
-                                if (hd.def == TorannMagicDefOf.TM_HediffEnchantment_arcaneRes)
-                                {
-                                    if ((dinfo.Def.armorCategory != null && (dinfo.Def.armorCategory == TorannMagicDefOf.Dark || dinfo.Def.armorCategory == TorannMagicDefOf.Light)) || dinfo.Def.defName.Contains("TM_") || dinfo.Def.defName == "FrostRay" || dinfo.Def.defName == "Snowball" || dinfo.Def.defName == "Iceshard" || dinfo.Def.defName == "Firebolt")
-                                    {
-                                        float actualDmg = dinfo.Amount / hd.Severity;
-                                        if (actualDmg > 0)
-                                        {
-                                            dinfo.SetAmount(actualDmg);
-                                            continue;
-                                        }
-                                        dinfo.SetAmount(0);
-                                        absorbed = true;
-                                        return false;
-                                    }
-                                }
-                                //burning fury reduces damage taken
-                                if (hd.def == TorannMagicDefOf.TM_BurningFuryHD)
-                                {
-                                    dinfo.SetAmount(dinfo.Amount * 0.65f);
-                                    continue;
-                                }
-                                //frailty increases damage taken
-                                if (hd.def == TorannMagicDefOf.TM_FrailtyHD)
-                                {
-                                    dinfo.SetAmount(dinfo.Amount + (dinfo.Amount * hd.Severity));
-                                    continue;
-                                }
-                                //spirit distortion increases damage taken
-                                if (hd.def == TorannMagicDefOf.TM_SpiritDistortionHD)
-                                {
-                                    dinfo.SetAmount(dinfo.Amount + (dinfo.Amount * hd.Severity));
-                                    continue;
-                                }
+                                sol.ActualLightCost(dinfo.Amount / 10f);
+                                dinfo.SetAmount(0);
+                                absorbed = true;
+                                return false;
                             }
                         }
-                        //spirit reduces all damage taken by 75% but applies it to spirit energy
-                        if (__instance.def == TorannMagicDefOf.TM_SpiritTD)
-                        {
-                            float amt = dinfo.Amount * .25f;
-                            Need nd = __instance.needs.TryGetNeed(TorannMagicDefOf.TM_SpiritND);
-                            if (nd != null)
-                            {
-                                nd.CurLevel -= amt;
-                            }
-                            absorbed = true;
-                            return false;
-                        }
-
-                        //Unique placement for SoL deflection
-                        FlyingObject_SpiritOfLight sol = ClassProgression.BrightmageLifecycle.GuardFor(__instance);
-                        if (sol?.solAction == SoLAction.Hovering)
-                        {
-                            if (sol.LightEnergy > (dinfo.Amount / 10f) && Rand.Chance(sol.LightEnergy / 100f))
-                            {
-                                if (instigator != null)
-                                {
-                                    if ((dinfo.Weapon != null && !dinfo.Def.isExplosive) || dinfo.WeaponBodyPartGroup != null)
-                                    {
-                                        if (__instance.Map != null)
-                                        {
-                                            Vector3 drawPos = __instance.DrawPos;
-                                            float drawAngle = (instigator.DrawPos - drawPos).AngleFlat();
-                                            drawPos.x += Mathf.Clamp(((instigator.DrawPos.x - drawPos.x) / 20f) + Rand.Range(-.1f, .1f), -.75f, .75f);
-                                            drawPos.z += Mathf.Clamp(((instigator.DrawPos.z - drawPos.z) / 10f) + Rand.Range(-.1f, .1f), -1f, 1f);
-                                            FleckMaker.Static(drawPos, __instance.Map, TorannMagicDefOf.SparkFlash, 1f);
-                                            TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_LightShield_Glow, drawPos, __instance.Map, .65f, .27f, 0f, .13f, 0, 0, 0, drawAngle - 180);
-                                            SoundInfo info = SoundInfo.InMap(new TargetInfo(__instance.Position, __instance.Map, false), MaintenanceType.None);
-                                            info.volumeFactor = .5f;
-                                            info.pitchFactor = 3f;
-                                            TM_Action.DoReversalRandomTarget(dinfo, __instance, 0, 40f);
-                                            TorannMagicDefOf.TM_MetalImpact.PlayOneShot(info);
-                                        }
-                                        sol.ActualLightCost(dinfo.Amount / 10f);
-                                        dinfo.SetAmount(0);
-                                        absorbed = true;
-                                        return false;
-                                    }
-                                }
-                            }
-                        }                       
                     }
                 }
                 return true;
@@ -5659,12 +5659,14 @@ namespace TorannMagic
                             }
                             
                         }
-                        //All attacks that are completely mitigated
-                        foreach (Hediff hd in pawn.health.hediffSet.hediffs)
+                        List<Hediff> pawnHediffs = pawn.health.hediffSet.hediffs;
+
+                        // Layer 2: Free evasions, blocks, and deflections (always checked BEFORE charge/severity shields)
+                        if (!dinfo.Def.isExplosive && dinfo.Amount > 0)
                         {
-                            if (!dinfo.Def.isExplosive && dinfo.Amount > 0)
+                            for (int i = 0; i < pawnHediffs.Count; i++)
                             {
-                                
+                                Hediff hd = pawnHediffs[i];
                                 //Blur evades attack
                                 if (hd.def == TorannMagicDefOf.TM_BlurHD)
                                 {
@@ -5702,80 +5704,74 @@ namespace TorannMagic
                                 //Bracer of defense blocks attack
                                 if (hd.def == TorannMagicDefOf.TM_ArtifactBlockHD && Rand.Chance(.4f))
                                 {
-                                    if (instigator != null)
+                                    if (instigator != null && (dinfo.Weapon != null || dinfo.WeaponBodyPartGroup != null))
                                     {
-                                        if (dinfo.Weapon != null || dinfo.WeaponBodyPartGroup != null)
+                                        if (instigator.Map == pawn.Map)
                                         {
-                                            if (instigator.Map == pawn.Map)
-                                            {
-                                                Vector3 drawPos = pawn.DrawPos;
-                                                float drawAngle = (instigator.DrawPos - drawPos).AngleFlat();
-                                                drawPos.x += Mathf.Clamp(((instigator.DrawPos.x - drawPos.x) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
-                                                drawPos.z += Mathf.Clamp(((instigator.DrawPos.z - drawPos.z) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
-                                                TM_MoteMaker.ThrowSparkFlashMote(drawPos, pawn.Map, 1f);
-                                                TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_BracerBlock_NoFlash, drawPos, pawn.Map, .45f, .23f, 0f, .07f, 0, 0, 0, drawAngle);
-                                                SoundInfo info = SoundInfo.InMap(new TargetInfo(pawn.Position, pawn.Map, false), MaintenanceType.None);
-                                                TorannMagicDefOf.TM_MetalImpact.PlayOneShot(info);
-                                            }
-                                            dinfo.SetAmount(0);
-                                            absorbed = true;
-                                            return false;
+                                            Vector3 drawPos = pawn.DrawPos;
+                                            float drawAngle = (instigator.DrawPos - drawPos).AngleFlat();
+                                            drawPos.x += Mathf.Clamp(((instigator.DrawPos.x - drawPos.x) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
+                                            drawPos.z += Mathf.Clamp(((instigator.DrawPos.z - drawPos.z) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
+                                            TM_MoteMaker.ThrowSparkFlashMote(drawPos, pawn.Map, 1f);
+                                            TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_BracerBlock_NoFlash, drawPos, pawn.Map, .45f, .23f, 0f, .07f, 0, 0, 0, drawAngle);
+                                            SoundInfo info = SoundInfo.InMap(new TargetInfo(pawn.Position, pawn.Map, false), MaintenanceType.None);
+                                            TorannMagicDefOf.TM_MetalImpact.PlayOneShot(info);
                                         }
+                                        dinfo.SetAmount(0);
+                                        absorbed = true;
+                                        return false;
                                     }
                                 }
                                 //Flesh golem bracer acts like a bracer of defense
-                                if (hd.def == TorannMagicDefOf.TM_FleshGolem_BracerGuardHD)
+                                if (hd.def == TorannMagicDefOf.TM_FleshGolem_BracerGuardHD && Rand.Chance(hd.Severity))
                                 {
-                                    if (Rand.Chance(hd.Severity))
+                                    if (instigator != null && (dinfo.Weapon != null || dinfo.WeaponBodyPartGroup != null))
                                     {
-                                        if (instigator != null)
+                                        if (instigator.Map == pawn.Map)
                                         {
-                                            if (dinfo.Weapon != null || dinfo.WeaponBodyPartGroup != null)
-                                            {
-                                                if (instigator.Map == pawn.Map)
-                                                {
-                                                    Vector3 drawPos = pawn.DrawPos;
-                                                    float drawAngle = (instigator.DrawPos - drawPos).AngleFlat();
-                                                    drawPos.x += Mathf.Clamp(((instigator.DrawPos.x - drawPos.x) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
-                                                    drawPos.z += Mathf.Clamp(((instigator.DrawPos.z - drawPos.z) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
-                                                    TM_MoteMaker.ThrowSparkFlashMote(drawPos, pawn.Map, 1f);
-                                                    TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_BracerBlock_NoFlash, drawPos, pawn.Map, .45f, .23f, 0f, .07f, 0, 0, 0, drawAngle);
-                                                    SoundInfo info = SoundInfo.InMap(new TargetInfo(pawn.Position, pawn.Map, false), MaintenanceType.None);
-                                                    TorannMagicDefOf.TM_MetalImpact.PlayOneShot(info);
-                                                }
-                                                dinfo.SetAmount(0);
-                                                absorbed = true;
-                                                return false;
-                                            }
+                                            Vector3 drawPos = pawn.DrawPos;
+                                            float drawAngle = (instigator.DrawPos - drawPos).AngleFlat();
+                                            drawPos.x += Mathf.Clamp(((instigator.DrawPos.x - drawPos.x) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
+                                            drawPos.z += Mathf.Clamp(((instigator.DrawPos.z - drawPos.z) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
+                                            TM_MoteMaker.ThrowSparkFlashMote(drawPos, pawn.Map, 1f);
+                                            TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_BracerBlock_NoFlash, drawPos, pawn.Map, .45f, .23f, 0f, .07f, 0, 0, 0, drawAngle);
+                                            SoundInfo info = SoundInfo.InMap(new TargetInfo(pawn.Position, pawn.Map, false), MaintenanceType.None);
+                                            TorannMagicDefOf.TM_MetalImpact.PlayOneShot(info);
                                         }
+                                        dinfo.SetAmount(0);
+                                        absorbed = true;
+                                        return false;
                                     }
                                 }
                                 //bracer of deflection blocks and reflects attack
                                 if (hd.def == TorannMagicDefOf.TM_ArtifactDeflectHD && Rand.Chance(.3f))
                                 {
-                                    if (instigator != null)
+                                    if (instigator != null && (dinfo.Weapon != null || dinfo.WeaponBodyPartGroup != null))
                                     {
-                                        if (dinfo.Weapon != null || dinfo.WeaponBodyPartGroup != null)
+                                        if (instigator.Map == pawn.Map)
                                         {
-                                            if (instigator.Map == pawn.Map)
-                                            {
-                                                Vector3 drawPos = pawn.DrawPos;
-                                                float drawAngle = (instigator.DrawPos - drawPos).AngleFlat();
-                                                drawPos.x += Mathf.Clamp(((instigator.DrawPos.x - drawPos.x) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
-                                                drawPos.z += Mathf.Clamp(((instigator.DrawPos.z - drawPos.z) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
-                                                TM_MoteMaker.ThrowSparkFlashMote(drawPos, pawn.Map, 1f);
-                                                TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_BracerBlock, drawPos, pawn.Map, .45f, .23f, 0f, .07f, 0, 0, 0, drawAngle);
-                                                SoundInfo info = SoundInfo.InMap(new TargetInfo(pawn.Position, pawn.Map, false), MaintenanceType.None);
-                                                TM_Action.DoReversalRandomTarget(dinfo, pawn, 0, 8f);
-                                                TorannMagicDefOf.TM_MetalImpact.PlayOneShot(info);
-                                            }
-                                            dinfo.SetAmount(0);
-                                            absorbed = true;
-                                            return false;
+                                            Vector3 drawPos = pawn.DrawPos;
+                                            float drawAngle = (instigator.DrawPos - drawPos).AngleFlat();
+                                            drawPos.x += Mathf.Clamp(((instigator.DrawPos.x - drawPos.x) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
+                                            drawPos.z += Mathf.Clamp(((instigator.DrawPos.z - drawPos.z) / 5f) + Rand.Range(-.1f, .1f), -.45f, .45f);
+                                            TM_MoteMaker.ThrowSparkFlashMote(drawPos, pawn.Map, 1f);
+                                            TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_BracerBlock, drawPos, pawn.Map, .45f, .23f, 0f, .07f, 0, 0, 0, drawAngle);
+                                            SoundInfo info = SoundInfo.InMap(new TargetInfo(pawn.Position, pawn.Map, false), MaintenanceType.None);
+                                            TM_Action.DoReversalRandomTarget(dinfo, pawn, 0, 8f);
+                                            TorannMagicDefOf.TM_MetalImpact.PlayOneShot(info);
                                         }
+                                        dinfo.SetAmount(0);
+                                        absorbed = true;
+                                        return false;
                                     }
                                 }
                             }
+                        }
+
+                        // Layer 3: Charge and severity shields (only consumed if Layer 2 did not evade/block)
+                        for (int i = 0; i < pawnHediffs.Count; i++)
+                        {
+                            Hediff hd = pawnHediffs[i];
                             //Commander "hold the line" shield mitigates damage at the physical level (shrugs off damage)
                             if (hd.def == TorannMagicDefOf.TM_HTLShieldHD)
                             {
@@ -5817,7 +5813,7 @@ namespace TorannMagic
                                     }
                                     absorbed = true;
                                     return false;
-                                }                                
+                                }
                             }
                             //Technoshield - reflects projectiles but only for ranged attacks less than a specific damage value, all or nothing
                             if ((hd.def == TorannMagicDefOf.TM_TechnoShieldHD && dinfo.Amount <= 10) ||
@@ -5827,7 +5823,7 @@ namespace TorannMagic
                             {
                                 if (dinfo.Weapon != null && dinfo.Weapon.IsRangedWeapon)
                                 {
-                                    if (pawn.Map != null)
+                                    if (pawn.Map != null && instigator != null)
                                     {
                                         Vector3 drawPos = pawn.DrawPos;
                                         drawPos.x += ((instigator.DrawPos.x - drawPos.x) / 20f) + Rand.Range(-.2f, .2f);
@@ -8371,6 +8367,45 @@ namespace TorannMagic
                         rect.xMin += 120f;
                         Widgets.Label(rect, num.ToStringPercent());
                         curY += 22f;
+
+                        // Also show unified Arcane Resistance (spell damage reduction & effect resist)
+                        float dmgRes = DefenseResolution.GetArcaneResistanceForDamage(pawn, includeAether: true);
+                        float effRes = DefenseResolution.GetTotalArcaneResistance(pawn, includePsychicSensitivity: true, includeConsciousness: false, includeAether: true);
+                        if (!Mathf.Approximately(dmgRes, 0f) || !Mathf.Approximately(effRes, 0f))
+                        {
+                            string resLabel = "TM_ArcaneResistanceLabel".CanTranslate()
+                                ? "TM_ArcaneResistanceLabel".Translate().Resolve()
+                                : "Arcane Resistance";
+                            Rect resRect = new Rect(0f, curY, width, 22f);
+                            Widgets.Label(resRect, resLabel.Truncate(120f, null));
+                            Rect valRect = resRect;
+                            valRect.xMin += 120f;
+                            Widgets.Label(valRect, dmgRes.ToStringPercent());
+                            if (Mouse.IsOver(resRect))
+                            {
+                                float baseStat = DefenseResolution.GetArcaneResistanceStatValue(pawn);
+                                float compBonus = DefenseResolution.GetCompArcaneResistanceBonus(pawn);
+                                float psychBonus = DefenseResolution.GetPsychicEffectResistanceOffset(pawn);
+                                float aetherBonus = DefenseResolution.GetAetherResistanceOffset(pawn);
+                                string tip = "TM_ArcaneResistanceTooltip".CanTranslate()
+                                    ? "TM_ArcaneResistanceTooltip".Translate(
+                                        dmgRes.ToStringPercent(),
+                                        effRes.ToStringPercent(),
+                                        baseStat.ToStringPercent(),
+                                        compBonus.ToStringPercent(),
+                                        psychBonus.ToStringPercent()).Resolve()
+                                    : $"Magic damage reduction: {dmgRes.ToStringPercent()}\nSpell effect resistance: {effRes.ToStringPercent()}\n(Stat {baseStat.ToStringPercent()}, Gear/Class {compBonus.ToStringPercent()}, Psychic effects {psychBonus.ToStringPercent()})";
+                                if (AetherFlow.AetherFlowToggleUtility.IsEnabled && !Mathf.Approximately(aetherBonus, 0f))
+                                {
+                                    string aetherLine = "TM_ArcaneResistanceAetherLine".CanTranslate()
+                                        ? "TM_ArcaneResistanceAetherLine".Translate(aetherBonus.ToStringPercent()).Resolve()
+                                        : $"Local Aether: {aetherBonus.ToStringPercent()}";
+                                    tip += "\n" + aetherLine;
+                                }
+                                TooltipHandler.TipRegion(resRect, tip);
+                            }
+                            curY += 22f;
+                        }
                     }
                 }
             }
