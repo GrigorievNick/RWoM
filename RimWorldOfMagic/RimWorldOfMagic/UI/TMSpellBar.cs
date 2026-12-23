@@ -15,7 +15,8 @@ namespace TorannMagic.Hud
     [StaticConstructorOnStartup]
     public static class TMSpellBar
     {
-        public const int KeepRecent = 3;
+        // mod setting, 1-8 (default 3)
+        public static int KeepRecent => Mathf.Clamp(ModOptions.ExtendedSettings.Get.spellBarRecent, 1, 8);
         private static Texture2D icon;
         private static readonly HashSet<string> LoggedErrors = new HashSet<string>();
 
@@ -40,6 +41,7 @@ namespace TorannMagic.Hud
 
             var state = GameComponent_TMSpellBar.Get();
             if (state == null) return;
+            state.ApplyDefault(pawn);
 
             var all = new List<Gizmo>();
             var spells = tmpSpells ??= new List<Command_PawnAbility>();
@@ -199,6 +201,8 @@ namespace TorannMagic.Hud
 
         private List<string> expanded = new List<string>();
         private Dictionary<string, string> recent = new Dictionary<string, string>();
+        // pawns already given the "starts expanded" default (mod setting)
+        private HashSet<string> defaulted = new HashSet<string>();
 
         private HashSet<string> expandedSet = new HashSet<string>(StringComparer.Ordinal);
         private readonly Dictionary<string, List<string>> recentLists = new Dictionary<string, List<string>>(StringComparer.Ordinal);
@@ -230,6 +234,12 @@ namespace TorannMagic.Hud
             return parsed;
         }
 
+        public void ApplyDefault(Pawn p)
+        {
+            if (p == null || !defaulted.Add(p.ThingID)) return;
+            if (ModOptions.ExtendedSettings.Get.spellBarStartExpanded) SetExpanded(p, true);
+        }
+
         public void Used(Pawn p, string defName)
         {
             if (p == null || string.IsNullOrEmpty(defName)) return;
@@ -257,10 +267,12 @@ namespace TorannMagic.Hud
             }
             Scribe_Collections.Look(ref expanded, "tmSpellBarExpanded", LookMode.Value);
             Scribe_Collections.Look(ref recent, "tmSpellBarRecent", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref defaulted, "tmSpellBarDefaulted", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 expanded ??= new List<string>();
                 recent ??= new Dictionary<string, string>();
+                defaulted ??= new HashSet<string>();
                 expandedSet = new HashSet<string>(expanded, StringComparer.Ordinal);
                 recentLists.Clear();
             }

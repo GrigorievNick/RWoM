@@ -28,7 +28,7 @@ namespace TorannMagic.Ideology
                 {
                     return ThoughtState.ActiveAtStage(1);
                 }
-                else if (HasLiveBrand(comp))
+                else if (ModOptions.ExtendedSettings.Get.brandMagicUse && HasLiveBrand(comp))
                 {
                     // holding a brand is sustained magic (it costs mana regen)
                     return ThoughtState.ActiveAtStage(1);

@@ -9,8 +9,6 @@ namespace TorannMagic.Golems.Extended
     // Mages: added to arcaneDmg in ResolveEnchantments. Spell-casting golems: GolemSpellPower.Multiplier.
     public static class ArcaneBrand
     {
-        public const float Cap = 1f;
-
         private static HediffDef def;
         private static bool resolved;
         public static HediffDef Def
@@ -30,7 +28,9 @@ namespace TorannMagic.Golems.Extended
                 HediffDef d = Def;
                 if (d == null || p?.health?.hediffSet == null) return 0f;
                 Pawn brander = BrandMath.ActiveBrander(p.health.hediffSet.GetFirstHediffOfDef(d));
-                return brander == null ? 0f : Mathf.Min(Cap, BrandMath.RawBonus(brander, SkillDefOf.Intellectual));
+                ModOptions.ExtendedSettings s = ModOptions.ExtendedSettings.Get;
+                if (brander == null || !s.arcaneBrand) return 0f;
+                return Mathf.Min(s.arcaneBrandCap, BrandMath.RawBonus(brander, SkillDefOf.Intellectual) * s.arcaneBrandStrength);
             }
             catch (Exception e)
             {
@@ -61,5 +61,8 @@ namespace TorannMagic.Golems.Extended
     public class Verb_BrandArcane : Verb_Brand
     {
         protected override HediffDef Effect => ArcaneBrand.Def;
+
+        public override bool ValidateTarget(LocalTargetInfo target, bool showMessages = true)
+            => GolemFeatureToggles.BrandAllowed(ModOptions.ExtendedSettings.Get.arcaneBrand, showMessages) && base.ValidateTarget(target, showMessages);
     }
 }

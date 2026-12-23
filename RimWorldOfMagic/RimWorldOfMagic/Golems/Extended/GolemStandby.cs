@@ -26,7 +26,7 @@ namespace TorannMagic.Golems.Extended
     public class GolemStandbyState : GameComponent
     {
         public const int CheckTicks = 60;
-        public const int IdleTicks = 600;
+        public static int IdleTicks => Mathf.RoundToInt(ModOptions.ExtendedSettings.Get.golemIdleSeconds * 60f);
         public const float IdleAwaken = 0.1f;
         // RoM's default, used when the old wake threshold was never recorded
         public const float RomDefaultAwaken = 1f;
@@ -85,7 +85,7 @@ namespace TorannMagic.Golems.Extended
             if (golem == null || comp == null || defaulted.Contains(golem.ThingID)) return;
             defaulted.Add(golem.ThingID);
             GolemRestIdleDefaults ext = golem.def.GetModExtension<GolemRestIdleDefaults>();
-            if (ext == null) return;
+            if (ext == null || !ModOptions.ExtendedSettings.Get.golemRestIdleDefault) return;
             comp.threatRange = ext.threatRange;
             comp.followsMaster = ext.followsMaster;
             comp.followsMasterDrafted = ext.followsMasterDrafted;
@@ -273,7 +273,8 @@ namespace TorannMagic.Golems.Extended
                 if (golem == null || golem.Faction != Faction.OfPlayer) return gizmos;
                 CompGolem comp = golem.TryGetComp<CompGolem>();
                 if (comp == null || GolemStandbyState.Get() == null) return gizmos;
-                return new Gizmo[] { new Gizmo_GolemEnergy(comp) }.Concat(gizmos).Concat(new Gizmo[] { Make(golem, comp) });
+                IEnumerable<Gizmo> bar = ModOptions.ExtendedSettings.Get.golemEnergyGizmo ? new Gizmo[] { new Gizmo_GolemEnergy(comp) } : new Gizmo[0];
+                return bar.Concat(gizmos).Concat(new Gizmo[] { Make(golem, comp) });
             }
             catch (Exception e)
             {

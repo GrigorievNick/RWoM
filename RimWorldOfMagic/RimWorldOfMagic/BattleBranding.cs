@@ -15,9 +15,9 @@ namespace TorannMagic
         public const float Radius = 40f;
         public const float RadiusSq = Radius * Radius;
         public const int PulseTicks = 120;
-        public const float ManaReserve = 0.2f;
-        // Lowest mana regen (1 = 100%) a new brand link may leave; manual brand casts use it too
-        public const float MinRegen = 0.2f;
+        // Mod settings (default 20% each). MinRegen: lowest mana regen (1 = 100%) a new brand link may leave; manual brand casts use it too
+        public static float ManaReserve => ModOptions.ExtendedSettings.Get.brandManaReserve;
+        public static float MinRegen => ModOptions.ExtendedSettings.Get.brandMinRegen;
 
         public enum Block { None, Mana, Regen }
 
@@ -96,6 +96,7 @@ namespace TorannMagic
             for (int i = 0; i < all.Count; i++)
             {
                 BrandSpell b = all[i];
+                if (Golems.Extended.GolemFeatureToggles.BrandOff(b.hediff)) continue;
                 for (int j = 0; j < powers.Count; j++)
                 {
                     if (powers[j]?.Def == b.ability)
@@ -117,6 +118,7 @@ namespace TorannMagic
             for (int i = 0; i < all.Count; i++)
             {
                 BrandSpell b = all[i];
+                if (Golems.Extended.GolemFeatureToggles.BrandOff(b.hediff)) continue;
                 if (!state.IsChosen(caster, b.ability.defName)) continue;
                 for (int j = 0; j < powers.Count; j++)
                 {
@@ -282,9 +284,12 @@ namespace TorannMagic
             try
             {
                 Pawn p = __instance;
-                if (p == null || !p.IsColonistPlayerControlled || Find.Selector?.IsSelected(p) != true) return;
+                if (p == null || !ModOptions.ExtendedSettings.Get.battleBranding) return;
+                if (!p.IsColonistPlayerControlled || Find.Selector?.IsSelected(p) != true) return;
                 if (!BattleBranding.HasAnyKnown(p)) return;
-                __result = AppendGizmo(__result, new Command_BattleBranding(p, BattleBranding.Known(p)));
+                List<BattleBranding.BrandSpell> known = BattleBranding.Known(p);   // empty when its brands are switched off
+                if (known.Count == 0) return;
+                __result = AppendGizmo(__result, new Command_BattleBranding(p, known));
             }
             catch (Exception e)
             {
@@ -363,6 +368,8 @@ namespace TorannMagic
 
         private List<string> enabled = new List<string>();
         private Dictionary<string, string> chosen = new Dictionary<string, string>();
+        // branders already given the "on for new branders" default (mod setting)
+        private HashSet<string> defaulted = new HashSet<string>();
 
         private HashSet<string> enabledSet = new HashSet<string>(StringComparer.Ordinal);
         private readonly Dictionary<string, HashSet<string>> chosenSets = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
@@ -460,8 +467,35 @@ namespace TorannMagic
             chosen[id] = string.Join(",", set);
         }
 
+        // Mod setting "on for new branders": a colonist who knows a brand starts with battle branding on, once
+        private void ApplyDefaults()
+        {
+            foreach (Map map in Find.Maps)
+            {
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (defaulted.Contains(p.ThingID) || BattleBranding.Known(p).Count == 0) continue;
+                    defaulted.Add(p.ThingID);
+                    SetEnabled(p, true);
+                }
+            }
+        }
+
         public override void GameComponentTick()
         {
+            ModOptions.ExtendedSettings s = ModOptions.ExtendedSettings.Get;
+            if (!s.battleBranding) return;
+            if (s.battleBrandingDefaultOn && Find.TickManager.TicksGame % 2500 == 0)
+            {
+                try
+                {
+                    ApplyDefaults();
+                }
+                catch (Exception e)
+                {
+                    Log.ErrorOnce("[TM] Battle branding default failed; skipped. " + e, 0x5EB4A13);
+                }
+            }
             if (enabledSet.Count == 0 || Find.TickManager.TicksGame % BattleBranding.PulseTicks != 0) return;
             var maps = Find.Maps;
             List<Pawn> buffer = BattleBranding.ColonistsBuffer;
@@ -499,10 +533,12 @@ namespace TorannMagic
             }
             Scribe_Collections.Look(ref enabled, "tmBattleBrandEnabled", LookMode.Value);
             Scribe_Collections.Look(ref chosen, "tmBattleBrandChosen", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref defaulted, "tmBattleBrandDefaulted", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 enabled ??= new List<string>();
                 chosen ??= new Dictionary<string, string>();
+                defaulted ??= new HashSet<string>();
                 enabledSet = new HashSet<string>(enabled, StringComparer.Ordinal);
                 chosenSets.Clear();
             }

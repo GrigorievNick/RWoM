@@ -73,7 +73,9 @@ namespace TorannMagic.Golems.Extended
                         cachedBase = baseStage;
                         nextRecalcTick = now + RecalcInterval;
                         Pawn brander = this.TryGetComp<HediffComp_BrandingBase>()?.BranderPawn;
-                        cachedStage = BuildStage(baseStage, BrandMath.RawBonus(brander, SkillDefOf.Melee));
+                        ModOptions.ExtendedSettings s = ModOptions.ExtendedSettings.Get;
+                        float raw = s.meleeBrand ? BrandMath.RawBonus(brander, SkillDefOf.Melee) * s.meleeBrandStrength : 0f;
+                        cachedStage = BuildStage(baseStage, raw);
                     }
                     return cachedStage;
                 }
@@ -85,6 +87,15 @@ namespace TorannMagic.Golems.Extended
             }
         }
 
+        // Cap from the mod settings (replaces the def's cap): hit, dodge, any other stat (e.g. VMM parry, counter)
+        private static float Cap(MeleeBrandStat s)
+        {
+            ModOptions.ExtendedSettings set = ModOptions.ExtendedSettings.Get;
+            if (s.stat == StatDefOf.MeleeHitChance) return set.meleeBrandHitCap;
+            if (s.stat == StatDefOf.MeleeDodgeChance) return set.meleeBrandDodgeCap;
+            return set.meleeBrandOtherCap;
+        }
+
         // Copy of the def's stage with live stat offsets; the def itself is never changed
         private HediffStage BuildStage(HediffStage baseStage, float raw)
         {
@@ -92,7 +103,7 @@ namespace TorannMagic.Golems.Extended
             List<MeleeBrandStat> stats = def.GetModExtension<MeleeBrandExtension>()?.stats;
             if (raw > 0f && stats != null)
                 foreach (MeleeBrandStat s in stats)
-                    if (s?.stat != null) offsets.Add(new StatModifier { stat = s.stat, value = Mathf.Min(raw, s.cap) });
+                    if (s?.stat != null) offsets.Add(new StatModifier { stat = s.stat, value = Mathf.Min(raw, Cap(s)) });
             return new HediffStage
             {
                 label = baseStage.label,
@@ -108,5 +119,8 @@ namespace TorannMagic.Golems.Extended
     {
         private static HediffDef def;
         protected override HediffDef Effect => def ??= DefDatabase<HediffDef>.GetNamed("TM_MeleeBrandHD");
+
+        public override bool ValidateTarget(LocalTargetInfo target, bool showMessages = true)
+            => GolemFeatureToggles.BrandAllowed(ModOptions.ExtendedSettings.Get.meleeBrand, showMessages) && base.ValidateTarget(target, showMessages);
     }
 }

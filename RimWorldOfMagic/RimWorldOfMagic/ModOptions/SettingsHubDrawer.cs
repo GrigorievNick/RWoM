@@ -22,7 +22,7 @@ namespace TorannMagic.ModOptions
     /// Clean 7-tab, card-grouped &amp; live-searchable Mod Settings Hub for Aetheric 1.7.
     /// Every setting sits inside a logically grouped subsection card with informative hover tooltips.
     /// </summary>
-    public static class SettingsHubDrawer
+    public static partial class SettingsHubDrawer
     {
         public static SettingsHubTab ActiveTab = SettingsHubTab.General;
         public static string SearchQuery = string.Empty;
@@ -669,6 +669,8 @@ namespace TorannMagic.ModOptions
                 DrawResourceBarColorsGrid(s, x, iw, ref cy, q);
             });
 
+            DrawExtendedSpellBarCard(s, w, ref y, q);
+
             DrawCard("vis_mark", "TM_SettingsSub_MarkersAppearance", "Pawn Markers & Undead Appearance",
                 "TM_SettingsSub_MarkersAppearanceHint", "Controls class badges over colonists, allies, enemy casters/fighters, and undead visuals.",
                 w, ref y, q, (float x, float iw, ref float cy) =>
@@ -973,6 +975,8 @@ namespace TorannMagic.ModOptions
                 DrawCheckbox("TM_ShowGolemsOnColonistBar", "Show active Golems on Colonist Bar", "TM_Tip_ShowGolemsOnColonistBar", ref s.showGolemsOnColonistBar, x, iw, ref cy, q);
             });
 
+            DrawExtendedGolemCards(s, w, ref y, q);
+
             DrawCard("evt_win", "TM_SettingsSub_AdvancedWindows", "Advanced Matrix Editors",
                 "TM_SettingsSub_AdvancedWindowsHint", "Open specialized windows for faction weights, modded faction tech overrides, and Golem tuning.",
                 w, ref y, q, (float x, float iw, ref float cy) =>
@@ -1220,6 +1224,7 @@ namespace TorannMagic.ModOptions
 
         public static void ApplyDefaultPreset(Settings s)
         {
+            s.extended = new ExtendedSettings();
             s.xpMultiplier = 1f;
             s.abilityCooldownMultiplier = 1f;
             s.combatAbilityCooldownMultiplier = 0.50f;

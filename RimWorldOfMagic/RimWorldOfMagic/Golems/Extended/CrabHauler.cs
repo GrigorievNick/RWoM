@@ -26,9 +26,11 @@ namespace TorannMagic.Golems.Extended
                 CarrierExtension ext = p.def.GetModExtension<CarrierExtension>();
                 if (ext == null) return;
                 if (CompCrabPylon.HasPylon(p)) { __result = 0f; return; }
-                if (__result <= 0f || ext.massCapacity <= __result) return;
-                __result = ext.massCapacity;
-                explanation?.Append(" -> " + ext.massCapacity.ToStringMassOffset() + " (" + p.def.label + ")");
+                // the setting replaces the def's 350 kg (crab hauler is the only carrier)
+                float cap = ext.massCapacity > 0f ? ModOptions.ExtendedSettings.Get.crabCaravanCapacity : 0f;
+                if (__result <= 0f || cap <= __result) return;
+                __result = cap;
+                explanation?.Append(" -> " + cap.ToStringMassOffset() + " (" + p.def.label + ")");
             }
             catch (Exception e)
             {

@@ -91,13 +91,15 @@ namespace TorannMagic.Golems.Extended
             tier > 0 ? "TM_GolemEnchantInspect".Translate(EffectLabel(effect), TierLabel(tier)) : null;
 
         // Effect sizes
-        public float EnergyMaxFactor => Has("maxMP") ? 1f + 0.15f * tier : 1f;
-        public float RegenFactor => Has("mpRegenRate") ? 1f + 0.3f * tier : 1f;
-        public float EfficiencyFactor => Has("mpCost") ? 1f + 0.15f * tier : 1f;
-        public float AbilityCostFactor => Has("mpCost") ? 1f - 0.1f * tier : 1f;
-        public float CooldownFactor => Has("coolDown") ? 1f - 0.1f * tier : 1f;
-        public float DamageFactor => Has("arcaneDmg") ? 1f + 0.1f * tier : 1f;
-        public float DurationFactor => Has("xpGain") ? 1f + 0.15f * tier : 1f;
+        // tier scaled by the mod setting "gem enchanting strength" (1 = as designed)
+        private float T => tier * ModOptions.ExtendedSettings.Get.enchantStrength;
+        public float EnergyMaxFactor => Has("maxMP") ? 1f + 0.15f * T : 1f;
+        public float RegenFactor => Has("mpRegenRate") ? 1f + 0.3f * T : 1f;
+        public float EfficiencyFactor => Has("mpCost") ? 1f + 0.15f * T : 1f;
+        public float AbilityCostFactor => Has("mpCost") ? 1f - 0.1f * T : 1f;
+        public float CooldownFactor => Has("coolDown") ? 1f - 0.1f * T : 1f;
+        public float DamageFactor => Has("arcaneDmg") ? 1f + 0.1f * T : 1f;
+        public float DurationFactor => Has("xpGain") ? 1f + 0.15f * T : 1f;
     }
 
     public static class GolemEnchant
@@ -171,6 +173,7 @@ namespace TorannMagic.Golems.Extended
         {
             try
             {
+                if (!ModOptions.ExtendedSettings.Get.golemEnchanting) return null;
                 if (!(clickedThing is Building_TMGolemBase ws) || ws.Faction != Faction.OfPlayer) return null;
                 CompGolemEnchant comp = ws.GetComp<CompGolemEnchant>();
                 if (comp == null) return null;

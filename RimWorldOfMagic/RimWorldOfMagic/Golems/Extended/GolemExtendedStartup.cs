@@ -99,6 +99,18 @@ namespace TorannMagic.Golems.Extended
                 postfix: M(typeof(GolemUpgradeGroup), nameof(GolemUpgradeGroup.AvailableNow_Postfix)));
             Run("golem gem slots", GolemEnchant.AddComps);
             Run("arcane brand golem spell power", () => GolemSpellPower.Multiplier = ArcaneBrand.Multiplier);
+
+            // Mod-setting switches (hide bills and build menu entries of switched-off features)
+            Run("feature switches", GolemFeatureToggles.Init);
+            TryPatch(harmony, "feature switches (bill list)",
+                AccessTools.PropertyGetter(typeof(RecipeDef), nameof(RecipeDef.AvailableNow)),
+                postfix: M(typeof(GolemFeatureToggles), nameof(GolemFeatureToggles.AvailableNow_Postfix)));
+            TryPatch(harmony, "feature switches (queued bills)",
+                AccessTools.Method(typeof(Bill_Production), "ShouldDoNow"),
+                postfix: M(typeof(GolemFeatureToggles), nameof(GolemFeatureToggles.ShouldDoNow_Postfix)));
+            TryPatch(harmony, "feature switches (build menu)",
+                AccessTools.PropertyGetter(typeof(Designator_Build), nameof(Designator_Build.Visible)),
+                postfix: M(typeof(GolemFeatureToggles), nameof(GolemFeatureToggles.DesignatorVisible_Postfix)));
         }
 
         // Startup step that is not a patch; a failure turns off only that feature

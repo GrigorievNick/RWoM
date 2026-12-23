@@ -17,6 +17,7 @@ namespace TorannMagic
         public override bool ValidateTarget(LocalTargetInfo target, bool showMessages = true)
         {
             if (!base.ValidateTarget(target, showMessages)) return false;
+            if (!ModOptions.ExtendedSettings.Get.brandRegenGuardManual) return true;
             var magic = CasterPawn == null ? null : SpiritRebirthCasting.SkillOwner(CasterPawn, Ability)?.GetCompAbilityUserMagic();
             if (!BattleBranding.RegenBlocked(magic, target.Pawn, Effect, out float after)) return true;
             if (showMessages)
@@ -43,7 +44,7 @@ namespace TorannMagic
             var magic = owner?.GetCompAbilityUserMagic();
             var target = currentTarget.Pawn;
             if (magic == null || !Accepts(CasterPawn, target)) return false;
-            if (BattleBranding.RegenBlocked(magic, target, Effect, out _)) return false;
+            if (ModOptions.ExtendedSettings.Get.brandRegenGuardManual && BattleBranding.RegenBlocked(magic, target, Effect, out _)) return false;
             var trial = GolemancerTrials.CaptureBrand(Ability, target);
             TM_Action.UpdateBrand(target, owner, magic, Effect);
             var marker = target.health.hediffSet.GetFirstHediffOfDef(Effect)?.TryGetComp<HediffComp_BrandingBase>();

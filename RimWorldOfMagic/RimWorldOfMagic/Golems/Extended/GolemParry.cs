@@ -11,10 +11,10 @@ namespace TorannMagic.Golems.Extended
     public static class GolemParry
     {
         public const string StoneGolemDef = "TM_StoneGolem";
-        public const float Chance = 0.35f;
-        public const float DamageReduction = 0.5f;   // a parried hit deals half damage
+        public static float Chance => ModOptions.ExtendedSettings.Get.stoneParryChance;
+        public static float DamageReduction => ModOptions.ExtendedSettings.Get.stoneParryReduction;   // 0.5: a parried hit deals half damage
         public const float FrontAngle = 180f;        // parries hits from the front half
-        public const float CounterChance = 0.25f;    // after a successful parry
+        public static float CounterChance => ModOptions.ExtendedSettings.Get.stoneCounterChance;    // after a successful parry
         public const int CounterCooldownTicks = 180;
         private static readonly Dictionary<int, int> lastCounter = new Dictionary<int, int>();
 
