@@ -134,6 +134,12 @@ namespace TorannMagic.Ideology
         private static readonly Dictionary<int, int> LastResearch = new Dictionary<int, int>();
         private static readonly Dictionary<int, int> LastMelee = new Dictionary<int, int>();
 
+        public static void ClearCaches()
+        {
+            LastResearch.Clear();
+            LastMelee.Clear();
+        }
+
         public static void Resolve()
         {
             if (resolved)
@@ -356,6 +362,11 @@ namespace TorannMagic.Ideology
         private static readonly Dictionary<int, KeyValuePair<int, int>> Cache = new Dictionary<int, KeyValuePair<int, int>>();
         private static TrainableDef haul;
         private static TrainableDef rescue;
+
+        public static void ClearCache()
+        {
+            Cache.Clear();
+        }
 
         protected override ThoughtState ShouldHaveThought(Pawn p)
         {
@@ -721,6 +732,31 @@ namespace TorannMagic.Ideology
         private static void Finalizer()
         {
             Victim = null;
+        }
+    }
+
+    // Clear static mood/count caches whenever a game starts or loads so IDs never collide across saves.
+    [HarmonyPatch(typeof(GameComponentUtility), nameof(GameComponentUtility.StartedNewGame))]
+    internal static class AA_ResetCachesOnNewGame_Patch
+    {
+        private static bool Prepare() => ModsConfig.IdeologyActive;
+
+        private static void Postfix()
+        {
+            AA_Work.ClearCaches();
+            ThoughtWorker_AA_Automation.ClearCache();
+        }
+    }
+
+    [HarmonyPatch(typeof(GameComponentUtility), nameof(GameComponentUtility.LoadedGame))]
+    internal static class AA_ResetCachesOnLoadGame_Patch
+    {
+        private static bool Prepare() => ModsConfig.IdeologyActive;
+
+        private static void Postfix()
+        {
+            AA_Work.ClearCaches();
+            ThoughtWorker_AA_Automation.ClearCache();
         }
     }
 }

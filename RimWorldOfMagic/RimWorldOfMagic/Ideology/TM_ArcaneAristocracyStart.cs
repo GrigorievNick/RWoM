@@ -7,14 +7,16 @@ using Verse;
 
 namespace TorannMagic.Ideology
 {
-    // The Exiled Golemancer scenario starts with an Arcane Aristocracy ideoligion built at game start.
-    // The scenario is looked up by defName, so without it nothing happens and the meme is just
-    // available in the ideoligion editor.
+    // Optional helper for starting Exiled Golemancer with an Arcane Aristocracy ideoligion.
+    // Disabled by default so we never silently overwrite an ideoligion the player chose or customized.
     [HarmonyPatch(typeof(GameComponentUtility), nameof(GameComponentUtility.StartedNewGame))]
     internal static class TM_ArcaneAristocracyStart
     {
         private const string ScenarioDefName = "TM_ExiledGolemancer";
         private static readonly string[] MemeNames = { "Structure_Ideological", "Transhumanist", "TM_ArcaneAristocracy" };
+
+        // Explicitly opt-in only; wired to ExtendedSettings.arcaneAristocracyAutoPick (default false).
+        internal static bool AutoPickEnabled = false;
 
         private static bool Prepare() => ModsConfig.IdeologyActive;
 
@@ -22,7 +24,7 @@ namespace TorannMagic.Ideology
         {
             try
             {
-                if (!IsGolemancerScenario() || Find.IdeoManager == null || Find.IdeoManager.classicMode)
+                if (!AutoPickEnabled || !IsGolemancerScenario() || Find.IdeoManager == null || Find.IdeoManager.classicMode)
                 {
                     return;
                 }

@@ -3,8 +3,8 @@
 
   <!-- Exiled Golemancer scenario (Defs/Scenarios/ExiledGolemancer.xml). -->
   <TM_ExiledGolemancer.label>追放されたゴーレマンサー</TM_ExiledGolemancer.label>
-  <TM_ExiledGolemancer.description>アカデミーは魔法を武器として教えた。だがあなたが知りたかったのは、物がどう作られるかだった。粘土はどうやって歩くことを覚えるのか、種はどうして木になると知っているのか。間違った問いを立てたせいで、あなたは追放された。\n\nアニマを保てるのはたった二体のゴーレムだけで、それを連れて何週間も歩いた。ようやく足を止めた場所には、川岸に粘土があり、何を作ってはならないかを告げる者は誰もいない。</TM_ExiledGolemancer.description>
-  <TM_ExiledGolemancer.scenario.summary>追放されたゴーレマンサー、粗末な従者が二体、そして盗んだ球体。</TM_ExiledGolemancer.scenario.summary>
+  <TM_ExiledGolemancer.description>アカデミーは魔法を武器として教えた。だがあなたが知りたかったのは、物がどう作られるかだった。粘土はどうやって歩くことを覚えるのか、種はどうして木になると知っているのか。間違った問いを立てたせいで、あなたは追放された。\n\nアニマを保てるのはたった五体のゴーレムだけで、それを連れて何週間も歩いた。ようやく足を止めた場所には、川岸に粘土があり、何を作ってはならないかを告げる者は誰もいない。</TM_ExiledGolemancer.description>
+  <TM_ExiledGolemancer.scenario.summary>追放されたゴーレマンサー、粗末な従者が五体、そして盗んだ球体。</TM_ExiledGolemancer.scenario.summary>
   <TM_ExiledGolemancer.scenario.parts.GameStartDialog.text>彼らはそれを異端と呼んだ。仲間の魔術師たちが力に飢える中、あなたは創造そのものを理解したかった。そのためにアカデミーはあなたを追放した。\n\n五体のゴーレムが、荷車の上で眠ったまま追放の旅に付き従った。料理をし、建物を建て、動物の世話をする木のゴーレム。畑仕事のための藁のゴーレムが二体。穴を掘り見張りに立つ、粘土と革のマハラル。そして残りすべてを運ぶ巨大な石の蟹。粗末だが、あなたのものだ。荷物に包まれているのは、去り際に盗んだ唯一の品。生のアーケイン・フォースでいまだ唸りを上げる、眠れる球体だ。\n\nこの谷を選んだのは、静けさと粘土のためだ。\n\nあなたは一人ではない。数日歩けば他の民の土地がある。交易できるほど近く、気がかりになるほど近い。</TM_ExiledGolemancer.scenario.parts.GameStartDialog.text>
 
 </LanguageData>

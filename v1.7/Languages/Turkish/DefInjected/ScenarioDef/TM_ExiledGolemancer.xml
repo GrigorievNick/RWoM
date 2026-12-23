@@ -3,8 +3,8 @@
 
   <!-- Exiled Golemancer scenario (Defs/Scenarios/ExiledGolemancer.xml). -->
   <TM_ExiledGolemancer.label>Sürgün Golemant</TM_ExiledGolemancer.label>
-  <TM_ExiledGolemancer.description>Akademi büyüyü bir silah olarak öğretiyordu. Sen ise şeylerin nasıl yapıldığını bilmek istiyordun: kil yürümeyi nasıl öğrenir, bir tohum ağaç olacağını nereden bilir. Yanlış sorular sorduğun için sürüldün.\n\nAnimasını taşıyabildiğin yalnızca iki golemle haftalarca yürüdün. Sonunda durduğun yerde nehir kıyısında kil var ve sana neyi inşa etmemen gerektiğini söyleyecek kimse yok.</TM_ExiledGolemancer.description>
-  <TM_ExiledGolemancer.scenario.summary>Sürgün bir golemant, iki kaba hizmetkâr ve çalıntı bir küre.</TM_ExiledGolemancer.scenario.summary>
+  <TM_ExiledGolemancer.description>Akademi büyüyü bir silah olarak öğretiyordu. Sen ise şeylerin nasıl yapıldığını bilmek istiyordun: kil yürümeyi nasıl öğrenir, bir tohum ağaç olacağını nereden bilir. Yanlış sorular sorduğun için sürüldün.\n\nAnimasını taşıyabildiğin yalnızca beş golemle haftalarca yürüdün. Sonunda durduğun yerde nehir kıyısında kil var ve sana neyi inşa etmemen gerektiğini söyleyecek kimse yok.</TM_ExiledGolemancer.description>
+  <TM_ExiledGolemancer.scenario.summary>Sürgün bir golemant, beş kaba hizmetkâr ve çalıntı bir küre.</TM_ExiledGolemancer.scenario.summary>
   <TM_ExiledGolemancer.scenario.parts.GameStartDialog.text>Buna sapkınlık dediler. Diğer büyücüler güce açken sen yaratılışın kendisini anlamak istedin ve bu yüzden Akademi seni sürdü.\n\nBeş golem seni sürgüne kadar izledi, arabanın üstünde uyku hâlinde: yemek pişiren, inşa eden ve hayvanlara bakan ahşap bir golem, tarlalar için iki saman golem, kazan ve nöbet tutan kil ve deriden bir maharal, ve geri kalan her şeyi taşıyan dev bir taş yengeç. Kabalar, ama senin. Bohçana sarılı duran şey, giderken çaldığın tek şey: hâlâ ham gizemli güçle uğuldayan uyku hâlindeki bir küre.\n\nBu vadiyi sessizliği ve kili için seçtin.\n\nYalnız değilsin. Başka halklar birkaç günlük yürüme mesafesinde topraklara sahip. Ticaret yapacak kadar yakın. Endişelenecek kadar yakın.</TM_ExiledGolemancer.scenario.parts.GameStartDialog.text>
 
 </LanguageData>

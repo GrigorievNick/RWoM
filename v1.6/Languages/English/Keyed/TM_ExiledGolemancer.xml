@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-
-  <!-- Exiled Golemancer scenario (Defs/Scenarios/ExiledGolemancer.xml). -->
-  <TM_StartingGearSummary>Starting colonist is equipped with: {0}</TM_StartingGearSummary>
-
-</LanguageData>

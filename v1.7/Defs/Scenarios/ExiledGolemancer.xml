@@ -61,9 +61,9 @@
     <label>The Exiled Golemancer</label>
     <description>The Academy taught magic as a weapon. You wanted to know how things are made: how clay learns to walk, how a seed knows to become a tree. For asking the wrong questions you were cast out.
 
-You walked for weeks with the only two golems you could carry the anima for. Where you finally stopped, there is clay in the riverbank and no one to tell you what not to build.</description>
+You walked for weeks with the only five golems you could carry the anima for. Where you finally stopped, there is clay in the riverbank and no one to tell you what not to build.</description>
     <scenario>
-      <summary>An exiled golemancer, two crude servants, and a stolen sphere.</summary>
+      <summary>An exiled golemancer, five crude servants, and a stolen sphere.</summary>
       <playerFaction>
         <def>PlayerFaction</def>
         <factionDef>TM_PlayerExiles</factionDef>
