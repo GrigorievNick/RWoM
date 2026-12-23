@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_Automation.stages.0.label>нет автоматонов</TM_AA_Automation.stages.0.label>
+  <TM_AA_Automation.stages.0.description>Мы сами делаем чёрную работу, как крестьяне. Где големы?</TM_AA_Automation.stages.0.description>
+  <TM_AA_Automation.stages.1.label>немного автоматонов</TM_AA_Automation.stages.1.label>
+  <TM_AA_Automation.stages.1.description>Голем-другой несёт тяготы колонии. Цивилизация начинается.</TM_AA_Automation.stages.1.description>
+  <TM_AA_Automation.stages.2.label>автоматизированная колония</TM_AA_Automation.stages.2.label>
+  <TM_AA_Automation.stages.2.description>Работу делают слуги из глины, стали и меха. Так и должны жить мудрые.</TM_AA_Automation.stages.2.description>
+  <TM_AA_BondedServant.stages.0.label>связанный слуга</TM_AA_BondedServant.stages.0.label>
+  <TM_AA_BondedServant.stages.0.description>Голем или механоид подчиняется только мне.</TM_AA_BondedServant.stages.0.description>
+  <TM_AA_Blade.stages.0.label>мастерство клинка</TM_AA_Blade.stages.0.label>
+  <TM_AA_Blade.stages.0.description>Хороший клинок у бедра и умение им владеть.</TM_AA_Blade.stages.0.description>
+  <TM_AA_Blade.stages.1.label>ношу огнестрел</TM_AA_Blade.stages.1.label>
+  <TM_AA_Blade.stages.1.description>Огнестрельное оружие. Инструмент слуг.</TM_AA_Blade.stages.1.description>
+  <TM_AA_HumanLeather.stages.0.label>ношу человеческую кожу</TM_AA_HumanLeather.stages.0.label>
+  <TM_AA_HumanLeather.stages.0.description>На мне чья-то кожа. Это ничем не лучше, чем есть людей.</TM_AA_HumanLeather.stages.0.description>
+  <TM_AA_Chores.stages.0.label>чёрная работа</TM_AA_Chores.stages.0.label>
+  <TM_AA_Chores.stages.0.description>Переноска и уборка. Работа для големов, а не для меня.</TM_AA_Chores.stages.0.description>
+  <TM_AA_FieldWork.stages.0.label>полевые работы</TM_AA_FieldWork.stages.0.label>
+  <TM_AA_FieldWork.stages.0.description>Сеять, жать, рубить. Крестьянский труд.</TM_AA_FieldWork.stages.0.description>
+  <TM_AA_AnimalChores.stages.0.label>работа со скотом</TM_AA_AnimalChores.stages.0.label>
+  <TM_AA_AnimalChores.stages.0.description>Доить, стричь, забивать. Работа конюха.</TM_AA_AnimalChores.stages.0.description>
+  <TM_AA_Craft.stages.0.label>ремесло или стройка</TM_AA_Craft.stages.0.label>
+  <TM_AA_Craft.stages.0.description>Созидание — благороднейший труд.</TM_AA_Craft.stages.0.description>
+  <TM_AA_Research.stages.0.label>исследования</TM_AA_Research.stages.0.label>
+  <TM_AA_Research.stages.0.description>Знание возвышает общество.</TM_AA_Research.stages.0.description>
+  <TM_AA_TameTrain.stages.0.label>приручение или дрессировка</TM_AA_TameTrain.stages.0.label>
+  <TM_AA_TameTrain.stages.0.description>Ещё один зверь поставлен на службу.</TM_AA_TameTrain.stages.0.description>
+  <TM_AA_Spell.stages.0.label>сотворил(а) заклинание</TM_AA_Spell.stages.0.label>
+  <TM_AA_Spell.stages.0.description>Магия — наше право по рождению.</TM_AA_Spell.stages.0.description>
+  <TM_AA_Melee.stages.0.label>упражнялся(ась) с клинком</TM_AA_Melee.stages.0.label>
+  <TM_AA_Melee.stages.0.description>Сталь оттачивает разум.</TM_AA_Melee.stages.0.description>
+  <TM_AA_CookedPlain.stages.0.label>простая стряпня</TM_AA_CookedPlain.stages.0.label>
+  <TM_AA_CookedPlain.stages.0.description>Похлёбка и пеммикан. Работа кухарки.</TM_AA_CookedPlain.stages.0.description>
+  <TM_AA_CookedLavish.stages.0.label>изысканное блюдо</TM_AA_CookedLavish.stages.0.label>
+  <TM_AA_CookedLavish.stages.0.description>Изысканная кухня — это искусство.</TM_AA_CookedLavish.stages.0.description>
+  <TM_AA_TailoredPlain.stages.0.label>шитьё простой одежды</TM_AA_TailoredPlain.stages.0.label>
+  <TM_AA_TailoredPlain.stages.0.description>Работа швеи.</TM_AA_TailoredPlain.stages.0.description>
+  <TM_AA_TailoredMagic.stages.0.label>магическое одеяние</TM_AA_TailoredMagic.stages.0.label>
+  <TM_AA_TailoredMagic.stages.0.description>Сотканная сила. Достойная работа.</TM_AA_TailoredMagic.stages.0.description>
+  <TM_AA_KinDied.stages.0.label>родич {0} умер</TM_AA_KinDied.stages.0.label>
+  <TM_AA_KinDied.stages.0.description>Одного из нас больше нет. Разум и душа потеряны зря.</TM_AA_KinDied.stages.0.description>
+  <TM_AA_WitnessedKinDeath.stages.0.label>видел(а) смерть родича {0}</TM_AA_WitnessedKinDeath.stages.0.label>
+  <TM_AA_WitnessedKinDeath.stages.0.description>Я видел(а), как умирает один из нас.</TM_AA_WitnessedKinDeath.stages.0.description>
+  <TM_AA_KinLost.stages.0.label>родич {0} потерян</TM_AA_KinLost.stages.0.label>
+  <TM_AA_KinLost.stages.0.description>Одного из нас больше нет, и мы не смогли этому помешать.</TM_AA_KinLost.stages.0.description>
+  <TM_AA_ObservedKinCorpse.stages.0.label>видел(а) труп родича</TM_AA_ObservedKinCorpse.stages.0.label>
+  <TM_AA_ObservedKinCorpse.stages.0.description>Один из нас лежит мёртвым и непогребённым.</TM_AA_ObservedKinCorpse.stages.0.description>
+  <TM_AA_ObservedRottingKinCorpse.stages.0.label>видел(а) гниющий труп родича</TM_AA_ObservedRottingKinCorpse.stages.0.label>
+  <TM_AA_ObservedRottingKinCorpse.stages.0.description>Один из нас гниёт там, где пал.</TM_AA_ObservedRottingKinCorpse.stages.0.description>
+  <TM_AA_ButcheredKin.stages.0.label>разделал(а) родича</TM_AA_ButcheredKin.stages.0.label>
+  <TM_AA_ButcheredKin.stages.0.description>Я разделал(а) одного из нас, как животное.</TM_AA_ButcheredKin.stages.0.description>
+  <TM_AA_KnowButcheredKin.stages.0.label>родича разделали</TM_AA_KnowButcheredKin.stages.0.label>
+  <TM_AA_KnowButcheredKin.stages.0.description>Одного из нас разделали, как животное.</TM_AA_KnowButcheredKin.stages.0.description>
+  <TM_AA_KinExecuted.stages.0.label>родича казнили (заслуженно)</TM_AA_KinExecuted.stages.0.label>
+  <TM_AA_KinExecuted.stages.0.description>Одного из нас казнили. Даже если заслуженно, это потеря.</TM_AA_KinExecuted.stages.0.description>
+  <TM_AA_KinExecuted.stages.1.label>родича усыпили</TM_AA_KinExecuted.stages.1.label>
+  <TM_AA_KinExecuted.stages.1.description>Одного из нас усыпили.</TM_AA_KinExecuted.stages.1.description>
+  <TM_AA_KinExecuted.stages.2.label>родича казнили</TM_AA_KinExecuted.stages.2.label>
+  <TM_AA_KinExecuted.stages.2.description>Одного из нас казнили.</TM_AA_KinExecuted.stages.2.description>
+  <TM_AA_KinExecuted.stages.3.label>родича жестоко казнили</TM_AA_KinExecuted.stages.3.label>
+  <TM_AA_KinExecuted.stages.3.description>Одного из нас казнили, и не милосердно.</TM_AA_KinExecuted.stages.3.description>
+
+</LanguageData>

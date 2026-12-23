@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Exiled Golemancer trait (Defs/TraitDefs/Traits_LoveOfCreation.xml). -->
+  <TM_LoveOfCreation.degreeDatas.love_of_creation.label>創造への愛</TM_LoveOfCreation.degreeDatas.love_of_creation.label>
+  <TM_LoveOfCreation.degreeDatas.love_of_creation.description>{PAWN_nameDef}は、物が何のためにあるかよりも、どう作られるかに昔から関心を寄せてきた。作業台や足場で過ごした長い夜が確かな手を与え、{PAWN_pronoun}は製作と建設が速く、建設をしくじることもめったにない。</TM_LoveOfCreation.degreeDatas.love_of_creation.description>
+
+</LanguageData>

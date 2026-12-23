@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_Automation.stages.0.label>没有自动仆从</TM_AA_Automation.stages.0.label>
+  <TM_AA_Automation.stages.0.description>我们像农民一样自己干苦活。魔像在哪儿？</TM_AA_Automation.stages.0.description>
+  <TM_AA_Automation.stages.1.label>有些自动仆从</TM_AA_Automation.stages.1.label>
+  <TM_AA_Automation.stages.1.description>一两个魔像承担着殖民地的重负。文明开始了。</TM_AA_Automation.stages.1.description>
+  <TM_AA_Automation.stages.2.label>自动化殖民地</TM_AA_Automation.stages.2.label>
+  <TM_AA_Automation.stages.2.description>黏土、钢铁和毛皮做成的仆从包揽了工作。智者就该这样生活。</TM_AA_Automation.stages.2.description>
+  <TM_AA_BondedServant.stages.0.label>契约仆从</TM_AA_BondedServant.stages.0.label>
+  <TM_AA_BondedServant.stages.0.description>有一个魔像或机械体只听命于我。</TM_AA_BondedServant.stages.0.description>
+  <TM_AA_Blade.stages.0.label>剑术精湛</TM_AA_Blade.stages.0.label>
+  <TM_AA_Blade.stages.0.description>腰间一把好剑，还有使用它的本领。</TM_AA_Blade.stages.0.description>
+  <TM_AA_Blade.stages.1.label>携带枪械</TM_AA_Blade.stages.1.label>
+  <TM_AA_Blade.stages.1.description>一把枪。仆人的工具。</TM_AA_Blade.stages.1.description>
+  <TM_AA_HumanLeather.stages.0.label>穿着人皮</TM_AA_HumanLeather.stages.0.label>
+  <TM_AA_HumanLeather.stages.0.description>我穿着别人的皮。这跟吃人没什么两样。</TM_AA_HumanLeather.stages.0.description>
+  <TM_AA_Chores.stages.0.label>干了杂活</TM_AA_Chores.stages.0.label>
+  <TM_AA_Chores.stages.0.description>搬运和擦洗。这是魔像的活，不是我的。</TM_AA_Chores.stages.0.description>
+  <TM_AA_FieldWork.stages.0.label>干了农活</TM_AA_FieldWork.stages.0.label>
+  <TM_AA_FieldWork.stages.0.description>播种、收割、砍伐。农夫的劳作。</TM_AA_FieldWork.stages.0.description>
+  <TM_AA_AnimalChores.stages.0.label>照料了牲畜</TM_AA_AnimalChores.stages.0.label>
+  <TM_AA_AnimalChores.stages.0.description>挤奶、剪毛、屠宰。马夫的活计。</TM_AA_AnimalChores.stages.0.description>
+  <TM_AA_Craft.stages.0.label>制作或建造</TM_AA_Craft.stages.0.label>
+  <TM_AA_Craft.stages.0.description>创造是最高贵的工作。</TM_AA_Craft.stages.0.description>
+  <TM_AA_Research.stages.0.label>做了研究</TM_AA_Research.stages.0.label>
+  <TM_AA_Research.stages.0.description>知识提升社会。</TM_AA_Research.stages.0.description>
+  <TM_AA_TameTrain.stages.0.label>驯服或训练了动物</TM_AA_TameTrain.stages.0.label>
+  <TM_AA_TameTrain.stages.0.description>又一头野兽为我们效力。</TM_AA_TameTrain.stages.0.description>
+  <TM_AA_Spell.stages.0.label>施放了法术</TM_AA_Spell.stages.0.label>
+  <TM_AA_Spell.stages.0.description>魔法是我们与生俱来的权利。</TM_AA_Spell.stages.0.description>
+  <TM_AA_Melee.stages.0.label>练习剑术</TM_AA_Melee.stages.0.label>
+  <TM_AA_Melee.stages.0.description>钢铁磨砺心智。</TM_AA_Melee.stages.0.description>
+  <TM_AA_CookedPlain.stages.0.label>做了普通饭菜</TM_AA_CookedPlain.stages.0.label>
+  <TM_AA_CookedPlain.stages.0.description>稀粥和干肉饼。厨房女仆的活。</TM_AA_CookedPlain.stages.0.description>
+  <TM_AA_CookedLavish.stages.0.label>烹制了精美饭菜</TM_AA_CookedLavish.stages.0.label>
+  <TM_AA_CookedLavish.stages.0.description>美食是一门艺术。</TM_AA_CookedLavish.stages.0.description>
+  <TM_AA_TailoredPlain.stages.0.label>缝制了普通衣服</TM_AA_TailoredPlain.stages.0.label>
+  <TM_AA_TailoredPlain.stages.0.description>女裁缝的活。</TM_AA_TailoredPlain.stages.0.description>
+  <TM_AA_TailoredMagic.stages.0.label>制作了魔法服饰</TM_AA_TailoredMagic.stages.0.label>
+  <TM_AA_TailoredMagic.stages.0.description>织就的力量。值得做的工作。</TM_AA_TailoredMagic.stages.0.description>
+  <TM_AA_KinDied.stages.0.label>同胞{0}死了</TM_AA_KinDied.stages.0.label>
+  <TM_AA_KinDied.stages.0.description>我们中的一员离去了。一个心智和一个灵魂，就此浪费。</TM_AA_KinDied.stages.0.description>
+  <TM_AA_WitnessedKinDeath.stages.0.label>目睹同胞{0}死亡</TM_AA_WitnessedKinDeath.stages.0.label>
+  <TM_AA_WitnessedKinDeath.stages.0.description>我亲眼看着我们中的一员死去。</TM_AA_WitnessedKinDeath.stages.0.description>
+  <TM_AA_KinLost.stages.0.label>失去了同胞{0}</TM_AA_KinLost.stages.0.label>
+  <TM_AA_KinLost.stages.0.description>我们中的一员离去了，而我们没能阻止。</TM_AA_KinLost.stages.0.description>
+  <TM_AA_ObservedKinCorpse.stages.0.label>看到同胞的尸体</TM_AA_ObservedKinCorpse.stages.0.label>
+  <TM_AA_ObservedKinCorpse.stages.0.description>我们中的一员死了，无人埋葬。</TM_AA_ObservedKinCorpse.stages.0.description>
+  <TM_AA_ObservedRottingKinCorpse.stages.0.label>看到同胞腐烂的尸体</TM_AA_ObservedRottingKinCorpse.stages.0.label>
+  <TM_AA_ObservedRottingKinCorpse.stages.0.description>我们中的一员就在倒下的地方腐烂。</TM_AA_ObservedRottingKinCorpse.stages.0.description>
+  <TM_AA_ButcheredKin.stages.0.label>屠宰了同胞</TM_AA_ButcheredKin.stages.0.label>
+  <TM_AA_ButcheredKin.stages.0.description>我像宰牲畜一样肢解了我们中的一员。</TM_AA_ButcheredKin.stages.0.description>
+  <TM_AA_KnowButcheredKin.stages.0.label>同胞被屠宰</TM_AA_KnowButcheredKin.stages.0.label>
+  <TM_AA_KnowButcheredKin.stages.0.description>我们中的一员像牲畜一样被肢解了。</TM_AA_KnowButcheredKin.stages.0.description>
+  <TM_AA_KinExecuted.stages.0.label>同胞被处决（正当）</TM_AA_KinExecuted.stages.0.label>
+  <TM_AA_KinExecuted.stages.0.description>我们中的一员被处决了。即便罪有应得，也是一种浪费。</TM_AA_KinExecuted.stages.0.description>
+  <TM_AA_KinExecuted.stages.1.label>同胞被安乐死</TM_AA_KinExecuted.stages.1.label>
+  <TM_AA_KinExecuted.stages.1.description>我们中的一员被安乐死了。</TM_AA_KinExecuted.stages.1.description>
+  <TM_AA_KinExecuted.stages.2.label>同胞被处决</TM_AA_KinExecuted.stages.2.label>
+  <TM_AA_KinExecuted.stages.2.description>我们中的一员被处决了。</TM_AA_KinExecuted.stages.2.description>
+  <TM_AA_KinExecuted.stages.3.label>同胞被残忍处决</TM_AA_KinExecuted.stages.3.label>
+  <TM_AA_KinExecuted.stages.3.description>我们中的一员被处决了，而且死得并不痛快。</TM_AA_KinExecuted.stages.3.description>
+
+</LanguageData>

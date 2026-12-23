@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_ArcaneAristocracy.label>アーケイン貴族制</TM_ArcaneAristocracy.label>
+  <TM_ArcaneAristocracy.description>我らは知性の貴族である。科学と魔法が社会を高め、ゴーレムと機械と調教された獣がその重荷を担う。我らの手は炉と書物と呪文と刃のためにあり、モップや鋤のためにはない。同胞の死は大惨事だが、世界のその他の死者は我らの知るところではない。</TM_ArcaneAristocracy.description>
+  <TM_ArcaneAristocracy.generalRules.rulesStrings>
+    <li>memeAdjective-&gt;アーケイン</li>
+    <li>memeAdjective-&gt;高貴な</li>
+    <li>memeConcept-&gt;アーケインの貴族</li>
+    <li>memeHyphenPrefix-&gt;アーケイン</li>
+  </TM_ArcaneAristocracy.generalRules.rulesStrings>
+  <TM_ArcaneAristocracy.descriptionMaker.rules.rulesStrings>
+    <li>creation(tag=meme_ArcaneAristocracy)-&gt;[deity0_name]は最初のゴーレマンサーたちに粘土と石から従者を形作る術を教えた。賢者が決して身をかがめずに済むように。</li>
+    <li>episode(uses=1,tag=meme_ArcaneAristocracy)-&gt;円環の最初の一人が倒れたとき、[deity0_name]は一年のあいだ嘆き悲しみ、円環の者を二度と無駄死にさせないと誓った。</li>
+  </TM_ArcaneAristocracy.descriptionMaker.rules.rulesStrings>
+
+</LanguageData>

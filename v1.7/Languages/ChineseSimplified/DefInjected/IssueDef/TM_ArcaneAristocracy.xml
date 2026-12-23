@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_Automation.label>自动化</TM_AA_Automation.label>
+  <TM_AA_Servants.label>契约仆从</TM_AA_Servants.label>
+  <TM_AA_Labor.label>高贵劳作</TM_AA_Labor.label>
+  <TM_AA_Blade.label>刀剑文化</TM_AA_Blade.label>
+  <TM_AA_Kin.label>我们的逝者</TM_AA_Kin.label>
+
+</LanguageData>

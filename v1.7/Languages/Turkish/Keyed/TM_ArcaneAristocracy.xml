@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_ArcaneAristocracyStart_Label>Gizemli Aristokrasi</TM_ArcaneAristocracyStart_Label>
+  <TM_ArcaneAristocracyStart_Text>Sürgün golemantlar olarak kolonistlerin {1} memlerinden oluşan {0} ideodinine bağlı. Bu ideodin bu başlangıç için yaratıldı ve iniş öncesinde seçilen ideodinin yerini alıyor.\n\nİlkelerini İdeodin sekmesinde görebilirsin.</TM_ArcaneAristocracyStart_Text>
+
+</LanguageData>

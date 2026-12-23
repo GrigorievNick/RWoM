@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Exiled Golemancer trait (Defs/TraitDefs/Traits_LoveOfCreation.xml). -->
+  <TM_LoveOfCreation.degreeDatas.love_of_creation.label>любов до творення</TM_LoveOfCreation.degreeDatas.love_of_creation.label>
+  <TM_LoveOfCreation.degreeDatas.love_of_creation.description>{PAWN_nameDef} завжди більше цікавило, як речі зроблено, ніж для чого вони потрібні. Після довгих ночей за верстатом і на риштуванні в {PAWN_nameDef} упевнені руки: {PAWN_pronoun} швидше майструє й будує та рідко псує будівлі.</TM_LoveOfCreation.degreeDatas.love_of_creation.description>
+
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_ArcaneAristocracyStart_Label>Aristocracia arcana</TM_ArcaneAristocracyStart_Label>
+  <TM_ArcaneAristocracyStart_Text>Como golemantes exiliados, tus colonos siguen {0}, una ideoligión de los memes {1}. Se creó para este inicio y sustituye a la ideoligión elegida antes del aterrizaje.\n\nConsulta sus preceptos en la pestaña Ideoligión.</TM_ArcaneAristocracyStart_Text>
+
+</LanguageData>

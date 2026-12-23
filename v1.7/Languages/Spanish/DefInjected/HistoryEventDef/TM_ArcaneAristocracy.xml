@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_ObservedKinCorpse.label>vio el cadáver de un hermano</TM_AA_ObservedKinCorpse.label>
+  <TM_AA_ObservedRottingKinCorpse.label>vio el cadáver putrefacto de un hermano</TM_AA_ObservedRottingKinCorpse.label>
+
+</LanguageData>

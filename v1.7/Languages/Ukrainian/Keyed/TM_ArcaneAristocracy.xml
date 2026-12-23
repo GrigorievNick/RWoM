@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_ArcaneAristocracyStart_Label>Магічна аристократія</TM_ArcaneAristocracyStart_Label>
+  <TM_ArcaneAristocracyStart_Text>Як вигнані големанти, ваші колоністи сповідують ідеологію {0} з мемами: {1}. Її створено для цього старту, і вона замінює ідеологію, обрану перед висадкою.\n\nЇї принципи можна переглянути на вкладці «Ідеологія».</TM_ArcaneAristocracyStart_Text>
+
+</LanguageData>

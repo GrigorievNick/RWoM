@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Exiled Golemancer trait (Defs/TraitDefs/Traits_LoveOfCreation.xml). -->
+  <TM_LoveOfCreation.degreeDatas.love_of_creation.label>热爱创造</TM_LoveOfCreation.degreeDatas.love_of_creation.label>
+  <TM_LoveOfCreation.degreeDatas.love_of_creation.description>比起东西有什么用，{PAWN_nameDef}一直更关心它们是怎么做出来的。在工作台前和脚手架上度过的漫漫长夜让{PAWN_objective}有了一双稳健的手：{PAWN_pronoun}制作和建造得更快，也很少搞砸建筑。</TM_LoveOfCreation.degreeDatas.love_of_creation.description>
+
+</LanguageData>

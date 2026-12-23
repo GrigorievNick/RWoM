@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_ObservedKinCorpse.label>видел труп родича</TM_AA_ObservedKinCorpse.label>
+  <TM_AA_ObservedRottingKinCorpse.label>видел гниющий труп родича</TM_AA_ObservedRottingKinCorpse.label>
+
+</LanguageData>

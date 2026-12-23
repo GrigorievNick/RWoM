@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_Automation.label>automação</TM_AA_Automation.label>
+  <TM_AA_Servants.label>servos vinculados</TM_AA_Servants.label>
+  <TM_AA_Labor.label>trabalho nobre</TM_AA_Labor.label>
+  <TM_AA_Blade.label>cultura da lâmina</TM_AA_Blade.label>
+  <TM_AA_Kin.label>os nossos mortos</TM_AA_Kin.label>
+
+</LanguageData>

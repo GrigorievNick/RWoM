@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_ArcaneAristocracy.label>gizemli aristokrasi</TM_ArcaneAristocracy.label>
+  <TM_ArcaneAristocracy.description>Biz aklın soylularıyız. Bilim ve büyü toplumu yüceltir; golemler, makineler ve eğitilmiş hayvanlar onun yükünü taşır. Ellerimiz paspas ya da saban için değil; ocak, kitap, büyü ve kılıç içindir. Bizden birinin ölümü bir felakettir; dünyanın geri kalan ölüleri bizi ilgilendirmez.</TM_ArcaneAristocracy.description>
+  <TM_ArcaneAristocracy.generalRules.rulesStrings>
+    <li>memeAdjective-&gt;gizemli</li>
+    <li>memeAdjective-&gt;soylu</li>
+    <li>memeConcept-&gt;gizemli soyluluk</li>
+    <li>memeHyphenPrefix-&gt;arkano</li>
+  </TM_ArcaneAristocracy.generalRules.rulesStrings>
+  <TM_ArcaneAristocracy.descriptionMaker.rules.rulesStrings>
+    <li>creation(tag=meme_ArcaneAristocracy)-&gt;[deity0_name], ilk golemantlara kil ve taştan hizmetkârlar biçimlendirmeyi öğretti, böylece bilgeler asla eğilmek zorunda kalmayacaktı.</li>
+    <li>episode(uses=1,tag=meme_ArcaneAristocracy)-&gt;Çemberin ilki düştüğünde [deity0_name] bir yıl yas tuttu ve çemberden hiç kimsenin bir daha ziyan olmayacağına yemin etti.</li>
+  </TM_ArcaneAristocracy.descriptionMaker.rules.rulesStrings>
+
+</LanguageData>

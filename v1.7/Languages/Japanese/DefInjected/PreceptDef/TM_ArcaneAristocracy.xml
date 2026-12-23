@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_Automation_Required.label>必須</TM_AA_Automation_Required.label>
+  <TM_AA_Automation_Required.description>文明的な入植地はオートマトンで回る。ゴーレム、メカノイド、そして運搬や救助を調教された動物だ。それらなしで暮らすのは野蛮である。</TM_AA_Automation_Required.description>
+  <TM_AA_Servants_Required.label>崇高</TM_AA_Servants_Required.label>
+  <TM_AA_Servants_Required.description>ゴーレムと契約したゴーレマンサー、あるいはメカノイドと繋がったメカニターこそ、我らの理想を体現する。</TM_AA_Servants_Required.description>
+  <TM_AA_Labor_Required.label>高貴な仕事のみ</TM_AA_Labor_Required.label>
+  <TM_AA_Labor_Required.description>運搬、掃除、畑仕事、動物の世話、質素な料理、質素な裁縫は我らにふさわしくない。製作、建設、研究、調教と訓練、呪文詠唱、剣術、豪華な料理、魔法の裁縫は我らを高める。各仕事は一日のあいだ気分に影響し、上限まで重なる。</TM_AA_Labor_Required.description>
+  <TM_AA_Blade_Required.label>剣の文化</TM_AA_Blade_Required.label>
+  <TM_AA_Blade_Required.description>貴族は刃を帯び、その使い方を知る。銃は従者のものだ。</TM_AA_Blade_Required.description>
+  <TM_AA_Kin_Required.label>同胞は神聖</TM_AA_Kin_Required.label>
+  <TM_AA_Kin_Required.description>信仰を同じくする者の死は、どこの出であれ大惨事である。改宗を控えた者は通常どおり悼まれる。敵や部外者の死は我らにとって何の意味もない。人の革を身に着けるのは食人と同じくらい卑しい。</TM_AA_Kin_Required.description>
+
+</LanguageData>

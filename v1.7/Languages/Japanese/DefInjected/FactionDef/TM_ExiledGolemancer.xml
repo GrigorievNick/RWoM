@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Exiled Golemancer scenario (Defs/Scenarios/ExiledGolemancer.xml). -->
+  <TM_PlayerExiles.label>追放者</TM_PlayerExiles.label>
+  <TM_PlayerExiles.description>自分たちを追い出した人々から遠く離れた地に、居場所を築こうとする一握りの追放者たち。</TM_PlayerExiles.description>
+  <TM_PlayerExiles.pawnSingular>追放者</TM_PlayerExiles.pawnSingular>
+  <TM_PlayerExiles.pawnsPlural>追放者たち</TM_PlayerExiles.pawnsPlural>
+
+</LanguageData>

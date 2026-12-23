@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_Automation_Required.label>zorunlu</TM_AA_Automation_Required.label>
+  <TM_AA_Automation_Required.description>Medeni bir koloni otomatlarla işler: golemler, mekanoitler ve taşıma ya da kurtarma için eğitilmiş hayvanlar. Onlarsız yaşamak barbarlıktır.</TM_AA_Automation_Required.description>
+  <TM_AA_Servants_Required.label>yüceltilir</TM_AA_Servants_Required.label>
+  <TM_AA_Servants_Required.description>Bir goleme bağlı bir golemant ya da bir mekanoite bağlı bir mekanitör idealimizi temsil eder.</TM_AA_Servants_Required.description>
+  <TM_AA_Labor_Required.label>yalnızca soylu iş</TM_AA_Labor_Required.label>
+  <TM_AA_Labor_Required.description>Taşımak, temizlik, tarla işi, hayvan işleri, sade yemek pişirmek ve sade terzilik bizim seviyemizin altındadır. Üretim, inşaat, araştırma, evcilleştirme ve eğitim, büyü yapmak, kılıç ustalığı, gösterişli yemek ve büyülü terzilik bizi yüceltir. Her iş bir günlük bir ruh hâli bırakır; bunlar bir sınıra kadar birikir.</TM_AA_Labor_Required.description>
+  <TM_AA_Blade_Required.label>kılıç kültürü</TM_AA_Blade_Required.label>
+  <TM_AA_Blade_Required.description>Bir soylu kılıç taşır ve onu kullanmayı bilir. Silahlar hizmetkârlar içindir.</TM_AA_Blade_Required.description>
+  <TM_AA_Kin_Required.label>soydaşlar kutsaldır</TM_AA_Kin_Required.label>
+  <TM_AA_Kin_Required.description>İnancımızı paylaşan birinin ölümü, nereden gelmiş olursa olsun bir felakettir. Aramızda henüz din değiştirecek olanlara olağan şekilde yas tutulur. Düşmanların ve yabancıların ölüleri bizim için hiçbir şey ifade etmez. İnsan derisi giymek yamyamlık kadar iğrençtir.</TM_AA_Kin_Required.description>
+
+</LanguageData>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_Automation_Required.label>obrigatória</TM_AA_Automation_Required.label>
+  <TM_AA_Automation_Required.description>Uma colónia civilizada funciona com autómatos: golens, mecanoides e animais treinados para carregar ou resgatar. Viver sem eles é barbárie.</TM_AA_Automation_Required.description>
+  <TM_AA_Servants_Required.label>exaltados</TM_AA_Servants_Required.label>
+  <TM_AA_Servants_Required.description>Um golemante ligado a um golem, ou um mecanitor ligado a um mecanoide, encarna o nosso ideal.</TM_AA_Servants_Required.description>
+  <TM_AA_Labor_Required.label>só trabalho nobre</TM_AA_Labor_Required.label>
+  <TM_AA_Labor_Required.description>Carregar, limpar, trabalhar no campo, tratar de animais, cozinhar pratos simples e costurar roupa simples estão abaixo de nós. Fabricar, construir, investigar, domar e treinar, lançar feitiços, a esgrima, a cozinha requintada e a alfaiataria mágica enobrecem-nos. Cada tarefa deixa um efeito de humor durante um dia; acumulam-se até um limite.</TM_AA_Labor_Required.description>
+  <TM_AA_Blade_Required.label>cultura da lâmina</TM_AA_Blade_Required.label>
+  <TM_AA_Blade_Required.description>Um nobre traz uma lâmina e sabe usá-la. As armas de fogo são para os servos.</TM_AA_Blade_Required.description>
+  <TM_AA_Kin_Required.label>a família é sagrada</TM_AA_Kin_Required.label>
+  <TM_AA_Kin_Required.description>A morte de quem partilha a nossa fé é uma catástrofe, venha de onde vier. Quem ainda está para se converter entre nós é chorado da forma habitual. Os mortos dos inimigos e dos forasteiros nada significam para nós. Vestir couro humano é tão vil como o canibalismo.</TM_AA_Kin_Required.description>
+
+</LanguageData>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_ArcaneAristocracy.label>奥术贵族</TM_ArcaneAristocracy.label>
+  <TM_ArcaneAristocracy.description>我们是心智的贵族。科学与魔法提升社会；魔像、机器和训练有素的野兽承担它的重负。我们的双手属于熔炉、书本、法术与刀剑，而不是拖把或犁。我们之中有人死去是一场灾难；世上其余的死者与我们无关。</TM_ArcaneAristocracy.description>
+  <TM_ArcaneAristocracy.generalRules.rulesStrings>
+    <li>memeAdjective-&gt;奥术</li>
+    <li>memeAdjective-&gt;高贵</li>
+    <li>memeConcept-&gt;奥术贵族</li>
+    <li>memeHyphenPrefix-&gt;奥术</li>
+  </TM_ArcaneAristocracy.generalRules.rulesStrings>
+  <TM_ArcaneAristocracy.descriptionMaker.rules.rulesStrings>
+    <li>creation(tag=meme_ArcaneAristocracy)-&gt;[deity0_name]教会最初的魔像师用黏土和石头塑造仆从，让智者永远不必屈身。</li>
+    <li>episode(uses=1,tag=meme_ArcaneAristocracy)-&gt;当法环中的第一人倒下时，[deity0_name]哀悼了整整一年，并发誓法环中再不会有人白白牺牲。</li>
+  </TM_ArcaneAristocracy.descriptionMaker.rules.rulesStrings>
+
+</LanguageData>

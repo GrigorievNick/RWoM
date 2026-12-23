@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_ArcaneAristocracy.label>aristocracia arcana</TM_ArcaneAristocracy.label>
+  <TM_ArcaneAristocracy.description>Somos una nobleza del intelecto. La ciencia y la magia elevan la sociedad; los gólems, las máquinas y las bestias adiestradas cargan con sus fatigas. Nuestras manos son para la forja, el libro, el hechizo y la espada, no para la fregona ni el arado. Que muera uno de los nuestros es una catástrofe; los demás muertos del mundo no son asunto nuestro.</TM_ArcaneAristocracy.description>
+  <TM_ArcaneAristocracy.generalRules.rulesStrings>
+    <li>memeAdjective-&gt;arcano</li>
+    <li>memeAdjective-&gt;noble</li>
+    <li>memeConcept-&gt;nobleza arcana</li>
+    <li>memeHyphenPrefix-&gt;arcano</li>
+  </TM_ArcaneAristocracy.generalRules.rulesStrings>
+  <TM_ArcaneAristocracy.descriptionMaker.rules.rulesStrings>
+    <li>creation(tag=meme_ArcaneAristocracy)-&gt;[deity0_name] enseñó a los primeros golemantes a dar forma a sirvientes de arcilla y piedra, para que los sabios nunca tuvieran que agacharse.</li>
+    <li>episode(uses=1,tag=meme_ArcaneAristocracy)-&gt;Cuando cayó el primero del círculo, [deity0_name] guardó luto durante un año y juró que ninguno del círculo volvería a desperdiciarse.</li>
+  </TM_ArcaneAristocracy.descriptionMaker.rules.rulesStrings>
+
+</LanguageData>

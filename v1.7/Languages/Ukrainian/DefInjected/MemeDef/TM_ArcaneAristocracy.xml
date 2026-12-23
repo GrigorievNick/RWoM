@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_ArcaneAristocracy.label>магічна аристократія</TM_ArcaneAristocracy.label>
+  <TM_ArcaneAristocracy.description>Ми — знать розуму. Наука й магія підносять суспільство; големи, машини й навчені звірі несуть його тягарі. Наші руки створені для кузні, книги, закляття й клинка, а не для швабри чи плуга. Смерть одного з нас — катастрофа; решта мерців світу нас не обходить.</TM_ArcaneAristocracy.description>
+  <TM_ArcaneAristocracy.generalRules.rulesStrings>
+    <li>memeAdjective-&gt;магічний</li>
+    <li>memeAdjective-&gt;шляхетний</li>
+    <li>memeConcept-&gt;магічна знать</li>
+    <li>memeHyphenPrefix-&gt;магіко</li>
+  </TM_ArcaneAristocracy.generalRules.rulesStrings>
+  <TM_ArcaneAristocracy.descriptionMaker.rules.rulesStrings>
+    <li>creation(tag=meme_ArcaneAristocracy)-&gt;[deity0_name] навчив(ла) перших големантів ліпити слуг із глини й каменю, щоб мудрим ніколи не доводилося гнути спину.</li>
+    <li>episode(uses=1,tag=meme_ArcaneAristocracy)-&gt;Коли загинув перший із кола, [deity0_name] цілий рік тужив(ла) і поклявся(лася), що ніхто з кола більше не загине марно.</li>
+  </TM_ArcaneAristocracy.descriptionMaker.rules.rulesStrings>
+
+</LanguageData>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_Automation.stages.0.label>otomat yok</TM_AA_Automation.stages.0.label>
+  <TM_AA_Automation.stages.0.description>Angarya işleri köylüler gibi kendimiz yapıyoruz. Golemler nerede?</TM_AA_Automation.stages.0.description>
+  <TM_AA_Automation.stages.1.label>birkaç otomat</TM_AA_Automation.stages.1.label>
+  <TM_AA_Automation.stages.1.description>Bir iki golem koloninin yükünü taşıyor. Medeniyet başlıyor.</TM_AA_Automation.stages.1.description>
+  <TM_AA_Automation.stages.2.label>otomatik koloni</TM_AA_Automation.stages.2.label>
+  <TM_AA_Automation.stages.2.description>Kil, çelik ve kürkten hizmetkârlar işi yapıyor. Bilgeler böyle yaşamalı.</TM_AA_Automation.stages.2.description>
+  <TM_AA_BondedServant.stages.0.label>bağlı hizmetkâr</TM_AA_BondedServant.stages.0.label>
+  <TM_AA_BondedServant.stages.0.description>Bir golem ya da mekanoit yalnızca bana itaat ediyor.</TM_AA_BondedServant.stages.0.description>
+  <TM_AA_Blade.stages.0.label>kılıç ustalığı</TM_AA_Blade.stages.0.label>
+  <TM_AA_Blade.stages.0.description>Belimde güzel bir kılıç ve onu kullanacak beceri.</TM_AA_Blade.stages.0.description>
+  <TM_AA_Blade.stages.1.label>silah taşıyorum</TM_AA_Blade.stages.1.label>
+  <TM_AA_Blade.stages.1.description>Ateşli bir silah. Hizmetkâr aleti.</TM_AA_Blade.stages.1.description>
+  <TM_AA_HumanLeather.stages.0.label>insan derisi giyiyorum</TM_AA_HumanLeather.stages.0.label>
+  <TM_AA_HumanLeather.stages.0.description>Birinin derisini giyiyorum. Bu onu yemekten daha iyi değil.</TM_AA_HumanLeather.stages.0.description>
+  <TM_AA_Chores.stages.0.label>angarya iş yaptı</TM_AA_Chores.stages.0.label>
+  <TM_AA_Chores.stages.0.description>Taşımak ve ovmak. Golemlerin işi, benim değil.</TM_AA_Chores.stages.0.description>
+  <TM_AA_FieldWork.stages.0.label>tarla işi yaptı</TM_AA_FieldWork.stages.0.label>
+  <TM_AA_FieldWork.stages.0.description>Ekmek, biçmek, kesmek. Köylü işi.</TM_AA_FieldWork.stages.0.description>
+  <TM_AA_AnimalChores.stages.0.label>hayvan işleri yaptı</TM_AA_AnimalChores.stages.0.label>
+  <TM_AA_AnimalChores.stages.0.description>Sağmak, kırkmak, kesmek. Seyis işi.</TM_AA_AnimalChores.stages.0.description>
+  <TM_AA_Craft.stages.0.label>üretti ya da inşa etti</TM_AA_Craft.stages.0.label>
+  <TM_AA_Craft.stages.0.description>Yaratmak en soylu iştir.</TM_AA_Craft.stages.0.description>
+  <TM_AA_Research.stages.0.label>araştırma yaptı</TM_AA_Research.stages.0.label>
+  <TM_AA_Research.stages.0.description>Bilgi toplumu yüceltir.</TM_AA_Research.stages.0.description>
+  <TM_AA_TameTrain.stages.0.label>bir hayvanı evcilleştirdi ya da eğitti</TM_AA_TameTrain.stages.0.label>
+  <TM_AA_TameTrain.stages.0.description>Bir hayvan daha hizmete alındı.</TM_AA_TameTrain.stages.0.description>
+  <TM_AA_Spell.stages.0.label>büyü yaptı</TM_AA_Spell.stages.0.label>
+  <TM_AA_Spell.stages.0.description>Büyü doğuştan hakkımızdır.</TM_AA_Spell.stages.0.description>
+  <TM_AA_Melee.stages.0.label>kılıç talimi yaptı</TM_AA_Melee.stages.0.label>
+  <TM_AA_Melee.stages.0.description>Çelik zihni bileyler.</TM_AA_Melee.stages.0.description>
+  <TM_AA_CookedPlain.stages.0.label>sade yemek pişirdi</TM_AA_CookedPlain.stages.0.label>
+  <TM_AA_CookedPlain.stages.0.description>Lapa ve pemikan. Mutfak hizmetçisi işi.</TM_AA_CookedPlain.stages.0.description>
+  <TM_AA_CookedLavish.stages.0.label>gösterişli yemek pişirdi</TM_AA_CookedLavish.stages.0.label>
+  <TM_AA_CookedLavish.stages.0.description>İnce mutfak bir sanattır.</TM_AA_CookedLavish.stages.0.description>
+  <TM_AA_TailoredPlain.stages.0.label>sade giysi dikti</TM_AA_TailoredPlain.stages.0.label>
+  <TM_AA_TailoredPlain.stages.0.description>Dikişçi işi.</TM_AA_TailoredPlain.stages.0.description>
+  <TM_AA_TailoredMagic.stages.0.label>büyülü giysi yaptı</TM_AA_TailoredMagic.stages.0.label>
+  <TM_AA_TailoredMagic.stages.0.description>Dokunmuş güç. Değerli iş.</TM_AA_TailoredMagic.stages.0.description>
+  <TM_AA_KinDied.stages.0.label>soydaş {0} öldü</TM_AA_KinDied.stages.0.label>
+  <TM_AA_KinDied.stages.0.description>Bizden biri gitti. Bir akıl ve bir ruh, ziyan oldu.</TM_AA_KinDied.stages.0.description>
+  <TM_AA_WitnessedKinDeath.stages.0.label>soydaş {0} ölürken gördü</TM_AA_WitnessedKinDeath.stages.0.label>
+  <TM_AA_WitnessedKinDeath.stages.0.description>Bizden birinin ölümüne tanık oldum.</TM_AA_WitnessedKinDeath.stages.0.description>
+  <TM_AA_KinLost.stages.0.label>soydaş {0} kaybedildi</TM_AA_KinLost.stages.0.label>
+  <TM_AA_KinLost.stages.0.description>Bizden biri gitti ve bunu durduramadık.</TM_AA_KinLost.stages.0.description>
+  <TM_AA_ObservedKinCorpse.stages.0.label>soydaşın cesedini gördü</TM_AA_ObservedKinCorpse.stages.0.label>
+  <TM_AA_ObservedKinCorpse.stages.0.description>Bizden biri ölü ve gömülmemiş yatıyor.</TM_AA_ObservedKinCorpse.stages.0.description>
+  <TM_AA_ObservedRottingKinCorpse.stages.0.label>soydaşın çürüyen cesedini gördü</TM_AA_ObservedRottingKinCorpse.stages.0.label>
+  <TM_AA_ObservedRottingKinCorpse.stages.0.description>Bizden biri düştüğü yerde çürüyor.</TM_AA_ObservedRottingKinCorpse.stages.0.description>
+  <TM_AA_ButcheredKin.stages.0.label>soydaşı kesip parçaladı</TM_AA_ButcheredKin.stages.0.label>
+  <TM_AA_ButcheredKin.stages.0.description>Bizden birini bir hayvan gibi parçaladım.</TM_AA_ButcheredKin.stages.0.description>
+  <TM_AA_KnowButcheredKin.stages.0.label>soydaş parçalandı</TM_AA_KnowButcheredKin.stages.0.label>
+  <TM_AA_KnowButcheredKin.stages.0.description>Bizden biri bir hayvan gibi parçalandı.</TM_AA_KnowButcheredKin.stages.0.description>
+  <TM_AA_KinExecuted.stages.0.label>soydaş idam edildi (haklı)</TM_AA_KinExecuted.stages.0.label>
+  <TM_AA_KinExecuted.stages.0.description>Bizden biri idam edildi. Hak etmiş olsa bile bu bir israf.</TM_AA_KinExecuted.stages.0.description>
+  <TM_AA_KinExecuted.stages.1.label>soydaşa ötanazi yapıldı</TM_AA_KinExecuted.stages.1.label>
+  <TM_AA_KinExecuted.stages.1.description>Bizden biri uyutuldu.</TM_AA_KinExecuted.stages.1.description>
+  <TM_AA_KinExecuted.stages.2.label>soydaş idam edildi</TM_AA_KinExecuted.stages.2.label>
+  <TM_AA_KinExecuted.stages.2.description>Bizden biri idam edildi.</TM_AA_KinExecuted.stages.2.description>
+  <TM_AA_KinExecuted.stages.3.label>soydaş vahşice idam edildi</TM_AA_KinExecuted.stages.3.label>
+  <TM_AA_KinExecuted.stages.3.description>Bizden biri idam edildi, hem de temiz bir şekilde değil.</TM_AA_KinExecuted.stages.3.description>
+
+</LanguageData>

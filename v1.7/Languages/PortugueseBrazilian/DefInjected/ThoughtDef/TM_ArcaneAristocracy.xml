@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_Automation.stages.0.label>sem autômatos</TM_AA_Automation.stages.0.label>
+  <TM_AA_Automation.stages.0.description>Fazemos nosso próprio trabalho braçal como camponeses. Cadê os golens?</TM_AA_Automation.stages.0.description>
+  <TM_AA_Automation.stages.1.label>alguns autômatos</TM_AA_Automation.stages.1.label>
+  <TM_AA_Automation.stages.1.description>Um ou dois golens carregam os fardos da colônia. A civilização começa.</TM_AA_Automation.stages.1.description>
+  <TM_AA_Automation.stages.2.label>colônia automatizada</TM_AA_Automation.stages.2.label>
+  <TM_AA_Automation.stages.2.description>Servos de barro, aço e pelo fazem o trabalho. É assim que os sábios devem viver.</TM_AA_Automation.stages.2.description>
+  <TM_AA_BondedServant.stages.0.label>servo vinculado</TM_AA_BondedServant.stages.0.label>
+  <TM_AA_BondedServant.stages.0.description>Um golem ou mecanoide responde só a mim.</TM_AA_BondedServant.stages.0.description>
+  <TM_AA_Blade.stages.0.label>maestria da lâmina</TM_AA_Blade.stages.0.label>
+  <TM_AA_Blade.stages.0.description>Uma boa lâmina na cintura e a habilidade para usá-la.</TM_AA_Blade.stages.0.description>
+  <TM_AA_Blade.stages.1.label>carregando uma arma de fogo</TM_AA_Blade.stages.1.label>
+  <TM_AA_Blade.stages.1.description>Uma arma de fogo. Ferramenta de servos.</TM_AA_Blade.stages.1.description>
+  <TM_AA_HumanLeather.stages.0.label>vestindo couro humano</TM_AA_HumanLeather.stages.0.label>
+  <TM_AA_HumanLeather.stages.0.description>Estou vestindo a pele de alguém. Isso não é melhor do que comê-lo.</TM_AA_HumanLeather.stages.0.description>
+  <TM_AA_Chores.stages.0.label>fez tarefas braçais</TM_AA_Chores.stages.0.label>
+  <TM_AA_Chores.stages.0.description>Carregar e esfregar. Trabalho para golens, não para mim.</TM_AA_Chores.stages.0.description>
+  <TM_AA_FieldWork.stages.0.label>trabalhou na lavoura</TM_AA_FieldWork.stages.0.label>
+  <TM_AA_FieldWork.stages.0.description>Semear, colher, cortar. Trabalho de camponês.</TM_AA_FieldWork.stages.0.description>
+  <TM_AA_AnimalChores.stages.0.label>cuidou de animais</TM_AA_AnimalChores.stages.0.label>
+  <TM_AA_AnimalChores.stages.0.description>Ordenhar, tosquiar, abater. Trabalho de cavalariço.</TM_AA_AnimalChores.stages.0.description>
+  <TM_AA_Craft.stages.0.label>fabricou ou construiu</TM_AA_Craft.stages.0.label>
+  <TM_AA_Craft.stages.0.description>Criar é o trabalho mais nobre.</TM_AA_Craft.stages.0.description>
+  <TM_AA_Research.stages.0.label>pesquisou</TM_AA_Research.stages.0.label>
+  <TM_AA_Research.stages.0.description>O conhecimento eleva a sociedade.</TM_AA_Research.stages.0.description>
+  <TM_AA_TameTrain.stages.0.label>domou ou treinou um animal</TM_AA_TameTrain.stages.0.label>
+  <TM_AA_TameTrain.stages.0.description>Mais uma besta posta ao serviço.</TM_AA_TameTrain.stages.0.description>
+  <TM_AA_Spell.stages.0.label>lançou um feitiço</TM_AA_Spell.stages.0.label>
+  <TM_AA_Spell.stages.0.description>A magia é o nosso direito de nascença.</TM_AA_Spell.stages.0.description>
+  <TM_AA_Melee.stages.0.label>praticou com a lâmina</TM_AA_Melee.stages.0.label>
+  <TM_AA_Melee.stages.0.description>O aço afia a mente.</TM_AA_Melee.stages.0.description>
+  <TM_AA_CookedPlain.stages.0.label>cozinhou comida simples</TM_AA_CookedPlain.stages.0.label>
+  <TM_AA_CookedPlain.stages.0.description>Mingau e pemmican. Trabalho de ajudante de cozinha.</TM_AA_CookedPlain.stages.0.description>
+  <TM_AA_CookedLavish.stages.0.label>cozinhou uma refeição requintada</TM_AA_CookedLavish.stages.0.label>
+  <TM_AA_CookedLavish.stages.0.description>A alta cozinha é uma arte.</TM_AA_CookedLavish.stages.0.description>
+  <TM_AA_TailoredPlain.stages.0.label>costurou roupa simples</TM_AA_TailoredPlain.stages.0.label>
+  <TM_AA_TailoredPlain.stages.0.description>Trabalho de costureira.</TM_AA_TailoredPlain.stages.0.description>
+  <TM_AA_TailoredMagic.stages.0.label>fez vestes mágicas</TM_AA_TailoredMagic.stages.0.label>
+  <TM_AA_TailoredMagic.stages.0.description>Poder tecido. Trabalho digno.</TM_AA_TailoredMagic.stages.0.description>
+  <TM_AA_KinDied.stages.0.label>o irmão {0} morreu</TM_AA_KinDied.stages.0.label>
+  <TM_AA_KinDied.stages.0.description>Um de nós se foi. Uma mente e uma alma, desperdiçadas.</TM_AA_KinDied.stages.0.description>
+  <TM_AA_WitnessedKinDeath.stages.0.label>viu o irmão {0} morrer</TM_AA_WitnessedKinDeath.stages.0.label>
+  <TM_AA_WitnessedKinDeath.stages.0.description>Vi um dos nossos morrer.</TM_AA_WitnessedKinDeath.stages.0.description>
+  <TM_AA_KinLost.stages.0.label>perdemos o irmão {0}</TM_AA_KinLost.stages.0.label>
+  <TM_AA_KinLost.stages.0.description>Um de nós se foi e não conseguimos impedir.</TM_AA_KinLost.stages.0.description>
+  <TM_AA_ObservedKinCorpse.stages.0.label>viu o cadáver de um irmão</TM_AA_ObservedKinCorpse.stages.0.label>
+  <TM_AA_ObservedKinCorpse.stages.0.description>Um dos nossos jaz morto e sem sepultura.</TM_AA_ObservedKinCorpse.stages.0.description>
+  <TM_AA_ObservedRottingKinCorpse.stages.0.label>viu o cadáver em decomposição de um irmão</TM_AA_ObservedRottingKinCorpse.stages.0.label>
+  <TM_AA_ObservedRottingKinCorpse.stages.0.description>Um dos nossos apodrece onde caiu.</TM_AA_ObservedRottingKinCorpse.stages.0.description>
+  <TM_AA_ButcheredKin.stages.0.label>esquartejou um irmão</TM_AA_ButcheredKin.stages.0.label>
+  <TM_AA_ButcheredKin.stages.0.description>Esquartejei um dos nossos como um animal.</TM_AA_ButcheredKin.stages.0.description>
+  <TM_AA_KnowButcheredKin.stages.0.label>um irmão foi esquartejado</TM_AA_KnowButcheredKin.stages.0.label>
+  <TM_AA_KnowButcheredKin.stages.0.description>Um dos nossos foi esquartejado como um animal.</TM_AA_KnowButcheredKin.stages.0.description>
+  <TM_AA_KinExecuted.stages.0.label>irmão executado (justificado)</TM_AA_KinExecuted.stages.0.label>
+  <TM_AA_KinExecuted.stages.0.description>Um dos nossos foi executado. Mesmo que o merecesse, é um desperdício.</TM_AA_KinExecuted.stages.0.description>
+  <TM_AA_KinExecuted.stages.1.label>irmão eutanasiado</TM_AA_KinExecuted.stages.1.label>
+  <TM_AA_KinExecuted.stages.1.description>Um dos nossos foi abatido.</TM_AA_KinExecuted.stages.1.description>
+  <TM_AA_KinExecuted.stages.2.label>irmão executado</TM_AA_KinExecuted.stages.2.label>
+  <TM_AA_KinExecuted.stages.2.description>Um dos nossos foi executado.</TM_AA_KinExecuted.stages.2.description>
+  <TM_AA_KinExecuted.stages.3.label>irmão executado com brutalidade</TM_AA_KinExecuted.stages.3.label>
+  <TM_AA_KinExecuted.stages.3.description>Um dos nossos foi executado, e não de forma limpa.</TM_AA_KinExecuted.stages.3.description>
+
+</LanguageData>
