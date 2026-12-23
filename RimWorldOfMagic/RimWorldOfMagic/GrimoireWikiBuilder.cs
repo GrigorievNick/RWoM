@@ -1199,6 +1199,176 @@ namespace TorannMagic
                 });
             }
 
+            // 3. Optional official Aether addons (loaded dynamically only when their defs exist)
+            if (DefDatabase<ThingDef>.GetNamedSilentFail("TM_AA_Generator") != null
+                || DefDatabase<ThingDef>.GetNamedSilentFail("TM_AA_Smithy") != null)
+            {
+                var aaThings = ResolveThings(
+                    "TM_AA_Smithy", "TM_AA_Stove", "TM_AA_Smelter", "TM_AA_MachiningTable", "TM_AA_Crematorium", "TM_AA_Refinery",
+                    "TM_AA_StandingLamp", "TM_AA_WallLamp", "TM_AA_FloodLight", "TM_AA_SunLamp",
+                    "TM_AA_Heater", "TM_AA_Cooler", "TM_AA_Generator",
+                    "TM_AA_FabricationBench", "TM_AA_HiTechResearchBench", "TM_AA_MultiAnalyzer",
+                    "TM_AA_ShipLandingBeacon", "TM_AA_PonderingOrb",
+                    "TM_AA_GroundPenetratingScanner", "TM_AA_LongRangeMineralScanner", "TM_AA_DeepDrill");
+                string[] aaResearch = { "TM_AetherEngineering" };
+                bool aaDone = AllResearched(aaResearch);
+                var aaTables = new List<WikiTable>
+                {
+                    new WikiTable
+                    {
+                        Caption = "TM_WikiAA_ImpTableCaption".Translate(),
+                        Headers = new[]
+                        {
+                            "TM_WikiAA_ColAspect".Translate().ToString(),
+                            "TM_WikiAA_ColEff".Translate().ToString(),
+                            "TM_WikiAA_ColCrem".Translate().ToString(),
+                            "TM_WikiAA_ColDrain".Translate().ToString(),
+                            "TM_WikiAA_ColSpecial".Translate().ToString()
+                        },
+                        ColumnWeights = new[] { 1.3f, 0.8f, 0.9f, 0.8f, 2.2f },
+                        Rows = new List<string[]>
+                        {
+                            new[] { "TM_WikiSim_Aether_Imp_Pure".Translate().ToString(), "100%", "100%", "100%", "TM_WikiAA_Eff_Pure".Translate().ToString() },
+                            new[] { "TM_WikiSim_Aether_Imp_Anima".Translate().ToString(), "110%", "105%", "85%", "TM_WikiAA_Eff_Anima".Translate().ToString() },
+                            new[] { "TM_WikiSim_Aether_Imp_Wild".Translate().ToString(), "135%", "135%", "125%", "TM_WikiAA_Eff_Wild".Translate().ToString() },
+                            new[] { "TM_WikiSim_Aether_Imp_Necrotic".Translate().ToString(), "85%", "140%", "110%", "TM_WikiAA_Eff_Necrotic".Translate().ToString() },
+                            new[] { "TM_WikiSim_Aether_Imp_Void".Translate().ToString(), "115%", "120%", "120%", "TM_WikiAA_Eff_Void".Translate().ToString() }
+                        }
+                    }
+                };
+                result.Add(new WikiEntry(
+                    "TM_WikiMech_AetherAppliances_Title".Translate(),
+                    "TM_WikiMech_AetherAppliances_Body".Translate(),
+                    DefDatabase<ThingDef>.GetNamedSilentFail("TM_AA_Generator") ?? aaThings.FirstOrDefault())
+                {
+                    Id = "mech:aether_appliances",
+                    Subtitle = "TM_WikiMechCat_Aether".Translate().ToString()
+                        + (aaDone ? " · ✓ " + "TM_WikiResearched".Translate().ToString() : ""),
+                    Category = "Aether",
+                    LearnedByPawn = aaDone,
+                    RequiredResearch = aaResearch,
+                    RelatedThings = aaThings,
+                    Tables = aaTables,
+                    Tags = new List<string> { "Aether", "Crafting" },
+                    Links = new List<WikiLink>
+                    {
+                        new WikiLink("TM_WikiMech_AetherFlow_Title".Translate(), WikiSection.Mechanics, "mech:aether_flow"),
+                        new WikiLink("TM_WikiMech_AetherEng_Title".Translate(), WikiSection.Mechanics, "mech:aether_engineering")
+                    }
+                });
+            }
+
+            if (DefDatabase<ThingDef>.GetNamedSilentFail("TM_AR_RiftGate") != null)
+            {
+                var arThings = ResolveThings(
+                    "TM_AR_RiftGate", "TM_AR_RiftExit", "TM_AR_CrystalOutcrop", "TM_AR_Reliquary", "TM_MineableMagicyte",
+                    "TM_ManaCrystal_Pure", "TM_ManaCrystal_Anima", "TM_ManaCrystal_Wild", "TM_ManaCrystal_Necrotic", "TM_ManaCrystal_Void",
+                    "TM_AtlasAxiomFragment", "TM_AtlasKnowledgeSeal", "TM_AtlasCoreShard", "TM_DevelopmentNotes", "TM_AetherCodex");
+                string[] arResearch = { "TM_AetherEngineering" };
+                bool arDone = AllResearched(arResearch);
+
+                string ThingLabelOrName(string defName)
+                {
+                    var td = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+                    return td != null ? td.LabelCap.ToString() : defName;
+                }
+
+                var realmLootTable = new WikiTable
+                {
+                    Caption = "TM_WikiAR_LootTableCaption".Translate(),
+                    Headers = new[]
+                    {
+                        "TM_WikiAR_ColRealm".Translate().ToString(),
+                        "TM_WikiAR_ColReliquary".Translate().ToString(),
+                        "TM_WikiAR_ColBooks".Translate().ToString(),
+                        "TM_WikiAR_ColBoss".Translate().ToString()
+                    },
+                    ColumnWeights = new[] { 1.15f, 1.55f, 1.55f, 1.45f },
+                    Rows = new List<string[]>
+                    {
+                        new[]
+                        {
+                            "TM_WikiAR_Realm_Pure".Translate().ToString(),
+                            $"100%: {ThingLabelOrName("TM_AtlasAxiomFragment")}, {ThingLabelOrName("TM_DevelopmentNotes")}, 25x {ThingLabelOrName("Jade")}",
+                            $"45% (15%): {ThingLabelOrName("BookOfArcanist")}, {ThingLabelOrName("BookOfChronomancer")}, {ThingLabelOrName("BookOfEnchanter")}",
+                            $"Gorehulk — 100%: 3x {ThingLabelOrName("TM_ManaCrystal_Pure")}, {ThingLabelOrName("TM_AtlasAxiomFragment")}"
+                        },
+                        new[]
+                        {
+                            "TM_WikiAR_Realm_Anima".Translate().ToString(),
+                            $"100%: {ThingLabelOrName("TM_AtlasKnowledgeSeal")}, {ThingLabelOrName("TM_AetherCodex")}, 15x {ThingLabelOrName("MedicineHerbal")}",
+                            $"45% (15%): {ThingLabelOrName("BookOfDruid")}, {ThingLabelOrName("BookOfShamanism")}, {ThingLabelOrName("BookOfPriest")}",
+                            $"Bulbfreak — 100%: 3x {ThingLabelOrName("TM_ManaCrystal_Anima")}, {ThingLabelOrName("TM_AtlasKnowledgeSeal")}"
+                        },
+                        new[]
+                        {
+                            "TM_WikiAR_Realm_Wild".Translate().ToString(),
+                            $"100%: {ThingLabelOrName("TM_AtlasAxiomFragment")}, {ThingLabelOrName("TM_AtlasCoreShard")}, 30x {ThingLabelOrName("Plasteel")}",
+                            $"45% (15%): {ThingLabelOrName("BookOfStormBorn")}, {ThingLabelOrName("BookOfChaos")}, {ThingLabelOrName("BookOfInnerFire")}",
+                            $"Chimera — 100%: 4x {ThingLabelOrName("TM_ManaCrystal_Wild")}, {ThingLabelOrName("TM_AtlasCoreShard")}"
+                        },
+                        new[]
+                        {
+                            "TM_WikiAR_Realm_Necrotic".Translate().ToString(),
+                            $"100%: {ThingLabelOrName("TM_AtlasKnowledgeSeal")}, {ThingLabelOrName("TM_DevelopmentNotes")}, 35x {ThingLabelOrName("Gold")}",
+                            $"45% (15%): {ThingLabelOrName("BookOfNecromancer")}, {ThingLabelOrName("BookOfHemomancy")}, {ThingLabelOrName("BookOfDemons")}",
+                            $"Dreadmeld — 100%: 4x {ThingLabelOrName("TM_ManaCrystal_Necrotic")}, {ThingLabelOrName("TM_AtlasKnowledgeSeal")}"
+                        },
+                        new[]
+                        {
+                            "TM_WikiAR_Realm_Void".Translate().ToString(),
+                            $"100%: {ThingLabelOrName("TM_AtlasCoreShard")}, {ThingLabelOrName("TM_AtlasKnowledgeSeal")}, {ThingLabelOrName("TM_AetherCodex")}, 35x {ThingLabelOrName("Uranium")}",
+                            $"45% (11.25%): {ThingLabelOrName("BookOfChronomancer")}, {ThingLabelOrName("BookOfChaos")}, {ThingLabelOrName("BookOfDemons")}, {ThingLabelOrName("BookOfSummoner")}",
+                            $"Devourer — 100%: 5x {ThingLabelOrName("TM_ManaCrystal_Void")}, {ThingLabelOrName("TM_AtlasCoreShard")}"
+                        }
+                    }
+                };
+
+                var sharedDropTable = new WikiTable
+                {
+                    Caption = "TM_WikiAR_DropRatesCaption".Translate(),
+                    Headers = new[]
+                    {
+                        "TM_WikiAR_ColSource".Translate().ToString(),
+                        "TM_WikiAR_ColChance".Translate().ToString(),
+                        "TM_WikiAR_ColDrop".Translate().ToString()
+                    },
+                    ColumnWeights = new[] { 1.6f, 0.7f, 2.7f },
+                    Rows = new List<string[]>
+                    {
+                        new[] { "TM_WikiAR_Src_TwinRift".Translate().ToString(), "5%", "TM_WikiAR_Drop_TwinRift".Translate().ToString() },
+                        new[] { "TM_WikiAR_Src_ReliquaryBook".Translate().ToString(), "45%", "TM_WikiAR_Drop_ReliquaryBook".Translate().ToString() },
+                        new[] { "TM_WikiAR_Src_Outcrop".Translate().ToString(), "100%", "TM_WikiAR_Drop_Outcrop".Translate().ToString() },
+                        new[] { "TM_WikiAR_Src_Magicyte".Translate().ToString(), "100% / 1%", "TM_WikiAR_Drop_Magicyte".Translate().ToString() },
+                        new[] { "TM_WikiAR_Src_Bloom".Translate().ToString(), "50% / 50%", "TM_WikiAR_Drop_Bloom".Translate().ToString() },
+                        new[] { "TM_WikiAR_Src_Cancel".Translate().ToString(), "50%", "TM_WikiAR_Drop_Cancel".Translate().ToString() },
+                        new[] { "TM_WikiAR_Src_Expire".Translate().ToString(), "0%", "TM_WikiAR_Drop_Expire".Translate().ToString() }
+                    }
+                };
+
+                result.Add(new WikiEntry(
+                    "TM_WikiMech_AetherRealms_Title".Translate(),
+                    "TM_WikiMech_AetherRealms_Body".Translate(),
+                    DefDatabase<ThingDef>.GetNamedSilentFail("TM_AR_RiftGate") ?? arThings.FirstOrDefault())
+                {
+                    Id = "mech:aether_realms",
+                    Subtitle = "TM_WikiMechCat_Aether".Translate().ToString()
+                        + (arDone ? " · ✓ " + "TM_WikiResearched".Translate().ToString() : ""),
+                    Category = "Aether",
+                    LearnedByPawn = arDone,
+                    RequiredResearch = arResearch,
+                    RelatedThings = arThings,
+                    Tables = new List<WikiTable> { realmLootTable, sharedDropTable },
+                    Tags = new List<string> { "Aether", "Core" },
+                    Links = new List<WikiLink>
+                    {
+                        new WikiLink("TM_WikiMech_AetherFlow_Title".Translate(), WikiSection.Mechanics, "mech:aether_flow"),
+                        new WikiLink("TM_WikiMech_AetherEng_Title".Translate(), WikiSection.Mechanics, "mech:aether_engineering"),
+                        new WikiLink("TM_WikiMech_ColonyAtlas_Title".Translate(), WikiSection.Mechanics, "mech:colony_atlas")
+                    }
+                });
+            }
+
             return result;
         }
 

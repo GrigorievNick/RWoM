@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BrandsButton>Метки</TM_BrandsButton>
+  <TM_BrandsButtonTip>Связи меток этой пешки: где находится каждая помеченная цель, и снятие по одной, по пешке или всех сразу.</TM_BrandsButtonTip>
+  <TM_BrandsTitle>Метки — {0}</TM_BrandsTitle>
+  <TM_BrandsRegenLine>Реген маны {0}%  (связей: {1})</TM_BrandsRegenLine>
+  <TM_BrandsSicknessWarn>⚠ риск мана-болезни</TM_BrandsSicknessWarn>
+  <TM_BrandsDispelAll>Снять все</TM_BrandsDispelAll>
+  <TM_BrandsNone>Нет активных меток.</TM_BrandsNone>
+  <TM_BrandsJumpTip>Нажмите, чтобы перейти к пешке.</TM_BrandsJumpTip>
+  <TM_BrandsDispel>Снять</TM_BrandsDispel>
+  <TM_BrandsDispelPawnAll>Снять все</TM_BrandsDispelPawnAll>
+  <TM_BrandsDispelOneTip>Снять {0} с {1}.</TM_BrandsDispelOneTip>
+  <TM_BrandsStatusActive>активна</TM_BrandsStatusActive>
+  <TM_BrandsStatusDormant>дремлет</TM_BrandsStatusDormant>
+  <TM_BrandsStatusMissing>отсутствует</TM_BrandsStatusMissing>
+  <TM_BrandsWhereDead>мертва</TM_BrandsWhereDead>
+  <TM_BrandsWhereHere>здесь, {0} кл.</TM_BrandsWhereHere>
+  <TM_BrandsWhereInside>внутри {0}</TM_BrandsWhereInside>
+  <TM_BrandsWhereOtherMap>другая карта</TM_BrandsWhereOtherMap>
+  <TM_BrandsWhereCaravan>в {0}</TM_BrandsWhereCaravan>
+  <TM_BrandsWhereAway>далеко</TM_BrandsWhereAway>
+  <TM_BrandAutoDispelApart>{0} на {1} рассеялась: {1} и {2} провели час порознь.</TM_BrandAutoDispelApart>
+  <TM_BrandRightClickTip>ПКМ, чтобы снять эту метку.</TM_BrandRightClickTip>
+  <TM_BrandDispelMenu>Снять {0} ({1})</TM_BrandDispelMenu>
+  <TM_BrandDispelMenuNoBrander>Снять {0}</TM_BrandDispelMenuNoBrander>
+  <TM_BrandDispelNotYours>метка другой фракции</TM_BrandDispelNotYours>
+</LanguageData>

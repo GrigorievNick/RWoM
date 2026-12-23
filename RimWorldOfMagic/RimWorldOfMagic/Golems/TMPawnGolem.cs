@@ -107,6 +107,8 @@ namespace TorannMagic.Golems
                         }
                     }
                 }
+                if (validRangedVerbs.Count > 1)
+                    validRangedVerbs.Sort((a, b) => a.verbProps.commonality.CompareTo(b.verbProps.commonality));
             }
             return validRangedVerbs;
         }
@@ -115,9 +117,11 @@ namespace TorannMagic.Golems
         {
             get
             {
-                List<Verb> validVerbs = ValidRangedVerbs().OrderBy(t => t.verbProps.commonality).ToList();
-                foreach(Verb v in validVerbs)
+                List<Verb> validVerbs = ValidRangedVerbs();
+                if (validVerbs == null) return null;
+                for (int i = 0; i < validVerbs.Count; i++)
                 {
+                    Verb v = validVerbs[i];
                     if((Golem.HasEnergyForAbilities || v.verbProps.consumeFuelPerShot == 0) && Golem.Energy.CurLevel > v.verbProps.consumeFuelPerShot)
                     {
                         if ((v.LastShotTick + (v.verbProps.defaultCooldownTime * 60f)) < Find.TickManager.TicksGame)
@@ -130,11 +134,13 @@ namespace TorannMagic.Golems
             }
         }
 
+        private CompGolem cachedCompGolem;
         public CompGolem Golem
         {
             get
             {
-                return this.TryGetComp<CompGolem>();
+                if (cachedCompGolem == null) cachedCompGolem = this.TryGetComp<CompGolem>();
+                return cachedCompGolem;
             }
         }
 
@@ -209,6 +215,8 @@ namespace TorannMagic.Golems
 
         }
 
+        private static readonly JobGiver_DraftedGolemRangedAttack DraftedRangedJobGiver = new JobGiver_DraftedGolemRangedAttack();
+
         protected override void Tick()
         {
             if (Spawned && this.drafter == null)
@@ -247,16 +255,15 @@ namespace TorannMagic.Golems
             {
                 Kill(null, null);
             }
-            else if(Find.TickManager.TicksGame % 67 == 0 && this.CurJobDef == JobDefOf.Wait_Combat && ValidRangedVerbs().Count > 0)
+            else if(this.IsHashIntervalTick(67) && this.CurJobDef == JobDefOf.Wait_Combat && ValidRangedVerbs()?.Count > 0)
             {
-                JobGiver_DraftedGolemRangedAttack jg = new JobGiver_DraftedGolemRangedAttack();
-                Job rangedAttack = jg.TryGetJob(this);                
+                Job rangedAttack = DraftedRangedJobGiver.TryGetJob(this);
                 if(rangedAttack != null)
                 {
                     this.jobs.TryTakeOrderedJob(rangedAttack, JobTag.Misc);
                 }
             }
-            else if(Find.TickManager.TicksGame % 321 == 0)
+            else if(this.IsHashIntervalTick(321))
             {
                 TM_Action.HealAllSickness(this);
             }

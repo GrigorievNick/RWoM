@@ -205,7 +205,9 @@ internal static class IntegrationPackageTests
         var titlePatch = ownFiles.Single(file => file.Name == "FactionTitles.xml");
         Check.Equal("RoyaltyCompat", titlePatch.Directory?.Parent?.Name, "faction titles belong to the optional DLC root");
         Check.Equal(true, withoutRoyalty.Values.All(file => file.Name != titlePatch.Name), "faction title patch absent without its DLC root");
-        Check.Equal(withoutRoyalty.Count + 1, ownFiles.Length, "Royalty adds its faction title patch");
+        Check.Equal(withoutRoyalty.Count + 2, ownFiles.Length, "Royalty adds its faction title and brazier patches");
+        Check.Equal(true, ownFiles.Any(file => file.Name == "AetherDraftBrazierRoyalty.xml" &&
+            file.Directory?.Parent?.Name == "RoyaltyCompat"), "Aether draft brazier Royalty patch belongs to optional DLC root");
         Check.Equal(true, ownFiles.Any(file => file.Name == "GolemCombat.xml" &&
             file.Directory?.Parent?.Name == "CombatExtendedCompat"), "golem combat patch is available through the optional CE root");
         Check.Equal(true, ownFiles.Any(file => file.Name == "MagicApparel.xml" &&

@@ -10,7 +10,9 @@ namespace TorannMagic.ClassProgression
     internal static class SpiritRebirthPendingTickPatch
     {
         internal static bool HasPendingAccounting(Pawn pawn)
-            => ClassIdentity.Component(pawn)?.SpiritRebirth != null
+            => ClassProgressionFeature.Enabled
+                && SpiritRebirthIndex.IsMaybeMarked(pawn)
+                && ClassIdentity.StoredComponent(pawn)?.SpiritRebirth != null
                 && (SpiritRebirthRitualTransaction.IsPendingAccountingOwner(pawn)
                     || MapComponent_SpiritCollapse.IsPendingAccountingOwner(pawn));
 

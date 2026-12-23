@@ -33,7 +33,7 @@
     <castEdgeShadows>true</castEdgeShadows>
     <canOverlapZones>false</canOverlapZones>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
-    <designationCategory>TM_RWoM</designationCategory>
+    <designationCategory>TM_RWoM_Odyssey</designationCategory>
     <statBases>
       <MaxHitPoints>200</MaxHitPoints>
       <WorkToBuild>3000</WorkToBuild>

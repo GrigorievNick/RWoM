@@ -36,7 +36,7 @@ internal static class OdysseyPowerDefinitionTests
             Check.Equal("true",resolved.SelectSingleNode("rotatable")!.InnerText,"four orientations");
             foreach(var rotation in new[]{Rot4.North,Rot4.East,Rot4.South,Rot4.West})
                 Check.Equal(4,GenAdj.OccupiedRect(new IntVec3(20,0,20),rotation,ParseHelper.FromString<IntVec2>(resolved.SelectSingleNode("size")!.InnerText)).Cells.Count(),rotation+" native footprint");
-            Check.Equal("TM_RWoM",resolved.SelectSingleNode("designationCategory")!.InnerText,"RWoM build menu");
+            Check.Equal("TM_RWoM_Odyssey",resolved.SelectSingleNode("designationCategory")!.InnerText,"RWoM build menu");
             Check.Equal(true,resolved.SelectNodes("researchPrerequisites/li")!.Cast<XmlNode>().Select(n=>n.InnerText).ToHashSet().SetEquals(new[]{"TM_MagofuelRefining","Electricity"}),"requires refining and electrical technology");
             Check.Equal(true,resolved.SelectNodes("costList/*")!.Count>0,"construction requires materials");
             var all = new[] { "v1.7/Defs", "v1.7/Odyssey/Defs" }.SelectMany(p=>Directory.GetFiles(Path.Combine(f.Repository,p),"*.xml",SearchOption.AllDirectories))

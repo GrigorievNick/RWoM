@@ -123,6 +123,7 @@ namespace TorannMagic.Scenarios.Academy
                     || GenSpawn.WouldWipeAnythingWith(cell, Rot4.North, pawn.def, map, _ => true)) continue;
                 GenSpawn.Spawn(pawn, cell, map, Rot4.North, WipeMode.Vanish);
                 record.Pawns.Add(pawn);
+                AcademyInhabitantsRecord.SyncDormantFlag(record);
                 return;
             }
             pawn.Destroy(DestroyMode.Vanish);
@@ -132,6 +133,36 @@ namespace TorannMagic.Scenarios.Academy
 
     public sealed class AcademyInhabitantsRecord : MapComponent
     {
+        private static Game trackedGame;
+        private static readonly HashSet<Map> dormantMaps = new HashSet<Map>();
+
+        private static void SyncGame()
+        {
+            Game current = Current.Game;
+            if (!ReferenceEquals(current, trackedGame))
+            {
+                trackedGame = current;
+                dormantMaps.Clear();
+            }
+        }
+
+        internal static void SyncDormantFlag(AcademyInhabitantsRecord record)
+        {
+            if (record?.map == null) return;
+            SyncGame();
+            bool hasDormant = record.Generated && record.Pawns != null && record.Pawns.Count > 0
+                && (record.Awakened == null || record.Awakened.Count < record.Pawns.Count);
+            if (hasDormant) dormantMaps.Add(record.map);
+            else dormantMaps.Remove(record.map);
+        }
+
+        internal static bool HasAnyDormant(Map map)
+        {
+            if (map == null) return false;
+            SyncGame();
+            return dormantMaps.Count > 0 && dormantMaps.Contains(map);
+        }
+
         public bool Generated;
         public int FactionVersion;
         public List<Pawn> Pawns = new List<Pawn>();
@@ -142,6 +173,7 @@ namespace TorannMagic.Scenarios.Academy
         {
             base.FinalizeInit();
             if (Generated) Building_AcademySeal.RevealVisibleThresholds(map);
+            SyncDormantFlag(this);
         }
 
 
@@ -154,6 +186,7 @@ namespace TorannMagic.Scenarios.Academy
             if (pawn.Faction == Faction.OfPlayer || !pawn.HostileTo(Faction.OfPlayer) || !pawn.Position.Fogged(map))
             {
                 Awakened.Add(pawn);
+                SyncDormantFlag(this);
                 return false;
             }
             return true;
@@ -185,6 +218,7 @@ namespace TorannMagic.Scenarios.Academy
             {
                 Pawns = Pawns?.Where(p => p != null).Distinct().ToList() ?? new List<Pawn>();
                 Awakened = Awakened?.Where(p => p != null).Distinct().ToList() ?? new List<Pawn>();
+                SyncDormantFlag(this);
             }
         }
     }
@@ -220,7 +254,7 @@ namespace TorannMagic.Scenarios.Academy
 
         internal static bool Prefix(Pawn __instance)
         {
-            if (__instance?.Spawned != true) return true;
+            if (__instance?.Spawned != true || !AcademyInhabitantsRecord.HasAnyDormant(__instance.Map)) return true;
             var record = GetRecordFast(__instance.Map);
             if (record == null || !record.Generated || record.Pawns == null || record.Pawns.Count == 0
                 || (record.Awakened != null && record.Awakened.Count >= record.Pawns.Count))

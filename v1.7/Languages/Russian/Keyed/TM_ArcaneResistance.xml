@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneResistanceLabel>Сопротивление магии</TM_ArcaneResistanceLabel>
+  <TM_ArcaneResistanceTooltip>Снижение маг. урона: {0}\nСопротивление эффектам заклинаний: {1}\n(Параметр {2}, Снаряжение/класс {3}, Пси-эффекты {4})</TM_ArcaneResistanceTooltip>
+  <TM_ArcaneResistanceAetherLine>Локальный эфир: {0}</TM_ArcaneResistanceAetherLine>
+  <TM_ArcaneResistanceStuffHeader>Сопротивление магии (материалы):</TM_ArcaneResistanceStuffHeader>
+</LanguageData>

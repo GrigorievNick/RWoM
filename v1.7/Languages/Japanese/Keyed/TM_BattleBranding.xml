@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BattleBranding>戦闘刻印</TM_BattleBranding>
+  <TM_BattleBrandingDesc>徴兵中、{0}マス以内の徴兵された味方に2秒ごとに選択した刻印を付与します。マナ20%未満やマナ回復が低すぎる場合は停止します。\n\n右クリックで刻印を選択。\n\n選択中：{1}</TM_BattleBrandingDesc>
+  <TM_BattleBrandingNone>なし（右クリックで選択）</TM_BattleBrandingNone>
+  <TM_BattleBrandingPaused>戦闘刻印（一時停止）</TM_BattleBrandingPaused>
+  <TM_BattleBrandingRegen>マナ回復：{0}%。追加ごとの消費：{1}%。下限：{2}%。</TM_BattleBrandingRegen>
+  <TM_BattleBrandBlockedRegenShort>一時停止：次の刻印でマナ回復が {0}% を下回ります。</TM_BattleBrandBlockedRegenShort>
+  <TM_BattleBrandBlockedManaShort>一時停止：マナが予備 {0}% 未満です。</TM_BattleBrandBlockedManaShort>
+  <TM_BattleBrandBlockedRegen>{0} は戦闘刻印を見送りました：マナ回復 {1}%、追加後は {2}%（下限 {3}%）。</TM_BattleBrandBlockedRegen>
+  <TM_BattleBrandBlockedMana>{0} は戦闘刻印を一時停止しました：マナが予備 {1}% 未満です。</TM_BattleBrandBlockedMana>
+  <TM_BattleBrandMoteRegen>刻印不可：回復低下</TM_BattleBrandMoteRegen>
+  <TM_BattleBrandMoteMana>刻印不可：マナ不足</TM_BattleBrandMoteMana>
+  <TM_BrandBlockedRegen>{0} はこれ以上刻印を維持できません：マナ回復が {1}% から {2}% に下がります（下限 {3}%）。</TM_BrandBlockedRegen>
+</LanguageData>

@@ -324,4 +324,6 @@ Clique para trocar ou carregar outro cristal (Puro = escudo de 110 PV que permit
   <TM_NecroObelisk_InspectOffline>Inativo: desligado</TM_NecroObelisk_InspectOffline>
   <TM_NecroObelisk_InspectNeedsOwner>Inativo: vincule um Necromante</TM_NecroObelisk_InspectNeedsOwner>
   <TM_NecroObelisk_InspectOffMap>Inativo: Necromante fora deste mapa</TM_NecroObelisk_InspectOffMap>
+  <TM_MedievalAtlasRecipes>Receitas medievais do Atlas da Colônia</TM_MedievalAtlasRecipes>
+  <TM_MedievalAtlasRecipesDesc>Substitui plastiaço e componentes industriais/avançados no Coração da Colônia e Subnúcleos do Atlas por aço extra (ou lingotes de ferro com Medieval Overhaul), ouro, Madeira do Conhecimento, magicita bruta e cristais de mana puro.</TM_MedievalAtlasRecipesDesc>
 </LanguageData>

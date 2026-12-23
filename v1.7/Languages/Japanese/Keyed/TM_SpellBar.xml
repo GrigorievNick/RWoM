@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellBar_Show>呪文 ({0}) ▸</TM_SpellBar_Show>
+  <TM_SpellBar_Hide>呪文 ({0}) ◂</TM_SpellBar_Hide>
+  <TM_SpellBar_Desc>すべての呪文・スキルボタンを表示または非表示にします。折りたたみ中は最近使用した {0} 件のみ表示されます。\n\n右クリックで全呪文のクイック発動一覧を開きます。</TM_SpellBar_Desc>
+  <TM_CollapsibleSpellBar>折りたたみ呪文バー（「呪文 (N)」ボタン）</TM_CollapsibleSpellBar>
+  <TM_CollapsibleSpellBarDesc>有効にすると、呪文が4つ以上ある入植者に紫色の「呪文 (N)」切替ボタンが表示されます。無効にすると常にすべての呪文を表示し、ボタンを隠します。</TM_CollapsibleSpellBarDesc>
+</LanguageData>

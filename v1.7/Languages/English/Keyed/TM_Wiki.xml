@@ -176,7 +176,7 @@ Currencies, Quests, Seals &amp; Core Shards: Tier 1 entry nodes use Notes of Dev
   <TM_WikiMech_AetherEng_Title>Aether Architecture, Pumps, Crucible &amp; Anti-Magic Gear</TM_WikiMech_AetherEng_Title>
   <TM_WikiMech_AetherEng_Body>Control, store, and weaponize ambient mana for both mages and non-magical colonists.
 
-Passive Architecture (Arcane Construction &amp; Mana Storage): Shape room currents without electricity using Conducting Walls, Blocking Walls, Filtering Walls (strip impurities), Aether Grates, Arcane Ducts, resonant Mana Wood / Magicyte / Arcalleum Sculptures, and Aether Reservoirs. Aether Conduits sit hidden beneath floors (TerrainScatter layer).
+Passive Architecture (Arcane Construction &amp; Mana Storage): Shape room currents without electricity using Conducting Walls, Blocking Walls, Filtering Walls (strip impurities), Aether Grates, Arcane Ducts, resonant Mana Wood / Magicyte / Arcalleum Sculptures, and Aether Reservoirs. Aether Conduits sit hidden beneath floors (BelowTerrain layer).
 
 Powered Network (Aether Engineering): Selective Aether Pumps move or filter chosen essences through Aether Conduits to Aether Outlets (10% low-power standby and configurable start/stop density hysteresis). Aether Astrolabes forecast planetary surges 72h ahead. Aether Crystallizers accumulate 5x Aether (500 / 600 / 700 units for Industrial / Medieval / Neolithic) and take 1 in-game day (60,000 ticks) to form each crystal. Mana Crucibles burn magicyte with configurable density caps, fuel-freeze standby, and Eco mode. Aether Traps pin ambient mana in place on open plains by consuming fuel.
 
@@ -205,4 +205,59 @@ Ambient Aether Upkeep &amp; 50%/100% Buffer: When Aether Flow is enabled, raised
 Progressive Control Tax: Each Necromancer starts with 5 safe control slots (large monsters with body size 1.5+ occupy 2 slots). Every 5 slots above the safe cap sharply multiplies the personal mana share: x1 (safe), x2 (6-10), x2.5 (11-15), x3 (16-20), x3.5 (21-25), and so on.
 
 Necromantic Control Obelisk: Unlocked via Heart of the Colony research (max 4 obelisks per Necromancer on a map, must sit within 8.9 tiles of a Heart of the Colony). Built from stone, Raw Magicyte, and 1 Necrotic Mana Crystal; runs on 1 Necrotic Mana Crystal every 2 days (stores up to 5). Each bound, fueled obelisk adds +5 safe undead control slots on that map (up to 25 total safe slots).</TM_WikiMech_NecroControl_Body>
+  <TM_WikiMech_AetherAppliances_Title>Addon: RWoM — Aether Appliances</TM_WikiMech_AetherAppliances_Title>
+  <TM_WikiMech_AetherAppliances_Body>Solar-flare and EMP immune Aether-powered replacements for vanilla electrical workbenches, lighting, climate control, scanners, deep drill, pondering orb, ship landing beacon, and an Aether Generator (1200 W baseline on Pure Mana).
+
+Network &amp; Compatibility: All 21 appliances connect directly to pressurized RWoM Aether conduits (or trickle ambient mana when unpiped) and mirror full vanilla workbench recipe lists, including modded recipes targeting vanilla electric benches. Respects the enableAetherFlow setting.
+
+Impurity Reactions: Dissolved aspect impurities modify efficiency, drain, glow color, and side effects — see the table below.</TM_WikiMech_AetherAppliances_Body>
+  <TM_WikiAA_ImpTableCaption>Aspect Impurity Modifiers (Aether Appliances)</TM_WikiAA_ImpTableCaption>
+  <TM_WikiAA_ColAspect>Aspect</TM_WikiAA_ColAspect>
+  <TM_WikiAA_ColEff>Efficiency</TM_WikiAA_ColEff>
+  <TM_WikiAA_ColCrem>Crematorium</TM_WikiAA_ColCrem>
+  <TM_WikiAA_ColDrain>Drain</TM_WikiAA_ColDrain>
+  <TM_WikiAA_ColSpecial>Side Effects</TM_WikiAA_ColSpecial>
+  <TM_WikiAA_Eff_Pure>Baseline (1200 W generator), no emissions or overload risk</TM_WikiAA_Eff_Pure>
+  <TM_WikiAA_Eff_Anima>Higher efficiency and lower drain; gentle Anima emission (0.02/pulse)</TM_WikiAA_Eff_Anima>
+  <TM_WikiAA_Eff_Wild>Strongest boost; 8% overload chance per pulse and Wild emission (0.025/pulse)</TM_WikiAA_Eff_Wild>
+  <TM_WikiAA_Eff_Necrotic>Slower standard benches, fastest crematorium (+40%); leaks miasma (0.035/pulse)</TM_WikiAA_Eff_Necrotic>
+  <TM_WikiAA_Eff_Void>High output and drain; leaks Void Haze (0.035/pulse)</TM_WikiAA_Eff_Void>
+  <TM_WikiMech_AetherRealms_Title>Addon: RWoM — Aether Realms &amp; Loot Table</TM_WikiMech_AetherRealms_Title>
+  <TM_WikiMech_AetherRealms_Body>Pocket-dimension expeditions built on native RimWorld 1.7 MapPortal and pressurized RWoM Aether pipes.
+
+Rift Gate Rules: Max 1 gate per surface map (banned in orbit). Charge 2,000 Aether (2,500 buffer) via pipes or matching aspect Mana Crystals (+375 each, 25% below 500 crafting cost). Opening begins a 24h stabilization ritual (cancelable for 50% refund = +1,000 Aether). Unentered open rifts collapse after 2 days with 0% refund and spawn another breach wave.
+
+Breach &amp; Creature AI: When a rift opens, mutated native creatures (scaled by vanilla raid threat points × Mod Settings multiplier 0.5x–5.0x; no boss) emerge within 15–30 cells past enclosing walls, avoiding lava. Breachers cannot see through walls, remember spotted pawns, bash doors to chase them, and march on the Colony Heart when unseen (or wander near the portal). All realm mutants and bosses have needs disabled and cold immunity (-200 °C).
+
+Inside the 200×200 Realm: Colonists arrive drafted inside a 5-cell Portal Safe Zone that blocks hostility and damage until any colonist leaves; return ALL colonists and hold 30 in-game minutes undamaged to restore it. Clear 85% of initial creatures to awaken 1–2 Realm Bosses and Sealed Reliquaries (5% Enhanced Twin Rift spawns 2 bosses + 2 reliquaries). Remaining stragglers hunt your squad.
+
+Point of No Return &amp; Auto-Extraction: Exiting, collapsing, and deconstructing are locked until ALL bosses fall. On exit or collapse, ALL items and corpses (mined magicyte, aspect crystals, reliquary loot, animal, boss, and fallen colonist corpses) automatically eject around the home gate — living monsters never transfer.</TM_WikiMech_AetherRealms_Body>
+  <TM_WikiAR_LootTableCaption>Per-Realm Loot Table (Reliquary &amp; Boss Drops)</TM_WikiAR_LootTableCaption>
+  <TM_WikiAR_ColRealm>Realm (Aspect)</TM_WikiAR_ColRealm>
+  <TM_WikiAR_ColReliquary>Reliquary (100%)</TM_WikiAR_ColReliquary>
+  <TM_WikiAR_ColBooks>Rare Spell Book (45%)</TM_WikiAR_ColBooks>
+  <TM_WikiAR_ColBoss>Boss Drop (100%)</TM_WikiAR_ColBoss>
+  <TM_WikiAR_Realm_Pure>Azure Sanctuary (Pure)</TM_WikiAR_Realm_Pure>
+  <TM_WikiAR_Realm_Anima>Verdant Grove (Anima)</TM_WikiAR_Realm_Anima>
+  <TM_WikiAR_Realm_Wild>Tempest Shard (Wild)</TM_WikiAR_Realm_Wild>
+  <TM_WikiAR_Realm_Necrotic>Ashen Reliquary (Necrotic)</TM_WikiAR_Realm_Necrotic>
+  <TM_WikiAR_Realm_Void>Abyssal Fold (Void)</TM_WikiAR_Realm_Void>
+  <TM_WikiAR_DropRatesCaption>All Drop Sources &amp; Special Chances</TM_WikiAR_DropRatesCaption>
+  <TM_WikiAR_ColSource>Source / Event</TM_WikiAR_ColSource>
+  <TM_WikiAR_ColChance>Chance</TM_WikiAR_ColChance>
+  <TM_WikiAR_ColDrop>Result / Yield</TM_WikiAR_ColDrop>
+  <TM_WikiAR_Src_TwinRift>Enhanced Twin Rift (on open)</TM_WikiAR_Src_TwinRift>
+  <TM_WikiAR_Drop_TwinRift>2 Realm Bosses + 2 Sealed Reliquaries (double boss &amp; vault loot; both bosses must die)</TM_WikiAR_Drop_TwinRift>
+  <TM_WikiAR_Src_ReliquaryBook>Reliquary bonus spell book</TM_WikiAR_Src_ReliquaryBook>
+  <TM_WikiAR_Drop_ReliquaryBook>1 random thematic BookOf* (15% each in 3-book realms; 11.25% each in Void)</TM_WikiAR_Drop_ReliquaryBook>
+  <TM_WikiAR_Src_Outcrop>Glowing Crystal Outcrop (mined)</TM_WikiAR_Src_Outcrop>
+  <TM_WikiAR_Drop_Outcrop>20x Raw Magicyte + 1x matching aspect Mana Crystal (5-cell glow)</TM_WikiAR_Drop_Outcrop>
+  <TM_WikiAR_Src_Magicyte>Magicyte Ore vein (mined)</TM_WikiAR_Src_Magicyte>
+  <TM_WikiAR_Drop_Magicyte>15–100x Raw Magicyte (100%) + Enchantment Gem (1%)</TM_WikiAR_Drop_Magicyte>
+  <TM_WikiAR_Src_Bloom>Dynamic Realm Event</TM_WikiAR_Src_Bloom>
+  <TM_WikiAR_Drop_Bloom>50%: Unstable Crystal Bloom (2–4x aspect crystals) / 50%: Aether Surge (+25% density, +12% impurity)</TM_WikiAR_Drop_Bloom>
+  <TM_WikiAR_Src_Cancel>Cancel 24h stabilization</TM_WikiAR_Src_Cancel>
+  <TM_WikiAR_Drop_Cancel>Refunds 1,000 Aether back into gate buffer</TM_WikiAR_Drop_Cancel>
+  <TM_WikiAR_Src_Expire>Unentered collapse (2 days)</TM_WikiAR_Src_Expire>
+  <TM_WikiAR_Drop_Expire>No Aether refund + extra breach wave beside gate</TM_WikiAR_Drop_Expire>
 </LanguageData>

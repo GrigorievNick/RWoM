@@ -38,20 +38,10 @@ namespace TorannMagic
 
         //private LocalTargetInfo universalTarget = null;
 
+        private readonly Dictionary<int, int> tauntImmuneUntil = new Dictionary<int, int>();
+
         private int NextRangedAttack
-        {
-            get
-            {
-                if(this.Props.rangedCooldownTicks > 0)
-                {
-                    return this.nextRangedAttack;
-                }
-                else
-                {
-                    return Find.TickManager.TicksGame;
-                }
-            }
-        }
+            => this.Props.rangedCooldownTicks > 0 ? this.nextRangedAttack : int.MaxValue;
 
         private void StartRangedAttack()
         {
@@ -62,33 +52,20 @@ namespace TorannMagic
         }
 
         private void DoRangedAttack(LocalTargetInfo target)
-        {            
-            bool flag = target.Cell != default(IntVec3);
-            if (flag)
+        {
+            if (target.Cell == default(IntVec3) || this.Pawn?.Map == null) return;
+            ThingDef boltDef = DefDatabase<ThingDef>.GetNamedSilentFail("FlyingObject_DemonBolt");
+            if (boltDef == null) return;
+            Thing launchedThing = new Thing()
             {
-                Thing launchedThing = new Thing()
-                {
-                    def = ThingDef.Named("FlyingObject_DemonBolt")
-                };
-                FlyingObject_Advanced flyingObject = (FlyingObject_Advanced)GenSpawn.Spawn(ThingDef.Named("FlyingObject_DemonBolt"), this.Pawn.Position, this.Pawn.Map);
-                flyingObject.AdvancedLaunch(this.Pawn, TorannMagicDefOf.Mote_Demon_Flame, 2, Rand.Range(5, 60), false, this.Pawn.DrawPos, target.Cell, launchedThing, Rand.Range(32, 38), true, Rand.Range(18, 26), Rand.Range(1.4f, 2.4f), DamageDefOf.Burn, null);
-            }
+                def = boltDef
+            };
+            FlyingObject_Advanced flyingObject = (FlyingObject_Advanced)GenSpawn.Spawn(boltDef, this.Pawn.Position, this.Pawn.Map);
+            flyingObject.AdvancedLaunch(this.Pawn, TorannMagicDefOf.Mote_Demon_Flame, 2, Rand.Range(5, 45), false, this.Pawn.DrawPos, target.Cell, launchedThing, Rand.Range(30, 35), true, Rand.Range(14, 20), Rand.Range(1.0f, 1.5f), DamageDefOf.Burn, null);
         }
 
         private int NextAoEAttack
-        {
-            get
-            {
-                if (this.Props.aoeCooldownTicks > 0)
-                {
-                    return this.nextAoEAttack;
-                }
-                else
-                {
-                    return Find.TickManager.TicksGame;
-                }
-            }
-        }
+            => this.Props.aoeCooldownTicks > 0 ? this.nextAoEAttack : int.MaxValue;
 
         private void DoAoEAttack(IntVec3 center, bool isExplosion, float radius, DamageDef damageType, int damageAmount)
         {
@@ -117,19 +94,7 @@ namespace TorannMagic
         }
 
         private int NextKnockbackAttack
-        {
-            get
-            {
-                if (this.Props.knockbackCooldownTicks > 0)
-                {
-                    return this.nextKnockbackAttack;
-                }
-                else
-                {
-                    return Find.TickManager.TicksGame;
-                }
-            }
-        }
+            => this.Props.knockbackCooldownTicks > 0 ? this.nextKnockbackAttack : int.MaxValue;
 
         private void DoKnockbackAttack(IntVec3 center, IntVec3 target, float radius, float force)
         {
@@ -164,19 +129,7 @@ namespace TorannMagic
         }
 
         private int NextChargeAttack
-        {
-            get
-            {
-                if (this.Props.chargeCooldownTicks > 0)
-                {
-                    return this.nextChargeAttack;
-                }
-                else
-                {
-                    return Find.TickManager.TicksGame;
-                }
-            }
-        }
+            => this.Props.chargeCooldownTicks > 0 ? this.nextChargeAttack : int.MaxValue;
 
         private void DoChargeAttack(LocalTargetInfo t)
         {
@@ -192,59 +145,44 @@ namespace TorannMagic
         }
 
         private int NextTaunt
-        {
-            get
-            {
-                if (this.Props.chargeCooldownTicks > 0)
-                {
-                    return this.nextTaunt;
-                }
-                else
-                {
-                    return Find.TickManager.TicksGame;
-                }
-            }
-        }
+            => this.Props.tauntCooldownTicks > 0 ? this.nextTaunt : int.MaxValue;
+
+        private const float MaxTauntRange = 28f;
+        private const int TauntImmunityTicks = 900; // 15s
 
         private void DoTaunt(Map map)
         {
-            this.nextTaunt = this.Props.tauntCooldownTicks + Find.TickManager.TicksGame;
-            if (map != null)
+            int now = Find.TickManager.TicksGame;
+            this.nextTaunt = this.Props.tauntCooldownTicks + now;
+            if (map?.mapPawns == null || this.Pawn?.Faction == null) return;
+            var threatPawns = map.mapPawns.AllPawnsSpawned;
+            bool anyPawnsTaunted = false;
+            for (int i = 0; i < threatPawns.Count; i++)
             {
-                List<Pawn> threatPawns = map.mapPawns.AllPawnsSpawned.ToList();
-                bool anyPawnsTaunted = false;
-                if (threatPawns != null && threatPawns.Count > 0)
+                Pawn target = threatPawns[i];
+                if (target == null || target.DestroyedOrNull() || target.Dead || target.Downed || target.IsColonist) continue;
+                if (target.Faction == null || !target.Faction.HostileTo(this.Pawn.Faction)) continue;
+                if (target.jobs == null || target.CurJob == null || target.CurJob.targetA.Thing == null || target.CurJob.targetA.Thing == this.Pawn) continue;
+                if ((target.Position - this.Pawn.Position).LengthHorizontal > MaxTauntRange) continue;
+                if (tauntImmuneUntil.TryGetValue(target.thingIDNumber, out int immuneUntil) && now < immuneUntil) continue;
+
+                if (Rand.Chance(this.Props.tauntChance))
                 {
-                    for (int i = 0; i < threatPawns.Count; i++)
+                    if (target.CurJobDef == JobDefOf.Follow || target.CurJobDef == JobDefOf.FollowClose)
                     {
-                        if (threatPawns[i].Faction != null && this.Pawn.Faction != null && threatPawns[i].Faction.HostileTo(this.Pawn.Faction) && !threatPawns[i].IsColonist)
-                        {
-                            if (threatPawns[i].jobs != null && threatPawns[i].CurJob != null && threatPawns[i].CurJob.targetA != null && threatPawns[i].CurJob.targetA.Thing != null && threatPawns[i].CurJob.targetA.Thing != this.Pawn)
-                            {
-                                if (Rand.Chance(this.Props.tauntChance) && (threatPawns[i].Position - this.Pawn.Position).LengthHorizontal < 60)
-                                {
-                                    //Log.Message("taunting " + threatPawns[i].LabelShort + " doing job " + threatPawns[i].CurJobDef.defName + " with follow radius of " + threatPawns[i].CurJob.followRadius);
-                                    if(threatPawns[i].CurJobDef == JobDefOf.Follow || threatPawns[i].CurJobDef == JobDefOf.FollowClose)
-                                    {
-                                        Job job = new Job(JobDefOf.AttackMelee, this.Pawn);
-                                        threatPawns[i].jobs.TryTakeOrderedJob(job, JobTag.Misc);
-                                    }
-                                    else
-                                    {
-                                        Job job = new Job(threatPawns[i].CurJobDef, this.Pawn);
-                                        threatPawns[i].jobs.TryTakeOrderedJob(job, JobTag.Misc);
-                                    }                                        
-                                    anyPawnsTaunted = true;                                    
-                                    //Log.Message("taunting " + threatPawns[i].LabelShort);
-                                }
-                            }
-                        }
+                        target.jobs.TryTakeOrderedJob(new Job(JobDefOf.AttackMelee, this.Pawn), JobTag.Misc);
                     }
-                    if (anyPawnsTaunted)
+                    else
                     {
-                        MoteMaker.ThrowText(this.Pawn.DrawPos, this.Pawn.Map, "TM_Taunting".Translate(), -1);
+                        target.jobs.TryTakeOrderedJob(new Job(target.CurJobDef, this.Pawn), JobTag.Misc);
                     }
+                    tauntImmuneUntil[target.thingIDNumber] = now + TauntImmunityTicks;
+                    anyPawnsTaunted = true;
                 }
+            }
+            if (anyPawnsTaunted)
+            {
+                MoteMaker.ThrowText(this.Pawn.DrawPos, this.Pawn.Map, "TM_Taunting".Translate(), -1);
             }
         }
 
@@ -320,10 +258,10 @@ namespace TorannMagic
 
                         if (Find.TickManager.TicksGame % 30 == 0)
                         {
-                            if (this.buildingThreats.Count() > 0)
+                            if (this.closeThreats.Count == 0 && this.buildingThreats.Count > 0)
                             {
                                 Building randomBuildingThreat = this.buildingThreats.RandomElement();
-                                if ((randomBuildingThreat.Position - this.Pawn.Position).LengthHorizontal < 50 && this.NextRangedAttack < Find.TickManager.TicksGame && TargetIsValid(randomBuildingThreat))
+                                if ((randomBuildingThreat.Position - this.Pawn.Position).LengthHorizontal <= Math.Min(30f, this.Props.maxRangeForFarThreat) && this.NextRangedAttack < Find.TickManager.TicksGame && TargetIsValid(randomBuildingThreat))
                                 {
                                     this.rangedTarget = randomBuildingThreat;
                                     StartRangedAttack();
@@ -388,12 +326,12 @@ namespace TorannMagic
                                 }
                             }
 
-                            if (this.farThreats.Count() > 2)
+                            if (this.farThreats.Count > 2)
                             {
-                                if (Rand.Chance(.4f) && this.NextRangedAttack < Find.TickManager.TicksGame)
+                                if (Rand.Chance(.35f) && this.NextRangedAttack < Find.TickManager.TicksGame)
                                 {
                                     Pawn randomRangedPawn = this.farThreats.RandomElement();
-                                    if ((randomRangedPawn.Position - this.Pawn.Position).LengthHorizontal < this.Props.maxRangeForFarThreat * 1.2f)
+                                    if ((randomRangedPawn.Position - this.Pawn.Position).LengthHorizontal <= this.Props.maxRangeForFarThreat)
                                     {
                                         this.rangedTarget = randomRangedPawn;
                                         StartRangedAttack();
@@ -497,50 +435,30 @@ namespace TorannMagic
                 this.closeThreats.Clear();
                 this.farThreats.Clear();
                 this.meleeThreats.Clear();
-                List<Pawn> allPawns = this.Pawn.Map.mapPawns.AllPawnsSpawned.ToList();
-                for (int i = 0; i < allPawns.Count(); i++)
+                var allPawns = this.Pawn.Map.mapPawns.AllPawnsSpawned;
+                for (int i = 0; i < allPawns.Count; i++)
                 {
-                    if (!allPawns[i].DestroyedOrNull() && allPawns[i] != this.Pawn)
+                    Pawn p = allPawns[i];
+                    if (p == null || p.DestroyedOrNull() || p == this.Pawn || p.Dead || p.Downed) continue;
+                    bool hostile = (this.Pawn.Faction != null && p.Faction != null && this.Pawn.Faction.HostileTo(p.Faction))
+                        || (p.Faction == null && p.InMentalState);
+                    if (!hostile) continue;
+                    float dist = (p.Position - this.Pawn.Position).LengthHorizontal;
+                    if (dist <= this.meleeRange)
                     {
-                        if (!allPawns[i].Dead && !allPawns[i].Downed)
-                        {
-                            if ((allPawns[i].Position - this.Pawn.Position).LengthHorizontal <= this.Props.maxRangeForCloseThreat)
-                            {
-                                if (this.Pawn.Faction.HostileTo(allPawns[i].Faction))
-                                {
-                                    this.closeThreats.Add(allPawns[i]);
-                                }
-                                else if (allPawns[i].Faction == null && allPawns[i].InMentalState)
-                                {
-                                    this.closeThreats.Add(allPawns[i]);
-                                }
-                            }
-                            else if ((allPawns[i].Position - this.Pawn.Position).LengthHorizontal <= this.Props.maxRangeForFarThreat)
-                            {
-                                if (this.Pawn.Faction.HostileTo(allPawns[i].Faction))
-                                {
-                                    this.farThreats.Add(allPawns[i]);
-                                }
-                                else if (allPawns[i].Faction == null && allPawns[i].InMentalState)
-                                {
-                                    this.farThreats.Add(allPawns[i]);                                    
-                                }
-                            }
-                            else if((allPawns[i].Position - this.Pawn.Position).LengthHorizontal <= this.meleeRange)
-                            {
-                                if (this.Pawn.Faction.HostileTo(allPawns[i].Faction))
-                                {
-                                    this.meleeThreats.Add(allPawns[i]);
-                                }
-                                else if (allPawns[i].Faction == null && allPawns[i].InMentalState)
-                                {
-                                    this.meleeThreats.Add(allPawns[i]);
-                                }
-                            }
-                        }
+                        this.meleeThreats.Add(p);
+                        this.closeThreats.Add(p);
+                    }
+                    else if (dist <= this.Props.maxRangeForCloseThreat)
+                    {
+                        this.closeThreats.Add(p);
+                    }
+                    else if (dist <= this.Props.maxRangeForFarThreat)
+                    {
+                        this.farThreats.Add(p);
                     }
                 }
-                if (this.closeThreats.Count() < 1 && this.farThreats.Count() < 1)
+                if (this.closeThreats.Count < 1 && this.farThreats.Count < 1 && allPawns.Count > 0)
                 {
                     Pawn randomMapPawn = allPawns.RandomElement();
                     if (TargetIsValid(randomMapPawn) && randomMapPawn.RaceProps.Humanlike)
@@ -551,11 +469,11 @@ namespace TorannMagic
                         }
                     }
                 }
-                for (int i = 0; i < this.buildingThreats.Count(); i++)
+                for (int i = this.buildingThreats.Count - 1; i >= 0; i--)
                 {
                     if (this.buildingThreats[i].DestroyedOrNull())
                     {
-                        this.buildingThreats.Remove(this.buildingThreats[i]);
+                        this.buildingThreats.RemoveAt(i);
                     }
                 }
             }

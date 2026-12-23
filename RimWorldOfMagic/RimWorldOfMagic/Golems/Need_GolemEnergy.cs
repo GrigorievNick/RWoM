@@ -156,14 +156,7 @@ namespace TorannMagic.Golems
 
         public bool InCaravan(Pawn p)
         {
-            if (p.Map == null)
-            {
-                if (p.ParentHolder != null && p.ParentHolder.ToString().Contains("Caravan"))
-                {
-                    return true;
-                }
-            }
-            return false;
+            return p != null && p.Map == null && p.ParentHolder is Caravan;
         }
     }
 

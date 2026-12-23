@@ -139,6 +139,16 @@ internal static partial class ClassTomeRaidTests
             Set(pawn.health, "healthState", PawnHealthState.Down); Check.Equal(true, Resolved(), "native downing resolves owned attacker");
             Set(pawn.health, "healthState", PawnHealthState.Mobile); Check.Equal(true, Resolved(), "off-map retreat resolves only after coordinator arrival guard");
         });
+        yield return new("ClassTome.LetterContractsUseLookTargetsAndStaySafe", f => {
+            string src = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/ClassProgression/QuestPart_ClassTomeRaid.cs"));
+            Check.Equal(true, src.Contains("LetterDefOf.ThreatSmall", StringComparison.Ordinal) && src.Contains("riftMarker);", StringComparison.Ordinal), "rift open letter jumps to rift marker");
+            Check.Equal(true, src.Contains("LetterDefOf.ThreatBig", StringComparison.Ordinal) && src.Contains("new LookTargets(spawned)", StringComparison.Ordinal), "raid arrival sends ThreatBig letter targeting spawned attackers");
+            Check.Equal(true, src.Contains("\"TM_ClassTomeDeliveredTitle\".Translate()", StringComparison.Ordinal) && src.Contains("book);", StringComparison.Ordinal), "delivered tome sends popup letter targeting the book");
+            using var game = new GameScope();
+            var send = typeof(QuestPart_ClassTomeRaid).GetMethod("SendSafeLetter", BindingFlags.Static | BindingFlags.NonPublic)!;
+            send.Invoke(null, new object?[] { (Func<string>)(() => "title"), (Func<string>)(() => "body"), null, LookTargets.Invalid });
+            send.Invoke(null, new object?[] { (Func<string>)(() => throw new InvalidOperationException("lazy")), (Func<string>)(() => "body"), (Func<LetterDef>)(() => throw new InvalidOperationException("lazyDef")), LookTargets.Invalid });
+        });
     }
     static ThingOwner<Thing>? externalReward;
     static bool SpawnIntercept(Thing newThing)

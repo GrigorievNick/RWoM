@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneResistanceLabel>奥术抗性</TM_ArcaneResistanceLabel>
+  <TM_ArcaneResistanceTooltip>魔法伤害减免：{0}\n法术效果抗性：{1}\n（属性 {2}，装备/职业 {3}，心灵影响 {4}）</TM_ArcaneResistanceTooltip>
+  <TM_ArcaneResistanceAetherLine>局部以太：{0}</TM_ArcaneResistanceAetherLine>
+  <TM_ArcaneResistanceStuffHeader>奥术抗性（材料）：</TM_ArcaneResistanceStuffHeader>
+</LanguageData>

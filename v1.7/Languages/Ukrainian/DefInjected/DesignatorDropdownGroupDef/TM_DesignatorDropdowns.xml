@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_DD_AetherWalls.label>ефірні стіни</TM_DD_AetherWalls.label>
+  <TM_DD_AetherDoors.label>ефірні двері</TM_DD_AetherDoors.label>
+  <TM_DD_AetherPumps.label>ефірні насоси</TM_DD_AetherPumps.label>
+  <TM_DD_AetherConduits.label>ефірні канали</TM_DD_AetherConduits.label>
+  <TM_DD_AetherOutlets.label>ефірні виходи</TM_DD_AetherOutlets.label>
+  <TM_DD_AetherCrystallizers.label>ефірні кристалізатори</TM_DD_AetherCrystallizers.label>
+  <TM_DD_AetherAstrolabes.label>ефірні астролябії</TM_DD_AetherAstrolabes.label>
+  <TM_DD_ManaCrucibles.label>тиглі мани</TM_DD_ManaCrucibles.label>
+  <TM_DD_ManaStorage.label>сховища мани</TM_DD_ManaStorage.label>
+</LanguageData>

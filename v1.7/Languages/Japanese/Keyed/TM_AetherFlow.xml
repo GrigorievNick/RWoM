@@ -326,4 +326,6 @@
   <TM_NecroObelisk_InspectOffline>停止中：オフ</TM_NecroObelisk_InspectOffline>
   <TM_NecroObelisk_InspectNeedsOwner>停止中：ネクロマンサーを紐付けてください</TM_NecroObelisk_InspectNeedsOwner>
   <TM_NecroObelisk_InspectOffMap>停止中：紐付先のネクロマンサーが別マップ</TM_NecroObelisk_InspectOffMap>
+  <TM_MedievalAtlasRecipes>中世向けコロニーアトラスレシピ</TM_MedievalAtlasRecipes>
+  <TM_MedievalAtlasRecipesDesc>コロニーの心臓とアトラス・サブコアの建築コストからプラスチールと工業用/先進コンポーネントを取り除き、追加のスチール（Medieval Overhaul導入時は鉄インゴット）、金、知恵の木、原マギサイト、純マナ結晶に置き換えます。</TM_MedievalAtlasRecipesDesc>
 </LanguageData>

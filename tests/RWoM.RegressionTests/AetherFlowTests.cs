@@ -172,12 +172,38 @@ internal static class AetherFlowTests
             Check.Equal(true, bytes.Length > 200 && bytes[0] == 0x89 && bytes[1] == 0x50, "Valid PNG header: " + rel);
         }
 
-        // Verify PlanetLayerDef Surface patch
+        // Verify PlanetLayerDef Surface & OrbitLayer patches
         string patchPath = Path.Combine(f.Repository, "v1.7", "Patches", "World_AetherCurrentsLayer.xml");
         Check.Equal(true, File.Exists(patchPath), "World_AetherCurrentsLayer.xml exists");
         string patchXml = File.ReadAllText(patchPath);
         Check.Equal(true, patchXml.Contains("PlanetLayerDef[defName=\"Surface\"]/worldDrawLayers", StringComparison.Ordinal), "Surface worldDrawLayers XPath");
+        Check.Equal(true, patchXml.Contains("PlanetLayerDef[@Name=\"OrbitLayer\"]/worldDrawLayers", StringComparison.Ordinal), "OrbitLayer worldDrawLayers XPath");
         Check.Equal(true, patchXml.Contains("TorannMagic.AetherFlow.WorldLayer_AetherCurrents", StringComparison.Ordinal), "WorldLayer_AetherCurrents patched");
+
+        // Verify orbital attenuation produces weaker currents than planetary surface
+        var surfaceSample = new WorldAetherSample
+        {
+            BaseLeylineStrength = 1.10f,
+            EffectiveDensity = 1.45f,
+            LocalWind2D = new Vector2(0.20f, 0.10f),
+            SphereTangent3D = new Vector3(0.20f, 0.0f, 0.10f),
+            DominantImpuritySlot = TMAetherImpurityRegistry.SlotVoidHaze,
+            DominantImpurityStrength = 0.60f
+        };
+        var orbitSample = WorldComponent_AetherCurrents.ApplyOrbitAttenuation(surfaceSample);
+        Check.Equal(true, orbitSample.EffectiveDensity < surfaceSample.EffectiveDensity, "Orbit density strictly weaker than surface");
+        Check.Equal(true, orbitSample.EffectiveDensity >= WorldComponent_AetherCurrents.OrbitMinDensity && orbitSample.EffectiveDensity <= WorldComponent_AetherCurrents.OrbitMaxDensity, "Orbit density within orbital clamp bounds");
+        Check.Equal(true, orbitSample.LocalWind2D.magnitude < surfaceSample.LocalWind2D.magnitude, "Orbit wind strictly weaker than surface");
+        Check.Equal(true, orbitSample.DominantImpurityStrength < surfaceSample.DominantImpurityStrength, "Orbit impurity strength attenuated");
+        Check.Equal(false, orbitSample.IsConfluence, "Orbit currents never report surface confluences");
+        var orbitDef = new PlanetLayerDef { defName = "Orbit", isSpace = true };
+        var surfaceDef = new PlanetLayerDef { defName = "Surface", isSpace = false };
+        var orbitLayer = (PlanetLayer)RuntimeHelpers.GetUninitializedObject(typeof(PlanetLayer));
+        Set(orbitLayer, "def", orbitDef);
+        var surfaceLayer = (PlanetLayer)RuntimeHelpers.GetUninitializedObject(typeof(PlanetLayer));
+        Set(surfaceLayer, "def", surfaceDef);
+        Check.Equal(true, WorldComponent_AetherCurrents.IsOrbitLayer(orbitLayer), "IsOrbitLayer detects isSpace=true");
+        Check.Equal(false, WorldComponent_AetherCurrents.IsOrbitLayer(surfaceLayer), "IsOrbitLayer rejects surface layer");
 
         // Verify RawMagicyte now has Stony stuffProps for carving Magicyte sculptures while keeping deep mining values
         string stonesPath = Path.Combine(f.Repository, "v1.7", "Defs", "ThingDefs", "Item_EnchantmentStones.xml");

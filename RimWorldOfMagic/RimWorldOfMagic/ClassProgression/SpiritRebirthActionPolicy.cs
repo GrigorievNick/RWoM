@@ -13,7 +13,8 @@ namespace TorannMagic.ClassProgression
 {
     internal static class SpiritRebirthActionPolicy
     {
-        internal static bool Marked(Pawn pawn) => ClassIdentity.Component(pawn)?.SpiritRebirth != null;
+        internal static bool Marked(Pawn pawn)
+            => SpiritRebirthIndex.IsMaybeMarked(pawn) && ClassIdentity.Component(pawn)?.SpiritRebirth != null;
 
         internal static bool Allows(Pawn pawn, Job job)
         {

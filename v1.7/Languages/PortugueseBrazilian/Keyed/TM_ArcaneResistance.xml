@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneResistanceLabel>Resistência Arcana</TM_ArcaneResistanceLabel>
+  <TM_ArcaneResistanceTooltip>Redução de dano mágico: {0}\nResistência a efeitos de feitiços: {1}\n(Atributo {2}, Equipamento/Classe {3}, Efeitos psíquicos {4})</TM_ArcaneResistanceTooltip>
+  <TM_ArcaneResistanceAetherLine>Éter local: {0}</TM_ArcaneResistanceAetherLine>
+  <TM_ArcaneResistanceStuffHeader>Resistência arcana (materiais):</TM_ArcaneResistanceStuffHeader>
+</LanguageData>

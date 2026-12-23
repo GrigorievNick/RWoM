@@ -200,15 +200,15 @@ void main() {
 
         float sy = dot(p, seamUp);
         float sx = dot(p, seamSide);
-        float halfH = max(0.45, maxR * (0.75 + 0.55 * pinch));
-        float halfW = max(0.06, maxR * 0.24 * pinch) * (1.0 - 0.55 * sat(abs(sy) / halfH));
+        float halfH = max(0.38, maxR * (0.58 + 0.32 * pinch));
+        float halfW = max(0.05, maxR * 0.20 * pinch) * (1.0 - 0.55 * sat(abs(sy) / halfH));
 
         float ellip = sqrt(sq(sx / max(0.04, halfW)) + sq(sy / halfH));
-        float lip = bell(ellip - 1.0, 0.26);
+        float lip = bell(ellip - 1.0, 0.24);
         float slitCore = 1.0 - smoothstep(0.58, 1.02, ellip);
 
-        // Cross-slash flare at rift waist
-        float waistFlare = bell(sy, max(0.06, 0.09 * maxR)) * bell(sx, maxR * (0.55 + 0.45 * pinch));
+        // Cross-slash flare kept comfortably inside the quad bounds
+        float waistFlare = bell(sy, max(0.05, 0.07 * maxR)) * bell(sx, maxR * (0.36 + 0.24 * pinch));
 
         if (tier >= 1.5) {
             float curl = fbm(vec2(sx * 3.1 + seed, sy * 1.9 - time * 4.8 * spinSign));
@@ -885,9 +885,13 @@ void main() {
         darkness = max(darkness, inside * 0.32 * (1.0 - smoothstep(0.35, 0.88, life)));
     }
 
-    e *= fade;
-    darkness *= fade;
-    darkBead *= fade;
+    // Soft UV boundary fade so wide flares/rifts never hard-clip into straight rectangular quad edges.
+    float quadEdge = min(min(vUv.x, 1.0 - vUv.x), min(vUv.y, 1.0 - vUv.y));
+    float edgeFade = smoothstep(0.0, 0.14, quadEdge);
+
+    e *= fade * edgeFade;
+    darkness *= fade * edgeFade;
+    darkBead *= fade * edgeFade;
 
     vec3 color = 1.0 - exp(-e);
     float lum = max(color.r, max(color.g, color.b));

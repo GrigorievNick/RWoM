@@ -36,7 +36,7 @@ internal static class ElementalDefinitionTests
         var normalized=new XmlDocument();normalized.Load(Defs(f));
         foreach(XmlNode node in normalized.SelectNodes("//bodyGraphicData/shaderType")!)
             node.InnerText="TransparentPostLight";
-        foreach(XmlNode node in normalized.SelectNodes("//bodyGraphicData/texPath | //bodyGraphicData/color | //race/renderTree")!.Cast<XmlNode>().ToArray())
+        foreach(XmlNode node in normalized.SelectNodes("//bodyGraphicData/texPath | //bodyGraphicData/color | //race/renderTree | //statBases/ArmorRating_Alignment | //statBases/TM_ArcaneResistance")!.Cast<XmlNode>().ToArray())
             node.ParentNode!.RemoveChild(node);
         string actual=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(normalized.OuterXml)));
         Check.Equal("F7CCD1E90512CF5B694DECEED3F219B2019BADCF49DF6CA82E18B2FD9005C237",actual,"all non-target definition data preserved exactly");

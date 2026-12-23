@@ -195,4 +195,59 @@ Búfer 50%/100%: con Flujo de Éter activo, los no-muertos recargan su reserva i
 Impuesto progresivo: límite base de 5 ranuras (monstruos &gt;=1.5 ocupan 2). Cada 5 ranuras extra multiplican la cuota de maná personal: x1, x2, x2.5, x3, x3.5…
 
 Obelisco de Control Necromántico: requiere Corazón de la Colonia (máx. 4 por Nigromante/mapa, a 8.9 casillas del Corazón). Consume 1 Cristal Necrótico cada 2 días (máx. 5) y otorga +5 ranuras (hasta 25).</TM_WikiMech_NecroControl_Body>
+  <TM_WikiMech_AetherAppliances_Title>Complemento: RWoM — Aether Appliances</TM_WikiMech_AetherAppliances_Title>
+  <TM_WikiMech_AetherAppliances_Body>Reemplazos alimentados por éter e inmunes a erupciones solares y PEM para los bancos de trabajo eléctricos vanilla, iluminación, control climático, escáneres, perforadora profunda, orbe de contemplación, baliza de aterrizaje y un Generador de éter (1200 W base con Maná puro).
+
+Red y compatibilidad: los 21 aparatos se conectan directamente a conductos de éter presurizado de RWoM (o absorben un goteo ambiental sin tuberías) y replican todas las listas de recetas vanilla, incluidas recetas de otros mods dirigidas a bancos eléctricos vanilla. Respeta el ajuste enableAetherFlow.
+
+Reacciones a impurezas: las impurezas de aspectos disueltas modifican la eficiencia, el consumo, el color del brillo y los efectos secundarios; consulta la tabla inferior.</TM_WikiMech_AetherAppliances_Body>
+  <TM_WikiAA_ImpTableCaption>Modificadores de impurezas de aspectos (Aether Appliances)</TM_WikiAA_ImpTableCaption>
+  <TM_WikiAA_ColAspect>Aspecto</TM_WikiAA_ColAspect>
+  <TM_WikiAA_ColEff>Eficiencia</TM_WikiAA_ColEff>
+  <TM_WikiAA_ColCrem>Crematorio</TM_WikiAA_ColCrem>
+  <TM_WikiAA_ColDrain>Consumo</TM_WikiAA_ColDrain>
+  <TM_WikiAA_ColSpecial>Efectos secundarios</TM_WikiAA_ColSpecial>
+  <TM_WikiAA_Eff_Pure>Base (generador de 1200 W), sin emisiones ni riesgo de sobrecarga</TM_WikiAA_Eff_Pure>
+  <TM_WikiAA_Eff_Anima>Mayor eficiencia y menor consumo; suave emisión de Ánima (0.02/pulso)</TM_WikiAA_Eff_Anima>
+  <TM_WikiAA_Eff_Wild>Mayor impulso; 8% de probabilidad de sobrecarga por pulso y emisión Salvaje (0.025/pulso)</TM_WikiAA_Eff_Wild>
+  <TM_WikiAA_Eff_Necrotic>Bancos estándar más lentos, crematorio más rápido (+40%); fuga de miasma (0.035/pulso)</TM_WikiAA_Eff_Necrotic>
+  <TM_WikiAA_Eff_Void>Alta salida y consumo; fuga de Bruma del vacío (0.035/pulso)</TM_WikiAA_Eff_Void>
+  <TM_WikiMech_AetherRealms_Title>Complemento: RWoM — Aether Realms y tabla de botín</TM_WikiMech_AetherRealms_Title>
+  <TM_WikiMech_AetherRealms_Body>Expediciones a dimensiones de bolsillo basadas en MapPortal nativo de RimWorld 1.7 y tuberías de éter presurizado de RWoM.
+
+Reglas del Portal de Fisura: máx. 1 portal por mapa superficial (prohibido en órbita). Carga 2,000 de éter (búfer de 2,500) mediante tuberías o cristales de maná del aspecto correspondiente (+375 c/u, 25% menos que el costo de creación de 500). Abrirlo inicia un ritual de estabilización de 24 h (cancelable con reembolso del 50% = +1,000 de éter). Las fisuras abiertas sin incursión colapsan tras 2 días con 0% de reembolso y generan otra oleada de irrupción.
+
+IA de irrupción y criaturas: al abrirse una fisura, criaturas nativas mutadas (escaladas por puntos de amenaza de asalto vanilla × multiplicador de Ajustes del Mod 0.5x–5.0x; sin jefe) emergen entre 15 y 30 casillas más allá de los muros, evitando la lava. Los invasores no ven a través de muros, recuerdan peones avistados, derriban puertas para perseguirlos y marchan hacia el Corazón de la Colonia cuando no ven objetivos (o merodean cerca del portal). Todos los mutantes y jefes del reino tienen las necesidades desactivadas e inmunidad al frío (-200 °C).
+
+Dentro del reino de 200×200: los colonos llegan reclutados dentro de una Zona Segura del Portal de 5 casillas que bloquea la hostilidad y el daño hasta que algún colono salga; devuelve a TODOS los colonos y aguanta 30 minutos de juego sin daño para restaurarla. Elimina el 85% de las criaturas iniciales para despertar 1–2 Jefes del Reino y Relicarios Sellados (5% de Fisura Gemela Potenciada genera 2 jefes + 2 relicarios). Los rezagados restantes cazan a tu escuadrón.
+
+Punto de no retorno y extracción automática: salir, colapsar y desmantelar están bloqueados hasta que caigan TODOS los jefes. Al salir o colapsar, TODOS los objetos y cadáveres (magicita minada, cristales de aspecto, botín del relicario, cadáveres de animales, jefes y colonos caídos) se expulsan automáticamente alrededor del portal de casa — los monstruos vivos nunca se transfieren.</TM_WikiMech_AetherRealms_Body>
+  <TM_WikiAR_LootTableCaption>Tabla de botín por reino (Relicario y botín de jefe)</TM_WikiAR_LootTableCaption>
+  <TM_WikiAR_ColRealm>Reino (Aspecto)</TM_WikiAR_ColRealm>
+  <TM_WikiAR_ColReliquary>Relicario (100%)</TM_WikiAR_ColReliquary>
+  <TM_WikiAR_ColBooks>Libro raro (45%)</TM_WikiAR_ColBooks>
+  <TM_WikiAR_ColBoss>Botín de jefe (100%)</TM_WikiAR_ColBoss>
+  <TM_WikiAR_Realm_Pure>Santuario Azur (Puro)</TM_WikiAR_Realm_Pure>
+  <TM_WikiAR_Realm_Anima>Arboleda Verdosa (Ánima)</TM_WikiAR_Realm_Anima>
+  <TM_WikiAR_Realm_Wild>Fragmento de Tempestad (Salvaje)</TM_WikiAR_Realm_Wild>
+  <TM_WikiAR_Realm_Necrotic>Relicario de Ceniza (Necrótico)</TM_WikiAR_Realm_Necrotic>
+  <TM_WikiAR_Realm_Void>Pliegue Abisal (Vacío)</TM_WikiAR_Realm_Void>
+  <TM_WikiAR_DropRatesCaption>Todas las fuentes de botín y probabilidades especiales</TM_WikiAR_DropRatesCaption>
+  <TM_WikiAR_ColSource>Fuente / Evento</TM_WikiAR_ColSource>
+  <TM_WikiAR_ColChance>Prob.</TM_WikiAR_ColChance>
+  <TM_WikiAR_ColDrop>Resultado / Rendimiento</TM_WikiAR_ColDrop>
+  <TM_WikiAR_Src_TwinRift>Fisura Gemela Potenciada (al abrir)</TM_WikiAR_Src_TwinRift>
+  <TM_WikiAR_Drop_TwinRift>2 Jefes del Reino + 2 Relicarios Sellados (doble botín de jefe y cámara; deben morir ambos jefes)</TM_WikiAR_Drop_TwinRift>
+  <TM_WikiAR_Src_ReliquaryBook>Libro de hechizos extra del relicario</TM_WikiAR_Src_ReliquaryBook>
+  <TM_WikiAR_Drop_ReliquaryBook>1 tomo BookOf* temático aleatorio (15% c/u en reinos de 3 libros; 11.25% c/u en Vacío)</TM_WikiAR_Drop_ReliquaryBook>
+  <TM_WikiAR_Src_Outcrop>Afloramiento de Cristal Brillante (minado)</TM_WikiAR_Src_Outcrop>
+  <TM_WikiAR_Drop_Outcrop>20x Magicita cruda + 1x Cristal de maná del aspecto correspondiente (brillo 5 casillas)</TM_WikiAR_Drop_Outcrop>
+  <TM_WikiAR_Src_Magicyte>Veta de Mineral de Magicita (minada)</TM_WikiAR_Src_Magicyte>
+  <TM_WikiAR_Drop_Magicyte>15–100x Magicita cruda (100%) + Gema de encantamiento (1%)</TM_WikiAR_Drop_Magicyte>
+  <TM_WikiAR_Src_Bloom>Evento Dinámico del Reino</TM_WikiAR_Src_Bloom>
+  <TM_WikiAR_Drop_Bloom>50%: Brote Cristalino Inestable (2–4x cristales de aspecto) / 50%: Oleada de Éter (+25% densidad, +12% impureza)</TM_WikiAR_Drop_Bloom>
+  <TM_WikiAR_Src_Cancel>Cancelar estabilización de 24 h</TM_WikiAR_Src_Cancel>
+  <TM_WikiAR_Drop_Cancel>Reembolsa 1,000 de éter de vuelta al búfer del portal</TM_WikiAR_Drop_Cancel>
+  <TM_WikiAR_Src_Expire>Colapso sin incursión (2 días)</TM_WikiAR_Src_Expire>
+  <TM_WikiAR_Drop_Expire>Sin reembolso de éter + oleada extra de irrupción junto al portal</TM_WikiAR_Drop_Expire>
 </LanguageData>
