@@ -1046,7 +1046,7 @@ internal static class MegaUpdateBlock1Tests
             "TL_OpenAir", "TL_Void", "TL_SolidRock",
             "RL_OpenAir", "RL_SpaceAir", "RL_Isolation",
             "ZL_OpenAir",
-            "AB_OpenAir", "AB_WallTop", "AB_MountainTop",
+            "AB_OpenAir", "AB_WallTop",
             "MF_TransparentFoundation",
             "ZL_OutsideTerrain", "ZL_OutsideTerrainTwo"
         })
@@ -1056,6 +1056,15 @@ internal static class MegaUpdateBlock1Tests
             voidCheckMap.terrainGrid.topGrid[voidCheckMap.cellIndices.CellToIndex(new IntVec3(5, 0, 5))] = vd;
             Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.IsDisallowedDeployCell(voidCheckMap, new IntVec3(5, 0, 5)),
                 $"Void / open-air terrain {voidName} is rejected for structure & blink deployment");
+        }
+
+        // AB_MountainTop is Standable + buildable per As above, So below II AB_Terrain.xml
+        {
+            var mt = Blank<TerrainDef>();
+            mt.defName = "AB_MountainTop";
+            voidCheckMap.terrainGrid.topGrid[voidCheckMap.cellIndices.CellToIndex(new IntVec3(5, 0, 5))] = mt;
+            Check.Equal(false, TorannMagic.Compatibility.TrueLevelsCompat.IsDisallowedDeployCell(voidCheckMap, new IntVec3(5, 0, 5)),
+                "As above, So below II AB_MountainTop is walkable and permits structure & blink deployment");
         }
 
         // Common test spell carriers & verbs (use Blank<T>() in headless mode to avoid BuildableDef..ctor -> BaseContent..cctor)
@@ -1359,6 +1368,51 @@ internal static class MegaUpdateBlock1Tests
             Check.Equal(int.MinValue, TorannMagic.Compatibility.TrueLevelsCompat.LevelOf(abMap, new IntVec3(5, 0, 64 + 25)), "AsAboveSoBelow2 gutter cell (z%64 >= 20) = int.MinValue");
             Check.Equal(3f, TorannMagic.Compatibility.TrueLevelsCompat.HorizontalPlanDistance(abMap, new IntVec3(5, 0, 64 + 5), new IntVec3(8, 0, 128 + 5)),
                 "AsAboveSoBelow2 HorizontalPlanDistance projects across 64-row band slots");
+
+            Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.AreOnSameValidLevel(abMap, new IntVec3(5, 0, 64 + 5), new IntVec3(8, 0, 64 + 5)),
+                "AsAboveSoBelow2 same-band cells are on same valid level");
+            Check.Equal(false, TorannMagic.Compatibility.TrueLevelsCompat.AreOnSameValidLevel(abMap, new IntVec3(5, 0, 64 + 5), new IntVec3(5, 0, 128 + 5)),
+                "AsAboveSoBelow2 cross-band cells are isolated across levels");
+            Check.Equal(false, TorannMagic.Compatibility.TrueLevelsCompat.AreOnSameValidLevel(abMap, new IntVec3(5, 0, 64 + 5), new IntVec3(5, 0, 64 + 25)),
+                "AsAboveSoBelow2 gutter cell is never on a valid level");
+
+            // Verify Building_ABStairs2 counterpart riser lookup for cross-floor Aether conduits
+            Type abStairsType = abAsm.GetType("AsAboveSoBelow.Building_ABStairs2", throwOnError: true)!;
+            FieldInfo counterpartsField = abStairsType.GetField("counterparts", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            FieldInfo mapIndexField = typeof(Thing).GetField("mapIndexOrState", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            FieldInfo posField = typeof(Thing).GetField("positionInt", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var prevGameAb = Current.Game;
+            try
+            {
+                var abGame = Blank<Game>();
+                typeof(Game).GetField("maps", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(abGame, new List<Map> { abMap });
+                Current.Game = abGame;
+                abMap.thingGrid = new ThingGrid(abMap);
+                var stairDef = Blank<ThingDef>();
+                stairDef.size = IntVec2.One;
+                var stairBot = (Building)RuntimeHelpers.GetUninitializedObject(abStairsType);
+                var stairTop = (Building)RuntimeHelpers.GetUninitializedObject(abStairsType);
+                stairBot.def = stairDef; stairTop.def = stairDef;
+                posField.SetValue(stairBot, new IntVec3(5, 0, 64 + 5));
+                posField.SetValue(stairTop, new IntVec3(5, 0, 128 + 5));
+                mapIndexField.SetValue(stairBot, (sbyte)0);
+                mapIndexField.SetValue(stairTop, (sbyte)0);
+                var listBot = (System.Collections.IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(abStairsType))!;
+                listBot.Add(stairTop);
+                counterpartsField.SetValue(stairBot, listBot);
+                abMap.thingGrid.Register(stairBot);
+                abMap.thingGrid.Register(stairTop);
+
+                var risers = new List<IntVec3>();
+                Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.TryAppendCrossFloorRiserCells(abMap, new IntVec3(5, 0, 64 + 5), risers),
+                    "AsAboveSoBelow2 Building_ABStairs2 resolves cross-floor riser endpoint for Aether conduits");
+                Check.Equal(true, risers.Contains(new IntVec3(5, 0, 128 + 5)),
+                    "AsAboveSoBelow2 riser endpoint cell matches upper-floor stair position");
+            }
+            finally
+            {
+                Current.Game = prevGameAb;
+            }
 
             MethodInfo isOverheadMethod = abShaftType.GetMethod("IsOverheadFire", BindingFlags.Public | BindingFlags.Static)!;
             Check.Equal(false, (bool)isOverheadMethod.Invoke(null, [spellVerb])!,

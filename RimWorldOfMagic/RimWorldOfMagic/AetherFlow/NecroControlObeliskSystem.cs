@@ -58,7 +58,8 @@ namespace TorannMagic.AetherFlow
                 if (hf != null && !hf.SwitchIsOn)
                     continue;
                 float dSq = parent.Position.DistanceToSquared(h.Position);
-                if (dSq <= bestDistSq)
+                if (dSq <= bestDistSq
+                    && Compatibility.TrueLevelsCompat.AreOnSameValidLevel(parent.Map, parent.Position, h.Position))
                 {
                     bestDistSq = dSq;
                     best = h;

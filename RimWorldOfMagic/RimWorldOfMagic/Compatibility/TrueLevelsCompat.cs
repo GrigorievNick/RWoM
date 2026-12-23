@@ -104,6 +104,8 @@ namespace TorannMagic.Compatibility
         private static MethodInfo abTranslateMethod;
         private static MethodInfo abTryResolveVisibleBelowMethod;
         private static MethodInfo abShaftTrySolveMethod;
+        private static Type abStairsType;
+        private static PropertyInfo abStairsCounterpartsProp;
 
         // 6. MultiFloors (3384660931)
         private static bool multiFloorsAvailable;
@@ -133,10 +135,9 @@ namespace TorannMagic.Compatibility
             "RL_Isolation",
             // DeepRim Z-Levels
             "ZL_OpenAir",
-            // As above, So below II
+            // As above, So below II (AB_MountainTop is Standable + buildable per AB_Terrain.xml; only air/wall tops are disallowed)
             "AB_OpenAir",
             "AB_WallTop",
-            "AB_MountainTop",
             // MultiFloors
             "MF_TransparentFoundation",
             // Z-Levels: Living World
@@ -481,6 +482,9 @@ namespace TorannMagic.Compatibility
                         new[] { typeof(Map), typeof(IntVec3), typeof(IntVec3), typeof(float), typeof(float), typeof(bool), solType.MakeByRefType() });
                 }
 
+                abStairsType = AccessTools.TypeByName("AsAboveSoBelow.Building_ABStairs2");
+                abStairsCounterpartsProp = abStairsType != null ? AccessTools.Property(abStairsType, "Counterparts") : null;
+
                 asAboveAvailable = abBandedFunc != null && abCompOfMethod != null && abLevelOfFunc != null;
             }
             catch (Exception ex)
@@ -681,6 +685,17 @@ namespace TorannMagic.Compatibility
                 MethodInfo abIsOverhead = abShaftType != null ? AccessTools.Method(abShaftType, "IsOverheadFire", new[] { typeof(Verb) }) : null;
                 if (PatchOnce(harmony, "AB2_IsOverheadFire", abIsOverhead, prefix: nameof(AsAbove_IsOverheadFire_GuardPrefix)))
                     patchedCount++;
+
+                if (abStairsType != null)
+                {
+                    MethodInfo abStairsSpawn = AccessTools.Method(abStairsType, "SpawnSetup", new[] { typeof(Map), typeof(bool) });
+                    if (PatchOnce(harmony, "AB2_StairsSpawn", abStairsSpawn, postfix: nameof(AsAbove_StairsChanged_Postfix)))
+                        patchedCount++;
+
+                    MethodInfo abStairsDespawn = AccessTools.Method(abStairsType, "DeSpawn", new[] { typeof(DestroyMode) });
+                    if (PatchOnce(harmony, "AB2_StairsDespawn", abStairsDespawn, prefix: nameof(AsAbove_StairsDeSpawn_Prefix)))
+                        patchedCount++;
+                }
             }
 
             if (patchedCount > 0 || AppliedPatchKeys.Count > 0)
@@ -1141,6 +1156,72 @@ namespace TorannMagic.Compatibility
                 return false;
             }
             return true;
+        }
+
+        // AsAboveSoBelow.Building_ABStairs2.SpawnSetup(Map, bool) / DeSpawn(DestroyMode)
+        public static void AsAbove_StairsChanged_Postfix(Building __instance)
+        {
+            Map map = __instance?.Map;
+            if (map != null)
+            {
+                AetherFlow.MapComponent_AetherFlow.For(map)?.MarkPipeNetworksDirty();
+            }
+        }
+
+        public static void AsAbove_StairsDeSpawn_Prefix(Building __instance)
+        {
+            Map map = __instance?.Map;
+            if (map != null)
+            {
+                AetherFlow.MapComponent_AetherFlow.For(map)?.MarkPipeNetworksDirty();
+            }
+        }
+
+        /// <summary>
+        /// Appends occupied cells of any linked cross-floor riser endpoints (currently
+        /// As above, So below II <c>Building_ABStairs2.Counterparts</c>) connected to <paramref name="cell"/>.
+        /// </summary>
+        public static bool TryAppendCrossFloorRiserCells(Map map, IntVec3 cell, List<IntVec3> destination)
+        {
+            if (map == null || destination == null || !cell.IsValid || !cell.InBounds(map))
+                return false;
+            EnsureInitialized();
+            if (!HasAsAboveBands(map) || abStairsType == null || abStairsCounterpartsProp == null || map.thingGrid == null)
+                return false;
+
+            bool added = false;
+            try
+            {
+                List<Thing> things = map.thingGrid.ThingsListAtFast(cell);
+                if (things == null) return false;
+                for (int i = 0; i < things.Count; i++)
+                {
+                    Thing t = things[i];
+                    if (t == null || !abStairsType.IsInstanceOfType(t)) continue;
+                    if (abStairsCounterpartsProp.GetValue(t) is not IEnumerable counterparts) continue;
+                    foreach (object cpObj in counterparts)
+                    {
+                        if (cpObj is not Building cp || !cp.Spawned || cp.Destroyed || cp.Map != map) continue;
+                        CellRect rect = cp.OccupiedRect();
+                        for (int z = rect.minZ; z <= rect.maxZ; z++)
+                        {
+                            for (int x = rect.minX; x <= rect.maxX; x++)
+                            {
+                                IntVec3 rc = new IntVec3(x, 0, z);
+                                if (rc != cell && rc.InBounds(map))
+                                {
+                                    destination.Add(rc);
+                                    added = true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            catch
+            {
+            }
+            return added;
         }
 
         // ==================== Unified Single-Map Z-Level Queries ====================

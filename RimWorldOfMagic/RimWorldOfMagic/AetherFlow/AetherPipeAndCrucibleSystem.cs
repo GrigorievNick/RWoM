@@ -1043,12 +1043,14 @@ namespace TorannMagic.AetherFlow
                 Pawn p = pawns[i];
                 if (p == null || p.Dead || p.Downed || !p.Spawned) continue;
                 if (p.Position.DistanceToSquared(center) > pawnSearchRadSq) continue;
+                if (!Compatibility.TrueLevelsCompat.AreOnSameValidLevel(parent.Map, center, p.Position)) continue;
                 if (p.pather != null && p.pather.Moving) continue;
 
                 Thing target = p.CurJob?.targetA.Thing;
                 if (target is not Building b || !b.Spawned) continue;
                 if (!(b is Building_WorkTable || b.def?.IsWorkTable == true)) continue;
                 if (b.Position.DistanceToSquared(center) > radSq) continue;
+                if (!Compatibility.TrueLevelsCompat.AreOnSameValidLevel(parent.Map, center, b.Position)) continue;
 
                 if (p.Position == b.InteractionCell || p.Position.AdjacentTo8WayOrInside(b))
                     return true;
@@ -1299,6 +1301,7 @@ namespace TorannMagic.AetherFlow
                 Pawn p = pawns[i];
                 if (p == null || p.Dead || !p.Spawned || p.health?.hediffSet == null) continue;
                 if (p.Position.DistanceToSquared(center) > radSq) continue;
+                if (!Compatibility.TrueLevelsCompat.AreOnSameValidLevel(parent.Map, center, p.Position)) continue;
 
                 bool isUndead = TM_Calc.IsUndead(p);
                 if (loadedFuelMode == AetherCrucibleFuelMode.Anima && !isUndead && p.RaceProps.Humanlike && animaBuff != null)
@@ -1467,7 +1470,8 @@ namespace TorannMagic.AetherFlow
             {
                 Building b = buildings[i];
                 if (b == null || !b.Spawned || !(b is Building_WorkTable || b.def?.IsWorkTable == true)) continue;
-                if (b.Position.DistanceToSquared(center) <= radSq)
+                if (b.Position.DistanceToSquared(center) <= radSq
+                    && Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, center, b.Position))
                 {
                     GenDraw.DrawLineBetween(cPos, b.TrueCenter(), SimpleColor.Cyan);
                 }
@@ -1693,6 +1697,8 @@ namespace TorannMagic.AetherFlow
             {
                 Pawn p = pawns[i];
                 if (p == null || p.Dead || !p.Spawned || p.Position.DistanceToSquared(center) > radSq)
+                    continue;
+                if (!Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, center, p.Position))
                     continue;
 
                 bool isUndead = TM_Calc.IsUndead(p);

@@ -628,6 +628,8 @@ namespace TorannMagic.AetherFlow
                 Pawn p = pawns[i];
                 if (p == null || p.Dead || !p.Spawned || p.Position.DistanceToSquared(center) > radSq)
                     continue;
+                if (!Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, center, p.Position))
+                    continue;
 
                 if (AetherTacticalCombatUtility.ApplyAetherMute(p, muteSeverity, manaBurnFraction))
                 {
@@ -1035,7 +1037,8 @@ namespace TorannMagic.AetherFlow
                 Pawn p = pawns[i];
                 if (p == null || p.Dead || !p.Spawned || p == attacker) continue;
                 if (attacker != null && !AetherRaiderCombatAI.SafeIsHostilePawn(p, attacker)) continue;
-                if (p.Position.DistanceToSquared(center) <= 4f)
+                if (p.Position.DistanceToSquared(center) <= 4f
+                    && Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, center, p.Position))
                 {
                     p.TakeDamage(new DamageInfo(DamageDefOf.Burn, 9f, 0.35f, -1f, attacker));
                 }
@@ -1723,7 +1726,8 @@ namespace TorannMagic.AetherFlow
                                 Pawn other = all[i];
                                 if (other == null || other == hitPawn || other.Dead || !other.Spawned) continue;
                                 if (launcherThing?.Faction != null && !other.HostileTo(launcherThing.Faction)) continue;
-                                if (other.Position.DistanceToSquared(impactPos) <= 8f)
+                                if (other.Position.DistanceToSquared(impactPos) <= 8f
+                                    && Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, impactPos, other.Position))
                                 {
                                     other.TakeDamage(new DamageInfo(DamageDefOf.EMP, 8f, 0.5f, -1f, launcherThing));
                                     other.TakeDamage(new DamageInfo(DamageDefOf.Burn, 6f, 0.4f, -1f, launcherThing));
@@ -1930,6 +1934,7 @@ namespace TorannMagic.AetherFlow
 
                 float distSq = cand.Position.DistanceToSquared(grenadier.Position);
                 if (distSq > maxDistSq) continue;
+                if (!Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, grenadier.Position, cand.Position)) continue;
 
                 // Must have either current LoS or reachability so the grenadier can close to throw range (13.9)
                 bool hasLoS = map.edificeGrid == null || GenSight.LineOfSight(grenadier.Position, cand.Position, map);
@@ -1954,6 +1959,7 @@ namespace TorannMagic.AetherFlow
                     Pawn near = allPawns[j];
                     if (near == null || near == cand || near.Dead || !near.Spawned) continue;
                     if (near.Position.DistanceToSquared(cand.Position) > 14f) continue;
+                    if (!Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, cand.Position, near.Position)) continue;
                     if (!TM_Calc.IsMagicUser(near)) continue;
 
                     if (SafeIsHostilePawn(near, grenadier))

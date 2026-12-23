@@ -406,6 +406,11 @@ namespace TorannMagic.AetherFlow
             }
         }
 
+        public void MarkPipeNetworksDirty()
+        {
+            pipeNetworksDirty = true;
+        }
+
         private void EnsurePipeNetworksBuilt()
         {
             if (!pipeNetworksDirty) return;
@@ -501,9 +506,27 @@ namespace TorannMagic.AetherFlow
                     foreach (IntVec3 adj in GenAdj.CardinalDirections)
                     {
                         IntVec3 nc = cur + adj;
-                        if (cellThings.ContainsKey(nc) && visitedCells.Add(nc))
+                        if (cellThings.ContainsKey(nc)
+                            && Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, cur, nc)
+                            && visitedCells.Add(nc))
                         {
                             queue.Enqueue(nc);
+                        }
+                    }
+
+                    if (Compatibility.TrueLevelsCompat.HasMapLevels(map))
+                    {
+                        riserCellsBuffer.Clear();
+                        if (Compatibility.TrueLevelsCompat.TryAppendCrossFloorRiserCells(map, cur, riserCellsBuffer))
+                        {
+                            for (int ri = 0; ri < riserCellsBuffer.Count; ri++)
+                            {
+                                IntVec3 rc = riserCellsBuffer[ri];
+                                if (cellThings.ContainsKey(rc) && visitedCells.Add(rc))
+                                {
+                                    queue.Enqueue(rc);
+                                }
+                            }
                         }
                     }
                 }
@@ -511,6 +534,8 @@ namespace TorannMagic.AetherFlow
                 pipeNetworks.Add(net);
             }
         }
+
+        private readonly List<IntVec3> riserCellsBuffer = new List<IntVec3>();
 
         public bool TryGetBestActiveManaCrucibleBonus(IntVec3 workTablePos, out CompManaCrucible bestCrucible, out float speedOffset)
         {
@@ -523,6 +548,7 @@ namespace TorannMagic.AetherFlow
                 if (!c.ProvidesWorkbenchSpeedBonus) continue;
                 float r = c.Props.effectRadius;
                 if (workTablePos.DistanceToSquared(c.parent.Position) > r * r) continue;
+                if (!Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, workTablePos, c.parent.Position)) continue;
                 float off = c.CurrentWorkSpeedOffset;
                 if (off > speedOffset)
                 {
@@ -544,6 +570,7 @@ namespace TorannMagic.AetherFlow
                 if (!wm.IsOperating) continue;
                 float r = wm.Props.effectRadius;
                 if (workTablePos.DistanceToSquared(wm.parent.Position) > r * r) continue;
+                if (!Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, workTablePos, wm.parent.Position)) continue;
                 float off = wm.CurrentWorkSpeedOffset;
                 if (off > speedOffset)
                 {
@@ -562,7 +589,8 @@ namespace TorannMagic.AetherFlow
             {
                 if (c?.parent == null || !c.parent.Spawned || c.parent.Destroyed || c.parent.Map != map) continue;
                 float r = c.Props.effectRadius;
-                if (wtPos.DistanceToSquared(c.parent.Position) <= r * r)
+                if (wtPos.DistanceToSquared(c.parent.Position) <= r * r
+                    && Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, wtPos, c.parent.Position))
                 {
                     c.NotifyNearbyWorkbenchUsed();
                 }
@@ -576,7 +604,8 @@ namespace TorannMagic.AetherFlow
                 if (c?.parent == null || !c.parent.Spawned || c.parent.Destroyed || c.parent.Map != map) continue;
                 if (!c.IsBurningCrystal || c.LoadedFuelMode != AetherCrucibleFuelMode.Void) continue;
                 float r = c.Props.effectRadius;
-                if (pos.DistanceToSquared(c.parent.Position) <= r * r)
+                if (pos.DistanceToSquared(c.parent.Position) <= r * r
+                    && Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, pos, c.parent.Position))
                     return 0.35f; // +35% efficiency for Magic Circles, Capacitors & Golem workstations (12-1 Void crystal)
             }
             return 0f;
@@ -2023,6 +2052,13 @@ namespace TorannMagic.AetherFlow
                         }
                     }
                 }
+            }
+
+            // Seal inter-band gutter rows on single-map Z-level mods (e.g. As above, So below II)
+            // so ambient aether, pressure, wind, and miasmas never leak between vertical floors.
+            if (Compatibility.TrueLevelsCompat.HasMapLevels(map) && Compatibility.TrueLevelsCompat.LevelOf(map, c) == int.MinValue)
+            {
+                forceSealAll = true;
             }
 
             if (forceSealAll)
