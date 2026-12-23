@@ -328,4 +328,10 @@ Exclusively usable by non-gifted combatants (no magic/might class).</TM_AetherBe
   <TM_NecroObelisk_InspectOffMap>Inactive: bound Necromancer is off this map</TM_NecroObelisk_InspectOffMap>
   <TM_MedievalAtlasRecipes>Medieval-friendly Colony Atlas recipes</TM_MedievalAtlasRecipes>
   <TM_MedievalAtlasRecipesDesc>Replaces Plasteel and Industrial/Spacer Components in Heart of the Colony and Atlas Sub-Core construction costs with extra Steel (or Iron Ingots with Medieval Overhaul), Gold, Wood of Knowledge, Raw Magicyte, and Pure Mana Crystals.</TM_MedievalAtlasRecipesDesc>
+  <TM_WildManaBloomMaxPerMap>Max Wild Mana Blooms per map:</TM_WildManaBloomMaxPerMap>
+  <TM_WildManaBloomMaxPerMapDesc>Maximum number of natural Wild Mana Crystal Blooms that can exist on a map at once before auto-nucleation stops. Setting this to 0 disables new wild spawns without removing existing blooms. Default: 8.</TM_WildManaBloomMaxPerMapDesc>
+  <TM_WildManaBloomMinSpacing>Min Wild Mana Bloom spacing (growing):</TM_WildManaBloomMinSpacing>
+  <TM_WildManaBloomMinSpacingDesc>Minimum distance in tiles between a newly forming Wild Mana Crystal Bloom and any still-growing bloom. Default: 14.</TM_WildManaBloomMinSpacingDesc>
+  <TM_WildManaBloomMinFullSpacing>Min Wild Mana Bloom spacing (full):</TM_WildManaBloomMinFullSpacing>
+  <TM_WildManaBloomMinFullSpacingDesc>Minimum distance in tiles between a newly forming Wild Mana Crystal Bloom and a full bloom (300 stored Aether). Automatically capped to the growing spacing. Default: 11.</TM_WildManaBloomMinFullSpacingDesc>
 </LanguageData>

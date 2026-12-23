@@ -328,4 +328,10 @@ Yalnızca yeteneksiz savaşçılar tarafından kullanılabilir (büyü/kudret s�
   <TM_NecroObelisk_InspectOffMap>Pasif: bağlı Nekromanser bu haritada değil</TM_NecroObelisk_InspectOffMap>
   <TM_MedievalAtlasRecipes>Orta çağ dostu Koloni Atlası tarifleri</TM_MedievalAtlasRecipes>
   <TM_MedievalAtlasRecipesDesc>Koloni Kalbi ve Atlas Alt Çekirdeği inşa maliyetlerindeki Plasteel ve Endüstriyel/İleri Bileşenleri fazladan Çelik (Medieval Overhaul ile Demir Külçesi), Altın, Bilgi Odunu, Ham Majisit ve Saf Mana Kristalleri ile değiştirir.</TM_MedievalAtlasRecipesDesc>
+  <TM_WildManaBloomMaxPerMap>Harita başına maks. Yabani Mana Çiçeği:</TM_WildManaBloomMaxPerMap>
+  <TM_WildManaBloomMaxPerMapDesc>Otomatik oluşum durmadan önce bir haritada aynı anda bulunabilecek maksimum Yabani Mana Kristali Çiçeği sayısı. 0 yapılırsa mevcut çiçekler silinmeden yeni oluşumlar devre dışı kalır. Varsayılan: 8.</TM_WildManaBloomMaxPerMapDesc>
+  <TM_WildManaBloomMinSpacing>Min. yabani kristal aralığı (büyüyen):</TM_WildManaBloomMinSpacing>
+  <TM_WildManaBloomMinSpacingDesc>Yeni oluşan bir Yabani Mana Kristali Çiçeği ile hâlâ büyümekte olan herhangi bir çiçek arasındaki minimum kare mesafesi. Varsayılan: 14.</TM_WildManaBloomMinSpacingDesc>
+  <TM_WildManaBloomMinFullSpacing>Min. yabani kristal aralığı (dolu):</TM_WildManaBloomMinFullSpacing>
+  <TM_WildManaBloomMinFullSpacingDesc>Yeni oluşan bir Yabani Mana Kristali Çiçeği ile dolu bir çiçek (300 Eter) arasındaki minimum kare mesafesi. Otomatik olarak büyüme aralığını aşmayacak şekilde sınırlanır. Varsayılan: 11.</TM_WildManaBloomMinFullSpacingDesc>
 </LanguageData>

@@ -326,4 +326,10 @@ Haz clic para cambiar o cargar otro cristal (Puro = escudo de 110 PV que permite
   <TM_NecroObelisk_InspectOffMap>Inactivo: el Nigromante no está en este mapa</TM_NecroObelisk_InspectOffMap>
   <TM_MedievalAtlasRecipes>Recetas medievales del Atlas de la Colonia</TM_MedievalAtlasRecipes>
   <TM_MedievalAtlasRecipesDesc>Sustituye el plastiacero y los componentes industriales/espaciales del Corazón de la Colonia y los Subnúcleos del Atlas por acero adicional (o lingotes de hierro con Medieval Overhaul), oro, Madera del Conocimiento, magicita cruda y cristales de maná puro.</TM_MedievalAtlasRecipesDesc>
+  <TM_WildManaBloomMaxPerMap>Máx. de Flores de Maná Salvaje por mapa:</TM_WildManaBloomMaxPerMap>
+  <TM_WildManaBloomMaxPerMapDesc>Número máximo de Flores de Cristal de Maná Salvaje que pueden existir a la vez en un mapa antes de detener la generación automática. Ponerlo a 0 desactiva nuevas apariciones sin eliminar las existentes. Por defecto: 8.</TM_WildManaBloomMaxPerMapDesc>
+  <TM_WildManaBloomMinSpacing>Distancia mín. entre cristales salvajes (creciendo):</TM_WildManaBloomMinSpacing>
+  <TM_WildManaBloomMinSpacingDesc>Distancia mínima en casillas entre una nueva Flor de Cristal de Maná Salvaje y cualquier otra aún en crecimiento. Por defecto: 14.</TM_WildManaBloomMinSpacingDesc>
+  <TM_WildManaBloomMinFullSpacing>Distancia mín. entre cristales salvajes (llenos):</TM_WildManaBloomMinFullSpacing>
+  <TM_WildManaBloomMinFullSpacingDesc>Distancia mínima en casillas entre una nueva Flor de Cristal de Maná Salvaje y una llena (300 de Éter). Se limita automáticamente a la distancia de crecimiento. Por defecto: 11.</TM_WildManaBloomMinFullSpacingDesc>
 </LanguageData>

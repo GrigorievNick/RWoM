@@ -528,6 +528,18 @@ namespace TorannMagic.ModOptions
                     "TM_TreeOfKnowledgeAetherDrainMultiplier", "Tree of Knowledge Aether consumption rate:",
                     Settings.ClampTreeOfKnowledgeAetherDrainMultiplier(s.treeOfKnowledgeAetherDrainMultiplier).ToString("P0"), "TM_TreeOfKnowledgeAetherDrainMultiplierDesc",
                     Settings.ClampTreeOfKnowledgeAetherDrainMultiplier(s.treeOfKnowledgeAetherDrainMultiplier), 0.10f, 5.00f, "10%", "500%", 0.05f, x, iw, ref cy, q));
+                s.wildManaBloomMaxPerMap = Settings.ClampWildManaBloomMaxPerMap(Mathf.RoundToInt(DrawSlider(
+                    "TM_WildManaBloomMaxPerMap", "Max Wild Mana Blooms per map:",
+                    Settings.ClampWildManaBloomMaxPerMap(s.wildManaBloomMaxPerMap).ToString(), "TM_WildManaBloomMaxPerMapDesc",
+                    Settings.ClampWildManaBloomMaxPerMap(s.wildManaBloomMaxPerMap), 0f, 64f, "0", "64", 1f, x, iw, ref cy, q)));
+                s.wildManaBloomMinSpacing = Settings.ClampWildManaBloomMinSpacing(Mathf.RoundToInt(DrawSlider(
+                    "TM_WildManaBloomMinSpacing", "Min Wild Mana Bloom spacing (growing):",
+                    Settings.ClampWildManaBloomMinSpacing(s.wildManaBloomMinSpacing).ToString(), "TM_WildManaBloomMinSpacingDesc",
+                    Settings.ClampWildManaBloomMinSpacing(s.wildManaBloomMinSpacing), 1f, 30f, "1", "30", 1f, x, iw, ref cy, q)));
+                s.wildManaBloomMinFullSpacing = Mathf.Min(s.wildManaBloomMinSpacing, Settings.ClampWildManaBloomMinFullSpacing(Mathf.RoundToInt(DrawSlider(
+                    "TM_WildManaBloomMinFullSpacing", "Min Wild Mana Bloom spacing (full):",
+                    Mathf.Min(s.wildManaBloomMinSpacing, Settings.ClampWildManaBloomMinFullSpacing(s.wildManaBloomMinFullSpacing)).ToString(), "TM_WildManaBloomMinFullSpacingDesc",
+                    Mathf.Min(s.wildManaBloomMinSpacing, Settings.ClampWildManaBloomMinFullSpacing(s.wildManaBloomMinFullSpacing)), 1f, 30f, "1", "30", 1f, x, iw, ref cy, q))));
             });
 
             DrawCard("aeth_ui", "TM_SettingsSub_AetherOverlay", "Overlay, Accessibility & Shortcuts",
@@ -1295,6 +1307,9 @@ namespace TorannMagic.ModOptions
             s.undeadAetherCoverageShare = 0.50f;
             s.undeadAetherDrainMultiplier = 1.0f;
             s.treeOfKnowledgeAetherDrainMultiplier = 1.0f;
+            s.wildManaBloomMaxPerMap = 8;
+            s.wildManaBloomMinSpacing = 14;
+            s.wildManaBloomMinFullSpacing = 11;
             s.showGrimoireMilestoneAlert = true;
             s.showTacticalStatusAlerts = true;
             s.showWorkshopUpdateNotifications = true;

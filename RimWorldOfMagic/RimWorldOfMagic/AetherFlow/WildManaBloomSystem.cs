@@ -700,6 +700,35 @@ namespace TorannMagic.AetherFlow
         public const float MinBloomSpacing = 14.0f;
         public const float MinFullBloomSpacing = 11.0f;
         public const int MaxBloomsPerMap = 8;
+
+        public static int EffectiveMaxBloomsPerMap
+        {
+            get
+            {
+                var s = ModOptions.Settings.Instance;
+                return s != null ? ModOptions.Settings.ClampWildManaBloomMaxPerMap(s.wildManaBloomMaxPerMap) : MaxBloomsPerMap;
+            }
+        }
+
+        public static float EffectiveMinBloomSpacing
+        {
+            get
+            {
+                var s = ModOptions.Settings.Instance;
+                return s != null ? ModOptions.Settings.ClampWildManaBloomMinSpacing(s.wildManaBloomMinSpacing) : MinBloomSpacing;
+            }
+        }
+
+        public static float EffectiveMinFullBloomSpacing
+        {
+            get
+            {
+                var s = ModOptions.Settings.Instance;
+                float growing = EffectiveMinBloomSpacing;
+                float full = s != null ? ModOptions.Settings.ClampWildManaBloomMinFullSpacing(s.wildManaBloomMinFullSpacing) : MinFullBloomSpacing;
+                return Mathf.Min(growing, full);
+            }
+        }
         public const float HarvestCooldownRadius = 9.0f;
         public const int HarvestCooldownTicks = 60000; // 1 full in-game day before harvested site can re-crystallize
         public const int AutoNucleationCadenceTicks = 2500; // at most 1 auto-nucleated bloom per ~1 in-game hour
@@ -801,7 +830,8 @@ namespace TorannMagic.AetherFlow
             if (tracker.HarvestScars.Count > 0)
                 tracker.HarvestScars.RemoveAll(s => s.ExpireTick <= nowTick);
 
-            if (blooms.Count >= MaxBloomsPerMap || !CanAutoSpawnInMap(map))
+            int maxBlooms = EffectiveMaxBloomsPerMap;
+            if (blooms.Count >= maxBlooms || !CanAutoSpawnInMap(map))
                 return;
             if (nowTick - tracker.LastAutoNucleateTick < AutoNucleationCadenceTicks && nowTick >= tracker.LastAutoNucleateTick)
                 return;
@@ -811,7 +841,7 @@ namespace TorannMagic.AetherFlow
             int checks = Mathf.Min(ScanCellsPerFluidStep, cellCount);
             int cursor = tracker.ScanCursor % cellCount;
 
-            for (int s = 0; s < checks && blooms.Count < MaxBloomsPerMap; s++)
+            for (int s = 0; s < checks && blooms.Count < maxBlooms; s++)
             {
                 cursor = (cursor + PrimeStride) % cellCount;
                 float rho = solver.ReadDensity[cursor];
@@ -840,7 +870,7 @@ namespace TorannMagic.AetherFlow
                 return false;
 
             var tracker = GetTracker(map);
-            if (tracker.Blooms.Count >= MaxBloomsPerMap)
+            if (tracker.Blooms.Count >= EffectiveMaxBloomsPerMap)
                 return false;
 
             int idx = solver.CellToIndex(cell.x, cell.z);
@@ -850,11 +880,13 @@ namespace TorannMagic.AetherFlow
                 return false;
 
             // Enforce wide spacing so high-mana regions grow one massive crystal lotus instead of spamming tiles
+            float growingSpacing = EffectiveMinBloomSpacing;
+            float fullSpacing = EffectiveMinFullBloomSpacing;
             for (int i = 0; i < tracker.Blooms.Count; i++)
             {
                 var other = tracker.Blooms[i];
                 if (other == null || other.Destroyed || !other.Spawned) continue;
-                float minSpacing = other.RemainingCapacity > 1.0f ? MinBloomSpacing : MinFullBloomSpacing;
+                float minSpacing = other.RemainingCapacity > 1.0f ? growingSpacing : fullSpacing;
                 if (other.Position.InHorDistOf(cell, minSpacing))
                     return false;
             }

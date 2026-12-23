@@ -39,6 +39,7 @@ internal static class AetherFlowTests
         yield return new("AetherFlow.DynamicGlobalAndLocalWindEvolutionAndVoidMonolithSeepage", DynamicGlobalAndLocalWindEvolutionAndVoidMonolithSeepage);
         yield return new("AetherFlow.AmbientManaDrain50ThresholdAirDrawCrystalImplantGolemSiphonDeathNecroAndEssenceMultipliers", AmbientManaDrain50ThresholdAirDrawCrystalImplantGolemSiphonDeathNecroAndEssenceMultipliers);
         yield return new("AetherFlow.WildManaBloomHighCapacityGrowthImpurityCrustLayeredReverseDissolutionLossyHarvestAnd20Sprites", WildManaBloomHighCapacityGrowthImpurityCrustLayeredReverseDissolutionLossyHarvestAnd20Sprites);
+        yield return new("AetherFlow.WildManaBloomSettingsCapSpacingAndLocalization", WildManaBloomSettingsCapSpacingAndLocalization);
         yield return new("AetherFlow.PassiveWindCatcherFunnelCompresses100PercentWindAbove200WhileFlatWallAndOpenPlainStaySafe", PassiveWindCatcherFunnelCompresses100PercentWindAbove200WhileFlatWallAndOpenPlainStaySafe);
         yield return new("AetherFlow.UniversalSourceUIReadoutsInspectAndSpecialDisplayStatsAcrossAllEmitters", UniversalSourceUIReadoutsInspectAndSpecialDisplayStatsAcrossAllEmitters);
         yield return new("AetherFlow.MedievalMountainCirculationWeathervaneDraftBrazierBreezeCantripLeyTapAndCarouselWindmill", MedievalMountainCirculationWeathervaneDraftBrazierBreezeCantripLeyTapAndCarouselWindmill);
@@ -3337,6 +3338,136 @@ internal static class AetherFlowTests
         finally
         {
             WildManaBloomEcology.Unregister(sb.Map, new Building_WildManaBloom());
+            DefDatabase<ThingDef>.Clear();
+            foreach (var d in oldDefs) DefDatabase<ThingDef>.Add(d);
+        }
+    }
+
+    private static void WildManaBloomSettingsCapSpacingAndLocalization(RuntimeFixture f)
+    {
+        // 1. All 9 languages define the 6 new Wild Mana Bloom settings keys
+        string[] langs = ["English", "Russian", "Ukrainian", "ChineseSimplified", "Japanese", "Portuguese", "PortugueseBrazilian", "Spanish", "Turkish"];
+        string[] keys =
+        [
+            "TM_WildManaBloomMaxPerMap", "TM_WildManaBloomMaxPerMapDesc",
+            "TM_WildManaBloomMinSpacing", "TM_WildManaBloomMinSpacingDesc",
+            "TM_WildManaBloomMinFullSpacing", "TM_WildManaBloomMinFullSpacingDesc"
+        ];
+        foreach (string lang in langs)
+        {
+            string xmlPath = Path.Combine(f.Repository, "v1.7", "Languages", lang, "Keyed", "TM_AetherFlow.xml");
+            var doc = XDocument.Load(xmlPath);
+            foreach (string key in keys)
+                Check.NotNull(doc.Root?.Element(key), $"{lang} TM_AetherFlow.xml has {key}");
+        }
+
+        // 2. Defaults, clamps, and preset reset
+        var settings = TorannMagic.ModOptions.Settings.Instance;
+        int prevMax = settings.wildManaBloomMaxPerMap;
+        int prevGrow = settings.wildManaBloomMinSpacing;
+        int prevFull = settings.wildManaBloomMinFullSpacing;
+        var oldDefs = DefDatabase<ThingDef>.AllDefsListForReading.ToList();
+
+        Check.Equal(0, TorannMagic.ModOptions.Settings.ClampWildManaBloomMaxPerMap(-5), "Max blooms clamps low to 0");
+        Check.Equal(64, TorannMagic.ModOptions.Settings.ClampWildManaBloomMaxPerMap(999), "Max blooms clamps high to 64");
+        Check.Equal(1, TorannMagic.ModOptions.Settings.ClampWildManaBloomMinSpacing(0), "Growing spacing clamps low to 1");
+        Check.Equal(30, TorannMagic.ModOptions.Settings.ClampWildManaBloomMinSpacing(99), "Growing spacing clamps high to 30");
+        Check.Equal(1, TorannMagic.ModOptions.Settings.ClampWildManaBloomMinFullSpacing(-2), "Full spacing clamps low to 1");
+        Check.Equal(30, TorannMagic.ModOptions.Settings.ClampWildManaBloomMinFullSpacing(50), "Full spacing clamps high to 30");
+
+        var presetTest = new TorannMagic.ModOptions.Settings
+        {
+            wildManaBloomMaxPerMap = 24,
+            wildManaBloomMinSpacing = 6,
+            wildManaBloomMinFullSpacing = 4
+        };
+        TorannMagic.ModOptions.SettingsHubDrawer.ApplyDefaultPreset(presetTest);
+        TorannMagic.ModOptions.Settings.Instance = settings;
+        Check.Equal(8, presetTest.wildManaBloomMaxPerMap, "Default preset resets max blooms to 8");
+        Check.Equal(14, presetTest.wildManaBloomMinSpacing, "Default preset resets growing spacing to 14");
+        Check.Equal(11, presetTest.wildManaBloomMinFullSpacing, "Default preset resets full spacing to 11");
+
+        // 3. Runtime enforcement of configurable cap, growing spacing, and full spacing
+        using var sb = new AetherSandbox(32, 32);
+        var solver = sb.Flow.Solver!;
+        var registered = new List<Building_WildManaBloom>();
+        try
+        {
+            ThingDef? bloomDef = DefDatabase<ThingDef>.GetNamedSilentFail("TM_WildManaBloom");
+            if (bloomDef == null)
+            {
+                bloomDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+                bloomDef.defName = "TM_WildManaBloom";
+                bloomDef.thingClass = typeof(Building_WildManaBloom);
+                bloomDef.category = ThingCategory.Building;
+                bloomDef.size = new IntVec2(1, 1);
+                bloomDef.passability = Traversability.PassThroughOnly;
+                bloomDef.comps = new List<CompProperties>();
+                DefDatabase<ThingDef>.Add(bloomDef);
+            }
+
+            // Fill entire field above 200% so only cap and spacing govern CanNucleateOnCell
+            for (int i = 0; i < solver.CellCount; i++)
+                solver.SetDensityImmediate(i, 2.50f);
+
+            var origin = new IntVec3(10, 0, 10);
+            var nearCell = new IntVec3(15, 0, 10); // distance 5
+
+            settings.wildManaBloomMaxPerMap = 0;
+            settings.wildManaBloomMinSpacing = 14;
+            settings.wildManaBloomMinFullSpacing = 11;
+            Check.Equal(false, WildManaBloomEcology.CanNucleateOnCell(sb.Map, solver, origin), "Max blooms = 0 blocks nucleation");
+
+            // Real neighbor spacing enforcement for growing vs full bloom
+            settings.wildManaBloomMaxPerMap = 10;
+            settings.wildManaBloomMinSpacing = 8;
+            settings.wildManaBloomMinFullSpacing = 4;
+            var neighbor = new Building_WildManaBloom { def = bloomDef };
+            neighbor.InitializeReserves(20f); // growing (RemainingCapacity > 1)
+            Set(neighbor, "positionInt", origin);
+            Set(neighbor, "mapIndexOrState", (sbyte)0);
+            WildManaBloomEcology.Register(sb.Map, neighbor);
+            registered.Add(neighbor);
+
+            Check.Equal(10, WildManaBloomEcology.EffectiveMaxBloomsPerMap, "EffectiveMaxBloomsPerMap honors setting 10");
+            Check.Equal(8f, WildManaBloomEcology.EffectiveMinBloomSpacing, "EffectiveMinBloomSpacing honors setting 8");
+            Check.Equal(4f, WildManaBloomEcology.EffectiveMinFullBloomSpacing, "EffectiveMinFullBloomSpacing honors setting 4");
+            Check.Equal(false, WildManaBloomEcology.CanNucleateOnCell(sb.Map, solver, nearCell), "Growing bloom blocks dist 5 when growing spacing is 8");
+
+            // Once full (300/300), full spacing (4) applies so dist 5 is allowed even while growing spacing is 8
+            neighbor.InitializeReserves(Building_WildManaBloom.MaxStoredAether);
+            Check.Equal(true, WildManaBloomEcology.CanNucleateOnCell(sb.Map, solver, nearCell), "Full bloom allows dist 5 when full spacing is 4");
+
+            // Lowering growing below full caps EffectiveMinFullBloomSpacing cleanly
+            settings.wildManaBloomMinSpacing = 3;
+            settings.wildManaBloomMinFullSpacing = 12;
+            Check.Equal(3f, WildManaBloomEcology.EffectiveMinFullBloomSpacing, "EffectiveMinFullBloomSpacing never exceeds growing spacing");
+            Check.Equal(true, WildManaBloomEcology.CanNucleateOnCell(sb.Map, solver, nearCell), "Full bloom dist 5 allowed when capped to growing spacing 3");
+
+            // Raise cap above 8 and verify 9 blooms still allow a 10th candidate
+            settings.wildManaBloomMaxPerMap = 10;
+            settings.wildManaBloomMinSpacing = 1;
+            settings.wildManaBloomMinFullSpacing = 1;
+            for (int i = 0; i < 8; i++)
+            {
+                var b = new Building_WildManaBloom { def = bloomDef };
+                b.InitializeReserves(20f);
+                WildManaBloomEcology.Register(sb.Map, b);
+                registered.Add(b);
+            }
+            Check.Equal(true, WildManaBloomEcology.CanNucleateOnCell(sb.Map, solver, nearCell), "Cap=10 allows 10th bloom past legacy cap of 8");
+
+            settings.wildManaBloomMaxPerMap = 8;
+            Check.Equal(false, WildManaBloomEcology.CanNucleateOnCell(sb.Map, solver, nearCell), "Cap=8 blocks 10th bloom when 9 exist");
+        }
+        finally
+        {
+            foreach (var b in registered)
+                WildManaBloomEcology.Unregister(sb.Map, b);
+            settings.wildManaBloomMaxPerMap = prevMax;
+            settings.wildManaBloomMinSpacing = prevGrow;
+            settings.wildManaBloomMinFullSpacing = prevFull;
+            TorannMagic.ModOptions.Settings.Instance = settings;
             DefDatabase<ThingDef>.Clear();
             foreach (var d in oldDefs) DefDatabase<ThingDef>.Add(d);
         }

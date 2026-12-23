@@ -326,4 +326,10 @@
   <TM_NecroObelisk_InspectOffMap>Неактивний: прив'язаний некромант на іншій мапі</TM_NecroObelisk_InspectOffMap>
   <TM_MedievalAtlasRecipes>Середньовічні рецепти Атласу колонії</TM_MedievalAtlasRecipes>
   <TM_MedievalAtlasRecipesDesc>Замінює пласталь та промислові/космічні компоненти у вартості Серця колонії та Під’ядер Атласу на додаткову сталь (або залізні злитки з Medieval Overhaul), золото, Дерево Знань, сирий магіцит і чисті кристали мани.</TM_MedievalAtlasRecipesDesc>
+  <TM_WildManaBloomMaxPerMap>Макс. диких кристалів мани на мапі:</TM_WildManaBloomMaxPerMap>
+  <TM_WildManaBloomMaxPerMapDesc>Максимальна кількість диких квіток-кристалів мани, що може одночасно перебувати на мапі до зупинки автоспавну. Значення 0 вимикає появу нових диких кристалів без видалення наявних. Типово: 8.</TM_WildManaBloomMaxPerMapDesc>
+  <TM_WildManaBloomMinSpacing>Мін. дистанція між кристалами (зростаючими):</TM_WildManaBloomMinSpacing>
+  <TM_WildManaBloomMinSpacingDesc>Мінімальна відстань у клітинках між новим диким кристалом мани та сусіднім, що ще росте. Типово: 14.</TM_WildManaBloomMinSpacingDesc>
+  <TM_WildManaBloomMinFullSpacing>Мін. дистанція між кристалами (повними):</TM_WildManaBloomMinFullSpacing>
+  <TM_WildManaBloomMinFullSpacingDesc>Мінімальна відстань у клітинках між новим диким кристалом мани та повністю заповненим сусідом (300 од. ефіру). Автоматично не перевищує дистанцію для зростаючих кристалів. Типово: 11.</TM_WildManaBloomMinFullSpacingDesc>
 </LanguageData>

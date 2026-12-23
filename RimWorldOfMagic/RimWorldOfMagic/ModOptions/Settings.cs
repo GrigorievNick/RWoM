@@ -91,6 +91,9 @@ namespace TorannMagic.ModOptions
         public float undeadAetherCoverageShare = 0.50f;
         public float undeadAetherDrainMultiplier = 1.0f;
         public float treeOfKnowledgeAetherDrainMultiplier = 1.0f;
+        public int wildManaBloomMaxPerMap = 8;
+        public int wildManaBloomMinSpacing = 14;
+        public int wildManaBloomMinFullSpacing = 11;
         public bool migratedAetherOverlayDefaultHotkeys = false;
         public bool showGrimoireMilestoneAlert = true;
         public bool showTacticalStatusAlerts = true;
@@ -245,6 +248,15 @@ namespace TorannMagic.ModOptions
         public static float ClampTreeOfKnowledgeAetherDrainMultiplier(float val)
             => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0f ? 1.0f : val, 0.10f, 5.00f);
 
+        public static int ClampWildManaBloomMaxPerMap(int val)
+            => Mathf.Clamp(val, 0, 64);
+
+        public static int ClampWildManaBloomMinSpacing(int val)
+            => Mathf.Clamp(val, 1, 30);
+
+        public static int ClampWildManaBloomMinFullSpacing(int val)
+            => Mathf.Clamp(val, 1, 30);
+
         public static float ClampArcaneWeaknessDailyManaLimit(float val)
             => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0f ? 300f : val, 50f, 1000f);
 
@@ -393,6 +405,12 @@ namespace TorannMagic.ModOptions
             this.undeadAetherDrainMultiplier = ClampUndeadAetherDrainMultiplier(this.undeadAetherDrainMultiplier);
             Scribe_Values.Look<float>(ref this.treeOfKnowledgeAetherDrainMultiplier, "treeOfKnowledgeAetherDrainMultiplier", 1.0f, false);
             this.treeOfKnowledgeAetherDrainMultiplier = ClampTreeOfKnowledgeAetherDrainMultiplier(this.treeOfKnowledgeAetherDrainMultiplier);
+            Scribe_Values.Look<int>(ref this.wildManaBloomMaxPerMap, "wildManaBloomMaxPerMap", 8, false);
+            this.wildManaBloomMaxPerMap = ClampWildManaBloomMaxPerMap(this.wildManaBloomMaxPerMap);
+            Scribe_Values.Look<int>(ref this.wildManaBloomMinSpacing, "wildManaBloomMinSpacing", 14, false);
+            this.wildManaBloomMinSpacing = ClampWildManaBloomMinSpacing(this.wildManaBloomMinSpacing);
+            Scribe_Values.Look<int>(ref this.wildManaBloomMinFullSpacing, "wildManaBloomMinFullSpacing", 11, false);
+            this.wildManaBloomMinFullSpacing = Mathf.Min(this.wildManaBloomMinSpacing, ClampWildManaBloomMinFullSpacing(this.wildManaBloomMinFullSpacing));
             Scribe_Values.Look<bool>(ref this.migratedAetherOverlayDefaultHotkeys, "migratedAetherOverlayDefaultHotkeys", false, false);
             Scribe_Values.Look<bool>(ref this.showGrimoireMilestoneAlert, "showGrimoireMilestoneAlert", true, false);
             Scribe_Values.Look<bool>(ref this.showTacticalStatusAlerts, "showTacticalStatusAlerts", true, false);

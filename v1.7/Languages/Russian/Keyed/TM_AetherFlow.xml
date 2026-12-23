@@ -328,4 +328,10 @@
   <TM_NecroObelisk_InspectOffMap>Неактивен: привязанный некромант на другой карте</TM_NecroObelisk_InspectOffMap>
   <TM_MedievalAtlasRecipes>Средневековые рецепты Атласа колонии</TM_MedievalAtlasRecipes>
   <TM_MedievalAtlasRecipesDesc>Заменяет пласталь и промышленные/продвинутые компоненты в стоимости Сердца колонии и Подъядер Атласа на увеличенное количество стали (или железных слитков с Medieval Overhaul), золота, Древа Знаний, сырого магицита и чистых кристаллов маны.</TM_MedievalAtlasRecipesDesc>
+  <TM_WildManaBloomMaxPerMap>Макс. диких кристаллов маны на карте:</TM_WildManaBloomMaxPerMap>
+  <TM_WildManaBloomMaxPerMapDesc>Максимальное число диких цветков-кристаллов маны, которое может одновременно находиться на карте до остановки автоспавна. Значение 0 отключает появление новых диких кристаллов, не удаляя существующие. По умолчанию: 8.</TM_WildManaBloomMaxPerMapDesc>
+  <TM_WildManaBloomMinSpacing>Мин. дистанция между кристаллами (растущими):</TM_WildManaBloomMinSpacing>
+  <TM_WildManaBloomMinSpacingDesc>Минимальное расстояние в клетках между новым диким кристаллом маны и ещё растущим соседним кристаллом. По умолчанию: 14.</TM_WildManaBloomMinSpacingDesc>
+  <TM_WildManaBloomMinFullSpacing>Мин. дистанция между кристаллами (полными):</TM_WildManaBloomMinFullSpacing>
+  <TM_WildManaBloomMinFullSpacingDesc>Минимальное расстояние в клетках между новым диким кристаллом маны и полностью заполненным соседом (300 ед. эфира). Автоматически не превышает дистанцию для растущих кристаллов. По умолчанию: 11.</TM_WildManaBloomMinFullSpacingDesc>
 </LanguageData>

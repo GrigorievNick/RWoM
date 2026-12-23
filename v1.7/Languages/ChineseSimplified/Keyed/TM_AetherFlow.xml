@@ -328,4 +328,10 @@
   <TM_NecroObelisk_InspectOffMap>未激活：绑定的死灵法师不在此地图</TM_NecroObelisk_InspectOffMap>
   <TM_MedievalAtlasRecipes>中世纪友好的殖民地图谱配方</TM_MedievalAtlasRecipes>
   <TM_MedievalAtlasRecipesDesc>将殖民地之心与图谱副核心建造配方中的塑钢和工业/先进零部件替换为更多的钢（启用中世纪大修时为铁锭）、黄金、知识之木、原魔晶石和纯净魔力水晶。</TM_MedievalAtlasRecipesDesc>
+  <TM_WildManaBloomMaxPerMap>每张地图野生魔力结晶上限：</TM_WildManaBloomMaxPerMap>
+  <TM_WildManaBloomMaxPerMapDesc>单张地图上可同时存在的野生魔力结晶花朵数量上限，达到后停止自动生成。设为 0 可禁止新结晶生成，且不会移除已有结晶。默认值：8。</TM_WildManaBloomMaxPerMapDesc>
+  <TM_WildManaBloomMinSpacing>野生魔力结晶最小间距（生长中）：</TM_WildManaBloomMinSpacing>
+  <TM_WildManaBloomMinSpacingDesc>新生成的野生魔力结晶与仍在生长的相邻结晶之间的最小格数距离。默认值：14。</TM_WildManaBloomMinSpacingDesc>
+  <TM_WildManaBloomMinFullSpacing>野生魔力结晶最小间距（已满）：</TM_WildManaBloomMinFullSpacing>
+  <TM_WildManaBloomMinFullSpacingDesc>新生成的野生魔力结晶与已充满（300 以太）的相邻结晶之间的最小格数距离。自动不超过生长中结晶的间距。默认值：11。</TM_WildManaBloomMinFullSpacingDesc>
 </LanguageData>

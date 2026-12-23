@@ -328,4 +328,10 @@
   <TM_NecroObelisk_InspectOffMap>停止中：紐付先のネクロマンサーが別マップ</TM_NecroObelisk_InspectOffMap>
   <TM_MedievalAtlasRecipes>中世向けコロニーアトラスレシピ</TM_MedievalAtlasRecipes>
   <TM_MedievalAtlasRecipesDesc>コロニーの心臓とアトラス・サブコアの建築コストからプラスチールと工業用/先進コンポーネントを取り除き、追加のスチール（Medieval Overhaul導入時は鉄インゴット）、金、知恵の木、原マギサイト、純マナ結晶に置き換えます。</TM_MedievalAtlasRecipesDesc>
+  <TM_WildManaBloomMaxPerMap>マップあたりの野生マナ結晶上限：</TM_WildManaBloomMaxPerMap>
+  <TM_WildManaBloomMaxPerMapDesc>マップ上に同時に存在できる野生マナ結晶の花の最大数。上限に達すると自動生成が停止します。0に設定すると既存の結晶を削除せずに新規生成を無効化します。デフォルト：8。</TM_WildManaBloomMaxPerMapDesc>
+  <TM_WildManaBloomMinSpacing>野生マナ結晶の最小間隔（成長中）：</TM_WildManaBloomMinSpacing>
+  <TM_WildManaBloomMinSpacingDesc>新しく生成される野生マナ結晶と、成長中の隣接結晶との最小タイル距離。デフォルト：14。</TM_WildManaBloomMinSpacingDesc>
+  <TM_WildManaBloomMinFullSpacing>野生マナ結晶の最小間隔（満タン）：</TM_WildManaBloomMinFullSpacing>
+  <TM_WildManaBloomMinFullSpacingDesc>新しく生成される野生マナ結晶と、満タン（エーテル300）の隣接結晶との最小タイル距離。自動的に成長中の間隔以下へ制限されます。デフォルト：11。</TM_WildManaBloomMinFullSpacingDesc>
 </LanguageData>

@@ -326,4 +326,10 @@ Clique para trocar ou carregar outro cristal (Puro = escudo de 110 PV que permit
   <TM_NecroObelisk_InspectOffMap>Inativo: Necromante fora deste mapa</TM_NecroObelisk_InspectOffMap>
   <TM_MedievalAtlasRecipes>Receitas medievais do Atlas da Colónia</TM_MedievalAtlasRecipes>
   <TM_MedievalAtlasRecipesDesc>Substitui plastiaço e componentes industriais/avançados no Coração da Colónia e Subnúcleos do Atlas por aço extra (ou lingotes de ferro com Medieval Overhaul), ouro, Madeira do Conhecimento, magicita bruta e cristais de mana puro.</TM_MedievalAtlasRecipesDesc>
+  <TM_WildManaBloomMaxPerMap>Máx. de Flores de Mana Selvagem por mapa:</TM_WildManaBloomMaxPerMap>
+  <TM_WildManaBloomMaxPerMapDesc>Número máximo de Flores de Cristal de Mana Selvagem que podem existir em simultâneo num mapa antes de a geração automática parar. Definir como 0 desativa novos aparecimentos sem remover as existentes. Predefinição: 8.</TM_WildManaBloomMaxPerMapDesc>
+  <TM_WildManaBloomMinSpacing>Espaçamento mín. de cristais selvagens (a crescer):</TM_WildManaBloomMinSpacing>
+  <TM_WildManaBloomMinSpacingDesc>Distância mínima em células entre uma nova Flor de Cristal de Mana Selvagem e qualquer outra ainda em crescimento. Predefinição: 14.</TM_WildManaBloomMinSpacingDesc>
+  <TM_WildManaBloomMinFullSpacing>Espaçamento mín. de cristais selvagens (cheios):</TM_WildManaBloomMinFullSpacing>
+  <TM_WildManaBloomMinFullSpacingDesc>Distância mínima em células entre uma nova Flor de Cristal de Mana Selvagem e uma cheia (300 de Éter). Limitada automaticamente ao espaçamento de crescimento. Predefinição: 11.</TM_WildManaBloomMinFullSpacingDesc>
 </LanguageData>
