@@ -298,6 +298,37 @@ namespace TorannMagic.AetherFlow
             presentationVersion++;
         }
 
+        public const float OrbitDensityMultiplier = 0.32f;
+        public const float OrbitWindMultiplier = 0.55f;
+        public const float OrbitImpurityMultiplier = 0.45f;
+        public const float OrbitMinDensity = 0.08f;
+        public const float OrbitMaxDensity = 0.58f;
+
+        public static bool IsOrbitLayer(PlanetLayer layer)
+        {
+            try { return layer?.Def?.isSpace == true; }
+            catch { return false; }
+        }
+
+        public static bool IsOrbitTile(PlanetTile tile)
+        {
+            try { return tile.Valid && tile.LayerDef?.isSpace == true; }
+            catch { return false; }
+        }
+
+        public static WorldAetherSample ApplyOrbitAttenuation(WorldAetherSample s)
+        {
+            s.BaseLeylineStrength *= OrbitDensityMultiplier;
+            s.EffectiveDensity = Mathf.Clamp(s.EffectiveDensity * OrbitDensityMultiplier, OrbitMinDensity, OrbitMaxDensity);
+            s.LocalWind2D *= OrbitWindMultiplier;
+            s.SphereTangent3D *= OrbitWindMultiplier;
+            s.DominantImpurityStrength *= OrbitImpurityMultiplier;
+            if (s.DominantImpurityStrength < 0.06f)
+                s.DominantImpuritySlot = -1;
+            // Orbital exosphere currents stay below 1.12f, so IsConfluence is naturally false.
+            return s;
+        }
+
         public WorldAetherSample SampleTile(PlanetTile tile, int ticksAhead = 0)
         {
             if (!tile.Valid || world?.grid == null)
@@ -306,6 +337,9 @@ namespace TorannMagic.AetherFlow
             Vector3 center = world.grid.GetTileCenter(tile);
             if (center.sqrMagnitude < 1e-4f)
                 return DefaultSample();
+
+            if (IsOrbitTile(tile))
+                return ApplyOrbitAttenuation(SampleDirection(center.normalized, ticksAhead));
 
             float biomeOffset = 0f;
             try

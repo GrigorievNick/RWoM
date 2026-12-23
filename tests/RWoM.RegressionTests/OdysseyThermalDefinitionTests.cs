@@ -29,7 +29,7 @@ internal static class OdysseyThermalDefinitionTests
             XmlInheritance.TryRegister(node,null); XmlInheritance.Resolve();
             var resolved=XmlInheritance.GetResolvedNodeFor(node);
             Check.Equal("Building",resolved.SelectSingleNode("thingClass")!.InnerText,"native building owner");
-            Check.Equal("TM_RWoM",resolved.SelectSingleNode("designationCategory")!.InnerText,"RWoM architect category");
+            Check.Equal("TM_RWoM_Odyssey",resolved.SelectSingleNode("designationCategory")!.InnerText,"RWoM architect category");
             Check.Equal("(2,2)",resolved.SelectSingleNode("size")!.InnerText,"two by two footprint");
             Check.Equal("(0,0,-1)",resolved.SelectSingleNode("interactionCellOffset")!.InnerText,"front interaction cell");
             Check.Equal("true",resolved.SelectSingleNode("hasInteractionCell")!.InnerText,"accessible front interaction");
@@ -42,7 +42,7 @@ internal static class OdysseyThermalDefinitionTests
             Check.Equal(true,resolved.SelectNodes("researchPrerequisites/li")!.Cast<XmlNode>().Select(n=>n.InnerText).ToHashSet().SetEquals(new[]{"TM_MagofuelRefining","OrbitalTech"}),"research gates");
             var all=new[]{"v1.7/Defs","v1.7/Odyssey/Defs"}.SelectMany(p=>Directory.GetFiles(Path.Combine(f.Repository,p),"*.xml",SearchOption.AllDirectories))
                 .Concat(new[]{"Core","Odyssey"}.SelectMany(module=>Directory.GetFiles(Path.Combine(Path.GetDirectoryName(typeof(Pawn).Assembly.Location)!,"Data",module,"Defs"),"*.xml",SearchOption.AllDirectories))).SelectMany(p=>XDocument.Load(p).Root!.Elements()).ToList();
-            Check.Equal(true,all.Any(x=>x.Name=="DesignationCategoryDef"&&(string?)x.Element("defName")=="TM_RWoM"),"architect category cross-reference");
+            Check.Equal(true,all.Any(x=>x.Name=="DesignationCategoryDef"&&(string?)x.Element("defName")=="TM_RWoM_Odyssey"),"architect category cross-reference");
             Check.Equal(true,all.Any(x=>x.Name=="ThingDef"&&(string?)x.Element("defName")=="MinifiedThing"),"native minification cross-reference");
             foreach(XmlNode cost in resolved.SelectNodes("costList/*")!)
                 Check.Equal(true,all.Any(x=>x.Name=="ThingDef"&&(string?)x.Element("defName")==cost.Name),"real construction material "+cost.Name);

@@ -432,7 +432,7 @@
     </about>
     <text>Ambient Aether flows across the planet (F8) and local maps (F7) with shifting wind currents and five states: Pure, Anima Grace, Wild Aether, Necrotic Miasma, and Void Haze.</text>
     <points>
-      <li><thing>TM_AetherReservoir</thing><text>Passive architecture (Conducting, Blocking, Filtering Walls, Grates, Ducts, and Reservoirs) shapes and buffers room mana without electricity. Conduits sit hidden beneath floors (TerrainScatter).</text></li>
+      <li><thing>TM_AetherReservoir</thing><text>Passive architecture (Conducting, Blocking, Filtering Walls, Grates, Ducts, and Reservoirs) shapes and buffers room mana without electricity. Conduits sit hidden beneath floors (BelowTerrain).</text></li>
       <li><thing>TM_AetherPump</thing><text>Selective Pumps, Conduits, Outlets, 72h Astrolabes, 5x-cost Crystallizers (500/600/700 units, 1 in-game day per crystal), Eco-mode Mana Crucibles, and fuel-driven Aether Traps pin and refine mana streams. Pomanasyrrium emits gentle Anima Aether capped at 115%.</text></li>
       <li><thing>TM_Apparel_AetherModularBelt</thing><text>Non-mages gain equalizers: Modular Aether Belts, non-lethal Necrotic/Void Aether Silence Grenades, Field Aether Suppressors, and Aether Arc Turrets.</text></li>
     </points>

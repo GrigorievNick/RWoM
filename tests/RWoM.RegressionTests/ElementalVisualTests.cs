@@ -18,6 +18,7 @@ internal static class ElementalVisualTests
         yield return new("Elemental.Runtime.NoAnimationForOffMapOrUnrelatedPawn", Gates);
         yield return new("Elemental.Runtime.NativeAnimalRenderingContract", NativeContract);
         yield return new("Elemental.Runtime.LiveMapVisibilityGates", LiveMapGates);
+        yield return new("Elemental.Runtime.DessicatedCorpseReloadFallbackAndOffsetGuard", DessicatedCorpseFallback);
     }
     private static void RiftWaveLord(RuntimeFixture f)
     {
@@ -237,6 +238,33 @@ internal static class ElementalVisualTests
             harmonyType.GetMethod("UnpatchAll")!.Invoke(harmony, [id]);
             Current.Game = savedGame; gateMap = null; gateCamera = null; gateFog = false;
         }
+    }
+
+    private static void DessicatedCorpseFallback(RuntimeFixture f)
+    {
+        // Structural contract checks verifying ElementalVisuals handles null dessicated graphics
+        // on reload without dereferencing node.PrimaryGraphic or GetGraphic(node, parms).
+        string src = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/ElementalVisuals.cs"));
+        Check.Equal(true, src.Contains("public override Graphic GraphicFor(Pawn pawn)", StringComparison.Ordinal),
+            "PawnRenderNode_ElementalBody overrides GraphicFor for desiccated reload fallback");
+        Check.Equal(true, src.Contains("RotDrawMode.Dessicated", StringComparison.Ordinal),
+            "GraphicFor fallback activates specifically for RotDrawMode.Dessicated");
+        Check.Equal(true, src.Contains("public override Vector3 OffsetFor(PawnRenderNode node, PawnDrawParms parms, out Vector3 pivot)", StringComparison.Ordinal),
+            "PawnRenderNodeWorker_ElementalBody overrides OffsetFor");
+        Check.Equal(true, src.Contains("if (node?.PrimaryGraphic == null)", StringComparison.Ordinal),
+            "OffsetFor null-guards node.PrimaryGraphic before calling base.OffsetFor");
+        Check.Equal(true, src.Contains("Graphic graphic = GetGraphic(node, parms);\n            if (graphic == null) return;", StringComparison.Ordinal)
+            || src.Contains("Graphic graphic = GetGraphic(node, parms);\r\n            if (graphic == null) return;", StringComparison.Ordinal),
+            "PostDraw null-guards GetGraphic before reading drawSize");
+
+        // Runtime guard: OffsetFor with null PrimaryGraphic must not throw NullReferenceException.
+        var worker = new PawnRenderNodeWorker_ElementalBody();
+        var props = new PawnRenderNodeProperties();
+        var node = (PawnRenderNode_ElementalBody)RuntimeHelpers.GetUninitializedObject(typeof(PawnRenderNode_ElementalBody));
+        FleshStatTests.Set(node, "props", props);
+        Vector3 offset = worker.OffsetFor(node, default, out Vector3 pivot);
+        Check.Equal(Vector3.zero, offset, "OffsetFor returns zero when PrimaryGraphic is null");
+        Check.Equal(Vector3.zero, pivot, "OffsetFor returns zero pivot when PrimaryGraphic is null");
     }
 }
 

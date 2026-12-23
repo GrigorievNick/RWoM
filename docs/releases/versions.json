@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.109"
+      "version": "1.7.2.115"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.35"
+      "version": "1.7.2.37"
     }
   ],
   "history": [
@@ -1216,6 +1216,70 @@
         "content"
       ],
       "note": "Hotfix: Rune Carving surgery guard now preserves forced right-click context during WorkGiver_DoBill.JobOnThing and Bill.PawnAllowedToStartAnew, emits localized failure reasons across all 9 languages (TM_RuneGuard_DoctorDisabled, TM_RuneGuard_LowSkill, TM_RuneGuard_Incapable) instead of failing silently, and avoids duplicate TM_RuneGuard keys."
+    },
+    {
+      "date": "2026-12-22",
+      "version": "1.7.2.110",
+      "components": [
+        "content"
+      ],
+      "note": "Performance overhaul (Golem AI Stages 1-4: attack-target cache scans, zero-alloc workstation/UI loops, local ThinkNode state, radial patterns, batched energy regen & Caravan check; SpiritRebirthIndex & AcademyDormantIndex old-save-compatible fast paths; hot caches for ClassIdentity, SpiritHostedAura, SpiritHostedTechnoBit, AetherFlow neutral air & off-map pawns; RimThreaded receipt contract preserved), desiccated Elemental corpse reload NRE fix, Mastery Tome quest popup letters with camera jump targets (9 languages), and Aether Conduit BelowTerrain layer fix with conduit selection highlights & Wiki/Codex updates."
+    },
+    {
+      "date": "2026-12-22",
+      "version": "1.7.2.111",
+      "components": [
+        "content"
+      ],
+      "note": "Community features by GrigorievNick (PR #25-#30), optimized & localized across 9 languages: Crab Hauler Carrier carapace (wing of 2-5 sphere golems, Wing Runes, assembly, rebuild), Mana Well carapace, Collapsible Spell Bar (coexists with Ability Bar loadouts), Brand Manager (Grimoire Brands window, Health tab right-click dispel, 1h apart auto-dispel), Battle Branding with 20% mana/regen guard, live brands counting as magic use for precepts, and Wood Golem woodcutter's axe upgrade (Plant cutting). Includes hot-path optimizations (O(1) indexes, lcm(60,250) fix, Pawn.GetChildHolders fast-skip, zero-alloc scans, StaticConstructorOnStartup & headless World guards)."
+    },
+    {
+      "date": "2026-12-22",
+      "version": "1.7.2.112",
+      "components": [
+        "content"
+      ],
+      "note": "Attenuated Orbital Aether Currents on OrbitLayer; DesignatorDropdownGroupDef cleanup for TM_RWoM (9 core + Odyssey groups, 9-language labels); split Odyssey buildings into RWoM Ship (TM_RWoM_Odyssey) tab; optional medievalAtlasRecipes toggle for Colony Heart & Sub-Core (no Plasteel/Components; uses DankPyon_IronIngot with Medieval Overhaul)."
+    },
+    {
+      "date": "2026-12-22",
+      "version": "1.7.2.36",
+      "components": [
+        "integrations"
+      ],
+      "note": "Added VGE TM_GiantMagicalThruster (3x3, 4-view art, linked to GravEngine/TM_MagicalGravEngine/VGE engines, placed in RWoM Ship tab & thruster dropdown) and Royalty throne-room brazier compatibility for TM_AetherDraftBrazier."
+    },
+    {
+      "date": "2026-12-22",
+      "version": "1.7.2.113",
+      "components": [
+        "content"
+      ],
+      "note": "Fixed world-map Aether Currents layer, front markers, and planetary HUD bleeding onto Odyssey orbital maps (WorldRenderMode.Background); restored local F7 overlay and F8 sub-mode cycling on orbital maps."
+    },
+    {
+      "date": "2026-12-23",
+      "version": "1.7.2.114",
+      "components": [
+        "content"
+      ],
+      "note": "1.7: Fix CompAbilityUserMight.InitializeSkill() PostLoadInit NRE for non-Might custom-class pawns; add enableCollapsibleSpellBar option (Display Options, 9 languages); wake sleeping golems for Dialog_EnterPortal and fix TransferableOneWayWidget.CacheTransferables lazy IEnumerable hiding golems in caravan/portal UI; add Aether Appliances & Aether Realms tables/loot rates to Grimoire Wiki (9 languages); soft-edge fade in TM_PlumeEruption shader. 1.6: Fix fatal ReadingPolicyDatabase.GenerateStartingPolicies() thingClass=null crash by removing incompatible GolemsExtended defs/patches and two missing ITab refs from v1.6/ to match the v1.6 assembly."
+    },
+    {
+      "date": "2026-12-23",
+      "version": "1.7.2.37",
+      "components": [
+        "integrations"
+      ],
+      "note": "Register RWoM: Aether Appliances and RWoM: Aether Realms with In-game wiki when active."
+    },
+    {
+      "date": "2026-12-23",
+      "version": "1.7.2.115",
+      "components": [
+        "content"
+      ],
+      "note": "Demon Assault rework (TM_DemonFaction, Infernal Rift objective, rain/Light/Frost weaknesses, rebalanced lesser/greater demons, telegraphed strikes, AI cooldown/taunt fixes); unified Arcane Resistance & defense pipeline (patchable TM_ArcaneResistance stat for pawns/creatures/apparel and TM_StuffPower_ArcaneResistance for leathers/materials, fixed physical TM_* damage filter, deterministic Layer 0-3 priority, optional Aether Flow modifiers, visible Harmony/Arcane stats on Demons/Elementals/Skeletal/Sentinels/Spirit Animals/Hollow Golem, DamageDef & StuffPower_Armor_Harmony cleanup); Grimoire Class Aura selector (Auto/Hidden/owned class, saved per pawn, fixes Arcanist Auto priority); fix material (stuff) picker skipped inside RWoM Designator_Dropdown (Aether walls & doors). All new UI strings localized across 9 languages."
     }
   ]
 }

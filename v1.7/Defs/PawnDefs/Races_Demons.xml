@@ -86,10 +86,12 @@
     <description>Released from the pits of hell, this demon will unleash its unfettered malice upon any and all beings in its path. There is no reasoning or subjugating the demon; destroy it or be destroyed.</description>
     <statBases>
 	  <Mass>400</Mass>
-      <MoveSpeed>6.66</MoveSpeed>
-      <ArmorRating_Blunt>0.86</ArmorRating_Blunt>
-      <ArmorRating_Sharp>1.14</ArmorRating_Sharp>
-      <ArmorRating_Heat>1.33</ArmorRating_Heat>      
+      <MoveSpeed>5.5</MoveSpeed>
+      <ArmorRating_Blunt>0.78</ArmorRating_Blunt>
+      <ArmorRating_Sharp>1.00</ArmorRating_Sharp>
+      <ArmorRating_Heat>1.25</ArmorRating_Heat>
+      <ArmorRating_Alignment>0.65</ArmorRating_Alignment>
+      <TM_ArcaneResistance>0.45</TM_ArcaneResistance>
     </statBases>
 	<tools>
       <li>
@@ -121,7 +123,7 @@
       </li>
 	</tools>
     <race>
-	  <baseHealthScale>22.0</baseHealthScale>	
+	  <baseHealthScale>15.0</baseHealthScale>	
       <lifeExpectancy>200</lifeExpectancy>
 		<lifeStageAges>
         <li>
@@ -141,15 +143,15 @@
 	  <li Class="TorannMagic.CompProperties_AIController">
 		<alwaysManhunter>false</alwaysManhunter>
 		<maxRangeForCloseThreat>5</maxRangeForCloseThreat>
-		<maxRangeForFarThreat>55</maxRangeForFarThreat>
-		<chargeCooldownTicks>1100</chargeCooldownTicks>
-		<rangedCooldownTicks>500</rangedCooldownTicks>
-		<rangedBurstCount>3</rangedBurstCount>
-		<rangedTicksBetweenBursts>8</rangedTicksBetweenBursts>
-		<aoeCooldownTicks>450</aoeCooldownTicks>
-		<knockbackCooldownTicks>800</knockbackCooldownTicks>
-		<tauntCooldownTicks>600</tauntCooldownTicks>
-		<tauntChance>.9</tauntChance>
+		<maxRangeForFarThreat>36</maxRangeForFarThreat>
+		<chargeCooldownTicks>1800</chargeCooldownTicks>
+		<rangedCooldownTicks>1200</rangedCooldownTicks>
+		<rangedBurstCount>2</rangedBurstCount>
+		<rangedTicksBetweenBursts>16</rangedTicksBetweenBursts>
+		<aoeCooldownTicks>1100</aoeCooldownTicks>
+		<knockbackCooldownTicks>1800</knockbackCooldownTicks>
+		<tauntCooldownTicks>2100</tauntCooldownTicks>
+		<tauntChance>.5</tauntChance>
 	  </li>
     </comps>
 	<butcherProducts>
@@ -163,8 +165,8 @@
     <defName>TM_Demon</defName>
     <label>demon</label>
     <race>TM_DemonR</race>
-    <combatPower>6000</combatPower>
-    <defaultFactionType>TM_SummonedFaction</defaultFactionType>
+    <combatPower>3600</combatPower>
+    <defaultFactionType>TM_DemonFaction</defaultFactionType>
 	<ecoSystemWeight>0</ecoSystemWeight>
 	<canArriveManhunter>false</canArriveManhunter>
     <lifeStages>
@@ -192,10 +194,12 @@
     <description>Released from the pits of hell, this lesser demon will unleash its unfettered malice upon any and all beings in its path. There is no reasoning or subjugating the demon; destroy it or be destroyed.</description>
     <statBases>
 	  <Mass>240</Mass>
-      <MoveSpeed>6.66</MoveSpeed>
-      <ArmorRating_Blunt>0.76</ArmorRating_Blunt>
-      <ArmorRating_Sharp>1</ArmorRating_Sharp>
-      <ArmorRating_Heat>1.27</ArmorRating_Heat>      
+      <MoveSpeed>5.1</MoveSpeed>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.75</ArmorRating_Sharp>
+      <ArmorRating_Heat>1.10</ArmorRating_Heat>
+      <ArmorRating_Alignment>0.45</ArmorRating_Alignment>
+      <TM_ArcaneResistance>0.30</TM_ArcaneResistance>
     </statBases>
 	<tools>
       <li>
@@ -227,35 +231,35 @@
       </li>
 	</tools>
     <race>
-	  <baseHealthScale>22.0</baseHealthScale>	
+	  <baseHealthScale>9.0</baseHealthScale>	
       <lifeExpectancy>100</lifeExpectancy>
 		<lifeStageAges>
         <li>
           <def>TM_LesserDemon_Lifestage</def>
           <minAge>30</minAge>
-		  <soundCall>TM_DemonCall</soundCall>
-          <soundAngry>TM_DemonAngry</soundAngry>
-          <soundWounded>TM_DemonPain</soundWounded>
-          <soundDeath>TM_DemonDeath</soundDeath>
+		  <soundCall>TM_DemonCallHigh</soundCall>
+          <soundAngry>TM_DemonAngryHigh</soundAngry>
+          <soundWounded>TM_DemonPainHigh</soundWounded>
+          <soundDeath>TM_DemonDeathHigh</soundDeath>
         </li>
       </lifeStageAges>
-      <soundMeleeHitPawn>TM_DemonAngry</soundMeleeHitPawn>
-      <soundMeleeHitBuilding>TM_DemonAngry</soundMeleeHitBuilding>
-      <soundMeleeMiss>TM_DemonCall</soundMeleeMiss>      
+      <soundMeleeHitPawn>TM_DemonAngryHigh</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>TM_DemonAngryHigh</soundMeleeHitBuilding>
+      <soundMeleeMiss>TM_DemonCallHigh</soundMeleeMiss>      
     </race>
 		<comps>
 	  <li Class="TorannMagic.CompProperties_AIController">
 		<alwaysManhunter>false</alwaysManhunter>
 		<maxRangeForCloseThreat>5</maxRangeForCloseThreat>
-		<maxRangeForFarThreat>45</maxRangeForFarThreat>
-		<chargeCooldownTicks>1800</chargeCooldownTicks>
-		<rangedCooldownTicks>800</rangedCooldownTicks>
-		<rangedBurstCount>1</rangedBurstCount>
+		<maxRangeForFarThreat>28</maxRangeForFarThreat>
+		<chargeCooldownTicks>2400</chargeCooldownTicks>
+		<rangedCooldownTicks>0</rangedCooldownTicks>
+		<rangedBurstCount>0</rangedBurstCount>
 		<rangedTicksBetweenBursts>10</rangedTicksBetweenBursts>
-		<aoeCooldownTicks>850</aoeCooldownTicks>
-		<knockbackCooldownTicks>1800</knockbackCooldownTicks>
+		<aoeCooldownTicks>0</aoeCooldownTicks>
+		<knockbackCooldownTicks>2400</knockbackCooldownTicks>
 		<tauntCooldownTicks>3600</tauntCooldownTicks>
-		<tauntChance>.4</tauntChance>
+		<tauntChance>.25</tauntChance>
 	  </li>
     </comps>
 	<butcherProducts>
@@ -269,8 +273,8 @@
     <defName>TM_LesserDemon</defName>
     <label>lesser demon</label>
     <race>TM_LesserDemonR</race>
-    <combatPower>2500</combatPower>
-    <defaultFactionType>TM_SummonedFaction</defaultFactionType>
+    <combatPower>1400</combatPower>
+    <defaultFactionType>TM_DemonFaction</defaultFactionType>
 	<ecoSystemWeight>0</ecoSystemWeight>
 	<canArriveManhunter>false</canArriveManhunter>
     <lifeStages>

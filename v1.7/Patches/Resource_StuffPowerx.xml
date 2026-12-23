@@ -1,32 +1,44 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Patch>
-<!-- 	<Operation Class="PatchOperationAdd">
-	  <xpath>*/ThingDef[defName = "Silver"]/statBases</xpath>
-	  <value>
-		<StuffPower_Armor_Harmony>0.2</StuffPower_Armor_Harmony>
-	  </value>
-	</Operation> 
-	
-	<Operation Class="PatchOperationAdd">
-	  <xpath>*/ThingDef[defName = "Gold"]/statBases</xpath>
-	  <value>
-		<StuffPower_Armor_Harmony>0.1</StuffPower_Armor_Harmony>
-	  </value>
-	</Operation> 
-	
-	<Operation Class="PatchOperationAdd">
-	  <xpath>*/ThingDef[defName = "Jade"]/statBases</xpath>
-	  <value>
-		<StuffPower_Armor_Harmony>1.5</StuffPower_Armor_Harmony>
-	  </value>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Silver"]/statBases/StuffPower_Armor_Harmony</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="Silver"]/statBases</xpath>
+			<value>
+				<StuffPower_Armor_Harmony>0.20</StuffPower_Armor_Harmony>
+			</value>
+		</nomatch>
 	</Operation>
-	
-	<Operation Class="PatchOperationAdd">
-	  <xpath>*/ThingDef[defName = "DevilstrandCloth"]/statBases</xpath>
-	  <value>
-		<StuffPower_Armor_Harmony>0.6</StuffPower_Armor_Harmony>
-	  </value>
-	</Operation> -->
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Gold"]/statBases/StuffPower_Armor_Harmony</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="Gold"]/statBases</xpath>
+			<value>
+				<StuffPower_Armor_Harmony>0.15</StuffPower_Armor_Harmony>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="Jade"]/statBases/StuffPower_Armor_Harmony</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="Jade"]/statBases</xpath>
+			<value>
+				<StuffPower_Armor_Harmony>0.30</StuffPower_Armor_Harmony>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="DevilstrandCloth"]/statBases/StuffPower_Armor_Harmony</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="DevilstrandCloth"]/statBases</xpath>
+			<value>
+				<StuffPower_Armor_Harmony>0.22</StuffPower_Armor_Harmony>
+			</value>
+		</nomatch>
+	</Operation>
 	
 	<Operation Class="PatchOperationSequence">
 		<success>Always</success>

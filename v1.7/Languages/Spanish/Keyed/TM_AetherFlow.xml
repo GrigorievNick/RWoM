@@ -324,4 +324,6 @@ Haz clic para cambiar o cargar otro cristal (Puro = escudo de 110 PV que permite
   <TM_NecroObelisk_InspectOffline>Inactivo: apagado</TM_NecroObelisk_InspectOffline>
   <TM_NecroObelisk_InspectNeedsOwner>Inactivo: vincula un Nigromante</TM_NecroObelisk_InspectNeedsOwner>
   <TM_NecroObelisk_InspectOffMap>Inactivo: el Nigromante no está en este mapa</TM_NecroObelisk_InspectOffMap>
+  <TM_MedievalAtlasRecipes>Recetas medievales del Atlas de la Colonia</TM_MedievalAtlasRecipes>
+  <TM_MedievalAtlasRecipesDesc>Sustituye el plastiacero y los componentes industriales/espaciales del Corazón de la Colonia y los Subnúcleos del Atlas por acero adicional (o lingotes de hierro con Medieval Overhaul), oro, Madera del Conocimiento, magicita cruda y cristales de maná puro.</TM_MedievalAtlasRecipesDesc>
 </LanguageData>

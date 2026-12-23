@@ -81,8 +81,6 @@
   <TM_Ext_BrandAutoDispelHoursDesc>In-game hours apart before a brand is dispelled.</TM_Ext_BrandAutoDispelHoursDesc>
   <TM_Ext_BrandMagicUse>A live brand counts as magic use (precepts)</TM_Ext_BrandMagicUse>
   <TM_Ext_BrandMagicUseDesc>Off: placed brands don't satisfy the magic use precepts.</TM_Ext_BrandMagicUseDesc>
-  <TM_Ext_SpellBar>Collapsible spell bar</TM_Ext_SpellBar>
-  <TM_Ext_SpellBarDesc>Off: every spell shows on the gizmo bar as before.</TM_Ext_SpellBarDesc>
   <TM_Ext_SpellBarRecent>Recent spells kept visible:</TM_Ext_SpellBarRecent>
   <TM_Ext_SpellBarRecentDesc>How many recently cast spells stay visible while the bar is collapsed.</TM_Ext_SpellBarRecentDesc>
   <TM_Ext_SpellBarStartExpanded>Spell bar starts expanded</TM_Ext_SpellBarStartExpanded>
@@ -94,7 +92,7 @@
   <TM_Ext_SubBrands>Golemancer brands</TM_Ext_SubBrands>
   <TM_Ext_SubBrandsHint>Melee and Arcane Brand strength, caps and battle branding.</TM_Ext_SubBrandsHint>
   <TM_Ext_SubSpellBar>Spell bar</TM_Ext_SubSpellBar>
-  <TM_Ext_SubSpellBarHint>Collapses a pawn's spells to the most recent ones behind a "Spells (N)" button.</TM_Ext_SubSpellBarHint>
+  <TM_Ext_SubSpellBarHint>How the collapsible spell bar behaves. Turn it on or off under HUD, Icons &amp; Windows.</TM_Ext_SubSpellBarHint>
   <TM_Ext_AllOn>Turn all on</TM_Ext_AllOn>
   <TM_Ext_AllOff>Turn all off</TM_Ext_AllOff>
   <TM_Ext_Reset>Reset extended options</TM_Ext_Reset>

@@ -18,14 +18,15 @@ namespace TorannMagic.Golems
 
         public void AbsorbNearbyFire(Pawn caster, float range, float amount)
         {
-            List<Thing> allThings = new List<Thing>();
             List<Thing> allFilth = new List<Thing>();
-            allThings.Clear();
-            allFilth.Clear();
-            List<IntVec3> cellsAround = GenRadial.RadialCellsAround(caster.Position, range, true).ToList();
-            for (int i = 0; i < cellsAround.Count; i++)
+            Map map = caster.Map;
+            IntVec3 root = caster.Position;
+            int cellCount = GenRadial.NumCellsInRadius(range);
+            for (int i = 0; i < cellCount; i++)
             {
-                allThings = cellsAround[i].GetThingList(caster.Map);
+                IntVec3 c = root + GenRadial.RadialPattern[i];
+                if (!c.InBounds(map)) continue;
+                List<Thing> allThings = c.GetThingList(map);
                 for (int j = 0; j < allThings.Count; j++)
                 {
                     if (allThings[j].def == ThingDefOf.Fire)

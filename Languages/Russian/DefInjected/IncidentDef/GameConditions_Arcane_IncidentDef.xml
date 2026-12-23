@@ -36,7 +36,7 @@
 	<!--                  EN: Demon attack-->
 	<DemonAssault.letterLabel>Демоническая атака</DemonAssault.letterLabel>
 	<!--                 EN: The end is nigh - rampaging demons are attacking your colony!\nLike a herald to impending doom, fire and ash have begun falling from the skies.\n\nThese infernal beings have an assortment of attacks and challenging tactics.\nHowever, demons are unable to remain in this realm for extended periods and will be force to return to their hellish plane in about 3 hours. Defeat or outlast this nightmare.\nThere is very little time to prepare.\n\nGood luck!-->
-	<DemonAssault.letterText>Конец близок - демоны атакуют вашу колонию!\nС неба падают огонь и пепел, предвещая гибель.\n\nЭти исчадия ада используют разнообразные атаки и тактики.\nОни смогут оставаться в этом мире лишь около 3 часов, после чего вернутся в свой адский мир.\nВремени на подготовку почти нет.\n\nУдачи!</DemonAssault.letterText>
+	<DemonAssault.letterText>На краю карты открылся инфернальный разлом, принеся пепел, тьму и волну демонов.\n\nУ вас есть немного времени, чтобы собрать защитников до выхода демонов. Закройте инфернальный разлом, чтобы немедленно остановить огненный дождь, оглушить и ослабить оставшихся демонов — или продержитесь около 5–7 часов, пока разлом не схлопнется сам.\n\nПодсказка: демоны и разлом уязвимы к магии света, святости, льда и воды.</DemonAssault.letterText>
 	<!--            EN: mana storm-->
 	<TM_ManaStorm.label>магическая буря</TM_ManaStorm.label>
 	<!--                  EN: Mana storm-->

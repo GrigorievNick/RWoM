@@ -239,4 +239,13 @@
   <TM_GrimoirePanel_Notes>Заметки и варианты</TM_GrimoirePanel_Notes>
   <TM_GrimoirePanel_SpiritRebirth>Перерождение духа</TM_GrimoirePanel_SpiritRebirth>
   <TM_GrimoirePanel_SoulStone>Дух / Камень души</TM_GrimoirePanel_SoulStone>
+  <TM_ClassTomeRiftOpenedTitle>Открылся стихийный разлом</TM_ClassTomeRiftOpenedTitle>
+  <TM_ClassTomeRiftOpenedText>Нестабильный стихийный разлом открылся ради {0}. Стражи появятся через один игровой час.</TM_ClassTomeRiftOpenedText>
+  <TM_ClassTomeRaidArrivedTitle>Нападение за том мастерства</TM_ClassTomeRaidArrivedTitle>
+  <TM_ClassTomeRaidArrivedText>{1} нападающих из {0} прибыли, чтобы оспорить {2}.</TM_ClassTomeRaidArrivedText>
+  <TM_ClassTomeRiftArrivedText>Из разлома вышли стихийные стражи ({0}) ради {1}.</TM_ClassTomeRiftArrivedText>
+  <TM_ClassTomeReadyTitle>Том мастерства готов</TM_ClassTomeReadyTitle>
+  <TM_ClassTomeReadyText>Угроза отражена. Выберите любого колониста и используйте «Забрать том мастерства», чтобы доставить {0}.</TM_ClassTomeReadyText>
+  <TM_ClassTomeDeliveredTitle>Том мастерства доставлен</TM_ClassTomeDeliveredTitle>
+  <TM_ClassTomeDeliveredText>{0} доставлен в {1}.</TM_ClassTomeDeliveredText>
 </LanguageData>

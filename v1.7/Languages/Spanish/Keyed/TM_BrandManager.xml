@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BrandsButton>Marcas</TM_BrandsButton>
+  <TM_BrandsButtonTip>Vínculos de marca de este peón: dónde está cada objetivo y disipar por marca, por peón o todas.</TM_BrandsButtonTip>
+  <TM_BrandsTitle>Marcas — {0}</TM_BrandsTitle>
+  <TM_BrandsRegenLine>Regen. de maná {0}%  ({1} vínculos)</TM_BrandsRegenLine>
+  <TM_BrandsSicknessWarn>⚠ riesgo de enfermedad de maná</TM_BrandsSicknessWarn>
+  <TM_BrandsDispelAll>Disipar todas</TM_BrandsDispelAll>
+  <TM_BrandsNone>No hay marcas activas.</TM_BrandsNone>
+  <TM_BrandsJumpTip>Haz clic para ir a este peón.</TM_BrandsJumpTip>
+  <TM_BrandsDispel>Disipar</TM_BrandsDispel>
+  <TM_BrandsDispelPawnAll>Disipar todas</TM_BrandsDispelPawnAll>
+  <TM_BrandsDispelOneTip>Disipar {0} en {1}.</TM_BrandsDispelOneTip>
+  <TM_BrandsStatusActive>activa</TM_BrandsStatusActive>
+  <TM_BrandsStatusDormant>latente</TM_BrandsStatusDormant>
+  <TM_BrandsStatusMissing>ausente</TM_BrandsStatusMissing>
+  <TM_BrandsWhereDead>muerto</TM_BrandsWhereDead>
+  <TM_BrandsWhereHere>aquí, {0} celdas</TM_BrandsWhereHere>
+  <TM_BrandsWhereInside>dentro de {0}</TM_BrandsWhereInside>
+  <TM_BrandsWhereOtherMap>otro mapa</TM_BrandsWhereOtherMap>
+  <TM_BrandsWhereCaravan>en {0}</TM_BrandsWhereCaravan>
+  <TM_BrandsWhereAway>fuera</TM_BrandsWhereAway>
+  <TM_BrandAutoDispelApart>{0} en {1} se desvaneció: {1} y {2} estuvieron separados una hora.</TM_BrandAutoDispelApart>
+  <TM_BrandRightClickTip>Clic derecho para disipar esta marca.</TM_BrandRightClickTip>
+  <TM_BrandDispelMenu>Disipar {0} ({1})</TM_BrandDispelMenu>
+  <TM_BrandDispelMenuNoBrander>Disipar {0}</TM_BrandDispelMenuNoBrander>
+  <TM_BrandDispelNotYours>marca de otra facción</TM_BrandDispelNotYours>
+</LanguageData>

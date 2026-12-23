@@ -27,7 +27,7 @@
     <castEdgeShadows>true</castEdgeShadows>
     <canOverlapZones>false</canOverlapZones>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
-    <designationCategory>TM_RWoM</designationCategory>
+    <designationCategory>TM_RWoM_Odyssey</designationCategory>
     <statBases>
       <MaxHitPoints>300</MaxHitPoints><WorkToBuild>8000</WorkToBuild><Mass>40</Mass><Flammability>0.2</Flammability>
     </statBases>

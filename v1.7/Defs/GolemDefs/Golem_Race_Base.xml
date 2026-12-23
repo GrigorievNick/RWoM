@@ -1744,6 +1744,7 @@
       <ArmorRating_Sharp>0.7</ArmorRating_Sharp>
 	  <ArmorRating_Heat>0.6</ArmorRating_Heat>
 	  <ArmorRating_Alignment>0.25</ArmorRating_Alignment>
+	  <TM_ArcaneResistance>0.30</TM_ArcaneResistance>
       <PsychicSensitivity>2</PsychicSensitivity>
 	  <MeatAmount>0</MeatAmount>
 	  <MeleeHitChance>.8</MeleeHitChance>

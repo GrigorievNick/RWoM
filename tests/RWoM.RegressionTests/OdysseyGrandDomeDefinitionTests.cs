@@ -33,7 +33,7 @@ internal static class OdysseyGrandDomeDefinitionTests
             Check.Equal("BuildingsMisc",Value("thingCategories/li"),"storage category");
             Check.Equal("Impassable",Value("passability"),"solid building");
             Check.Equal("1",Value("fillPercent"),"full fill");
-            Check.Equal("TM_RWoM",Value("designationCategory"),"construction menu");
+            Check.Equal("TM_RWoM_Odyssey",Value("designationCategory"),"construction menu");
             Check.Equal("120",Value("statBases/Mass"),"mass");
             Check.Equal("700",Value("statBases/MaxHitPoints"),"durability");
             foreach(var cost in new[]{("Steel",400),("RawMagicyte",500),("ComponentIndustrial",8),("GravlitePanel",100)})

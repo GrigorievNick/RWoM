@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BattleBranding>战斗烙印</TM_BattleBranding>
+  <TM_BattleBrandingDesc>征召时每隔 2 秒为 {0} 格内的征召盟友施加所选烙印。法力低于 20% 时停止，并在法力回复过低时跳过。\n\n右键选择烙印。\n\n已选：{1}</TM_BattleBrandingDesc>
+  <TM_BattleBrandingNone>无（右键选择）</TM_BattleBrandingNone>
+  <TM_BattleBrandingPaused>战斗烙印（已暂停）</TM_BattleBrandingPaused>
+  <TM_BattleBrandingRegen>法力回复：{0}%。每新增一个烙印消耗：{1}%。下限：{2}%。</TM_BattleBrandingRegen>
+  <TM_BattleBrandBlockedRegenShort>已暂停：再增加一个烙印会使法力回复低于 {0}%。</TM_BattleBrandBlockedRegenShort>
+  <TM_BattleBrandBlockedManaShort>已暂停：法力低于 {0}% 保留线。</TM_BattleBrandBlockedManaShort>
+  <TM_BattleBrandBlockedRegen>{0} 跳过了战斗烙印：当前法力回复 {1}%，再加一个将降至 {2}%（下限 {3}%）。</TM_BattleBrandBlockedRegen>
+  <TM_BattleBrandBlockedMana>{0} 暂停了战斗烙印：法力低于 {1}% 保留线。</TM_BattleBrandBlockedMana>
+  <TM_BattleBrandMoteRegen>无烙印：回复过低</TM_BattleBrandMoteRegen>
+  <TM_BattleBrandMoteMana>无烙印：法力不足</TM_BattleBrandMoteMana>
+  <TM_BrandBlockedRegen>{0} 无法再维持更多烙印：法力回复将从 {1}% 降至 {2}%（下限 {3}%）。请先解除部分烙印。</TM_BrandBlockedRegen>
+</LanguageData>

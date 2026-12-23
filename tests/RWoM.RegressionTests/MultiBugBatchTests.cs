@@ -216,9 +216,8 @@ internal static class MultiBugBatchTests
             .FirstOrDefault(e => string.Equals(e.Element("defName")?.Value, "TM_AetherConduit", StringComparison.Ordinal));
         Check.NotNull(conduitDef, "TM_AetherConduit ThingDef exists");
         string? altLayer = conduitDef!.Element("altitudeLayer")?.Value;
-        Check.Equal("TerrainScatter", altLayer, "TM_AetherConduit uses TerrainScatter so it renders underneath Floor");
-        Check.Equal(true, (int)AltitudeLayer.TerrainScatter < (int)AltitudeLayer.Floor, "TerrainScatter is strictly below Floor");
-        Check.Equal(true, (int)AltitudeLayer.TerrainScatter > (int)AltitudeLayer.Terrain, "TerrainScatter is strictly above raw Terrain");
+        Check.Equal("BelowTerrain", altLayer, "TM_AetherConduit uses BelowTerrain so it renders underneath built floor plates");
+        Check.Equal(true, (int)AltitudeLayer.BelowTerrain < (int)AltitudeLayer.Terrain, "BelowTerrain is strictly below Terrain (built floor plates)");
     }
 
     private static ThingDef MakeBookTestDef(string defName, Type thingClass, string? categoryDefName = null, string? tradeTag = null, Tradeability tradeability = Tradeability.All)
@@ -315,7 +314,7 @@ internal static class MultiBugBatchTests
             string tex = def.Element("graphicData")?.Element("texPath")?.Value ?? "";
             Check.Equal(true, File.Exists(Path.Combine(f.Repository, "v1.7/Textures", tex + ".png")), $"{dn} texture exists ({tex}.png)");
             if (dn.StartsWith("TM_AetherConduit_", StringComparison.Ordinal))
-                Check.Equal("TerrainScatter", def.Element("altitudeLayer")?.Value, $"{dn} renders under floors");
+                Check.Equal("BelowTerrain", def.Element("altitudeLayer")?.Value, $"{dn} renders under built floor plates");
         }
 
         // Verify lower efficiency than industrial equivalents

@@ -56,4 +56,37 @@
   <TM_GolemEnchantEffect_arcaneRes>奥术抗性（-受到伤害）</TM_GolemEnchantEffect_arcaneRes>
   <TM_GolemEnchantEffect_xpGain>智慧（+持续时间）</TM_GolemEnchantEffect_xpGain>
   <TM_ArcaneBrandBonus>+{0} 魔法</TM_ArcaneBrandBonus>
+  <TM_CarrierNoUpgrade>此蟹没有母舰甲壳。</TM_CarrierNoUpgrade>
+  <TM_CarrierNotSphere>只有你存活的球形魔像才能加入编队。</TM_CarrierNotSphere>
+  <TM_CarrierAlready>已在此蟹的编队中。</TM_CarrierAlready>
+  <TM_CarrierOther>已在另一只蟹的编队中。</TM_CarrierOther>
+  <TM_CarrierFull>编队已满（{0} 球）。</TM_CarrierFull>
+  <TM_CarrierAssign>指派球体</TM_CarrierAssign>
+  <TM_CarrierAssignDesc>选择一个球形魔像加入此蟹编队，最多 {0} 个。</TM_CarrierAssignDesc>
+  <TM_CarrierMode_Auto>编队：自动</TM_CarrierMode_Auto>
+  <TM_CarrierMode_Docked>编队：停靠</TM_CarrierMode_Docked>
+  <TM_CarrierMode_Launched>编队：出击</TM_CarrierMode_Launched>
+  <TM_CarrierModeDesc>点击切换。自动：28 格内有敌或受击时出击，平静 10 秒后返航。停靠：保持入坞。出击：保持在外。</TM_CarrierModeDesc>
+  <TM_CarrierRelease>解散编队</TM_CarrierRelease>
+  <TM_CarrierReleaseDesc>放出所有停靠球体并将编队交还魔像师。</TM_CarrierReleaseDesc>
+  <TM_CarrierInspect>母舰：{0} 停靠，编队 {1}/{2}（{3}）</TM_CarrierInspect>
+  <TM_CarrierWrecks>损毁球体：{0}（重建：{1} 石砖 + {2} 白银）</TM_CarrierWrecks>
+  <TM_CarrierRunes>编队符文：球体伤害与攻速 +{0}</TM_CarrierRunes>
+  <TM_CarrierRebuilt>蟹已重建 {0}。</TM_CarrierRebuilt>
+  <TM_CarrierBuild>组装球体</TM_CarrierBuild>
+  <TM_CarrierBuildDesc>选择要组装的球体。需魔像师在 {0} 格内且满足手工技能。</TM_CarrierBuildDesc>
+  <TM_CarrierBuildBusy>此蟹正在组装球体。</TM_CarrierBuildBusy>
+  <TM_CarrierBuildResearch>研究尚未完成。</TM_CarrierBuildResearch>
+  <TM_CarrierBuildCancel>取消组装</TM_CarrierBuildCancel>
+  <TM_CarrierBuildCancelDesc>停止组装 {0}。已收集材料留在背包中。</TM_CarrierBuildCancelDesc>
+  <TM_CarrierBuildCancelled>已取消组装；材料保留在蟹的背包中。</TM_CarrierBuildCancelled>
+  <TM_CarrierBuilt>蟹在 {1} 的协助下组装了 {0}。</TM_CarrierBuilt>
+  <TM_CarrierBuildInspect>正在组装 {0}：{1}（{2}）</TM_CarrierBuildInspect>
+  <TM_CarrierBuildNeeds>需要：{0}</TM_CarrierBuildNeeds>
+  <TM_CarrierBuildNeedMaster>魔像师须在 {0} 格内</TM_CarrierBuildNeedMaster>
+  <TM_CarrierBuildNeedSkill>魔像师手工技能不足</TM_CarrierBuildNeedSkill>
+  <TM_CarrierBuildWorking>工作中</TM_CarrierBuildWorking>
+  <TM_CarrierPending>等待激活的休眠球体：{0}</TM_CarrierPending>
+  <TM_ManaWellInspect>法力井：{0}% / {1}%，范围 {2} 格</TM_ManaWellInspect>
+  <TM_GolemPortalWoke>已唤醒 {0} 个休眠魔像以进入传送门。未选中的魔像将重新休眠。</TM_GolemPortalWoke>
 </LanguageData>

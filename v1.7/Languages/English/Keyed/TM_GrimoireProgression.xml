@@ -239,4 +239,13 @@
   <TM_GrimoirePanel_Notes>Notes &amp; options</TM_GrimoirePanel_Notes>
   <TM_GrimoirePanel_SpiritRebirth>Spirit rebirth</TM_GrimoirePanel_SpiritRebirth>
   <TM_GrimoirePanel_SoulStone>Spirit / Soul Stone</TM_GrimoirePanel_SoulStone>
+  <TM_ClassTomeRiftOpenedTitle>Elemental rift opened</TM_ClassTomeRiftOpenedTitle>
+  <TM_ClassTomeRiftOpenedText>An unstable elemental rift has opened for {0}. Guardians will emerge in one game hour.</TM_ClassTomeRiftOpenedText>
+  <TM_ClassTomeRaidArrivedTitle>Tome quest attackers</TM_ClassTomeRaidArrivedTitle>
+  <TM_ClassTomeRaidArrivedText>{1} attackers from {0} have arrived to contest {2}.</TM_ClassTomeRaidArrivedText>
+  <TM_ClassTomeRiftArrivedText>{0} elemental guardians have emerged from the rift to guard {1}.</TM_ClassTomeRiftArrivedText>
+  <TM_ClassTomeReadyTitle>Mastery tome ready</TM_ClassTomeReadyTitle>
+  <TM_ClassTomeReadyText>The threat has been repelled. Select any colonist and use Claim mastery tome to deliver {0}.</TM_ClassTomeReadyText>
+  <TM_ClassTomeDeliveredTitle>Mastery tome arrived</TM_ClassTomeDeliveredTitle>
+  <TM_ClassTomeDeliveredText>{0} has been delivered to {1}.</TM_ClassTomeDeliveredText>
 </LanguageData>

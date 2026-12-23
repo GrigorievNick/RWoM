@@ -58,7 +58,6 @@ namespace TorannMagic.ModOptions
         public bool brandAutoDispel = true;
         public float brandAutoDispelHours = 1f;
         public bool brandMagicUse = true;
-        public bool spellBar = true;
         public int spellBarRecent = 3;
         public bool spellBarStartExpanded = false;
 
@@ -112,7 +111,6 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look(ref brandAutoDispel, "brandAutoDispel", true);
             Scribe_Values.Look(ref brandAutoDispelHours, "brandAutoDispelHours", 1f);
             Scribe_Values.Look(ref brandMagicUse, "brandMagicUse", true);
-            Scribe_Values.Look(ref spellBar, "spellBar", true);
             Scribe_Values.Look(ref spellBarRecent, "spellBarRecent", 3);
             Scribe_Values.Look(ref spellBarStartExpanded, "spellBarStartExpanded", false);
 

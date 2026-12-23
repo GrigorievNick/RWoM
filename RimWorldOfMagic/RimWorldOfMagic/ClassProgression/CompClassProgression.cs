@@ -30,6 +30,7 @@ namespace TorannMagic.ClassProgression
             if (receipt == null || !ReferenceEquals(spiritRitual, receipt) || !ReferenceEquals(receipt.Original, pawn)
                 || pawn == null || pawn.Dead || pawn.Destroyed) return false;
             if (spiritRebirth == null) spiritRebirth = SpiritRebirthState.CreateRitualPending(pawn);
+            else SpiritRebirthIndex.Register(pawn);
             return SpiritRebirthState.TryGet(pawn, out var state) && state.Form == SpiritRebirthForm.Dormant;
         }
         internal bool ClearRefundedSpiritRitual(SpiritRebirthRitualTransaction receipt)
@@ -294,10 +295,13 @@ namespace TorannMagic.ClassProgression
         }
 
         internal int NecromancyConsentJob = -1;
+        internal string SelectedAuraClassId;
 
         public override void PostExposeData()
         {
             base.PostExposeData();
+            if (Scribe.mode != LoadSaveMode.Saving || !string.IsNullOrEmpty(SelectedAuraClassId))
+                Scribe_Values.Look(ref SelectedAuraClassId, "TM_selectedAuraClassId");
             if (Scribe.mode != LoadSaveMode.Saving || Lineage.Any) Lineage.ExposeData();
             if (Scribe.mode != LoadSaveMode.Saving || finiteSkills != null)
                 Scribe_Deep.Look(ref finiteSkills, "TM_finiteSkillLedger");
@@ -317,6 +321,8 @@ namespace TorannMagic.ClassProgression
             }
             Scribe_Deep.Look(ref spiritRebirth, "TM_spiritRebirth");
             Scribe_Deep.Look(ref spiritRitual, "TM_spiritRitual");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && (spiritRebirth != null || spiritRitual != null))
+                SpiritRebirthIndex.Register(parent as Pawn);
             Scribe_Values.Look(ref tomeQuestAvailableAtTick, "TM_tomeQuestAvailableAtTick", 0);
         }
     }

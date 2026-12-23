@@ -26,28 +26,57 @@ namespace TorannMagic.Brands
     public static class BrandOps
     {
         private static List<BrandKind> kinds;
+        private static HashSet<HediffDef> brandHediffDefs;
+        private static HashSet<TMAbilityDef> brandAbilityDefs;
+        private static Dictionary<HediffDef, BrandKind> kindByHediff;
         private static readonly HashSet<string> loggedErrors = new HashSet<string>();
+
+        private static void EnsureCache()
+        {
+            if (kinds != null) return;
+            kinds = new List<BrandKind>();
+            brandHediffDefs = new HashSet<HediffDef>();
+            brandAbilityDefs = new HashSet<TMAbilityDef>();
+            kindByHediff = new Dictionary<HediffDef, BrandKind>();
+            foreach (HediffDef def in DefDatabase<HediffDef>.AllDefsListForReading)
+            {
+                if (def.comps == null) continue;
+                bool isBrand = false;
+                for (int i = 0; i < def.comps.Count; i++)
+                {
+                    var c = def.comps[i];
+                    if (c?.compClass != null && typeof(HediffComp_BrandingBase).IsAssignableFrom(c.compClass))
+                    {
+                        isBrand = true;
+                        break;
+                    }
+                }
+                if (!isBrand) continue;
+                string spell = def.defName.EndsWith("HD") ? def.defName.Substring(0, def.defName.Length - 2) : def.defName;
+                TMAbilityDef ability = DefDatabase<TMAbilityDef>.GetNamedSilentFail(spell);
+                var kind = new BrandKind { ability = ability, hediff = def };
+                kinds.Add(kind);
+                brandHediffDefs.Add(def);
+                kindByHediff[def] = kind;
+                if (ability != null) brandAbilityDefs.Add(ability);
+            }
+        }
 
         // Every hediff with a branding comp, paired with the spell named like it without "HD"
         public static List<BrandKind> Kinds
         {
             get
             {
-                if (kinds == null)
-                {
-                    kinds = new List<BrandKind>();
-                    foreach (HediffDef def in DefDatabase<HediffDef>.AllDefsListForReading)
-                    {
-                        if (def.comps == null || !def.comps.Any(c => c?.compClass != null && typeof(HediffComp_BrandingBase).IsAssignableFrom(c.compClass)))
-                        {
-                            continue;
-                        }
-                        string spell = def.defName.EndsWith("HD") ? def.defName.Substring(0, def.defName.Length - 2) : def.defName;
-                        kinds.Add(new BrandKind { ability = DefDatabase<TMAbilityDef>.GetNamedSilentFail(spell), hediff = def });
-                    }
-                }
+                EnsureCache();
                 return kinds;
             }
+        }
+
+        public static bool IsBrandHediffDef(HediffDef def)
+        {
+            if (def == null) return false;
+            EnsureCache();
+            return brandHediffDefs.Contains(def);
         }
 
         public static void ErrorOnce(string key, string message, Exception e)
@@ -79,7 +108,14 @@ namespace TorannMagic.Brands
         public static bool KnowsBrands(Pawn pawn)
         {
             var powers = pawn?.GetCompAbilityUserMagic()?.AbilityData?.Powers;
-            return powers != null && Kinds.Any(k => k.ability != null && powers.Any(p => p?.Def == k.ability));
+            if (powers == null) return false;
+            EnsureCache();
+            for (int i = 0; i < powers.Count; i++)
+            {
+                if (powers[i]?.Def is TMAbilityDef ab && brandAbilityDefs.Contains(ab))
+                    return true;
+            }
+            return false;
         }
 
         public static bool HasBrands(Pawn pawn)
@@ -214,10 +250,16 @@ namespace TorannMagic.Brands
             {
                 return "?";
             }
-            TMAbilityDef ability = Kinds.FirstOrDefault(k => k.hediff == def)?.ability;
+            EnsureCache();
+            TMAbilityDef ability = kindByHediff.TryGetValue(def, out BrandKind kind) ? kind.ability : null;
             return (ability?.label ?? def.label ?? def.defName).CapitalizeFirst();
         }
 
-        public static Texture2D BrandIcon(HediffDef def) => Kinds.FirstOrDefault(k => k.hediff == def)?.ability?.uiIcon;
+        public static Texture2D BrandIcon(HediffDef def)
+        {
+            if (def == null) return null;
+            EnsureCache();
+            return kindByHediff.TryGetValue(def, out BrandKind kind) ? kind.ability?.uiIcon : null;
+        }
     }
 }

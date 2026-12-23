@@ -126,10 +126,9 @@ namespace TorannMagic.ModOptions
         {
             ExtendedSettings e = s.extended ?? (s.extended = new ExtendedSettings());
             DrawCard("ext_spellbar", "TM_Ext_SubSpellBar", "Spell bar",
-                "TM_Ext_SubSpellBarHint", "Collapses a pawn's spells to the most recent ones behind a \"Spells (N)\" button.",
+                "TM_Ext_SubSpellBarHint", "How the collapsible spell bar behaves. Turn it on or off under HUD, Icons & Windows.",
                 w, ref y, q, (float x, float iw, ref float cy) =>
             {
-                XCheck("TM_Ext_SpellBar", "Collapsible spell bar", "Off: every spell shows on the gizmo bar as before.", ref e.spellBar, x, iw, ref cy, q);
                 e.spellBarRecent = Mathf.RoundToInt(XSlider("TM_Ext_SpellBarRecent", "Recent spells kept visible:", "How many recently cast spells stay visible while the bar is collapsed.",
                     e.spellBarRecent.ToString(), e.spellBarRecent, 1f, 8f, "1", "8", 1f, x, iw, ref cy, q));
                 XCheck("TM_Ext_SpellBarStartExpanded", "Spell bar starts expanded", "On: each pawn's spell bar starts expanded the first time. The button still switches it.", ref e.spellBarStartExpanded, x, iw, ref cy, q);

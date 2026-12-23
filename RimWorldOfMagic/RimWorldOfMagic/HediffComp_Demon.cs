@@ -52,33 +52,41 @@ namespace TorannMagic
             {
                 if (base.Pawn.Spawned && !base.Pawn.Dead && !base.Pawn.Downed)
                 {
-                    if (Find.TickManager.TicksGame % 2 == 0)
+                    int tick = Find.TickManager.TicksGame;
+                    if (tick % 6 == 0)
                     {
                         DrawEffects();
-                        if(Find.TickManager.TicksGame % 20 == 0)
+                    }
+                    if (tick % 20 == 0)
+                    {
+                        Hediff hd = this.Pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_NightshadeToxinHD);
+                        if (hd != null)
                         {
-                            Hediff hd = this.Pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_NightshadeToxinHD);
-                            if(hd != null)
-                            {
-                                hd.Severity -= .04f;
-                            }
+                            hd.Severity -= .04f;
                         }
-                        if (Find.TickManager.TicksGame % 300 == 0)
+                        if (this.Pawn.Map.weatherManager != null && this.Pawn.Map.weatherManager.RainRate > 0.2f && !this.Pawn.Position.Roofed(this.Pawn.Map))
                         {
-                            IEnumerable<Hediff_Injury> injuries = this.Pawn.health.hediffSet.hediffs.OfType<Hediff_Injury>();
-                            if(injuries.Count() > 20 && this.parent.Severity < 1f)
-                            {
-                                HealthUtility.AdjustSeverity(this.Pawn, this.Def, -10);
-                                HealthUtility.AdjustSeverity(this.Pawn, this.Def, 1.5f);
-                            }
-                            else if(injuries.Count() > 40 && this.parent.Severity < 2f)
-                            {
-                                HealthUtility.AdjustSeverity(this.Pawn, this.Def, -10);
-                                HealthUtility.AdjustSeverity(this.Pawn, this.Def, 2.5f);
-                            }
+                            severityAdjustment -= 0.008f;
                         }
                     }
-                    if(ticksUntilDestruction <= 0)
+                    if (tick % 300 == 0)
+                    {
+                        int injuryCount = 0;
+                        var hediffs = this.Pawn.health.hediffSet.hediffs;
+                        for (int i = 0; i < hediffs.Count; i++)
+                        {
+                            if (hediffs[i] is Hediff_Injury) injuryCount++;
+                        }
+                        if (injuryCount > 25 && this.parent.Severity < 1f)
+                        {
+                            this.parent.Severity = 1.25f;
+                        }
+                        else if (injuryCount > 50 && this.parent.Severity < 2f)
+                        {
+                            this.parent.Severity = 2.25f;
+                        }
+                    }
+                    if (ticksUntilDestruction <= 0)
                     {
                         this.Pawn.Map.weatherManager.eventHandler.AddEvent(new TM_WeatherEvent_MeshFlash(base.Pawn.Map, base.Pawn.Position, TM_MatPool.redLightning));
                         base.Pawn.Destroy();
