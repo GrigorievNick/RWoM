@@ -576,7 +576,8 @@ NOTE: Paracyte plants will lower mana regen for all mages on the map if the numb
 		<li>Decorative</li>
 	  </sowTags>
 	  <growMinGlow>0</growMinGlow>
-	  <growOptimalGlow>1</growOptimalGlow>
+	  <growOptimalGlow>0</growOptimalGlow>
+	  <dieIfNoSunlight>false</dieIfNoSunlight>
       <fertilitySensitivity>.8</fertilitySensitivity>
 	  <harvestAfterGrowth>.30</harvestAfterGrowth>
       <immatureGraphicPath>Items/Plants/Paracyte_Immature</immatureGraphicPath>
