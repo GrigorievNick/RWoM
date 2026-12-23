@@ -21,6 +21,8 @@ internal static class CommunityIdeasTests
         yield return new("CommunityIdeas.ArcaneGrowthVatRunsOnRawMagicyteWithoutPowerGrid", ArcaneGrowthVatRunsOnRawMagicyteWithoutPowerGrid);
         yield return new("CommunityIdeas.IndoorInfrastructureAndTargetSelfWorkUnderThickRoof", IndoorInfrastructureAndTargetSelfWorkUnderThickRoof);
         yield return new("CommunityIdeas.RaiderBetaScalingFollowsColonyStageAndCombatPower", RaiderBetaScalingFollowsColonyStageAndCombatPower);
+        yield return new("CommunityIdeas.RaiderBetaScalingIgnoreCapAndGeneMulticlass", RaiderBetaScalingIgnoreCapAndGeneMulticlass);
+        yield return new("CommunityIdeas.ChainLightningDrawStrikesHandlesSkippedSlots", ChainLightningDrawStrikesHandlesSkippedSlots);
     }
 
     private static void CorpseChildClassedDonorOffersSinglePick(RuntimeFixture f)
@@ -345,6 +347,199 @@ internal static class CommunityIdeasTests
         {
             arcaneVatTestTarget = null;
             harmonyType.GetMethod("UnpatchAll")!.Invoke(harmony, [harmonyId]);
+        }
+    }
+
+    private static void RaiderBetaScalingIgnoreCapAndGeneMulticlass(RuntimeFixture f)
+    {
+        GrimoireProgressionTests.LoadBaseDefinitions(f);
+
+        var scaleType = typeof(RaiderBetaScaling);
+        var effectiveCap = scaleType.GetMethod("EffectiveColonyCap", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var rollExtra = scaleType.GetMethod("RollExtraClassCount", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var evalGenes = scaleType.GetMethod("EvaluateGeneEligibility", BindingFlags.Static | BindingFlags.NonPublic)!;
+
+        // Ignore colony stage cap toggle
+        Check.Equal(InitiationStage.Foundation, (InitiationStage)effectiveCap.Invoke(null, [false, InitiationStage.Foundation])!, "cap respected when ignore=false");
+        Check.Equal(InitiationStage.Ascended, (InitiationStage)effectiveCap.Invoke(null, [true, InitiationStage.Foundation])!, "cap raised to Ascended when ignore=true");
+        Check.Equal(InitiationStage.Master, (InitiationStage)effectiveCap.Invoke(null, [false, InitiationStage.Master])!, "normal cap preserved");
+
+        // Extra class count roll curve + slot clamping
+        Check.Equal(0, (int)rollExtra.Invoke(null, [InitiationStage.Adept, 3, 0.01f, 0.01f])!, "Adept grants no extra multiclass");
+        Check.Equal(1, (int)rollExtra.Invoke(null, [InitiationStage.Master, 2, 0.20f, 0.01f])!, "Master low roll grants 1");
+        Check.Equal(0, (int)rollExtra.Invoke(null, [InitiationStage.Master, 2, 0.50f, 0.01f])!, "Master high roll grants 0");
+        Check.Equal(1, (int)rollExtra.Invoke(null, [InitiationStage.Ascended, 3, 0.40f, 0.50f])!, "Ascended medium second roll grants 1");
+        Check.Equal(2, (int)rollExtra.Invoke(null, [InitiationStage.Ascended, 3, 0.40f, 0.10f])!, "Ascended low rolls grant 2");
+        Check.Equal(1, (int)rollExtra.Invoke(null, [InitiationStage.Ascended, 1, 0.40f, 0.10f])!, "Ascended clamped to remainingSlots");
+        Check.Equal(0, (int)rollExtra.Invoke(null, [InitiationStage.Ascended, 0, 0.01f, 0.01f])!, "no slots left grants 0");
+
+        // Gene-matching eligibility helper
+        Pawn MakePawnWithGenes(params (string geneName, TraitDef? forcedTrait)[] geneSpecs)
+        {
+            var (pawn, _, _) = GrimoireProgressionTests.PawnWithComps(true, true);
+            var tracker = (Pawn_GeneTracker)RuntimeHelpers.GetUninitializedObject(typeof(Pawn_GeneTracker));
+            var list = new List<Gene>();
+            foreach (var (geneName, forcedTrait) in geneSpecs)
+            {
+                var gd = (GeneDef)RuntimeHelpers.GetUninitializedObject(typeof(GeneDef));
+                gd.defName = geneName;
+                if (forcedTrait != null)
+                {
+                    gd.forcedTraits = [new GeneticTraitData { def = forcedTrait, degree = 0 }];
+                }
+                var g = (Gene)RuntimeHelpers.GetUninitializedObject(typeof(Gene));
+                g.def = gd;
+                g.pawn = pawn;
+                g.overriddenByGene = null;
+                list.Add(g);
+            }
+            Set(tracker, "xenogenes", list);
+            Set(tracker, "endogenes", new List<Gene>());
+            pawn.genes = tracker;
+            return pawn;
+        }
+
+        (bool allowMagic, bool allowMight, HashSet<string> pMagic, HashSet<string> pMight, HashSet<string> pCustom) Eval(Pawn p, bool biotech)
+        {
+            object?[] args = [p, biotech, false, false, null, null, null];
+            evalGenes.Invoke(null, args);
+            return ((bool)args[2]!, (bool)args[3]!, (HashSet<string>)args[4]!, (HashSet<string>)args[5]!, (HashSet<string>)args[6]!);
+        }
+
+        var manaOnly = MakePawnWithGenes(("TM_ManaGene", null));
+        var r1 = Eval(manaOnly, true);
+        Check.Equal(true, r1.allowMagic, "TM_ManaGene unlocks magic");
+        Check.Equal(false, r1.allowMight, "TM_ManaGene does not unlock might");
+
+        var staminaOnly = MakePawnWithGenes(("TM_StaminaGene", null));
+        var r2 = Eval(staminaOnly, true);
+        Check.Equal(false, r2.allowMagic, "TM_StaminaGene does not unlock magic");
+        Check.Equal(true, r2.allowMight, "TM_StaminaGene unlocks might");
+
+        var noGenes = MakePawnWithGenes();
+        var r3 = Eval(noGenes, true);
+        Check.Equal(false, r3.allowMagic, "no genes + Biotech -> no magic");
+        Check.Equal(false, r3.allowMight, "no genes + Biotech -> no might");
+
+        var latentBoth = MakePawnWithGenes(("TM_HiddenMageGene", null), ("TM_SleepingWarriorGene", null));
+        var r4 = Eval(latentBoth, true);
+        Check.Equal(true, r4.allowMagic, "TM_HiddenMageGene unlocks magic");
+        Check.Equal(true, r4.allowMight, "TM_SleepingWarriorGene unlocks might");
+
+        var fireTrait = DefDatabase<TraitDef>.GetNamedSilentFail("InnerFire");
+        if (fireTrait != null)
+        {
+            var prevDefs = DefDatabase<ClassDisciplineDef>.AllDefsListForReading.ToArray();
+            try
+            {
+                var fireBook = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+                fireBook.defName = "Test_RaiderFireBook";
+                DefDatabase<ClassDisciplineDef>.Add(new ClassDisciplineDef
+                {
+                    defName = "Test_RaiderFire",
+                    profileId = "rwom.fire",
+                    domain = DisciplineDomain.Magic,
+                    legacyTrait = fireTrait,
+                    foundationBook = fireBook
+                });
+                var geneBound = MakePawnWithGenes(("Test_PyroGene", fireTrait));
+                var r5 = Eval(geneBound, true);
+                Check.Equal(true, r5.allowMagic, "gene forcedTrait InnerFire unlocks magic");
+                Check.Equal(true, r5.pMagic.Contains("rwom.fire"), "gene forcedTrait InnerFire prioritizes rwom.fire");
+            }
+            finally
+            {
+                DefDatabase<ClassDisciplineDef>.Clear();
+                foreach (var d in prevDefs) DefDatabase<ClassDisciplineDef>.Add(d);
+            }
+        }
+
+        var gladiatorTrait = DefDatabase<TraitDef>.GetNamedSilentFail("Gladiator");
+        if (gladiatorTrait != null)
+        {
+            var gladGene = MakePawnWithGenes(("Test_GladGene", gladiatorTrait));
+            var r6 = Eval(gladGene, true);
+            Check.Equal(false, r6.allowMagic, "gene forcedTrait Gladiator does not unlock magic");
+            Check.Equal(true, r6.allowMight, "gene forcedTrait Gladiator unlocks might");
+            Check.Equal(true, r6.pMight.Contains("rwom.gladiator"), "gene forcedTrait Gladiator prioritizes rwom.gladiator");
+        }
+
+        // Settings defaults + Scribe roundtrip
+        var settings = new Settings();
+        Check.Equal(false, settings.ignoreColonyStageCapForEnemies, "ignoreColonyStageCapForEnemies defaults false");
+        Check.Equal(false, settings.enemyRaidMulticlass, "enemyRaidMulticlass defaults false");
+        settings.ignoreColonyStageCapForEnemies = true;
+        settings.enemyRaidMulticlass = true;
+
+        string savePath = Path.Combine(f.WorkingDirectory, "enemy-multiclass-settings.xml");
+        try
+        {
+            Scribe.saver.InitSaving(savePath, "Settings");
+            settings.ExposeData();
+            Scribe.saver.FinalizeSaving();
+        }
+        finally { Scribe.ForceStop(); }
+
+        var loaded = new Settings();
+        try
+        {
+            Scribe.loader.InitLoading(savePath);
+            loaded.ExposeData();
+            Scribe.loader.FinalizeLoading();
+        }
+        finally { Scribe.ForceStop(); }
+
+        Check.Equal(true, loaded.ignoreColonyStageCapForEnemies, "ignoreColonyStageCapForEnemies persists");
+        Check.Equal(true, loaded.enemyRaidMulticlass, "enemyRaidMulticlass persists");
+    }
+
+    private static void ChainLightningDrawStrikesHandlesSkippedSlots(RuntimeFixture f)
+    {
+        var prevGame = Current.Game;
+        var prevTickMgr = prevGame?.tickManager;
+        if (prevGame == null)
+        {
+            var stubGame = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            stubGame.tickManager = new TickManager();
+            Current.Game = stubGame;
+        }
+        else if (prevTickMgr == null)
+        {
+            prevGame.tickManager = new TickManager();
+        }
+
+        try
+        {
+            var proj = (Projectile_ChainLightning)RuntimeHelpers.GetUninitializedObject(typeof(Projectile_ChainLightning));
+            var t = typeof(Projectile_ChainLightning);
+            var strikeLocs = new List<IntVec3> { new(10, 0, 10), new(10, 0, 10) };
+            var newStrikeLocs = new List<IntVec3> { new(10, 0, 10), new(14, 0, 10) };
+            var strikeMeshes = new List<UnityEngine.Mesh>();
+
+            t.GetField("strikeLocs", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(proj, strikeLocs);
+            t.GetField("newStrikeLocs", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(proj, newStrikeLocs);
+            t.GetField("strikeMeshes", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(proj, strikeMeshes);
+
+            var draw = t.GetMethod("DrawStrikes", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            try
+            {
+                draw.Invoke(proj, null);
+            }
+            catch (TargetInvocationException ex)
+            {
+                if (ex.InnerException is ArgumentOutOfRangeException)
+                    throw new InvalidOperationException("DrawStrikes threw ArgumentOutOfRangeException on skipped slot: " + ex.InnerException.Message, ex.InnerException);
+                if (strikeMeshes.Count != 2)
+                    throw new InvalidOperationException($"DrawStrikes failed before padding strikeMeshes (count={strikeMeshes.Count}): {ex.InnerException?.GetType().Name}: {ex.InnerException?.Message}", ex.InnerException);
+                // Headless Unity lacks graphics/shaders when building the fallback mesh at index 1.
+            }
+            Check.Equal(2, strikeMeshes.Count, "strikeMeshes padded to cover index 1 after skipped index 0");
+            Check.Equal(true, strikeMeshes[0] == null, "skipped slot 0 stays null");
+        }
+        finally
+        {
+            if (prevGame == null) Current.Game = null;
+            else prevGame.tickManager = prevTickMgr;
         }
     }
 }

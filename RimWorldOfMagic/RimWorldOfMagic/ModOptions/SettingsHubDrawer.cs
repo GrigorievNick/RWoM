@@ -421,6 +421,10 @@ namespace TorannMagic.ModOptions
                     "TM_MaxClassesPerPawn", "Max classes per pawn (Multi-class limit):",
                     Settings.ClampMaxClassesPerPawn(s.maxClassesPerPawn).ToString(), "TM_MaxClassesPerPawnDesc",
                     Settings.ClampMaxClassesPerPawn(s.maxClassesPerPawn), 1f, 6f, "1", "6", 1f, x, iw, ref cy, q)));
+                DrawCheckbox("TM_IgnoreColonyStageCapForEnemies", "Ignore colony progression cap for enemy raiders",
+                    "TM_IgnoreColonyStageCapForEnemiesDesc", ref s.ignoreColonyStageCapForEnemies, x, iw, ref cy, q);
+                DrawCheckbox("TM_EnemyRaidMulticlass", "Allow gene-matched multi-class enemy raiders",
+                    "TM_EnemyRaidMulticlassDesc", ref s.enemyRaidMulticlass, x, iw, ref cy, q);
             });
 
             DrawCard("gen_res", "TM_SettingsSub_Resources", "Resources, Cooldowns & Economy",
@@ -1295,6 +1299,8 @@ namespace TorannMagic.ModOptions
             s.showTacticalStatusAlerts = true;
             s.showWorkshopUpdateNotifications = true;
             s.maxClassesPerPawn = 2;
+            s.ignoreColonyStageCapForEnemies = false;
+            s.enemyRaidMulticlass = false;
             s.enableArcaneWeakness = true;
             s.arcaneWeaknessDailyManaLimit = 300f;
             s.autocastRespectDailyManaLimit = true;

@@ -2,6 +2,10 @@
 <LanguageData>
   <TM_MaxClassesPerPawn>Макс. классов на пешку (лимит мультикласса):</TM_MaxClassesPerPawn>
   <TM_MaxClassesPerPawnDesc>Максимальное число магических и боевых классов, которые может пробудить одна пешка (1 = только один класс; по умолчанию: 2, макс.: 6). Дополнительные классы открываются ритуалом на Магическом круге (со ступени Адепта или 10-го уровня) либо междоменными Камнями прозрения.</TM_MaxClassesPerPawnDesc>
+  <TM_IgnoreColonyStageCapForEnemies>Игнорировать лимит ступени колонии для врагов</TM_IgnoreColonyStageCapForEnemies>
+  <TM_IgnoreColonyStageCapForEnemiesDesc>Если включено, новые вражеские рейдеры в Прогрессии классов 2.0 могут получать ступени вплоть до Мастера и Вознесённого по своей боевой силе, даже если ваша колония ещё на ступени Основы.</TM_IgnoreColonyStageCapForEnemiesDesc>
+  <TM_EnemyRaidMulticlass>Разрешить мультикласс врагам по генам</TM_EnemyRaidMulticlass>
+  <TM_EnemyRaidMulticlassDesc>Если включено, новые вражеские рейдеры ступени Мастера и Вознесённого могут пробуждать дополнительные классы (с учётом лимита классов на пешку) строго из тех доменов, которые открыты их активными генами Biotech (или чертами дара без Biotech). Вторичные дисциплины развиваются до Мастера.</TM_EnemyRaidMulticlassDesc>
   <TM_Multiclass_GemSameDomainHint>{0} уже пробудил(а) этот путь. Проведите ритуал пробуждения мультикласса на Магическом круге, чтобы освоить дополнительный класс.</TM_Multiclass_GemSameDomainHint>
   <TM_Multiclass_GemAwakenedHint>{0} пробудил(а) черту «{1}»! Прочитайте подходящую книгу класса или проведите ритуал на Магическом круге, чтобы открыть дополнительный класс.</TM_Multiclass_GemAwakenedHint>
   <TM_Multiclass_LimitReachedMsg>{0} уже достиг(ла) лимита мультикласса ({1}/{2} классов — можно изменить в настройках мода).</TM_Multiclass_LimitReachedMsg>

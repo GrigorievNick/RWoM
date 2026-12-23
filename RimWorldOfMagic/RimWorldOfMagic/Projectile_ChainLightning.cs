@@ -144,7 +144,8 @@ namespace TorannMagic
             {
                 var from=strikeLocs[i];
                 var to=newStrikeLocs[i];
-                if (from != to && Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateBeam(
+                if (from == to) continue;
+                if (Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateBeam(
                     from.ToVector3Shifted(),
                     to.ToVector3Shifted(),
                     Time.realtimeSinceStartup,
@@ -160,8 +161,9 @@ namespace TorannMagic
                 {
                     continue;
                 }
-                if (strikeMeshes.Count <= i) strikeMeshes.Add(from==to ? null : RandomBoltMesh(from.DistanceTo(to)));
-                if (strikeMeshes[i]==null) continue;
+                while (strikeMeshes.Count <= i) strikeMeshes.Add(null);
+                if (strikeMeshes[i] == null) strikeMeshes[i] = RandomBoltMesh(from.DistanceTo(to));
+                if (strikeMeshes[i] == null) continue;
                 var dir=TM_Calc.GetVector(from,to);
                 DrawBolt(strikeMeshes[i],TM_MatPool.standardLightning,from,(Quaternion.AngleAxis(90,Vector3.up)*dir).ToAngleFlat(),GetFadedBrightness);
             }

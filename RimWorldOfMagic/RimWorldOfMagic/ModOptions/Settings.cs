@@ -36,6 +36,8 @@ namespace TorannMagic.ModOptions
         public bool newProgressionBeta = true;    // Only used at startup.
         internal bool progressionStartupChoicePending = true;
         public int maxClassesPerPawn = 2;
+        public bool ignoreColonyStageCapForEnemies = false;
+        public bool enemyRaidMulticlass = false;
         public float baseMageChance = 1f;
         public float baseFighterChance = 1f;
         public float advMageChance = 0.5f;
@@ -338,6 +340,8 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look(ref progressionStartupChoicePending, "progressionStartupChoicePending", false);
             Scribe_Values.Look(ref maxClassesPerPawn, "maxClassesPerPawn", 2);
             maxClassesPerPawn = ClampMaxClassesPerPawn(maxClassesPerPawn);
+            Scribe_Values.Look(ref ignoreColonyStageCapForEnemies, "ignoreColonyStageCapForEnemies", false);
+            Scribe_Values.Look(ref enemyRaidMulticlass, "enemyRaidMulticlass", false);
             Scribe_Values.Look<bool>(ref this.AIMarking, "AIMarking", true, false);
             Scribe_Values.Look<bool>(ref this.AIFighterMarking, "AIFighterMarking", false, false);
             Scribe_Values.Look<bool>(ref this.AIFriendlyMarking, "AIFriendlyMarking", false, false);

@@ -2,6 +2,10 @@
 <LanguageData>
   <TM_MaxClassesPerPawn>Max classes per pawn (Multi-class limit):</TM_MaxClassesPerPawn>
   <TM_MaxClassesPerPawnDesc>Maximum number of distinct magic or martial classes a single pawn can awaken (1 = single class only; default: 2, max: 6). Additional classes can be awakened via a Magic Circle ritual (at Adept stage or Level 10+) or cross-domain Gemstones of Insight.</TM_MaxClassesPerPawnDesc>
+  <TM_IgnoreColonyStageCapForEnemies>Ignore colony progression cap for enemy raiders</TM_IgnoreColonyStageCapForEnemies>
+  <TM_IgnoreColonyStageCapForEnemiesDesc>When enabled, newly generated non-player Class Progression 2.0 raiders can scale up to Master or Ascended based on their combat power, even if your colony has not progressed past Foundation stage.</TM_IgnoreColonyStageCapForEnemiesDesc>
+  <TM_EnemyRaidMulticlass>Allow gene-matched multi-class enemy raiders</TM_EnemyRaidMulticlass>
+  <TM_EnemyRaidMulticlassDesc>When enabled, newly generated Master and Ascended enemy raiders may awaken additional classes (respecting the max classes per pawn limit) strictly from domains unlocked by their active Biotech genes (or gift traits if Biotech is disabled). Secondary disciplines advance up to Master.</TM_EnemyRaidMulticlassDesc>
   <TM_Multiclass_GemSameDomainHint>{0} is already awakened in this path. Perform a Multi-Class Awakening Ritual at a Magic Circle to learn an additional class.</TM_Multiclass_GemSameDomainHint>
   <TM_Multiclass_GemAwakenedHint>{0} has awakened {1}! Read a matching class book or perform a Magic Circle ritual to unlock an additional class.</TM_Multiclass_GemAwakenedHint>
   <TM_Multiclass_LimitReachedMsg>{0} has reached the multi-class limit ({1}/{2} classes — adjustable in Mod Settings).</TM_Multiclass_LimitReachedMsg>

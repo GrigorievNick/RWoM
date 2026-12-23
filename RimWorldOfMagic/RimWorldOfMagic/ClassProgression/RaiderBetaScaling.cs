@@ -4,6 +4,8 @@ using System.Linq;
 using RimWorld;
 using TorannMagic.Compatibility;
 using TorannMagic.GrimoireEditing;
+using TorannMagic.ModOptions;
+using TorannMagic.TMDefs;
 using Verse;
 
 namespace TorannMagic.ClassProgression
@@ -89,6 +91,257 @@ namespace TorannMagic.ClassProgression
             return rolled;
         }
 
+        private static readonly (string TraitDefName, string MartialId)[] StandaloneMartialClasses =
+        {
+            ("Gladiator", JobDriver_GladiatorInitiation.ClassId),
+            ("TM_Sniper", SniperFoundation.Id),
+            ("Bladedancer", BladeCareer.Id),
+            ("Ranger", RangerCareer.Id),
+            ("TM_Commander", "rwom.commander"),
+            ("DeathKnight", "rwom.deathknight"),
+            ("TM_Psionic", "rwom.psionic"),
+            ("TM_Monk", "rwom.monk"),
+            ("Faceless", "rwom.faceless"),
+            ("TM_SuperSoldier", "rwom.supersoldier"),
+            ("TM_Apothecary", "rwom.apothecary"),
+        };
+
+        private sealed class MulticlassCandidate
+        {
+            public ClassDisciplineDef MagicProfile;
+            public string MartialId;
+            public string MartialChoice;
+            public TM_CustomClass CustomClass;
+            public bool Prioritized;
+        }
+
+        internal static InitiationStage EffectiveColonyCap(bool ignoreCap, InitiationStage colonyStage)
+            => ignoreCap ? InitiationStage.Ascended : colonyStage;
+
+        internal static int RollExtraClassCount(InitiationStage targetStage, int remainingSlots, float firstRoll01, float secondRoll01)
+        {
+            if (remainingSlots <= 0 || targetStage < InitiationStage.Master) return 0;
+            int wanted = 0;
+            if (targetStage == InitiationStage.Master)
+            {
+                if (firstRoll01 < 0.35f) wanted = 1;
+            }
+            else // Ascended
+            {
+                if (firstRoll01 < 0.65f)
+                {
+                    wanted = 1;
+                    if (secondRoll01 < 0.25f) wanted = 2;
+                }
+            }
+            return Math.Min(wanted, remainingSlots);
+        }
+
+        internal static void EvaluateGeneEligibility(
+            Pawn pawn,
+            bool biotechActive,
+            out bool allowMagic,
+            out bool allowMight,
+            out HashSet<string> prioritizedMagicIds,
+            out HashSet<string> prioritizedMightIds,
+            out HashSet<string> prioritizedCustomIds)
+        {
+            allowMagic = false;
+            allowMight = false;
+            prioritizedMagicIds = new HashSet<string>(StringComparer.Ordinal);
+            prioritizedMightIds = new HashSet<string>(StringComparer.Ordinal);
+            prioritizedCustomIds = new HashSet<string>(StringComparer.Ordinal);
+            if (pawn == null) return;
+
+            bool manaAllergy = ManaAllergy.HasManaAllergy(pawn);
+
+            if (biotechActive && pawn.genes != null)
+            {
+                var genes = pawn.genes.GenesListForReading;
+                if (genes != null)
+                {
+                    foreach (var gene in genes)
+                    {
+                        if (gene == null || !gene.Active || gene.def == null) continue;
+                        string gn = gene.def.defName;
+                        if (gn == "TM_ManaGene" || gn == "TM_HiddenMageGene")
+                            allowMagic = true;
+                        else if (gn == "TM_StaminaGene" || gn == "TM_SleepingWarriorGene")
+                            allowMight = true;
+
+                        var forcedTraits = gene.def.forcedTraits;
+                        if (forcedTraits == null) continue;
+                        foreach (var ft in forcedTraits)
+                        {
+                            string traitName = ft?.def?.defName;
+                            if (string.IsNullOrEmpty(traitName)) continue;
+
+                            foreach (var profile in ClassInitiation.FoundationProfiles)
+                            {
+                                if (profile?.domain == DisciplineDomain.Magic && profile.legacyTrait?.defName == traitName)
+                                {
+                                    prioritizedMagicIds.Add(profile.profileId);
+                                    allowMagic = true;
+                                }
+                            }
+                            foreach (var entry in StandaloneMartialClasses)
+                            {
+                                if (entry.TraitDefName == traitName)
+                                {
+                                    prioritizedMightIds.Add(entry.MartialId);
+                                    allowMight = true;
+                                }
+                            }
+                            var customClasses = TM_ClassUtility.CustomClasses;
+                            if (customClasses != null)
+                            {
+                                foreach (var cc in customClasses)
+                                {
+                                    if (cc != null && !cc.isAdvancedClass && cc.classTrait?.defName == traitName)
+                                    {
+                                        string profId = CustomClassProgression.ProfileIdFor(cc.classTrait);
+                                        if (!string.IsNullOrEmpty(profId))
+                                            prioritizedCustomIds.Add(profId);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            else
+            {
+                var traits = pawn.story?.traits;
+                if (traits != null)
+                {
+                    if (TorannMagicDefOf.TM_Gifted != null && traits.HasTrait(TorannMagicDefOf.TM_Gifted))
+                        allowMagic = true;
+                    if (TorannMagicDefOf.PhysicalProdigy != null && traits.HasTrait(TorannMagicDefOf.PhysicalProdigy))
+                        allowMight = true;
+                }
+            }
+
+            if (manaAllergy)
+                allowMagic = false;
+        }
+
+        internal static int TryGrantGeneMulticlasses(
+            Pawn pawn,
+            ClassProgressionState state,
+            InitiationStage targetStage,
+            float firstRoll01,
+            float secondRoll01)
+        {
+            if (pawn == null || pawn.Dead || pawn.Destroyed || pawn.Downed || state == null) return 0;
+            if (targetStage < InitiationStage.Master) return 0;
+
+            int maxClasses = Settings.ClampMaxClassesPerPawn(Settings.Instance?.maxClassesPerPawn ?? 2);
+            int remainingSlots = maxClasses - state.Disciplines.Count(d => d != null);
+            int wanted = RollExtraClassCount(targetStage, remainingSlots, firstRoll01, secondRoll01);
+            if (wanted <= 0) return 0;
+
+            EvaluateGeneEligibility(
+                pawn,
+                ModsConfig.BiotechActive,
+                out bool allowMagic,
+                out bool allowMight,
+                out var prioritizedMagicIds,
+                out var prioritizedMightIds,
+                out var prioritizedCustomIds);
+
+            if (!allowMagic && !allowMight && prioritizedCustomIds.Count == 0) return 0;
+
+            bool manaAllergy = ManaAllergy.HasManaAllergy(pawn);
+            var prioritized = new List<MulticlassCandidate>();
+            var general = new List<MulticlassCandidate>();
+
+            void AddCandidate(MulticlassCandidate c)
+            {
+                if (c.Prioritized) prioritized.Add(c);
+                else general.Add(c);
+            }
+
+            if (allowMagic)
+            {
+                foreach (var profile in ClassInitiation.FoundationProfiles)
+                {
+                    if (profile == null || profile.domain != DisciplineDomain.Magic) continue;
+                    if (!ClassInitiation.IsProfileEnabledInSettings(profile.profileId)) continue;
+                    if (!ClassInitiation.CanGrantMulticlassMagicFoundation(pawn, profile)) continue;
+                    AddCandidate(new MulticlassCandidate
+                    {
+                        MagicProfile = profile,
+                        Prioritized = prioritizedMagicIds.Contains(profile.profileId)
+                    });
+                }
+            }
+
+            if (allowMight)
+            {
+                foreach (var entry in StandaloneMartialClasses)
+                {
+                    if (!MulticlassSystem.IsMartialEnabledInSettings(entry.MartialId)) continue;
+                    var choices = JobDriver_GladiatorInitiation.ChoiceOptions(entry.MartialId);
+                    if (choices == null || choices.Length == 0) continue;
+                    string choice = choices[Rand.Range(0, choices.Length)];
+                    if (!JobDriver_GladiatorInitiation.CanGrantMulticlassFoundation(pawn, entry.MartialId, choice)) continue;
+                    AddCandidate(new MulticlassCandidate
+                    {
+                        MartialId = entry.MartialId,
+                        MartialChoice = choice,
+                        Prioritized = prioritizedMightIds.Contains(entry.MartialId)
+                    });
+                }
+            }
+
+            var customClasses = TM_ClassUtility.CustomClasses;
+            if (customClasses != null)
+            {
+                foreach (var cc in customClasses)
+                {
+                    if (cc == null || cc.isAdvancedClass || cc.classTrait == null) continue;
+                    if (!FactionClassWeightSettings.IsCustomClassGloballyEnabled(cc, Settings.Instance)) continue;
+                    string profId = CustomClassProgression.ProfileIdFor(cc.classTrait);
+                    bool isPrioritized = !string.IsNullOrEmpty(profId) && prioritizedCustomIds.Contains(profId);
+                    if (cc.isMage && manaAllergy) continue;
+                    if (!isPrioritized)
+                    {
+                        if (cc.isMage && !allowMagic) continue;
+                        if (cc.isFighter && !allowMight) continue;
+                        if (!cc.isMage && !cc.isFighter) continue;
+                    }
+                    if (!CustomClassProgression.CanGrantMulticlassCustomBase(pawn, cc)) continue;
+                    AddCandidate(new MulticlassCandidate
+                    {
+                        CustomClass = cc,
+                        Prioritized = isPrioritized
+                    });
+                }
+            }
+
+            int granted = 0;
+            while (granted < wanted && state.Disciplines.Count(d => d != null) < maxClasses)
+            {
+                var pool = prioritized.Count > 0 ? prioritized : general;
+                if (pool.Count == 0) break;
+                int idx = Rand.Range(0, pool.Count);
+                var pick = pool[idx];
+                pool.RemoveAt(idx);
+
+                bool ok = false;
+                if (pick.MagicProfile != null)
+                    ok = ClassInitiation.GrantMulticlassMagicFoundation(pawn, pick.MagicProfile);
+                else if (pick.MartialId != null)
+                    ok = JobDriver_GladiatorInitiation.GrantMulticlassFoundation(pawn, pick.MartialId, pick.MartialChoice);
+                else if (pick.CustomClass != null)
+                    ok = CustomClassProgression.GrantMulticlassCustomBase(pawn, pick.CustomClass);
+
+                if (ok) granted++;
+            }
+
+            return granted;
+        }
+
         public static void ApplyIfEligible(Pawn pawn)
         {
             if (pawn == null || pawn.Dead || pawn.Destroyed || Scribe.mode != LoadSaveMode.Inactive) return;
@@ -96,7 +349,8 @@ namespace TorannMagic.ClassProgression
             if (pawn.Faction == Faction.OfPlayer) return;
             if (!ClassIdentity.TryGetState(pawn, out var state) || state.Disciplines.Count == 0) return;
 
-            var colonyMax = HighestColonyStage();
+            bool ignoreColonyCap = Settings.Instance?.ignoreColonyStageCapForEnemies == true;
+            var colonyMax = EffectiveColonyCap(ignoreColonyCap, HighestColonyStage());
             if (colonyMax <= InitiationStage.Foundation) return;
 
             float combatPower = pawn.kindDef?.combatPower ?? 75f;
@@ -109,6 +363,15 @@ namespace TorannMagic.ClassProgression
             if (pawn == null || pawn.Dead || pawn.Destroyed) return;
             if (!ClassIdentity.TryGetState(pawn, out var state) || state.Disciplines.Count == 0) return;
 
+            var primaryIds = new HashSet<string>(
+                state.Disciplines.Where(d => d != null && !string.IsNullOrEmpty(d.ClassId)).Select(d => d.ClassId),
+                StringComparer.Ordinal);
+
+            if (Settings.Instance?.enemyRaidMulticlass == true && targetStage >= InitiationStage.Master)
+            {
+                TryGrantGeneMulticlasses(pawn, state, targetStage, Rand.Value, Rand.Value);
+            }
+
             int targetLevel = LevelForStage(targetStage);
             var magic = pawn.GetCompAbilityUserMagic();
             var might = pawn.GetCompAbilityUserMight();
@@ -120,10 +383,12 @@ namespace TorannMagic.ClassProgression
 
             if (targetStage <= InitiationStage.Foundation) return;
 
+            InitiationStage secondaryStage = targetStage > InitiationStage.Master ? InitiationStage.Master : targetStage;
             foreach (var path in state.Disciplines.ToList())
             {
                 if (path == null || path.ClassId == "rwom.wanderer") continue;
-                AdvanceDiscipline(pawn, path, targetStage);
+                var disciplineTarget = primaryIds.Contains(path.ClassId) ? targetStage : secondaryStage;
+                AdvanceDiscipline(pawn, path, disciplineTarget);
             }
 
             InvestSkillRanks(pawn, state, targetStage);
