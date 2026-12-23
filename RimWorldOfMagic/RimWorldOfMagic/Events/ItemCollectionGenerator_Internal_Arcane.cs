@@ -16,7 +16,7 @@ namespace TorannMagic
         private const float SpellChance = 0.2f;
         private const float SkillChance = 0.2f;
         private const float MasterSpellChance = 0.1f;
-        private const float GolemEnergyCoreChance = 0.25f;
+        private const float GolemEnergyCoreChance = 0.05f;
 
         private static readonly IntRange GemstoneCountRange = new IntRange(1, 2);
         private static readonly IntRange LuciferiumCountRange = new IntRange(8, 12);

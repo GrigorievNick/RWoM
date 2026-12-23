@@ -227,6 +227,9 @@
         <categoryDef>ResourcesRaw</categoryDef>
         <thingDefCountRange>2~4</thingDefCountRange>
         <totalPriceRange>1200~3000</totalPriceRange>
+        <excludedThingDefs>
+          <li>TM_GolemEnergyCore</li>
+        </excludedThingDefs>
       </li>
       <li Class="StockGenerator_Category">
         <categoryDef>FoodRaw</categoryDef>
@@ -327,7 +330,7 @@
 		</li>
 		<li Class="StockGenerator_SingleDef">
 			<thingDef>TM_GolemEnergyCore</thingDef>
-			<countRange>0~1</countRange>
+			<countRange>-8~1</countRange>
 		</li>
 	  <li Class="StockGenerator_Tag">
 		<tradeTag>Arcane</tradeTag>
