@@ -450,13 +450,45 @@ namespace TorannMagic.Golems
         public int pauseFor = 0;
         private CompFlickable cachedFlickable;
         internal CompFlickable Flickable => cachedFlickable ??= GetComp<CompFlickable>();
+        private int intervalTicks = 1;
+        private bool countingActivation = false;
+
         protected override void Tick()
         {
             base.Tick();
         }
+
+        // The game calls TickInterval every few ticks, less often off camera: how many multiples of the period passed since the last call
+        public int PeriodsPassed(int period)
+        {
+            period = Mathf.Max(period, 1);
+            int now = Find.TickManager.TicksGame;
+            return now / period - Mathf.Max(now - intervalTicks, 0) / period;
+        }
+
+        // Counts the pause down and returns how many of the ticks are left after it
+        private int TicksAfterPause(int delta)
+        {
+            int ticks = delta - Mathf.Max(pauseFor - 1, 0);
+            pauseFor = Mathf.Max(pauseFor - delta, 0);
+            return ticks;
+        }
+
+        // Each tick counts once, and once more by chance. True when the activation is complete.
+        private bool CountActivation(int ticks)
+        {
+            float extraChance = GolemComp.ProcessingModifier;
+            for (int i = 0; i < ticks; i++)
+            {
+                activationAge += Rand.Chance(extraChance) ? 2 : 1;
+            }
+            return activationAge >= GolemDef.activationTicks;
+        }
+
         protected override void TickInterval(int delta)
         {
             base.TickInterval(delta);
+            intervalTicks = delta;
             if(!initialized && this.Map != null)
             {
                 Initialize();
@@ -469,7 +501,7 @@ namespace TorannMagic.Golems
             }
             if (innerContainer.Any)
             {
-                if (this.IsHashIntervalTick(305))
+                if (this.IsHashIntervalTick(305, delta))
                 {
                     foreach (TM_GolemUpgrade gu in Upgrades)
                     {
@@ -490,12 +522,12 @@ namespace TorannMagic.Golems
                         }
                     }
                 }
-                pauseFor--;
-                if (Flickable.SwitchIsOn && pauseFor <=0)
+                int activeTicks = TicksAfterPause(delta);
+                if (Flickable.SwitchIsOn && activeTicks > 0)
                 {                    
                     if (activating)
                     {
-                        if (Find.TickManager.TicksGame % Mathf.RoundToInt(GolemDef.activationTicks * .05f) == 0)
+                        if (PeriodsPassed(Mathf.RoundToInt(GolemDef.activationTicks * .05f)) > 0)
                         {
                             String failString = "";
                             Vector3 rndPos = this.DrawPos;
@@ -508,16 +540,12 @@ namespace TorannMagic.Golems
                                 activating = false;
                             }
                         }
-                        if (ModOptions.Settings.Instance.golemScreenShake && activationAge >= (.9f * GolemDef.activationTicks) && Find.TickManager.TicksGame % 6 == 0)
+                        if (ModOptions.Settings.Instance.golemScreenShake && activationAge >= (.9f * GolemDef.activationTicks) && PeriodsPassed(6) > 0)
                         {
                             Find.CameraDriver.shaker.DoShake(.02f);
                         }
-                        activationAge++;
-                        if (Rand.Chance(GolemComp.ProcessingModifier))
-                        {
-                            activationAge++;
-                        }
-                        if (activationAge >= GolemDef.activationTicks)
+                        // an order given since the last call: the ticks before it do not count
+                        if (activating && CountActivation(countingActivation ? activeTicks : 1))
                         {
                             activationAge = 0;
                             activating = false;
@@ -617,6 +645,7 @@ namespace TorannMagic.Golems
                     }
                 }
             }
+            countingActivation = activating;
 		}
 
         public virtual void DoGolemWorkingEffect()

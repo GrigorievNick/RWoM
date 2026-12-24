@@ -38,7 +38,7 @@ internal static class GolemPerfStageTests
         {
             string ws = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/Golems/Building_TMGolemBase.cs"));
             Check.Equal(true, ws.Contains("internal CompFlickable Flickable => cachedFlickable ??= GetComp<CompFlickable>();", StringComparison.Ordinal), "workstation caches CompFlickable");
-            Check.Equal(true, ws.Contains("this.IsHashIntervalTick(305)", StringComparison.Ordinal), "workstation staggers energy upgrade sync via IsHashIntervalTick");
+            Check.Equal(true, ws.Contains("this.IsHashIntervalTick(305, delta)", StringComparison.Ordinal), "workstation staggers energy upgrade sync via IsHashIntervalTick");
             Check.Equal(false, ws.Contains("List<GolemWorkstationEffect> tmpList = new List<GolemWorkstationEffect>();", StringComparison.Ordinal), "workstation avoids per-tick tmpList allocation");
             Check.Equal(true, ws.Contains("activeEffects.RemoveAt(i);", StringComparison.Ordinal), "workstation removes finished effects in-place");
 
