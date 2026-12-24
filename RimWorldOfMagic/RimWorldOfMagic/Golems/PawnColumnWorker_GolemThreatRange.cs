@@ -47,9 +47,7 @@ namespace TorannMagic.Golems
                 CompGolem cg = pawn.TryGetComp<CompGolem>();
                 if(cg != null)
                 {
-                    Text.Font = GameFont.Tiny;
-                    Rect rectThreatRange = new Rect(rect.x, rect.y, Mathf.Min(rect.width, 140), 32f);
-                    cg.threatRange = Widgets.HorizontalSlider(rectThreatRange, cg.threatRange, 0f, 100f, false, "TM_GolemThreatRange".Translate() + " " + cg.threatRange.ToString("N"), "", "", 1f);
+                    cg.threatRange = GolemSliderCell.Draw(rect, cg.threatRange, 0f, 100f, 1f, "TM_GolemThreatRange".Translate(), cg.threatRange.ToString("F0"));
                     
                 }
             }

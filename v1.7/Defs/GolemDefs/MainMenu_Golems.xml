@@ -67,7 +67,7 @@
     <defName>TM_GolemMaster</defName>
     <workerClass>TorannMagic.Golems.PawnColumnWorker_GolemMaster</workerClass>
     <sortable>true</sortable>
-	<label>Assigned to:</label>
+    <label>Assigned to</label>
   </PawnColumnDef>
   
   <PawnColumnDef>

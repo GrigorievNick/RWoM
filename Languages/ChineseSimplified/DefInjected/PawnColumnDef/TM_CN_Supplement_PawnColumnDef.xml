@@ -2,6 +2,6 @@
 <LanguageData>
   <TM_GolemActive.headerTip>激活状态</TM_GolemActive.headerTip>
   <TM_GolemAge.label>年龄</TM_GolemAge.label>
-  <TM_GolemMaster.label>指派给：</TM_GolemMaster.label>
+  <TM_GolemMaster.label>指派给</TM_GolemMaster.label>
   <TM_GolemNeeds.label>能量</TM_GolemNeeds.label>
 </LanguageData>

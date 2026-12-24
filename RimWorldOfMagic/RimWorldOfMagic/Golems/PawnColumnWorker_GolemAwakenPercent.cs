@@ -47,9 +47,7 @@ namespace TorannMagic.Golems
                 CompGolem cg = pawn.TryGetComp<CompGolem>();
                 if(cg != null)
                 {
-                    Text.Font = GameFont.Tiny;
-                    Rect rectRestMinimum = new Rect(rect.x, rect.y, Mathf.Min(rect.width, 140), 32f);
-                    cg.energyPctShouldRest = Widgets.HorizontalSlider(rectRestMinimum, cg.energyPctShouldRest, 0f, 1f, false, "TM_GolemRestMinimum".Translate() + " " + cg.energyPctShouldRest.ToString("P2"), "", "", .01f);
+                    cg.energyPctShouldRest = GolemSliderCell.Draw(rect, cg.energyPctShouldRest, 0f, 1f, .01f, "TM_GolemRestMinimum".Translate(), cg.energyPctShouldRest.ToStringPercent());
                 }
             }
         }
