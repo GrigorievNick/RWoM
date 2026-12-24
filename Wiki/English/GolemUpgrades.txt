@@ -18,7 +18,7 @@ ENDTAGS
 
 #!Crab hauler carapaces#
 
-#A crab wears one carapace at a time; fitting another replaces it. Pylon: shares its energy with golems nearby and covers half of the basic energy upkeep of the awake ones, but the crab no longer hauls or carries. Several pylons add up, to 90% at most.#
+#A crab wears one carapace at a time; fitting another replaces it. Pylon: shares its energy with golems nearby and covers half of the basic energy upkeep of the awake ones, but the crab no longer hauls or carries. Several pylons add up, to 90% at most. To fit one, add the pylon carapace bill on the dormant crab hauler; it needs Crafting 6 and no extra research.#
 
 #How an awake golem's upkeep is paid: ambient Aether pays first, then bonuses such as the pylon cover part of what is left. Below 125% Aether density the upkeep is never fully covered, so golems, the crab included, still need sleep. At 125% and above the Aether alone pays it all. The pylon bonus can be changed or turned off in the mod settings.#
 

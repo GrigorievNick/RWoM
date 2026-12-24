@@ -10,7 +10,9 @@ ENDTAGS
 
 #No research: straw, wood and silk golems (crafting spot, smithy, tailoring bench or arcane forge, depending on the golem), and the ghost and the three spheres (art bench).#
 
-#Golem theory: stone golem and crab hauler (stonecutter's table), Maharal golem (stonecutter's table or crafting spot), and the mana concentrator. Bone, mecha, flesh and hollow golems each need their own research after it.#
+#Golem theory: stone golem and crab hauler (stonecutter's table), Maharal golem (stonecutter's table or crafting spot), and the mana concentrator, which you build from the Architect menu, Misc tab.#
+
+#Golem theory and then their own research: bone golem (art bench), mecha golem (machining table), flesh golem (butcher table) and hollow golem (arcane forge).#
 
 #!Energy#
 
