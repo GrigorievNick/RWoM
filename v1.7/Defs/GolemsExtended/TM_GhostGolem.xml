@@ -252,6 +252,7 @@
     <race>TM_GhostGolem</race>
     <label>ghost</label>
     <combatPower>60</combatPower>
+    <canMeleeAttack>false</canMeleeAttack>
     <lifeStages>
       <li>
         <bodyGraphicData>

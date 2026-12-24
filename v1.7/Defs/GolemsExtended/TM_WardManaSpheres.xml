@@ -87,6 +87,7 @@
     <race>TM_WardSphereGolem</race>
     <label>ward sphere</label>
     <combatPower>70</combatPower>
+    <canMeleeAttack>false</canMeleeAttack>
     <lifeStages>
       <li>
         <bodyGraphicData>
@@ -504,6 +505,7 @@ Strikes per second: 1 / 1.2 / 1.5 / 2 / 3.</description>
     <race>TM_ManaSphereGolem</race>
     <label>mana sphere</label>
     <combatPower>70</combatPower>
+    <canMeleeAttack>false</canMeleeAttack>
     <lifeStages>
       <li>
         <bodyGraphicData>

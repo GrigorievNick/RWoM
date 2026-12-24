@@ -564,7 +564,7 @@ namespace TorannMagic.Golems
         {
             if (!dormantThing.DestroyedOrNull() && dormantThing.Spawned)
             {
-                if (dormantThing.ThreatTarget != null && (dormantThing.ThreatTarget.Position - Pawn.Position).LengthHorizontal <= threatRange)
+                if (Pawn.kindDef?.canMeleeAttack != false && dormantThing.ThreatTarget != null && (dormantThing.ThreatTarget.Position - Pawn.Position).LengthHorizontal <= threatRange)
                 {
                     Job job = new Job(JobDefOf.AttackMelee, dormantThing.ThreatTarget);
                     Pawn.jobs.StartJob(job, JobCondition.InterruptForced);

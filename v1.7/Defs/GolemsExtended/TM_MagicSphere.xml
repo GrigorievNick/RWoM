@@ -200,6 +200,7 @@
     <race>TM_MagicSphereGolem</race>
     <label>magic sphere</label>
     <combatPower>90</combatPower>
+    <canMeleeAttack>false</canMeleeAttack>
     <lifeStages>
       <li>
         <bodyGraphicData>

@@ -71,6 +71,10 @@ namespace TorannMagic.Golems
                         return TM_GolemUtility.CreateRangedJob(pg, meleeThreat, v);
                     }                    
                 }
+                if (pawn.kindDef?.canMeleeAttack == false)
+                {
+                    return null;
+                }
                 cg.threatTarget = meleeThreat;
                 Job job = JobMaker.MakeJob(JobDefOf.AttackMelee, meleeThreat);
                 job.maxNumMeleeAttacks = 1;
