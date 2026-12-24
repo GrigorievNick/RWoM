@@ -244,6 +244,9 @@ namespace TorannMagic.Golems
             Scribe_Values.Look<int>(ref this.age, "age", 0);
             Scribe_Deep.Look<TM_Golem>(ref this.golem, "golem");
             Scribe_Deep.Look(ref innerContainer, "innerContainer", this);
+            // A golem that has just woken picks its workstation up on its next tick.
+            // Until then only this reference connects the two.
+            Scribe_References.Look<Building_TMGolemBase>(ref this.dormantThing, "dormantThing");
             Scribe_Values.Look<int>(ref this.actionTickAverage80, "actionTickAverage80", 300);
             Scribe_Values.Look<Rot4>(ref this.dormantRotation, "dormantRotation", Rot4.South, false);
             Scribe_Values.Look<IntVec3>(ref this.dormantPosition, "dormantPosition", default(IntVec3));
@@ -862,12 +865,12 @@ namespace TorannMagic.Golems
                 Find.Selector.ClearSelection();
             }
             spawnedThing.Energy.SetEnergy(Energy.CurLevel);
-            spawnedThing.tmpGolem = Pawn;
             spawnedThing.pauseFor = 300;
             spawnedThing.ToggleGlowing();
             this.initialized = false;
             this.loadedAwake = false;
             this.parent.DeSpawn(DestroyMode.Vanish);
+            spawnedThing.TakeGolem(Pawn);
             PawnGolem.PostGolemDeActivate();
         }
 

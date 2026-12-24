@@ -31,8 +31,6 @@ namespace TorannMagic.Golems
         private LocalTargetInfo threatTarget = null;
         private TargetingParameters targetingParameters = new TargetingParameters();
 
-        public Pawn tmpGolem = null;
-
         ThingOwner innerContainer = null;
 
         private List<GolemWorkstationEffect> activeEffects = new List<GolemWorkstationEffect>();
@@ -437,6 +435,14 @@ namespace TorannMagic.Golems
             innerContainer = new ThingOwner<Thing>(this);
         }
 
+        // Called in the same tick in which the golem leaves the map, so that no
+        // save can fall between the two. It also comes before the first Initialize()
+        // of a new workstation, which would make a second golem for an empty one.
+        public void TakeGolem(Pawn golem)
+        {
+            innerContainer.TryAddOrTransfer(golem, false);
+        }
+
         public virtual void Initialize()
         {
             if (GolemPawn == null)
@@ -495,11 +501,6 @@ namespace TorannMagic.Golems
             {
                 Initialize();
                 initialized = true;
-            }
-            if(tmpGolem != null)
-            {
-                innerContainer.TryAddOrTransfer(tmpGolem.SplitOff(1), false);
-                tmpGolem = null;
             }
             if (innerContainer.Any)
             {
@@ -1073,7 +1074,7 @@ namespace TorannMagic.Golems
                 //string tempString = "\n" + "TargetTemperature".Translate() + ": " + "\n" + tempGoal.ToStringTemperature("F0");
                 //baseStr += tempString;
             }
-            if(this.abilityCharges > 0 && this.creationRecipes != null && this.creationRecipes.Count > 0)
+            if (this.abilityCharges > 0 && this.creationRecipes != null && this.creationRecipes.Count > 0 && Upgrades != null)
             {
                 foreach(TM_GolemUpgrade gu in Upgrades)
                 {
