@@ -450,6 +450,7 @@ namespace TorannMagic.Golems
         private CompFlickable cachedFlickable;
         internal CompFlickable Flickable => cachedFlickable ??= GetComp<CompFlickable>();
         private int intervalTicks = 1;
+        public int IntervalTicks => intervalTicks;
         private bool countingActivation = false;
 
         protected override void Tick()
@@ -627,7 +628,7 @@ namespace TorannMagic.Golems
                         for (int i = activeEffects.Count - 1; i >= 0; i--)
                         {
                             GolemWorkstationEffect effect = activeEffects[i];
-                            if (effect.EffectActive)
+                            if (effect.HasTicksLeft(intervalTicks))
                             {
                                 if (effect.requiresTarget && !GolemComp.TargetIsValid(this, threatTarget))
                                 {

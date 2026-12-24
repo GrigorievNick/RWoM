@@ -33,20 +33,36 @@ namespace TorannMagic.Golems
             Scribe_Defs.Look<ThingDef>(ref this.thing, "thing");
         }
 
+        public override bool HasTicksLeft(int intervalTicks) => startTick + effectDuration - 1 > Find.TickManager.TicksGame - intervalTicks;
+
+        // One shot at the start and one per ticksBetweenBursts after it. Ticks before the start or after the end do not count.
+        private int ShotsSinceLastCall(int intervalTicks)
+        {
+            int now = Find.TickManager.TicksGame - startTick;
+            int before = now - intervalTicks;
+            int shotsBefore = before < 0 ? 0 : before / ticksBetweenBursts + 1;
+            return Math.Min(now, effectDuration - 1) / ticksBetweenBursts + 1 - shotsBefore;
+        }
+
         public override void ContinueEffect(Building_TMGolemBase golem_building)
         {
             base.ContinueEffect(golem_building);
-            for (int shots = golem_building.PeriodsPassed(ticksBetweenBursts); shots > 0; shots--)
+            for (int shots = ShotsSinceLastCall(golem_building.IntervalTicks); shots > 0; shots--)
             {
-                if (Rand.Chance(hitChance * LevelModifier))
-                {
-                    TM_CopyAndLaunchProjectile.CopyAndLaunchThing(thing, golem_building, target, target, ProjectileHitFlags.IntendedTarget);
-                }
-                else
-                {
-                    LocalTargetInfo newCell = TM_Calc.FindValidCellWithinRange(target.Cell, golem_building.Map, missRadius);
-                    TM_CopyAndLaunchProjectile.CopyAndLaunchThing(thing, golem_building, newCell, target, ProjectileHitFlags.All);
-                }
+                Shoot(golem_building);
+            }
+        }
+
+        protected virtual void Shoot(Building_TMGolemBase golem_building)
+        {
+            if (Rand.Chance(hitChance * LevelModifier))
+            {
+                TM_CopyAndLaunchProjectile.CopyAndLaunchThing(thing, golem_building, target, target, ProjectileHitFlags.IntendedTarget);
+            }
+            else
+            {
+                LocalTargetInfo newCell = TM_Calc.FindValidCellWithinRange(target.Cell, golem_building.Map, missRadius);
+                TM_CopyAndLaunchProjectile.CopyAndLaunchThing(thing, golem_building, newCell, target, ProjectileHitFlags.All);
             }
         }
 
