@@ -3608,14 +3608,24 @@ namespace TorannMagic
             }
         }
 
-        [HarmonyPatch(typeof(Pawn_JobTracker), "JobTrackerTick", null)]
+        [HarmonyPatch]
         public class Demon_NoJobWhileInFlight
         {
+            static IEnumerable<MethodBase> TargetMethods()
+            {
+                yield return AccessTools.Method(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.JobTrackerTick));
+                yield return AccessTools.Method(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.JobTrackerTickInterval));
+            }
+
             public static bool Prefix(Pawn ___pawn)
             {
-                if(___pawn.def == TorannMagicDefOf.TM_LesserDemonR || ___pawn.def == TorannMagicDefOf.TM_DemonR || ___pawn.def == TorannMagicDefOf.TM_Poppi)
+                if (___pawn == null)
                 {
-                    if(___pawn.Map == null || !___pawn.Spawned)
+                    return true;
+                }
+                if (___pawn.def == TorannMagicDefOf.TM_LesserDemonR || ___pawn.def == TorannMagicDefOf.TM_DemonR || ___pawn.def == TorannMagicDefOf.TM_Poppi)
+                {
+                    if (___pawn.Map == null || !___pawn.Spawned)
                     {
                         return false;
                     }
