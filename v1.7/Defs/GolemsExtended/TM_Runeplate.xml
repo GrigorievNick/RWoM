@@ -198,7 +198,7 @@ The energy regain adds up with the runeplate helm and with pylon carapaces, to 9
       <SocialImpact>0.15</SocialImpact>
     </equippedStatOffsets>
     <costList>
-      <Gold>40</Gold>
+      <Gold>15</Gold>
     </costList>
     <colorGenerator Class="ColorGenerator_Single">
       <color>(230,190,90)</color>
