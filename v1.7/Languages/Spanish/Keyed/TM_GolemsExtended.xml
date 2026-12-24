@@ -46,7 +46,7 @@
   <TM_ChargingSphereWaiting>En espera: ningún gólem despierto está por debajo del {0}</TM_ChargingSphereWaiting>
   <TM_ChargingSphereLow>Poca energía: vuelve a cargar gólems a partir del {0}</TM_ChargingSphereLow>
   <TM_ChargingSphereCarried>Protege a su cangrejo y no carga gólems</TM_ChargingSphereCarried>
-  <TM_ChargingSphereCost>{0} de energía por cada {1} de la energía de un gólem</TM_ChargingSphereCost>
+  <TM_ChargingSphereCost>1 de energía da {0} a un gólem</TM_ChargingSphereCost>
   <TM_ChargingSphereAlwaysRests>Una esfera de carga siempre descansa cuando está inactiva.</TM_ChargingSphereAlwaysRests>
   <TM_ChargingSphereRemoved>La esfera vuelve a dar maná.</TM_ChargingSphereRemoved>
   <TM_ChargeThreshold>Cargar gólems por debajo del {0}</TM_ChargeThreshold>

@@ -46,7 +46,7 @@
   <TM_ChargingSphereWaiting>等待中：没有低于 {0} 的清醒魔像</TM_ChargingSphereWaiting>
   <TM_ChargingSphereLow>能量不足：达到 {0} 后再次为魔像充能</TM_ChargingSphereLow>
   <TM_ChargingSphereCarried>正在护卫所属的蟹，不为魔像充能</TM_ChargingSphereCarried>
-  <TM_ChargingSphereCost>魔像每 {1} 能量消耗 {0} 能量</TM_ChargingSphereCost>
+  <TM_ChargingSphereCost>1 能量为魔像提供 {0} 能量</TM_ChargingSphereCost>
   <TM_ChargingSphereAlwaysRests>充能球体空闲时总会休眠。</TM_ChargingSphereAlwaysRests>
   <TM_ChargingSphereRemoved>球体重新提供法力。</TM_ChargingSphereRemoved>
   <TM_ChargeThreshold>为低于 {0} 的魔像充能</TM_ChargeThreshold>

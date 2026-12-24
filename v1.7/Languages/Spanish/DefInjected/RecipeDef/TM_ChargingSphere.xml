@@ -4,7 +4,7 @@
   <TM_Mana_Charging.description>Hace que la esfera cargue gólems en lugar de dar maná. Consume un pergamino de Charge Battery.</TM_Mana_Charging.description>
   <TM_Mana_Charging.jobString>vinculando un hechizo de carga a la esfera</TM_Mana_Charging.jobString>
   <TM_Mana_ChargeConversion.label>conversión de carga</TM_Mana_ChargeConversion.label>
-  <TM_Mana_ChargeConversion.description>La esfera gasta menos energía al cargar gólems: 20% de su capacidad base por paso, un 5% menos con cada nivel. Requiere carga de gólems.</TM_Mana_ChargeConversion.description>
+  <TM_Mana_ChargeConversion.description>Los gólems obtienen más de la misma carga: 1 de energía más por nivel por cada punto que gasta la esfera. Requiere carga de gólems.</TM_Mana_ChargeConversion.description>
   <TM_Mana_ChargeConversion.jobString>ajustando la conversión de carga</TM_Mana_ChargeConversion.jobString>
   <TM_Mana_ChargingRemove.label>volver al maná</TM_Mana_ChargingRemove.label>
   <TM_Mana_ChargingRemove.description>Quita la carga de gólems y la esfera vuelve a dar maná. El pergamino se pierde. Los niveles de conversión de carga se conservan y vuelven a funcionar si añades la carga de gólems más adelante.</TM_Mana_ChargingRemove.description>

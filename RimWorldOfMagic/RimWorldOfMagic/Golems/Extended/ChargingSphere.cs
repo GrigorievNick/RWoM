@@ -12,8 +12,8 @@ namespace TorannMagic.Golems.Extended
     {
         public string chargingUpgrade;
         public string conversionUpgrade;
-        public float stepGain = 0.10f;         // share of the golem's own maximum per step
-        public List<float> stepCosts = new List<float> { 0.20f, 0.15f, 0.10f, 0.05f }; // share of the sphere's base capacity per step, by conversion level
+        public float stepSpend = 50f;          // sphere energy per step
+        public List<float> multipliers = new List<float> { 1f, 2f, 3f, 4f }; // golem energy per sphere energy, by conversion level
         public int stepTicks = 60;
         public float range = 2f;
         public float reserve = 0.10f;          // the sphere never charges below this share of its energy
@@ -28,7 +28,7 @@ namespace TorannMagic.Golems.Extended
 
     // Charging upgrade of a sphere: it sleeps until an awake golem on the map runs low, tops it up from its own
     // energy, lowest golem first, and sleeps again. Following its golemancer, it sleeps close to them; otherwise it
-    // goes back to its own rest place. Energy moves in percent, with no efficiency factor on either side.
+    // goes back to its own rest place. The efficiency of the sphere and the golem does not matter.
     // It never charges anything that can hand energy back to a charging sphere.
     public class CompChargingSphere : ThingComp
     {
@@ -89,24 +89,13 @@ namespace TorannMagic.Golems.Extended
 
         // ---------- energy ----------
 
-        private float StepCost
+        // golem energy gained for each energy the sphere spends
+        private float Multiplier
         {
             get
             {
-                List<float> costs = Props.stepCosts;
-                int level = Mathf.Min(SphereUtil.UpgradeLevel(Sphere, Props.conversionUpgrade), costs.Count - 1);
-                return costs[level] * BaseCapacity;
-            }
-        }
-
-        // the sphere's capacity without storage upgrades or runes
-        private float BaseCapacity
-        {
-            get
-            {
-                CompGolem comp = Sphere?.TryGetComp<CompGolem>();
-                ThingDef station = comp?.InnerWorkstation?.def ?? comp?.Golem?.golemDef?.golemWorkstationDef;
-                return station?.GetCompProperties<CompProperties_GolemEnergyHandler>()?.storedEnergyMax ?? 400f;
+                List<float> m = Props.multipliers;
+                return m[Mathf.Min(SphereUtil.UpgradeLevel(Sphere, Props.conversionUpgrade), m.Count - 1)];
             }
         }
 
@@ -136,7 +125,7 @@ namespace TorannMagic.Golems.Extended
             if (!CanTake(golem, out Need_GolemEnergy need)) return false;
             Need_GolemEnergy own = Sphere.TryGetComp<CompGolem>()?.Energy;
             if (own == null) return false;
-            Step(Spare(own), StepCost, need.MaxLevel - need.CurLevel, need.MaxLevel * Props.stepGain, out float spend, out float give);
+            Step(Spare(own), Props.stepSpend, need.MaxLevel - need.CurLevel, Props.stepSpend * Multiplier, out float spend, out float give);
             if (give <= 0.01f) return false;
             own.CurLevel -= spend;
             need.CurLevel += give;
@@ -343,7 +332,7 @@ namespace TorannMagic.Golems.Extended
             return line + "\n" + CostLine();
         }
 
-        private string CostLine() => "TM_ChargingSphereCost".Translate(StepCost.ToString("0"), Props.stepGain.ToStringPercent());
+        private string CostLine() => "TM_ChargingSphereCost".Translate(Multiplier.ToString("0.#"));
     }
 
     // Slider on the sphere, awake or dormant: golems below this are charged

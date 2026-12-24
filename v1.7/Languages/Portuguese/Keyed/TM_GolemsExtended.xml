@@ -46,7 +46,7 @@
   <TM_ChargingSphereWaiting>À espera: nenhum golem acordado está abaixo de {0}</TM_ChargingSphereWaiting>
   <TM_ChargingSphereLow>Pouca energia: volta a carregar golems a partir de {0}</TM_ChargingSphereLow>
   <TM_ChargingSphereCarried>Protege o seu caranguejo e não carrega golems</TM_ChargingSphereCarried>
-  <TM_ChargingSphereCost>{0} de energia por {1} da energia de um golem</TM_ChargingSphereCost>
+  <TM_ChargingSphereCost>1 de energia dá {0} a um golem</TM_ChargingSphereCost>
   <TM_ChargingSphereAlwaysRests>Uma esfera de carga descansa sempre que está ociosa.</TM_ChargingSphereAlwaysRests>
   <TM_ChargingSphereRemoved>A esfera volta a dar mana.</TM_ChargingSphereRemoved>
   <TM_ChargeThreshold>Carregar golems abaixo de {0}</TM_ChargeThreshold>

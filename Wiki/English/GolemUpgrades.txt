@@ -32,7 +32,7 @@ ENDTAGS
 
 #Set the level with the slider on the sphere, awake or dormant. A golem whose own rest threshold is higher goes to sleep before the sphere charges it.#
 
-#Every 10% of a golem's energy costs the sphere 20% of its base capacity. Three levels of charge conversion lower this to 15%, 10% and 5%. The size of the golem does not matter, so large golems gain the most.#
+#The sphere spends 50 energy per second. Each of them gives the golem 1 energy. Three levels of charge conversion raise this to 2, 3 and 4. The energy efficiency of the sphere and the golem does not matter here.#
 
 #If the sphere follows its golemancer, it sleeps close to them and moves after them once they settle somewhere else. Drafting the golemancer alone does not wake it. It joins their caravan as other golems do.#
 

@@ -4,7 +4,7 @@
   <TM_Mana_Charging.description>Faz a esfera carregar golems em vez de dar mana. Gasta um pergaminho de Charge Battery.</TM_Mana_Charging.description>
   <TM_Mana_Charging.jobString>vinculando um feitiço de carga à esfera</TM_Mana_Charging.jobString>
   <TM_Mana_ChargeConversion.label>conversão de carga</TM_Mana_ChargeConversion.label>
-  <TM_Mana_ChargeConversion.description>A esfera gasta menos energia para carregar golems: 20% da capacidade base por passo, 5% a menos por nível. Requer carga de golems.</TM_Mana_ChargeConversion.description>
+  <TM_Mana_ChargeConversion.description>Os golems ganham mais com a mesma carga: 1 de energia a mais por nível para cada ponto gasto pela esfera. Requer carga de golems.</TM_Mana_ChargeConversion.description>
   <TM_Mana_ChargeConversion.jobString>ajustando a conversão de carga</TM_Mana_ChargeConversion.jobString>
   <TM_Mana_ChargingRemove.label>voltar à mana</TM_Mana_ChargingRemove.label>
   <TM_Mana_ChargingRemove.description>Remove a carga de golems e a esfera volta a dar mana. O pergaminho é perdido. Os níveis de conversão de carga permanecem e voltam a funcionar se você adicionar a carga de golems depois.</TM_Mana_ChargingRemove.description>

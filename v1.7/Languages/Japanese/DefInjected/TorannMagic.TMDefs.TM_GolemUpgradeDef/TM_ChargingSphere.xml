@@ -3,5 +3,5 @@
   <TM_Mana_Charging.label>ゴーレム充電</TM_Mana_Charging.label>
   <TM_Mana_Charging.description>マナを与える代わりにゴーレムを充電します。マップ上の起きているゴーレムのエネルギーが球体で設定した値を下回るまで眠り、最も少ないものから充電して再び眠ります。ゴーレム使いに従っている場合は、その近くで眠ります。\n\n眠っているゴーレム、他の充電球、パイロン甲殻のカニ、充電球を運ぶカニは決して充電しません。</TM_Mana_Charging.description>
   <TM_Mana_ChargeConversion.label>充電変換</TM_Mana_ChargeConversion.label>
-  <TM_Mana_ChargeConversion.description>充電に使うエネルギーが減ります。ゴーレムのエネルギー 10% につき、自身の基本容量の 20% / 15% / 10% / 5%（80 / 60 / 40 / 20 エネルギー）を使います。自身のエネルギーが 10% になると止まります。\n\nゴーレム充電が必要です。</TM_Mana_ChargeConversion.description>
+  <TM_Mana_ChargeConversion.description>同じ充電でゴーレムがより多く回復します。球体が使う 1 エネルギーにつき、このアップグレードなしでは 1、レベル 1 / 2 / 3 では 2 / 3 / 4 エネルギー回復します。\n\nゴーレム充電が必要です。</TM_Mana_ChargeConversion.description>
 </LanguageData>

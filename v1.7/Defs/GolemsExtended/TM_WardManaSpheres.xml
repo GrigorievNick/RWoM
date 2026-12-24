@@ -490,13 +490,13 @@ Strikes per second: 1 / 1.2 / 1.5 / 2 / 3.</description>
       <li Class="TorannMagic.Golems.Extended.CompProperties_ChargingSphere">
         <chargingUpgrade>TM_Mana_Charging</chargingUpgrade>
         <conversionUpgrade>TM_Mana_ChargeConversion</conversionUpgrade>
-        <stepGain>0.1</stepGain>
-        <stepCosts>
-          <li>0.2</li>
-          <li>0.15</li>
-          <li>0.1</li>
-          <li>0.05</li>
-        </stepCosts>
+        <stepSpend>50</stepSpend>
+        <multipliers>
+          <li>1</li>
+          <li>2</li>
+          <li>3</li>
+          <li>4</li>
+        </multipliers>
         <stepTicks>60</stepTicks>
         <range>2</range>
         <reserve>0.1</reserve>

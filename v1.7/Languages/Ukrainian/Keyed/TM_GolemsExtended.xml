@@ -46,7 +46,7 @@
   <TM_ChargingSphereWaiting>Очікує: немає големів, що не сплять, з енергією нижче {0}</TM_ChargingSphereWaiting>
   <TM_ChargingSphereLow>Мало енергії: знову почне заряджати з {0}</TM_ChargingSphereLow>
   <TM_ChargingSphereCarried>Охороняє свого краба й не заряджає големів</TM_ChargingSphereCarried>
-  <TM_ChargingSphereCost>{0} енергії за {1} енергії голема</TM_ChargingSphereCost>
+  <TM_ChargingSphereCost>1 енергія дає голему {0}</TM_ChargingSphereCost>
   <TM_ChargingSphereAlwaysRests>Сфера, що заряджає, завжди відпочиває під час простою.</TM_ChargingSphereAlwaysRests>
   <TM_ChargingSphereRemoved>Сфера знову дає ману.</TM_ChargingSphereRemoved>
   <TM_ChargeThreshold>Заряджати големів нижче {0}</TM_ChargeThreshold>

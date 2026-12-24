@@ -66,7 +66,7 @@
   <TM_ChargingSphereWaiting>Waiting: no awake golem is below {0}</TM_ChargingSphereWaiting>
   <TM_ChargingSphereLow>Low energy: it charges golems again from {0}</TM_ChargingSphereLow>
   <TM_ChargingSphereCarried>Guards its crab and charges no golems</TM_ChargingSphereCarried>
-  <TM_ChargingSphereCost>{0} energy per {1} of a golem's energy</TM_ChargingSphereCost>
+  <TM_ChargingSphereCost>1 energy gives a golem {0}</TM_ChargingSphereCost>
   <TM_ChargingSphereAlwaysRests>A charging sphere always rests when idle.</TM_ChargingSphereAlwaysRests>
   <TM_ChargingSphereRemoved>The sphere gives mana again.</TM_ChargingSphereRemoved>
   <TM_ChargeThreshold>Charge golems below {0}</TM_ChargeThreshold>

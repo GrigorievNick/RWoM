@@ -46,7 +46,7 @@
   <TM_ChargingSphereWaiting>Bekliyor: {0} altında uyanık golem yok</TM_ChargingSphereWaiting>
   <TM_ChargingSphereLow>Düşük enerji: {0} seviyesinden itibaren yeniden şarj eder</TM_ChargingSphereLow>
   <TM_ChargingSphereCarried>Yengecini koruyor ve golem şarj etmiyor</TM_ChargingSphereCarried>
-  <TM_ChargingSphereCost>Golem enerjisinin {1} kadarı için {0} enerji</TM_ChargingSphereCost>
+  <TM_ChargingSphereCost>1 enerji goleme {0} enerji verir</TM_ChargingSphereCost>
   <TM_ChargingSphereAlwaysRests>Şarj küresi boştayken her zaman dinlenir.</TM_ChargingSphereAlwaysRests>
   <TM_ChargingSphereRemoved>Küre yeniden mana veriyor.</TM_ChargingSphereRemoved>
   <TM_ChargeThreshold>{0} altındaki golemleri şarj et</TM_ChargeThreshold>

@@ -4,7 +4,7 @@
   <TM_Mana_Charging.description>Сфера заряджатиме големів замість того, щоб давати ману. Витрачає один сувій Charge Battery.</TM_Mana_Charging.description>
   <TM_Mana_Charging.jobString>прив'язування закляття зарядки до сфери</TM_Mana_Charging.jobString>
   <TM_Mana_ChargeConversion.label>перетворення заряду</TM_Mana_ChargeConversion.label>
-  <TM_Mana_ChargeConversion.description>Сфера витрачає на зарядку големів менше енергії: 20% базового запасу за крок, на 5% менше з кожним рівнем. Потрібна зарядка големів.</TM_Mana_ChargeConversion.description>
+  <TM_Mana_ChargeConversion.description>Големи отримують більше від того самого заряду: на 1 енергію більше за рівень з кожної одиниці енергії сфери. Потрібна зарядка големів.</TM_Mana_ChargeConversion.description>
   <TM_Mana_ChargeConversion.jobString>налаштування перетворення заряду</TM_Mana_ChargeConversion.jobString>
   <TM_Mana_ChargingRemove.label>повернути до мани</TM_Mana_ChargingRemove.label>
   <TM_Mana_ChargingRemove.description>Знімає зарядку големів, і сфера знову дає ману. Сувій втрачається. Рівні перетворення заряду залишаються й знову запрацюють, якщо згодом повернути зарядку големів.</TM_Mana_ChargingRemove.description>

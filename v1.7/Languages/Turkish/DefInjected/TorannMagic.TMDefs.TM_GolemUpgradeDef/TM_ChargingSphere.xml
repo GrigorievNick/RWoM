@@ -3,5 +3,5 @@
   <TM_Mana_Charging.label>golem şarjı</TM_Mana_Charging.label>
   <TM_Mana_Charging.description>Küre mana vermek yerine golemleri şarj eder. Haritadaki uyanık bir golemin enerjisi kürede ayarlanan seviyenin altına düşene kadar uyur, önce en boş olanı şarj eder ve yeniden uyur. Golem ustasını takip ediyorsa onun yakınında uyur.\n\nUyuyan golemleri, diğer şarj kürelerini, direk kabuklu yengeçleri ve şarj küresi taşıyan bir yengeci asla şarj etmez.</TM_Mana_Charging.description>
   <TM_Mana_ChargeConversion.label>şarj dönüşümü</TM_Mana_ChargeConversion.label>
-  <TM_Mana_ChargeConversion.description>Küre şarj için daha az enerji harcar. Bir golemin enerjisinin her %10'u için kendi temel kapasitesinin %20 / %15 / %10 / %5'ini harcar (80 / 60 / 40 / 20 enerji). Enerjisi %10'a inince durur.\n\nGolem şarjı gerektirir.</TM_Mana_ChargeConversion.description>
+  <TM_Mana_ChargeConversion.description>Golemler aynı şarjdan daha fazla kazanır. Kürenin harcadığı her 1 enerji, bu geliştirme olmadan goleme 1 enerji, 1 / 2 / 3. seviyelerde ise 2 / 3 / 4 enerji verir.\n\nGolem şarjı gerektirir.</TM_Mana_ChargeConversion.description>
 </LanguageData>

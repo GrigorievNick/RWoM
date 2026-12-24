@@ -2,8 +2,7 @@
 <!--
   Charging upgrade for sphere golems (CompChargingSphere). The mana sphere has it: its comp, upgrade list and bills refer to these defs.
   With it the sphere charges awake golems below a set energy level instead of giving mana, and sleeps the rest of the time.
-  One step per second gives a golem 10% of its own maximum and costs the sphere 20 / 15 / 10 / 5% of its base capacity
-  at charge conversion level 0 / 1 / 2 / 3.
+  It spends 50 energy per second. A golem gains 1 / 2 / 3 / 4 energy for each of them at charge conversion level 0 / 1 / 2 / 3.
 -->
 <Defs>
 
@@ -34,7 +33,7 @@ It never charges sleeping golems, other charging spheres, crabs with a pylon car
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Mana_ChargeConversion</defName>
     <label>charge conversion</label>
-    <description>The sphere spends less energy on charging. For every 10% of a golem's energy it spends 20% / 15% / 10% / 5% of its own base capacity (80 / 60 / 40 / 20 energy). It stops at 10% of its energy.
+    <description>Golems gain more from the same charge. Each energy the sphere spends gives a golem 1 energy without this upgrade, and 2 / 3 / 4 at levels 1 / 2 / 3.
 
 Needs golem charging.</description>
     <recipe>TM_Mana_ChargeConversion</recipe>
@@ -72,7 +71,7 @@ Needs golem charging.</description>
   <RecipeDef ParentName="TM_Mana_Recipe_Base">
     <defName>TM_Mana_ChargeConversion</defName>
     <label>charge conversion</label>
-    <description>The sphere spends less energy on charging golems: 20% of its base capacity per step, 5% less with each level. Needs golem charging.</description>
+    <description>Golems gain more from the same charge: 1 more energy per level for each energy the sphere spends. Needs golem charging.</description>
     <jobString>tuning charge conversion</jobString>
     <skillRequirements>
       <Crafting>6</Crafting>
