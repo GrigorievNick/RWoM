@@ -764,8 +764,9 @@ namespace TorannMagic.Golems
                 for (int i = 0; i < workTypes.Count; i++)
                 {
                     TM_GolemDef.GolemWorkTypes gwt = workTypes[i];
-                    if (gwt?.workTypeDef == null || !gwt.enabled) continue;
+                    if (gwt?.workTypeDef == null) continue;
                     bool unlocked = !gwt.requiresUpgrade || (golemComp.Upgrades?.Any(u => u.golemUpgradeDef == gwt.golemUpgradeDef && u.currentLevel > 0) ?? false);
+                    if (unlocked && golemComp.PawnGolem?.IsWorkOn(gwt) == false) continue;
                     string item = gwt.workTypeDef.labelShort.CapitalizeFirst();
                     if (gwt.upgradedSkill != null)
                     {
