@@ -31,6 +31,7 @@ internal static class GolemEnergyTests
         yield return new("GolemWindow.OlderLoadTurnsNothingOn", WindowAfterOlderLoad);
         yield return new("GolemWindow.OlderSaveNeverAwakeShowsDefaults", WindowOlderNeverAwake);
         yield return new("GolemWorkColumns.OneColumnPerWorkType", OneColumnPerWorkType);
+        yield return new("GolemWorkColumns.WorkAndSettingsTabs", WorkAndSettingsTabs);
         yield return new("GolemWorkColumns.BlankWithoutTheWork", BlankWithoutWork);
         yield return new("GolemWorkColumns.NeverAwakeGolemKeepsPriority", ColumnBeforeFirstWaking);
         yield return new("GolemWorkColumns.HeaderChangesOnlyGolemsWithTheWork", HeaderChangesOnlyOwnWork);
@@ -673,6 +674,18 @@ internal static class GolemEnergyTests
             "only work of the golems in the list is shown");
         PawnColumnWorker_GolemWork.Refresh(columns, []);
         Check.Equal(0, columns.Count(c => c.Worker.VisibleCurrently), "no golems, no work columns");
+    }
+
+    private static void WorkAndSettingsTabs(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        PawnColumnDef Column(string name) => new() { defName = name, workerClass = typeof(PawnColumnWorker_Gap) };
+        List<PawnColumnDef> all = [Column("Label"), Column("GapTiny"), Column("TM_GolemAge"), Column("GapSmall"), Column("TM_GolemNeeds"), Column("GapTiny"),
+            Column("TM_GolemMaster"), Column("GapTiny"), .. PawnColumnWorker_GolemWork.MakeColumns([world.Golem.GolemDef]), Column("OtherMod"), Column("RemainingSpace")];
+        string Names(bool work) => string.Join(",", MainTabWindow_Golems.TabColumns(all, work).Select(c => c.defName));
+        Check.Equal("Label,GapTiny,TM_GolemNeeds,GapTiny,TM_GolemWork_GolemLoadHauling,RemainingSpace", Names(true), "work tab: name, energy and work");
+        Check.Equal("Label,GapTiny,TM_GolemAge,GapSmall,TM_GolemNeeds,GapTiny,TM_GolemMaster,GapTiny,OtherMod,RemainingSpace", Names(false),
+            "settings tab: everything but work, columns of other mods included");
     }
 
     private static void BlankWithoutWork(RuntimeFixture fixture)

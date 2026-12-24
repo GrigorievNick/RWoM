@@ -89,4 +89,6 @@
   <TM_CarrierPending>Спящие сферы ожидают активации: {0}</TM_CarrierPending>
   <TM_ManaWellInspect>Колодец маны: {0}% / {1}%, радиус {2} кл.</TM_ManaWellInspect>
   <TM_GolemPortalWoke>Проснулось спящих големов для входа в портал: {0}. Тех, кого вы не возьмёте, отправятся спать обратно.</TM_GolemPortalWoke>
+  <TM_GolemTabWork>Работа</TM_GolemTabWork>
+  <TM_GolemTabSettings>Настройки</TM_GolemTabSettings>
 </LanguageData>
