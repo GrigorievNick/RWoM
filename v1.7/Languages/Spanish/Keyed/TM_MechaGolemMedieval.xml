@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- Mecha golem research tier option (Settings > World & Events > Advanced Matrix Editors) -->
-  <TM_MechaGolemMedievalResearch>Investigación de gólem mecánico en nivel Medieval (requiere reinicio)</TM_MechaGolemMedievalResearch>
-  <TM_MechaGolemMedievalResearchDesc>Desactivado (predeterminado): la investigación del gólem mecánico es Industrial y requiere Mecanizado, como en Rim of Magic normal.\n\nActivado: las investigaciones del gólem mecánico y sus accesorios pasan a ser Medievales, y el gólem mecánico requiere Forja en lugar de Mecanizado, para que un límite tecnológico Medieval las conserve. Construir el gólem mecánico inactivo sigue requiriendo el banco de mecanizado y componentes, salvo que otro mod (como el adaptador de Medieval Overhaul) cambie la receta.\n\nSe aplica al iniciar: reinicia el juego tras cambiarla.</TM_MechaGolemMedievalResearchDesc>
+  <!-- Medieval mecha golem option (Settings > World & Events > Advanced Matrix Editors) -->
+  <TM_MechaGolemMedievalResearch>Gólem mecánico medieval (requiere reinicio)</TM_MechaGolemMedievalResearch>
+  <TM_MechaGolemMedievalResearchDesc>Desactivado (predeterminado): el gólem mecánico es Industrial, como en Rim of Magic normal. Requiere Mecanizado, un banco de mecanizado y componentes.\n\nActivado: una colonia medieval puede investigarlo, construirlo y mejorarlo. Sus investigaciones pasan a ser Medievales y requieren Forja en lugar de Mecanizado. El gólem inactivo se fabrica en una herrería, o en la forja de Outland si ese mod está instalado. El acero y la magicita sin refinar sustituyen a los componentes en el gólem, su reparación, las mejoras de energía, los fragmentos, los núcleos y el extintor. El cañón gatling y el láser minero siguen necesitando componentes. Con Medieval Overhaul y RWoM Integrations, ese adaptador decide el banco y el coste del gólem.\n\nSe aplica al iniciar: reinicia el juego tras cambiarla.</TM_MechaGolemMedievalResearchDesc>
 
 </LanguageData>

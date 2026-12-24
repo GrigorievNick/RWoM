@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- Mecha golem research tier option (Settings > World & Events > Advanced Matrix Editors) -->
-  <TM_MechaGolemMedievalResearch>Pesquisa de golem mecânico no nível Medieval (requer reinício)</TM_MechaGolemMedievalResearch>
-  <TM_MechaGolemMedievalResearchDesc>Desligado (padrão): a pesquisa do golem mecânico é Industrial e exige Usinagem, como no Rim of Magic normal.\n\nLigado: as pesquisas do golem mecânico e dos seus acessórios tornam-se Medievais, e o golem mecânico exige Ferraria em vez de Usinagem, para que um limite tecnológico Medieval as mantenha. Construir o golem mecânico adormecido ainda exige a bancada de usinagem e componentes, a menos que outro mod (como o adaptador de Medieval Overhaul) altere a receita.\n\nAplicado na inicialização: reinicie o jogo após alterar.</TM_MechaGolemMedievalResearchDesc>
+  <!-- Medieval mecha golem option (Settings > World & Events > Advanced Matrix Editors) -->
+  <TM_MechaGolemMedievalResearch>Golem mecânico medieval (requer reinício)</TM_MechaGolemMedievalResearch>
+  <TM_MechaGolemMedievalResearchDesc>Desligado (padrão): o golem mecânico é Industrial, como no Rim of Magic normal. Exige Usinagem, uma bancada de usinagem e componentes.\n\nLigado: uma colônia medieval pode pesquisá-lo, construí-lo e melhorá-lo. Suas pesquisas tornam-se Medievais e exigem Ferraria em vez de Usinagem. O golem adormecido é feito em uma ferraria, ou na forja de Outland se esse mod estiver instalado. Aço e magicita não refinada substituem os componentes no golem, no reparo, nas melhorias de energia, nos fragmentos, nos núcleos e no extintor. O canhão gatling e o laser de mineração ainda precisam de componentes. Com Medieval Overhaul e RWoM Integrations, esse adaptador define a bancada e o custo do golem.\n\nAplicado na inicialização: reinicie o jogo após alterar.</TM_MechaGolemMedievalResearchDesc>
 
 </LanguageData>

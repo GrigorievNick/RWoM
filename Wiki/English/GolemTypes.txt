@@ -38,7 +38,7 @@ ENDTAGS
 #Maharal golem: a light defender. With upgrades it gives power or heat to the base while dormant.#
 @TM_MaharalGolem@
 
-#Mecha golem: hauls and cleans, and carries what you fit: a mining laser, a gatling gun, melee weapons and elemental cores.#
+#Mecha golem: hauls and cleans, and carries what you fit: a mining laser, a gatling gun, melee weapons and elemental cores. It is made at a machining table. The mod setting "Medieval mecha golem" moves it to a smithy or the Outland forge, makes its research Medieval, and replaces most components with steel and raw magicyte; the gatling gun and mining laser still need them.#
 @TM_MechaGolem@
 
 #Flesh golem: a brawler that turns the damage it takes into rage for its abilities. Cleavers also let it harvest and chop.#

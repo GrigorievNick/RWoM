@@ -209,7 +209,7 @@ namespace TorannMagic.ModOptions
         public Color resourceColorHerbs = new Color(0.30f, 0.76f, 0.34f, 1f);
         public Color resourceColorNecrotic = new Color(0.42f, 0.56f, 0.14f, 1f);
 
-        //Mecha golem research at Medieval tech level (needs restart)
+        //Medieval mecha golem: research, bench and costs (read by v1.7/Patches/GolemsExtended/TM_MechaGolemMedieval.xml, needs restart)
         public bool mechaGolemMedievalResearch = false;
 
         public static Settings Instance;
