@@ -36,6 +36,10 @@ namespace TorannMagic.Golems.Extended
                 prefix: M(typeof(GolemRuneplate), nameof(GolemRuneplate.TakeDamage_Prefix)),
                 finalizer: M(typeof(GolemRuneplate), nameof(GolemRuneplate.TakeDamage_Finalizer)));
             Run("runeplate golem work speed", StatPart_GolemRuneplate.Install);
+            TryPatch(harmony, "runeplate golem work speed (jobs with a fixed time)",
+                AccessTools.Method(typeof(JobDriver), "TryActuallyStartNextToil"),
+                prefix: M(typeof(GolemRuneplateJobs), nameof(GolemRuneplateJobs.StartToil_Prefix)),
+                postfix: M(typeof(GolemRuneplateJobs), nameof(GolemRuneplateJobs.StartToil_Postfix)));
 
             // Golem energy core
             Run("golem energy core comps", GolemEnergyCore.AddComps);

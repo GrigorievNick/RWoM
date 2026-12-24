@@ -42,7 +42,9 @@ ENDTAGS
 
 #Armor: +20% maximum mana for the wearer. Golems deal 15% more damage with melee and abilities, work 20% faster, regain 25% of their basic upkeep while awake, and recharge 15% faster while dormant.#
 
-#The work speed counts for mining, building, plant work, cooking and cleaning. It does not change hauling, taming and training, talking to prisoners, the mecha golem's mining laser, or the flesh golem's own way of felling and harvesting.#
+#The work speed counts for every golem job except two: the mecha golem's mining laser, and warden work. It also shortens jobs that take a fixed time, such as taming, training, refueling, loading and repairing breakdowns, and the flesh golem's own way of felling and harvesting. The chance to tame or train an animal stays the same.#
+
+#While hauling, a golem also walks 20% faster. This does not count in combat or when it follows its master, and it cannot carry more.#
 
 #Helm: +15% mana regeneration for the wearer. Golems get +10% parry chance, regain 50% of their basic upkeep while awake, and recharge 25% faster while dormant.#
 
