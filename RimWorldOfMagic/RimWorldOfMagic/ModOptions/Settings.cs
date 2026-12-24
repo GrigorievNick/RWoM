@@ -91,6 +91,7 @@ namespace TorannMagic.ModOptions
         public float undeadAetherCoverageShare = 0.50f;
         public float undeadAetherDrainMultiplier = 1.0f;
         public float treeOfKnowledgeAetherDrainMultiplier = 1.0f;
+        public bool treeOfKnowledgeWitherOnStarvation = true;
         public int wildManaBloomMaxPerMap = 8;
         public int wildManaBloomMinSpacing = 14;
         public int wildManaBloomMinFullSpacing = 11;
@@ -405,6 +406,7 @@ namespace TorannMagic.ModOptions
             this.undeadAetherDrainMultiplier = ClampUndeadAetherDrainMultiplier(this.undeadAetherDrainMultiplier);
             Scribe_Values.Look<float>(ref this.treeOfKnowledgeAetherDrainMultiplier, "treeOfKnowledgeAetherDrainMultiplier", 1.0f, false);
             this.treeOfKnowledgeAetherDrainMultiplier = ClampTreeOfKnowledgeAetherDrainMultiplier(this.treeOfKnowledgeAetherDrainMultiplier);
+            Scribe_Values.Look<bool>(ref this.treeOfKnowledgeWitherOnStarvation, "treeOfKnowledgeWitherOnStarvation", true, false);
             Scribe_Values.Look<int>(ref this.wildManaBloomMaxPerMap, "wildManaBloomMaxPerMap", 8, false);
             this.wildManaBloomMaxPerMap = ClampWildManaBloomMaxPerMap(this.wildManaBloomMaxPerMap);
             Scribe_Values.Look<int>(ref this.wildManaBloomMinSpacing, "wildManaBloomMinSpacing", 14, false);

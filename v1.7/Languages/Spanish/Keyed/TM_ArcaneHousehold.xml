@@ -1,7 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <TM_ArcaneStoveMealLimit>Reserva de comidas simples ({0})</TM_ArcaneStoveMealLimit>
-  <TM_ArcaneStoveMealLimitDesc>Elige cuántas comidas simples debe mantener el fogón en este mapa.</TM_ArcaneStoveMealLimitDesc>
-  <TM_ArcaneStoveMealCount>{0} comidas simples</TM_ArcaneStoveMealCount>
-  <TM_ArcaneStoveStock>Comidas simples en el mapa: {0}/{1}</TM_ArcaneStoveStock>
+  <TM_ArcaneStoveRecipe>Receta: {0}</TM_ArcaneStoveRecipe>
+  <TM_ArcaneStoveRecipeDesc>Elige qué cocina o elabora automáticamente el fogón arcano. Cambiar de receta suelta los ingredientes cargados.</TM_ArcaneStoveRecipeDesc>
+  <TM_ArcaneStoveMealLimit>Reserva objetivo ({0})</TM_ArcaneStoveMealLimit>
+  <TM_ArcaneStoveMealLimitDesc>Define cuántos objetos terminados de la receta elegida debe mantener el fogón en este mapa.</TM_ArcaneStoveMealLimitDesc>
+  <TM_ArcaneStoveMealCount>{0} objetos</TM_ArcaneStoveMealCount>
+  <TM_ArcaneStoveUnlimited>Ilimitado</TM_ArcaneStoveUnlimited>
+  <TM_ArcaneStoveEject>Expulsar ingredientes</TM_ArcaneStoveEject>
+  <TM_ArcaneStoveEjectDesc>Deja caer todos los ingredientes cargados dentro del fogón arcano.</TM_ArcaneStoveEjectDesc>
+  <TM_ArcaneStoveInspectHeader>{0} — reserva: {1}/{2}</TM_ArcaneStoveInspectHeader>
+  <TM_ArcaneStovePausedStock>En pausa: reserva objetivo alcanzada.</TM_ArcaneStovePausedStock>
+  <TM_ArcaneStoveProgress>Cocinando: {0}% (quedan {1})</TM_ArcaneStoveProgress>
+  <TM_ArcaneStoveWaitingIngredients>Faltan: {0}</TM_ArcaneStoveWaitingIngredients>
+  <TM_ArcaneStoveLoaded>Cargado: {0}</TM_ArcaneStoveLoaded>
+  <TM_EnchantedBroomStandStatus>Suciedad en un radio de {1} casillas: {0}</TM_EnchantedBroomStandStatus>
 </LanguageData>

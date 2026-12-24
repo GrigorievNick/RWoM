@@ -1,7 +1,17 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <TM_ArcaneStoveMealLimit>Basit yemek hedefi ({0})</TM_ArcaneStoveMealLimit>
-  <TM_ArcaneStoveMealLimitDesc>Ocağın bu haritada tutması gereken basit yemek sayısını ayarla.</TM_ArcaneStoveMealLimitDesc>
-  <TM_ArcaneStoveMealCount>{0} basit yemek</TM_ArcaneStoveMealCount>
-  <TM_ArcaneStoveStock>Bu haritadaki basit yemekler: {0}/{1}</TM_ArcaneStoveStock>
+  <TM_ArcaneStoveRecipe>Tarif: {0}</TM_ArcaneStoveRecipe>
+  <TM_ArcaneStoveRecipeDesc>Arkana ocağının otomatik olarak pişireceği veya demleyeceği tarifi seçin. Tarif değiştirmek yüklü malzemeleri yere bırakır.</TM_ArcaneStoveRecipeDesc>
+  <TM_ArcaneStoveMealLimit>Hedef stok ({0})</TM_ArcaneStoveMealLimit>
+  <TM_ArcaneStoveMealLimitDesc>Ocağın bu haritada tutması gereken seçili tarif ürün sayısını ayarlayın.</TM_ArcaneStoveMealLimitDesc>
+  <TM_ArcaneStoveMealCount>{0} adet</TM_ArcaneStoveMealCount>
+  <TM_ArcaneStoveUnlimited>Sınırsız</TM_ArcaneStoveUnlimited>
+  <TM_ArcaneStoveEject>Malzemeleri boşalt</TM_ArcaneStoveEject>
+  <TM_ArcaneStoveEjectDesc>Arkana ocağında yüklü tüm malzemeleri yere bırakır.</TM_ArcaneStoveEjectDesc>
+  <TM_ArcaneStoveInspectHeader>{0} — stok: {1}/{2}</TM_ArcaneStoveInspectHeader>
+  <TM_ArcaneStovePausedStock>Duraklatıldı: hedef stoka ulaşıldı.</TM_ArcaneStovePausedStock>
+  <TM_ArcaneStoveProgress>Pişiyor: %{0} ({1} kaldı)</TM_ArcaneStoveProgress>
+  <TM_ArcaneStoveWaitingIngredients>Eksik: {0}</TM_ArcaneStoveWaitingIngredients>
+  <TM_ArcaneStoveLoaded>Yüklü: {0}</TM_ArcaneStoveLoaded>
+  <TM_EnchantedBroomStandStatus>{1} hücre yarıçapında temizlenebilir kir: {0}</TM_EnchantedBroomStandStatus>
 </LanguageData>

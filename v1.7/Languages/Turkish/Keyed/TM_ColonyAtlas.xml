@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Atlas_Title>Koloni Atlası</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>Koloni Atlası</TM_Atlas_StatPartLabel>
@@ -196,4 +196,5 @@
   <TM_Atlas_RingBadge_2>Halka II · Dal Mührü</TM_Atlas_RingBadge_2>
   <TM_Atlas_RingBadge_3>Halka III · Alt Çekirdek</TM_Atlas_RingBadge_3>
   <TM_Atlas_RingBadge_4>Halka IV · Kilit Taşları</TM_Atlas_RingBadge_4>
+  <TM_TreeOfKnowledge_InspectAetherPaused>Eter yetersiz ({0}% &lt; 25%): büyüme duraklatıldı (solma kapalı) · Koru tüketimi ×{2} ({1} ağaç)</TM_TreeOfKnowledge_InspectAetherPaused>
 </LanguageData>

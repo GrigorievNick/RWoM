@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Atlas_Title>Atlas da Colônia</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>Atlas da Colônia</TM_Atlas_StatPartLabel>
@@ -196,4 +196,5 @@
   <TM_Atlas_RingBadge_2>Anel II · Selo de ramo</TM_Atlas_RingBadge_2>
   <TM_Atlas_RingBadge_3>Anel III · Subnúcleo</TM_Atlas_RingBadge_3>
   <TM_Atlas_RingBadge_4>Anel IV · Pedras angulares</TM_Atlas_RingBadge_4>
+  <TM_TreeOfKnowledge_InspectAetherPaused>Falta de Éter ({0}% &lt; 25%): crescimento pausado (murchar desativado) · Dreno do bosque ×{2} ({1} árvores)</TM_TreeOfKnowledge_InspectAetherPaused>
 </LanguageData>

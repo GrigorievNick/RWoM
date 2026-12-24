@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_ArcaneStove.label>奥术灶台</TM_ArcaneStove.label>
-  <TM_ArcaneStove.description>附魔灶台使用相邻料斗中的生食制作简餐。设置储备数量，并在灶台旁留一个空格放置成品。</TM_ArcaneStove.description>
+  <TM_ArcaneStove.description>附魔灶台会使用直接装入炉膛的材料自动烹饪或酿造所选配方。殖民者会搬运所需材料进入（无需料斗），每半小时在附近产出 1 件成品。</TM_ArcaneStove.description>
   <TM_EnchantedBroomStand.label>附魔扫帚架</TM_EnchantedBroomStand.label>
   <TM_EnchantedBroomStand.description>附魔扫帚清扫距支架九格以内、处于支架视线内的居住区。</TM_EnchantedBroomStand.description>
 </LanguageData>

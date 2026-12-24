@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_TreeOfKnowledgeAetherDrainMultiplier>知识之树以太消耗速度：</TM_TreeOfKnowledgeAetherDrainMultiplier>
   <TM_TreeOfKnowledgeAetherDrainMultiplierDesc>知识之树从周围格子汲取环境以太的速度倍率。默认：100%。</TM_TreeOfKnowledgeAetherDrainMultiplierDesc>
@@ -6,4 +6,6 @@
   <TM_UndeadAetherCoverageShareDesc>环境以太最多可承担的亡灵维持比例，其余部分始终由死灵法师法力支付。死灵瘴气最多额外提高+30%覆盖率（默认：普通50%，瘴气中最高80%）。设为0%为经典全额消耗死灵法师法力，100%为以太全额承担。</TM_UndeadAetherCoverageShareDesc>
   <TM_UndeadAetherDrainMultiplier>亡灵以太消耗速度：</TM_UndeadAetherDrainMultiplier>
   <TM_UndeadAetherDrainMultiplierDesc>亡灵补充维持缓冲时从周围格子吸收环境以太的速度倍率。默认：100%。</TM_UndeadAetherDrainMultiplierDesc>
+  <TM_TreeOfKnowledgeWitherOnStarvation>知识之树在以太匮乏时枯萎死亡</TM_TreeOfKnowledgeWitherOnStarvation>
+  <TM_TreeOfKnowledgeWitherOnStarvationDesc>启用后，周围以太低于 25% 的知识之树会逐渐枯萎、失去木材产出并死亡。禁用后，缺魔的树木只会暂停生长而不会受损。</TM_TreeOfKnowledgeWitherOnStarvationDesc>
 </LanguageData>

@@ -1,7 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <TM_ArcaneStoveMealLimit>简餐储备（{0}）</TM_ArcaneStoveMealLimit>
-  <TM_ArcaneStoveMealLimitDesc>设置灶台在此地图维持的简餐数量。</TM_ArcaneStoveMealLimitDesc>
-  <TM_ArcaneStoveMealCount>{0} 份简餐</TM_ArcaneStoveMealCount>
-  <TM_ArcaneStoveStock>地图上的简餐：{0}/{1}</TM_ArcaneStoveStock>
+  <TM_ArcaneStoveRecipe>配方：{0}</TM_ArcaneStoveRecipe>
+  <TM_ArcaneStoveRecipeDesc>选择奥术灶台自动烹饪或酿造的配方。切换配方时会掉落当前装入的所有材料。</TM_ArcaneStoveRecipeDesc>
+  <TM_ArcaneStoveMealLimit>目标储备（{0}）</TM_ArcaneStoveMealLimit>
+  <TM_ArcaneStoveMealLimitDesc>设置灶台在此地图维持的当前配方成品数量。</TM_ArcaneStoveMealLimitDesc>
+  <TM_ArcaneStoveMealCount>{0} 件</TM_ArcaneStoveMealCount>
+  <TM_ArcaneStoveUnlimited>无限制</TM_ArcaneStoveUnlimited>
+  <TM_ArcaneStoveEject>取出材料</TM_ArcaneStoveEject>
+  <TM_ArcaneStoveEjectDesc>将当前装入奥术灶台的所有材料掉落在地面上。</TM_ArcaneStoveEjectDesc>
+  <TM_ArcaneStoveInspectHeader>{0} — 储备：{1}/{2}</TM_ArcaneStoveInspectHeader>
+  <TM_ArcaneStovePausedStock>暂停：已达到目标储备。</TM_ArcaneStovePausedStock>
+  <TM_ArcaneStoveProgress>熬煮中：{0}%（剩余 {1}）</TM_ArcaneStoveProgress>
+  <TM_ArcaneStoveWaitingIngredients>缺少：{0}</TM_ArcaneStoveWaitingIngredients>
+  <TM_ArcaneStoveLoaded>已装入：{0}</TM_ArcaneStoveLoaded>
+  <TM_EnchantedBroomStandStatus>{1} 格范围内可清扫污垢：{0}</TM_EnchantedBroomStandStatus>
 </LanguageData>

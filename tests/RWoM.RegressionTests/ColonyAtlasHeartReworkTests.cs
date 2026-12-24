@@ -368,20 +368,41 @@ internal static class ColonyAtlasHeartReworkTests
                 Check.Equal(true, Mathf.Approximately(drawn, 0.26f), "Root canopy siphons requested Aether cleanly");
                 Check.Equal(true, solver.ReadDensity[solver.CellToIndex(5, 5)] < beforeOne, "Tree root cell density reduced after siphon");
 
-                // 4. Verify mana-starved Tree of Knowledge (< 25% Aether) yields 0 wood if chopped and withers to death!
+                // 4. Verify withering toggle OFF pauses growth without killing or zeroing wood yield
                 var starvedTree = trees[0];
                 starvedTree.HitPoints = 120;
                 GrimoireProgressionTests.Set(starvedTree, "growthInt", 0.75f);
                 starvedTree.RecordFluidStepSample(0.08f, 6.08f, 5);
-                Check.Equal(0, starvedTree.YieldNow(), "Aether-starved Tree of Knowledge yields 0 wood when chopped");
-
-                bool diedFromStarvation = false;
-                for (int step = 0; step < 2500 && !diedFromStarvation; step++)
+                if (Settings.Instance != null)
                 {
-                    diedFromStarvation = starvedTree.ApplyAetherStarvationStep(0.05f);
+                    bool prevWither = Settings.Instance.treeOfKnowledgeWitherOnStarvation;
+                    try
+                    {
+                        Settings.Instance.treeOfKnowledgeWitherOnStarvation = false;
+                        Check.Equal(false, starvedTree.IsDesiccatedNoWoodYield(), "With withering disabled, starved tree is not desiccated");
+                        for (int step = 0; step < 50; step++)
+                            Check.Equal(false, starvedTree.ApplyAetherStarvationStep(0.05f), "With withering disabled, starved tree never dies");
+                        Check.Equal(120, starvedTree.HitPoints, "With withering disabled, starved tree takes zero wither damage");
+                        Check.Equal(0, starvedTree.AetherStarvationSteps, "With withering disabled, starvation counter stays reset");
+                        Check.Equal(0f, Plant_TreeOfKnowledge.EvaluateAetherGrowthMultiplier(0.05f), "With withering disabled, growth is still paused below 25% Aether");
+
+                        // 5. Verify withering toggle ON: mana-starved Tree of Knowledge (< 25% Aether) yields 0 wood if chopped and withers to death!
+                        Settings.Instance.treeOfKnowledgeWitherOnStarvation = true;
+                        Check.Equal(0, starvedTree.YieldNow(), "Aether-starved Tree of Knowledge yields 0 wood when chopped");
+
+                        bool diedFromStarvation = false;
+                        for (int step = 0; step < 2500 && !diedFromStarvation; step++)
+                        {
+                            diedFromStarvation = starvedTree.ApplyAetherStarvationStep(0.05f);
+                        }
+                        Check.Equal(true, diedFromStarvation && (starvedTree.Destroyed || starvedTree.HitPoints == 0),
+                            "Sustained mana starvation (< 25% Aether) withers and kills Tree of Knowledge");
+                    }
+                    finally
+                    {
+                        Settings.Instance.treeOfKnowledgeWitherOnStarvation = prevWither;
+                    }
                 }
-                Check.Equal(true, diedFromStarvation && (starvedTree.Destroyed || starvedTree.HitPoints == 0),
-                    "Sustained mana starvation (< 25% Aether) withers and kills Tree of Knowledge");
             }
             finally
             {

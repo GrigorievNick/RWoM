@@ -528,6 +528,7 @@ namespace TorannMagic.ModOptions
                     "TM_TreeOfKnowledgeAetherDrainMultiplier", "Tree of Knowledge Aether consumption rate:",
                     Settings.ClampTreeOfKnowledgeAetherDrainMultiplier(s.treeOfKnowledgeAetherDrainMultiplier).ToString("P0"), "TM_TreeOfKnowledgeAetherDrainMultiplierDesc",
                     Settings.ClampTreeOfKnowledgeAetherDrainMultiplier(s.treeOfKnowledgeAetherDrainMultiplier), 0.10f, 5.00f, "10%", "500%", 0.05f, x, iw, ref cy, q));
+                DrawCheckbox("TM_TreeOfKnowledgeWitherOnStarvation", "Trees of Knowledge wither and die when starved of Aether", "TM_TreeOfKnowledgeWitherOnStarvationDesc", ref s.treeOfKnowledgeWitherOnStarvation, x, iw, ref cy, q);
                 s.wildManaBloomMaxPerMap = Settings.ClampWildManaBloomMaxPerMap(Mathf.RoundToInt(DrawSlider(
                     "TM_WildManaBloomMaxPerMap", "Max Wild Mana Blooms per map:",
                     Settings.ClampWildManaBloomMaxPerMap(s.wildManaBloomMaxPerMap).ToString(), "TM_WildManaBloomMaxPerMapDesc",
@@ -1307,6 +1308,7 @@ namespace TorannMagic.ModOptions
             s.undeadAetherCoverageShare = 0.50f;
             s.undeadAetherDrainMultiplier = 1.0f;
             s.treeOfKnowledgeAetherDrainMultiplier = 1.0f;
+            s.treeOfKnowledgeWitherOnStarvation = true;
             s.wildManaBloomMaxPerMap = 8;
             s.wildManaBloomMinSpacing = 14;
             s.wildManaBloomMinFullSpacing = 11;

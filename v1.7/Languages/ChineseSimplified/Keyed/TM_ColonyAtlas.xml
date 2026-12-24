@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Atlas_Title>殖民地图谱</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>殖民地图谱</TM_Atlas_StatPartLabel>
@@ -196,4 +196,5 @@
   <TM_Atlas_RingBadge_2>第 II 环 · 分支印记</TM_Atlas_RingBadge_2>
   <TM_Atlas_RingBadge_3>第 III 环 · 子核心</TM_Atlas_RingBadge_3>
   <TM_Atlas_RingBadge_4>第 IV 环 · 基石节点</TM_Atlas_RingBadge_4>
+  <TM_TreeOfKnowledge_InspectAetherPaused>以太匮乏（{0}% &lt; 25%）：已暂停生长（枯萎已关闭） · 林地消耗 ×{2}（{1} 棵）</TM_TreeOfKnowledge_InspectAetherPaused>
 </LanguageData>

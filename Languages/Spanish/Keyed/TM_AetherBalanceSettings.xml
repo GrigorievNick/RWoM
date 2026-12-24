@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_TreeOfKnowledgeAetherDrainMultiplier>Velocidad de consumo de Éter del Árbol del Conocimiento:</TM_TreeOfKnowledgeAetherDrainMultiplier>
   <TM_TreeOfKnowledgeAetherDrainMultiplierDesc>Multiplicador de la velocidad a la que los Árboles del Conocimiento absorben Éter ambiental de las casillas cercanas. Por defecto: 100%.</TM_TreeOfKnowledgeAetherDrainMultiplierDesc>
@@ -6,4 +6,6 @@
   <TM_UndeadAetherCoverageShareDesc>Fracción base del mantenimiento de no-muertos que puede cubrir el Éter ambiental. El resto siempre lo paga el nigromante. El miasma necrótico aumenta la cobertura hasta +30% (por defecto: 50% normal, hasta 80% en miasma). 0% = clásico solo nigromante, 100% = cobertura total de Éter.</TM_UndeadAetherCoverageShareDesc>
   <TM_UndeadAetherDrainMultiplier>Velocidad de consumo de Éter de los no-muertos:</TM_UndeadAetherDrainMultiplier>
   <TM_UndeadAetherDrainMultiplierDesc>Multiplicador de la velocidad a la que los no-muertos absorben Éter ambiental al recargar su reserva de mantenimiento. Por defecto: 100%.</TM_UndeadAetherDrainMultiplierDesc>
+  <TM_TreeOfKnowledgeWitherOnStarvation>Los Árboles del Conocimiento se marchitan y mueren sin Éter</TM_TreeOfKnowledgeWitherOnStarvation>
+  <TM_TreeOfKnowledgeWitherOnStarvationDesc>Si está activo, los árboles con menos del 25% de Éter local se marchitan, pierden su madera y mueren. Si está desactivado, solo detienen su crecimiento sin sufrir daño.</TM_TreeOfKnowledgeWitherOnStarvationDesc>
 </LanguageData>

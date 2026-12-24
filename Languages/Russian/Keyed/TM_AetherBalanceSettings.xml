@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_TreeOfKnowledgeAetherDrainMultiplier>Скорость потребления Эфира деревьями познания:</TM_TreeOfKnowledgeAetherDrainMultiplier>
   <TM_TreeOfKnowledgeAetherDrainMultiplierDesc>Множитель скорости, с которой деревья познания вытягивают окружающий Эфир из соседних клеток. По умолчанию: 100%.</TM_TreeOfKnowledgeAetherDrainMultiplierDesc>
@@ -6,4 +6,6 @@
   <TM_UndeadAetherCoverageShareDesc>Базовая доля содержания нежити, которую может покрывать окружающий Эфир. Остаток всегда списывается с маны некроманта. Некротические миазмы увеличивают покрытие до +30% (по умолчанию: 50% обычно, до 80% в миазмах). 0% — классическое содержание только некромантом, 100% — полное покрытие Эфиром.</TM_UndeadAetherCoverageShareDesc>
   <TM_UndeadAetherDrainMultiplier>Скорость потребления Эфира нежитью:</TM_UndeadAetherDrainMultiplier>
   <TM_UndeadAetherDrainMultiplierDesc>Множитель скорости, с которой поднятая нежить поглощает окружающий Эфир при пополнении своего буфера содержания. По умолчанию: 100%.</TM_UndeadAetherDrainMultiplierDesc>
+  <TM_TreeOfKnowledgeWitherOnStarvation>Деревья познания сохнут и гибнут без эфира</TM_TreeOfKnowledgeWitherOnStarvation>
+  <TM_TreeOfKnowledgeWitherOnStarvationDesc>Если включено, деревья познания при эфире ниже 25% постепенно усыхают, перестают давать древесину и погибают. Если выключено, они просто перестают расти без урона и потери древесины.</TM_TreeOfKnowledgeWitherOnStarvationDesc>
 </LanguageData>

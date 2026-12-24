@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_ArcaneStove.label>магічна піч</TM_ArcaneStove.label>
-  <TM_ArcaneStove.description>Зачарована піч готує прості страви із сировини в сусідніх бункерах. Задайте запас і залиште вільну клітинку для готової їжі.</TM_ArcaneStove.description>
+  <TM_ArcaneStove.description>Зачарована піч автоматично готує або варить обраний рецепт з інгредієнтів, завантажених прямо всередину неї. Колоністи самі приносять сировину (бункери не потрібні), і кожні півгодини піч видає готовий предмет поруч.</TM_ArcaneStove.description>
   <TM_EnchantedBroomStand.label>стійка зачарованої мітли</TM_EnchantedBroomStand.label>
   <TM_EnchantedBroomStand.description>Мітла підмітає домашню зону в радіусі дев’яти клітинок у межах видимості стійки.</TM_EnchantedBroomStand.description>
 </LanguageData>

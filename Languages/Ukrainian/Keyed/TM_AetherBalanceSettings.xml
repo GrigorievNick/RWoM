@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_TreeOfKnowledgeAetherDrainMultiplier>Швидкість споживання Ефіру деревами пізнання:</TM_TreeOfKnowledgeAetherDrainMultiplier>
   <TM_TreeOfKnowledgeAetherDrainMultiplierDesc>Множник швидкості, з якою дерева пізнання витягують навколишній Ефір із сусідніх клітин. Типово: 100%.</TM_TreeOfKnowledgeAetherDrainMultiplierDesc>
@@ -6,4 +6,6 @@
   <TM_UndeadAetherCoverageShareDesc>Базова частка утримання нежиті, яку може покривати навколишній Ефір. Решта завжди списується з мани некроманта. Некротичні міазми збільшують покриття до +30% (типово: 50% звичайно, до 80% у міазмах). 0% — класичне утримання лише некромантом, 100% — повне покриття Ефіром.</TM_UndeadAetherCoverageShareDesc>
   <TM_UndeadAetherDrainMultiplier>Швидкість споживання Ефіру нежиттю:</TM_UndeadAetherDrainMultiplier>
   <TM_UndeadAetherDrainMultiplierDesc>Множник швидкості, з якою піднята нежить поглинає навколишній Ефір під час поповнення свого буфера. Типово: 100%.</TM_UndeadAetherDrainMultiplierDesc>
+  <TM_TreeOfKnowledgeWitherOnStarvation>Дерева пізнання сохнуть і гинуть без ефіру</TM_TreeOfKnowledgeWitherOnStarvation>
+  <TM_TreeOfKnowledgeWitherOnStarvationDesc>Якщо увімкнено, дерева пізнання при ефірі нижче 25% поступово всихають, перестають давати деревину і гинуть. Якщо вимкнено, вони просто припиняють ріст без шкоди.</TM_TreeOfKnowledgeWitherOnStarvationDesc>
 </LanguageData>

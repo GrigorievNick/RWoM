@@ -16,7 +16,7 @@
   <ThingDef ParentName="TM_ArcaneApplianceBase">
     <defName>TM_ArcaneStove</defName>
     <label>arcane stove</label>
-    <description>An enchanted stove that cooks simple meals from raw food in adjoining hoppers. Choose a stock target and leave a free cell beside it for the meals.</description>
+    <description>An enchanted stove that automatically cooks or brews the selected recipe from ingredients loaded directly into its chamber. Colonists haul required ingredients inside (no hoppers needed), and every half-hour it outputs a finished item nearby.</description>
     <graphicData>
       <texPath>Items/ArcaneHousehold/ArcaneStove</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -42,6 +42,7 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
+    <uiIconPath>Items/ArcaneHousehold/EnchantedBroomStand_Icon</uiIconPath>
     <statBases>
       <WorkToBuild>1800</WorkToBuild>
       <MaxHitPoints>100</MaxHitPoints>

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Atlas_Title>Атлас Развития</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>Атлас Развития</TM_Atlas_StatPartLabel>
@@ -196,4 +196,5 @@
   <TM_Atlas_RingBadge_2>Круг II · Печать ветки</TM_Atlas_RingBadge_2>
   <TM_Atlas_RingBadge_3>Круг III · Суб-ядро</TM_Atlas_RingBadge_3>
   <TM_Atlas_RingBadge_4>Круг IV · Ключевые узлы</TM_Atlas_RingBadge_4>
+  <TM_TreeOfKnowledge_InspectAetherPaused>Нехватка эфира ({0}% &lt; 25%): рост приостановлен (усыхание выкл.) · Расход рощи ×{2} ({1} дер.)</TM_TreeOfKnowledge_InspectAetherPaused>
 </LanguageData>

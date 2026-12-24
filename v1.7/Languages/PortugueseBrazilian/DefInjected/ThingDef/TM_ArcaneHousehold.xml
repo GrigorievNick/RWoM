@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_ArcaneStove.label>fogão arcano</TM_ArcaneStove.label>
-  <TM_ArcaneStove.description>Um fogão encantado que prepara refeições simples com alimentos crus dos depósitos adjacentes. Defina um estoque e deixe uma célula livre para as refeições.</TM_ArcaneStove.description>
+  <TM_ArcaneStove.description>Um fogão encantado que cozinha ou prepara automaticamente a receita selecionada com ingredientes carregados diretamente em sua câmara. Os colonos trazem os ingredientes (sem depósitos) e, a cada meia hora, sai um item pronto por perto.</TM_ArcaneStove.description>
   <TM_EnchantedBroomStand.label>suporte de vassoura encantada</TM_EnchantedBroomStand.label>
   <TM_EnchantedBroomStand.description>A vassoura limpa a área doméstica até nove células do suporte e dentro de sua linha de visão.</TM_EnchantedBroomStand.description>
 </LanguageData>

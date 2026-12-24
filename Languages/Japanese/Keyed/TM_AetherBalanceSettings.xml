@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_TreeOfKnowledgeAetherDrainMultiplier>知識の木のエーテル消費速度：</TM_TreeOfKnowledgeAetherDrainMultiplier>
   <TM_TreeOfKnowledgeAetherDrainMultiplierDesc>知識の木が周囲セルからエーテルを吸い上げる速度倍率。既定：100%。</TM_TreeOfKnowledgeAetherDrainMultiplierDesc>
@@ -6,4 +6,6 @@
   <TM_UndeadAetherCoverageShareDesc>周囲のエーテルが負担できるアンデッド維持費の基本割合。残りは常にネクロマンサーのマナから差し引かれます。死霊の瘴気では最大+30%上乗せされます（既定：通常50%、瘴気時最大80%）。0%で従来のネクロマンサー全額負担、100%でエーテル全額負担。</TM_UndeadAetherCoverageShareDesc>
   <TM_UndeadAetherDrainMultiplier>アンデッドのエーテル消費速度：</TM_UndeadAetherDrainMultiplier>
   <TM_UndeadAetherDrainMultiplierDesc>アンデッドが維持バッファを補充する際に周囲セルからエーテルを吸収する速度倍率。既定：100%。</TM_UndeadAetherDrainMultiplierDesc>
+  <TM_TreeOfKnowledgeWitherOnStarvation>エーテル不足で知恵の木が枯死する</TM_TreeOfKnowledgeWitherOnStarvation>
+  <TM_TreeOfKnowledgeWitherOnStarvationDesc>有効にすると、周囲のエーテルが25%未満の知恵の木は徐々に枯れて木材が得られなくなり死亡します。無効にすると、ダメージを受けず成長が一時停止するだけになります。</TM_TreeOfKnowledgeWitherOnStarvationDesc>
 </LanguageData>

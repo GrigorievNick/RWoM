@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_ArcaneStove.label>arcane stove</TM_ArcaneStove.label>
-  <TM_ArcaneStove.description>An enchanted stove that cooks simple meals from raw food in adjoining hoppers. Choose a stock target and leave a free cell beside it for the meals.</TM_ArcaneStove.description>
+  <TM_ArcaneStove.description>An enchanted stove that automatically cooks or brews the selected recipe from ingredients loaded directly into its chamber. Colonists haul required ingredients inside (no hoppers needed), and every half-hour it outputs a finished item nearby.</TM_ArcaneStove.description>
   <TM_EnchantedBroomStand.label>enchanted broom stand</TM_EnchantedBroomStand.label>
   <TM_EnchantedBroomStand.description>A bewitched broom that sweeps within nine cells of its stand.</TM_EnchantedBroomStand.description>
 </LanguageData>

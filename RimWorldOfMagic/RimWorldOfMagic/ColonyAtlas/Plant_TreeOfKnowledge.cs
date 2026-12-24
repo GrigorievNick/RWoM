@@ -135,8 +135,11 @@ namespace TorannMagic.ColonyAtlas
         public float LastSampledAetherDensity => lastSampledAetherDensity;
         public float LastGroveDrainScale => lastGroveDrainScale;
         public int AetherStarvationSteps => aetherStarvationSteps;
+        public static bool IsStarvationWitheringEnabled
+            => ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.treeOfKnowledgeWitherOnStarvation;
+
         public bool IsWitheringFromAetherStarvation
-            => AetherFlowToggleUtility.IsEnabled && aetherStarvationSteps >= StarvationGraceFluidSteps;
+            => AetherFlowToggleUtility.IsEnabled && IsStarvationWitheringEnabled && aetherStarvationSteps >= StarvationGraceFluidSteps;
 
         static Plant_TreeOfKnowledge()
         {
@@ -185,7 +188,7 @@ namespace TorannMagic.ColonyAtlas
 
         public bool IsDesiccatedNoWoodYield()
         {
-            if (!AetherFlowToggleUtility.IsEnabled)
+            if (!AetherFlowToggleUtility.IsEnabled || !IsStarvationWitheringEnabled)
                 return false;
             if (aetherStarvationSteps >= StarvationGraceFluidSteps)
                 return true;
@@ -229,8 +232,14 @@ namespace TorannMagic.ColonyAtlas
             if (Destroyed)
                 return true;
 
-            if (!AetherFlowToggleUtility.IsEnabled || postDrainLocalDensity >= HaltAetherDensityThreshold)
+            if (!AetherFlowToggleUtility.IsEnabled || !IsStarvationWitheringEnabled || postDrainLocalDensity >= HaltAetherDensityThreshold)
             {
+                if (!IsStarvationWitheringEnabled)
+                {
+                    aetherStarvationSteps = 0;
+                    aetherWitherDamageAccum = 0f;
+                    return false;
+                }
                 if (aetherStarvationSteps > 0)
                     aetherStarvationSteps = Math.Max(0, aetherStarvationSteps - 2);
                 if (aetherStarvationSteps == 0)
@@ -529,9 +538,18 @@ namespace TorannMagic.ColonyAtlas
 
                 if (mult <= 0.001f)
                 {
-                    extra = AtlasLocalization.SafeCanTranslate("TM_TreeOfKnowledge_InspectAetherHalted")
-                        ? "TM_TreeOfKnowledge_InspectAetherHalted".Translate(densityPct, totalTrees, scale.ToString("0.00")).Resolve()
-                        : $"Aether starved ({densityPct}% < 25%): withering without mana (no wood yield) · Grove drain ×{scale:0.00} ({totalTrees} trees)";
+                    if (IsStarvationWitheringEnabled)
+                    {
+                        extra = AtlasLocalization.SafeCanTranslate("TM_TreeOfKnowledge_InspectAetherHalted")
+                            ? "TM_TreeOfKnowledge_InspectAetherHalted".Translate(densityPct, totalTrees, scale.ToString("0.00")).Resolve()
+                            : $"Aether starved ({densityPct}% < 25%): withering without mana (no wood yield) · Grove drain ×{scale:0.00} ({totalTrees} trees)";
+                    }
+                    else
+                    {
+                        extra = AtlasLocalization.SafeCanTranslate("TM_TreeOfKnowledge_InspectAetherPaused")
+                            ? "TM_TreeOfKnowledge_InspectAetherPaused".Translate(densityPct, totalTrees, scale.ToString("0.00")).Resolve()
+                            : $"Aether starved ({densityPct}% < 25%): growth paused (withering disabled) · Grove drain ×{scale:0.00} ({totalTrees} trees)";
+                    }
                 }
                 else if (mult < 0.995f)
                 {

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Atlas_Title>Colony Atlas</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>Colony Atlas</TM_Atlas_StatPartLabel>
@@ -196,4 +196,5 @@
   <TM_Atlas_RingBadge_2>Ring II · Branch Seal</TM_Atlas_RingBadge_2>
   <TM_Atlas_RingBadge_3>Ring III · Sub-Core</TM_Atlas_RingBadge_3>
   <TM_Atlas_RingBadge_4>Ring IV · Keystones</TM_Atlas_RingBadge_4>
+  <TM_TreeOfKnowledge_InspectAetherPaused>Aether starved ({0}% &lt; 25%): growth paused (withering disabled) · Grove drain ×{2} ({1} trees)</TM_TreeOfKnowledge_InspectAetherPaused>
 </LanguageData>

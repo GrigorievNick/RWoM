@@ -1,7 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <TM_ArcaneStoveMealLimit>Simple meal target ({0})</TM_ArcaneStoveMealLimit>
-  <TM_ArcaneStoveMealLimitDesc>Set the number of simple meals the stove should keep on this map.</TM_ArcaneStoveMealLimitDesc>
-  <TM_ArcaneStoveMealCount>{0} simple meals</TM_ArcaneStoveMealCount>
-  <TM_ArcaneStoveStock>Simple meals on this map: {0}/{1}</TM_ArcaneStoveStock>
+  <TM_ArcaneStoveRecipe>Recipe: {0}</TM_ArcaneStoveRecipe>
+  <TM_ArcaneStoveRecipeDesc>Choose what the arcane stove cooks or brews automatically. Switching recipes drops any currently loaded ingredients.</TM_ArcaneStoveRecipeDesc>
+  <TM_ArcaneStoveMealLimit>Target stock ({0})</TM_ArcaneStoveMealLimit>
+  <TM_ArcaneStoveMealLimitDesc>Set how many finished items of the selected recipe the stove should keep on this map.</TM_ArcaneStoveMealLimitDesc>
+  <TM_ArcaneStoveMealCount>{0} items</TM_ArcaneStoveMealCount>
+  <TM_ArcaneStoveUnlimited>Unlimited</TM_ArcaneStoveUnlimited>
+  <TM_ArcaneStoveEject>Eject ingredients</TM_ArcaneStoveEject>
+  <TM_ArcaneStoveEjectDesc>Drop all ingredients currently loaded inside the arcane stove.</TM_ArcaneStoveEjectDesc>
+  <TM_ArcaneStoveInspectHeader>{0} — stock: {1}/{2}</TM_ArcaneStoveInspectHeader>
+  <TM_ArcaneStovePausedStock>Paused: target stock reached.</TM_ArcaneStovePausedStock>
+  <TM_ArcaneStoveProgress>Simmering: {0}% ({1} left)</TM_ArcaneStoveProgress>
+  <TM_ArcaneStoveWaitingIngredients>Missing: {0}</TM_ArcaneStoveWaitingIngredients>
+  <TM_ArcaneStoveLoaded>Loaded: {0}</TM_ArcaneStoveLoaded>
+  <TM_EnchantedBroomStandStatus>Sweepable filth in {1}-cell radius: {0}</TM_EnchantedBroomStandStatus>
 </LanguageData>

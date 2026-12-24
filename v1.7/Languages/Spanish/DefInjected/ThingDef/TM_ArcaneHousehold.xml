@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_ArcaneStove.label>fogón arcano</TM_ArcaneStove.label>
-  <TM_ArcaneStove.description>Un fogón encantado que prepara comidas simples con alimentos crudos de tolvas adyacentes. Fija una reserva y deja una casilla libre para la comida.</TM_ArcaneStove.description>
+  <TM_ArcaneStove.description>Un fogón encantado que cocina o elabora automáticamente la receta elegida con ingredientes cargados directamente en su cámara. Los colonos llevan los ingredientes (sin tolvas) y cada media hora entrega un objeto terminado cerca.</TM_ArcaneStove.description>
   <TM_EnchantedBroomStand.label>soporte de escoba encantada</TM_EnchantedBroomStand.label>
   <TM_EnchantedBroomStand.description>La escoba limpia la zona de hogar hasta a nueve casillas del soporte y dentro de su línea de visión.</TM_EnchantedBroomStand.description>
 </LanguageData>

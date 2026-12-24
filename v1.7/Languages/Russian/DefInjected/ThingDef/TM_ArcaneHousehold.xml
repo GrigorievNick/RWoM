@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_ArcaneStove.label>магическая печь</TM_ArcaneStove.label>
-  <TM_ArcaneStove.description>Зачарованная печь готовит простые блюда из сырья в соседних бункерах. Задайте размер запаса и оставьте свободную клетку рядом для готовой еды.</TM_ArcaneStove.description>
+  <TM_ArcaneStove.description>Зачарованная печь автоматически готовит или варит выбранный рецепт из ингредиентов, загруженных прямо внутрь неё. Колонисты сами приносят сырьё (бункеры не нужны), и каждые полчаса печь выдаёт готовый предмет рядом.</TM_ArcaneStove.description>
   <TM_EnchantedBroomStand.label>стойка зачарованной метлы</TM_EnchantedBroomStand.label>
   <TM_EnchantedBroomStand.description>Зачарованная метла подметает домашнюю зону в радиусе девяти клеток, в пределах видимости стойки.</TM_EnchantedBroomStand.description>
 </LanguageData>

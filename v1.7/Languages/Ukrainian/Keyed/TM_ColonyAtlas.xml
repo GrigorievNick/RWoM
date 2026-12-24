@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Atlas_Title>Атлас колонії</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>Атлас колонії</TM_Atlas_StatPartLabel>
@@ -196,4 +196,5 @@
   <TM_Atlas_RingBadge_2>Коло II · Печатка гілки</TM_Atlas_RingBadge_2>
   <TM_Atlas_RingBadge_3>Коло III · Суб-ядро</TM_Atlas_RingBadge_3>
   <TM_Atlas_RingBadge_4>Коло IV · Ключові вузли</TM_Atlas_RingBadge_4>
+  <TM_TreeOfKnowledge_InspectAetherPaused>Нестача ефіру ({0}% &lt; 25%): ріст призупинено (всихання вимк.) · Витрата гаю ×{2} ({1} дер.)</TM_TreeOfKnowledge_InspectAetherPaused>
 </LanguageData>

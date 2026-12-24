@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Atlas_Title>Atlas de la colonia</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>Atlas de la colonia</TM_Atlas_StatPartLabel>
@@ -196,4 +196,5 @@
   <TM_Atlas_RingBadge_2>Anillo II · Sello de rama</TM_Atlas_RingBadge_2>
   <TM_Atlas_RingBadge_3>Anillo III · Subnúcleo</TM_Atlas_RingBadge_3>
   <TM_Atlas_RingBadge_4>Anillo IV · Piedras angulares</TM_Atlas_RingBadge_4>
+  <TM_TreeOfKnowledge_InspectAetherPaused>Falta de Éter ({0}% &lt; 25%): crecimiento pausado (marchitar desactivado) · Dreno ×{2} ({1} árboles)</TM_TreeOfKnowledge_InspectAetherPaused>
 </LanguageData>

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Atlas_Title>コロニー・アトラス</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>コロニー・アトラス</TM_Atlas_StatPartLabel>
@@ -196,4 +196,5 @@
   <TM_Atlas_RingBadge_2>第II環 · 分岐の印章</TM_Atlas_RingBadge_2>
   <TM_Atlas_RingBadge_3>第III環 · サブコア</TM_Atlas_RingBadge_3>
   <TM_Atlas_RingBadge_4>第IV環 · 基石ノード</TM_Atlas_RingBadge_4>
+  <TM_TreeOfKnowledge_InspectAetherPaused>エーテル不足（{0}% &lt; 25%）: 成長停止（枯死無効） · 群生消費 ×{2}（{1}本）</TM_TreeOfKnowledge_InspectAetherPaused>
 </LanguageData>

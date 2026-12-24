@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_ArcaneStove.label>魔導コンロ</TM_ArcaneStove.label>
-  <TM_ArcaneStove.description>隣接するホッパーの生食材から簡単な食事を調理する魔法のコンロ。目標備蓄数を設定し、完成した食事を置くための空きセルを隣に1マス確保しておくこと。</TM_ArcaneStove.description>
+  <TM_ArcaneStove.description>内部に直接投入された材料から、選択したレシピを自動で調理・調合する魔法のコンロ。入植者が材料を運び込み（ホッパー不要）、30分ごとに完成品を近くに出力する。</TM_ArcaneStove.description>
   <TM_EnchantedBroomStand.label>魔法の箒立て</TM_EnchantedBroomStand.label>
   <TM_EnchantedBroomStand.description>スタンドから9セル以内を自動で掃き清める魔法の箒。スタンドの視界内にある居住エリアの汚れを掃除する。</TM_EnchantedBroomStand.description>
 </LanguageData>

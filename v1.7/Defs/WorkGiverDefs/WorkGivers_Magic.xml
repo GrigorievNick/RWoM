@@ -130,4 +130,20 @@
     <prioritizeSustains>true</prioritizeSustains>
   </WorkGiverDef>
 
+  <!-- ============= Arcane Stove Ingredient Loading ============= -->
+
+  <WorkGiverDef>
+    <defName>TM_HaulToArcaneStove</defName>
+    <label>load arcane stove</label>
+    <giverClass>TorannMagic.Household.WorkGiver_HaulToArcaneStove</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>95</priorityInType>
+    <verb>load</verb>
+    <gerund>loading</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>false</prioritizeSustains>
+  </WorkGiverDef>
+
 </Defs>

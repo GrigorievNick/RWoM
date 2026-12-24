@@ -1,7 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <TM_ArcaneStoveMealLimit>Запас простих страв ({0})</TM_ArcaneStoveMealLimit>
-  <TM_ArcaneStoveMealLimitDesc>Задайте кількість простих страв, яку піч підтримуватиме на цій мапі.</TM_ArcaneStoveMealLimitDesc>
-  <TM_ArcaneStoveMealCount>Простих страв: {0}</TM_ArcaneStoveMealCount>
-  <TM_ArcaneStoveStock>Простих страв на мапі: {0}/{1}</TM_ArcaneStoveStock>
+  <TM_ArcaneStoveRecipe>Рецепт: {0}</TM_ArcaneStoveRecipe>
+  <TM_ArcaneStoveRecipeDesc>Оберіть, що магічна піч готуватиме або варитиме автоматично. При зміні рецепта завантажені інгредієнти випадуть поруч.</TM_ArcaneStoveRecipeDesc>
+  <TM_ArcaneStoveMealLimit>Цільовий запас ({0})</TM_ArcaneStoveMealLimit>
+  <TM_ArcaneStoveMealLimitDesc>Задайте кількість готових предметів обраного рецепта, яку піч підтримуватиме на цій мапі.</TM_ArcaneStoveMealLimitDesc>
+  <TM_ArcaneStoveMealCount>{0} шт.</TM_ArcaneStoveMealCount>
+  <TM_ArcaneStoveUnlimited>Без ліміту</TM_ArcaneStoveUnlimited>
+  <TM_ArcaneStoveEject>Вивантажити інгредієнти</TM_ArcaneStoveEject>
+  <TM_ArcaneStoveEjectDesc>Скинути всі завантажені в піч інгредієнти на землю.</TM_ArcaneStoveEjectDesc>
+  <TM_ArcaneStoveInspectHeader>{0} — запас: {1}/{2}</TM_ArcaneStoveInspectHeader>
+  <TM_ArcaneStovePausedStock>Пауза: цільовий запас досягнуто.</TM_ArcaneStovePausedStock>
+  <TM_ArcaneStoveProgress>Готується: {0}% (залишилось {1})</TM_ArcaneStoveProgress>
+  <TM_ArcaneStoveWaitingIngredients>Не вистачає: {0}</TM_ArcaneStoveWaitingIngredients>
+  <TM_ArcaneStoveLoaded>Завантажено: {0}</TM_ArcaneStoveLoaded>
+  <TM_EnchantedBroomStandStatus>Бруду в радіусі {1} кл.: {0}</TM_EnchantedBroomStandStatus>
 </LanguageData>
