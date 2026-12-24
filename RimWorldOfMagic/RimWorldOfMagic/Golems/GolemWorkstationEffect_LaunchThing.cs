@@ -36,7 +36,7 @@ namespace TorannMagic.Golems
         public override void ContinueEffect(Building_TMGolemBase golem_building)
         {
             base.ContinueEffect(golem_building);
-            if (Find.TickManager.TicksGame % ticksBetweenBursts == 0)
+            for (int shots = golem_building.PeriodsPassed(ticksBetweenBursts); shots > 0; shots--)
             {
                 if (Rand.Chance(hitChance * LevelModifier))
                 {
