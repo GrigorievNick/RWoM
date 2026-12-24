@@ -143,7 +143,7 @@ namespace TorannMagic.Golems.Extended
             need = null;
             if (!(golem is TMPawnGolem) || golem == parent || !golem.Spawned || golem.Dead || golem.Downed || golem.Faction != Faction.OfPlayer) return false;
             CompGolem comp = golem.TryGetComp<CompGolem>();
-            if (comp == null || comp.shouldDespawn || comp.despawnNow) return false;
+            if (comp == null || comp.shouldDespawn || comp.despawnNow || comp.WaitsForEnergy) return false;
             need = comp.Energy;
             if (need == null || need.MaxLevel <= 0f) return false;
             return !IsCharging(golem) && !CompCrabPylon.HasPylon(golem) && !CompCrabCarrier.CarriesChargingSphere(golem);
@@ -367,6 +367,8 @@ namespace TorannMagic.Golems.Extended
     // Undrafted charging sphere: charge the emptiest golem, else go to sleep if it woke up on its own or runs low
     public class JobGiver_ChargingSphere : ThinkNode_JobGiver
     {
+        private const int WaitTicks = 5;   // the energy arrives within two ticks of waking
+
         protected override Job TryGiveJob(Pawn pawn)
         {
             CompChargingSphere sphere = CompChargingSphere.Of(pawn);
@@ -375,6 +377,8 @@ namespace TorannMagic.Golems.Extended
             {
                 CompGolem comp = pawn.TryGetComp<CompGolem>();
                 if (comp == null) return null;
+                // Too early to choose: with the old energy value it would give up the trip it woke up for
+                if (comp.WaitsForEnergy) return JobMaker.MakeJob(JobDefOf.Wait, WaitTicks);
                 Job charge = sphere.ChargeJobNow();
                 if (charge != null)
                 {

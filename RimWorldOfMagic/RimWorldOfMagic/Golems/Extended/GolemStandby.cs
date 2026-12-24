@@ -177,6 +177,7 @@ namespace TorannMagic.Golems.Extended
                     ApplyDefaults(p, comp);
                     CompChargingSphere charging = CompChargingSphere.Of(p);
                     charging?.SyncRest(this, comp);
+                    if (charging != null && comp.WaitsForEnergy) continue;
                     if (!IsOn(p)) { idleSince.Remove(p.thingIDNumber); continue; }
 
                     TryJoinCaravan(p, comp);
