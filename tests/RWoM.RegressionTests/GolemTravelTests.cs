@@ -18,6 +18,7 @@ internal static class GolemTravelTests
     {
         yield return new("GolemTravel.DeadDormantMapHealsToCurrentSpot", DeadMapHeals);
         yield return new("GolemTravel.LiveDormantMapPreserved", LiveMapPreserved);
+        foreach (TestCase test in GolemSaveGapTests.Cases()) yield return test;
     }
 
     private static CompGolem Golem(Map map, IntVec3 position, Map dormantMap, IntVec3 dormantPosition)
