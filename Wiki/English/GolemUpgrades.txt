@@ -38,7 +38,7 @@ ENDTAGS
 
 #!Runeplate armor and helm#
 
-#Two pieces of heavy armor for a golemancer. They help every golem whose master wears them, as long as the golem is on the same map and within 12 cells of the wearer. Nothing happens while the wearer is downed. The pieces work alone or together, and golems in range say so when you select them.#
+#Two pieces of heavy armor for a golemancer. They help every golem whose master wears them, as long as the golem is on the same map and within 24 cells of the wearer. Nothing happens while the wearer is downed. The pieces work alone or together, and golems in range say so when you select them.#
 
 #Armor: +20% maximum mana for the wearer. Golems deal 15% more damage with melee and abilities, work 20% faster, regain 25% of their basic upkeep while awake, and recharge 15% faster while dormant.#
 

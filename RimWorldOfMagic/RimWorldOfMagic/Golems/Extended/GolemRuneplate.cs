@@ -20,7 +20,7 @@ namespace TorannMagic.Golems.Extended
     // Runeplate set. Off when the wearer is dead, downed, on another map or out of range; any error means no bonus.
     public static class GolemRuneplate
     {
-        public const float Radius = 12f;
+        public const float Radius = 24f;
         private static bool boosting;   // a hit in progress already has the bonus
 
         public static float RegainShareFor(Pawn golem) => Sum(golem?.TryGetComp<CompGolem>(), golem, e => e.golemRegain);

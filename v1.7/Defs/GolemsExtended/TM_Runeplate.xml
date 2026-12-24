@@ -14,7 +14,7 @@
 
 Enchanted: Max Energy +20%.
 
-Golems whose master wears it, on the same map and within 12 cells:
+Golems whose master wears it, on the same map and within 24 cells:
 Melee and ability damage: +15%
 Work speed: +20%
 Energy regain while awake: 25% of basic upkeep
@@ -98,7 +98,7 @@ The energy regain adds up with the runeplate helm and with pylon carapaces, to 9
 
 Enchanted: Energy Regen +15%.
 
-Golems whose master wears it, on the same map and within 12 cells:
+Golems whose master wears it, on the same map and within 24 cells:
 Parry chance: +10%
 Energy regain while awake: 50% of basic upkeep
 Recharge while dormant: +25%
