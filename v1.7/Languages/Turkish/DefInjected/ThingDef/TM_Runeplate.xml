@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_RuneplateArmor.label>rün zırhı</TM_RuneplateArmor.label>
+  <TM_RuneplateArmor.description>Bir golemi hareket ettiren rünlerle oyulmuş ağır zırh. Onu giyen golem ustasına, onun aracılığıyla da emrindeki her goleme karşılık verir.\n\nBüyülü: Azami enerji +%20.\n\nEfendisi bunu giyen, aynı haritada ve 12 hücre içindeki golemler:\nYakın dövüş ve yetenek hasarı: +%15\nUyanıkken enerji geri kazanımı: temel tüketimin %25'i\nUykudayken şarj: +%15\n\nEnerji geri kazanımı rün miğferi ve direk kabuklarıyla toplanır, en fazla %90. Giyen kişi yere serilmişken golemler hiçbir bonus almaz.</TM_RuneplateArmor.description>
+  <TM_RuneplateHelm.label>rün miğferi</TM_RuneplateHelm.label>
+  <TM_RuneplateHelm.description>Golem rünleriyle oyulmuş kapalı bir miğfer. Onu takan golem ustası yanındaki her golemi hisseder; golemler daha uzun süre uyanık kalır ve kendilerini daha iyi korur.\n\nBüyülü: Enerji yenilenmesi +%15.\n\nEfendisi bunu takan, aynı haritada ve 12 hücre içindeki golemler:\nSavuşturma şansı: +%10\nUyanıkken enerji geri kazanımı: temel tüketimin %50'si\nUykudayken şarj: +%25\n\nEnerji geri kazanımı rün zırhı ve direk kabuklarıyla toplanır, en fazla %90. Takan kişi yere serilmişken golemler hiçbir bonus almaz.</TM_RuneplateHelm.description>
+</LanguageData>

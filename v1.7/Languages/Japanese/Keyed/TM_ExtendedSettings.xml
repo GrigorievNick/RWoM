@@ -21,6 +21,8 @@
   <TM_Ext_WoodGolemAxeDesc>オフ：木こりの斧のアップグレード項目が非表示になります。</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>マナ濃縮器</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>オフ：建築メニューからマナ濃縮器が非表示になります。建築済みのものは引き続き動作します。</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_Runeplate>ルーンプレートの鎧と兜</TM_Ext_Runeplate>
+  <TM_Ext_RuneplateDesc>オフ：製作指示が非表示になり、ゴーレムはこれらの効果を受けません。作成済みの防具は残り、防御力とマナの効果は維持されます。</TM_Ext_RuneplateDesc>
   <TM_Ext_GolemExtraLabor>石のゴーレム・マハラル・肉のゴーレムが採掘・運搬・雑用を行う（要再起動）</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>オフ：次回再起動後、これらのゴーレムには採掘・運搬・雑用の作業タイプが付与されません。次に目覚めた時点で変更が反映されます。</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_GolemRestIdleDefault>支援ゴーレムは初期状態で「待機中は休眠」をオンにする</TM_Ext_GolemRestIdleDefault>

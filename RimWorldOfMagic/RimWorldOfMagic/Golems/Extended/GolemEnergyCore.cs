@@ -128,6 +128,7 @@ namespace TorannMagic.Golems.Extended
                 if (core != null) charge *= core.Factor;
                 // Other workstation charge factors: one line each below
                 if (handler?.parent?.Map != null) charge *= GolemRechargeBoost.FactorFor(handler.parent.Map);
+                if (handler?.parent?.Map != null) charge *= GolemRuneplate.RechargeFactorFor(handler.parent);
             }
             catch (Exception e)
             {

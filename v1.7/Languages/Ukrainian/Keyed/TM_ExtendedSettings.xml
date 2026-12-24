@@ -21,6 +21,8 @@
   <TM_Ext_WoodGolemAxeDesc>Вимк.: завдання покращення «сокира дроворуба» приховане.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Концентратор мани</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Вимк.: концентратор мани прихований у меню будівництва. Вже побудовані продовжують працювати.</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_Runeplate>Рунні лати та шолом</TM_Ext_Runeplate>
+  <TM_Ext_RuneplateDesc>Вимк.: завдання на їх виготовлення приховані, і големи не отримують від них бонусів. Уже зроблені речі залишаються і зберігають броню та бонус до мани.</TM_Ext_RuneplateDesc>
   <TM_Ext_GolemExtraLabor>Кам'яний, махарал і плотяний големи копають, переносять та виконують базову роботу (потрібен перезапуск)</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Вимк.: після наступного перезапуску ці големи не отримують типи робіт «Гірництво», «Перенесення» та «Базова робота». Големи застосують зміну під час наступного пробудження.</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_GolemRestIdleDefault>Големи підтримки за замовчуванням мають «Відпочивати під час простою»</TM_Ext_GolemRestIdleDefault>

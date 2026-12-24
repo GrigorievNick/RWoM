@@ -38,6 +38,7 @@
   <TM_CrabPylonInspect>Direk: {0} hücre içindeki golemleri şarj eder (son darbede {1} enerji)</TM_CrabPylonInspect>
   <TM_CrabPylonRegainInspect>Yakındaki uyanık golemler temel tüketimlerinin {0} kadarını geri kazanır</TM_CrabPylonRegainInspect>
   <TM_GolemRegainTip>Yakındaki enerji geri kazanımı: ortam Eterinin karşılamadığı temel tüketimin {0} kadarını karşılar</TM_GolemRegainTip>
+  <TM_GolemRuneplateInspect>{0} adlı kişinin rün zırhının menzilinde</TM_GolemRuneplateInspect>
   <TM_WardInspect>Koruma: atış başına {0}, her {1} sn, {2} hücre</TM_WardInspect>
   <TM_WardCount>Durdurulan atış: {0}</TM_WardCount>
   <TM_ManaSphereInspect>Mana: {2} hücre içindeki her büyücüye her {1} sn %{0} (%1 başına {3} enerji). Toplam: %{4}</TM_ManaSphereInspect>

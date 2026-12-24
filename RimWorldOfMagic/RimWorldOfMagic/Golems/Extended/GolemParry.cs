@@ -35,7 +35,9 @@ namespace TorannMagic.Golems.Extended
 
                 float from = dinfo.Angle + 180f;
                 if (Mathf.Abs(Mathf.DeltaAngle(__instance.Rotation.AsAngle, from)) > FrontAngle / 2f) return;
-                if (!Rand.Chance(Chance + GolemHooks.ParryChanceOffset(__instance))) return;
+                float chance = Chance + GolemHooks.ParryChanceOffset(__instance);
+                if (Chance > 0f) chance += GolemRuneplate.ParryChanceFor(__instance);   // 0 in the mod settings turns parry off
+                if (!Rand.Chance(chance)) return;
 
                 dinfo.SetAmount(dinfo.Amount * Mathf.Max(0f, 1f - DamageReduction));
 

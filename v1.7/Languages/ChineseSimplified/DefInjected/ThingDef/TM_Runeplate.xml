@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_RuneplateArmor.label>符文板甲</TM_RuneplateArmor.label>
+  <TM_RuneplateArmor.description>刻有驱动魔像之符文的重型板甲。它回应穿戴它的魔像师，并通过其影响每一个受其指挥的魔像。\n\n附魔：最大能量 +20%。\n\n主人穿戴此甲、且位于同一地图 12 格内的魔像：\n近战与技能伤害：+15%\n活动时能量恢复：基础消耗的 25%\n休眠时充能：+15%\n\n能量恢复可与符文板甲头盔和充能塔甲壳叠加，最多 90%。穿戴者倒地时魔像得不到任何加成。</TM_RuneplateArmor.description>
+  <TM_RuneplateHelm.label>符文板甲头盔</TM_RuneplateHelm.label>
+  <TM_RuneplateHelm.description>刻有魔像符文的封闭式头盔。穿戴它的魔像师能感知身边的每一个魔像，魔像也能活动更久、防守更稳。\n\n附魔：能量恢复 +15%。\n\n主人穿戴此盔、且位于同一地图 12 格内的魔像：\n格挡几率：+10%\n活动时能量恢复：基础消耗的 50%\n休眠时充能：+25%\n\n能量恢复可与符文板甲和充能塔甲壳叠加，最多 90%。穿戴者倒地时魔像得不到任何加成。</TM_RuneplateHelm.description>
+</LanguageData>

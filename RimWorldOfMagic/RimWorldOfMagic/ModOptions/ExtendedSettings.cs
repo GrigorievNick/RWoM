@@ -22,6 +22,7 @@ namespace TorannMagic.ModOptions
         public bool golemEnchanting = true;
         public bool woodGolemAxe = true;
         public bool manaConcentrator = true;
+        public bool runeplateSet = true;
 
         // Golem behavior and balance
         public bool golemExtraLabor = true;          // read at load (XML patch): needs a restart
@@ -79,6 +80,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look(ref golemEnchanting, "golemEnchanting", true);
             Scribe_Values.Look(ref woodGolemAxe, "woodGolemAxe", true);
             Scribe_Values.Look(ref manaConcentrator, "manaConcentrator", true);
+            Scribe_Values.Look(ref runeplateSet, "runeplateSet", true);
 
             Scribe_Values.Look(ref golemExtraLabor, "golemExtraLabor", true);
             Scribe_Values.Look(ref golemRestIdleDefault, "golemRestIdleDefault", true);

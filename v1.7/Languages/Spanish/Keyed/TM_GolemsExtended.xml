@@ -38,6 +38,7 @@
   <TM_CrabPylonInspect>Pilón: recarga gólems en {0} celdas (entregó {1} de energía en el último pulso)</TM_CrabPylonInspect>
   <TM_CrabPylonRegainInspect>Los gólems despiertos cercanos recuperan el {0} de su consumo básico</TM_CrabPylonRegainInspect>
   <TM_GolemRegainTip>Recuperación de energía cercana: cubre el {0} del consumo básico que el éter ambiental no paga</TM_GolemRegainTip>
+  <TM_GolemRuneplateInspect>Al alcance de la armadura rúnica de {0}</TM_GolemRuneplateInspect>
   <TM_WardInspect>Resguardo: {0} por disparo, golpea cada {1} s, {2} celdas</TM_WardInspect>
   <TM_WardCount>Disparos detenidos: {0}</TM_WardCount>
   <TM_ManaSphereInspect>Maná: {0}% cada {1} s a cada mago en {2} celdas, {3} energía por 1%. Total dado: {4}%</TM_ManaSphereInspect>

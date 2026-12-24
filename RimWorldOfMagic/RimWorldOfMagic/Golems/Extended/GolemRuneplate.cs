@@ -1,0 +1,103 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using TorannMagic.ClassProgression;
+using Verse;
+
+namespace TorannMagic.Golems.Extended
+{
+    // On an apparel def: what its wearer gives the golems they are the master of, while those are near.
+    // Several worn pieces add up. The wearer's own bonuses are ordinary RoM enchantments in the XML.
+    public class RuneplateExtension : DefModExtension
+    {
+        public float golemDamage;     // melee and ability damage, 0.15 = +15%
+        public float golemParry;      // added to the parry chance
+        public float golemRegain;     // share of an awake golem's basic upkeep (GolemRegain)
+        public float golemRecharge;   // charge rate of a dormant golem
+    }
+
+    // Runeplate set. Off when the wearer is dead, downed, on another map or out of range; any error means no bonus.
+    public static class GolemRuneplate
+    {
+        public const float Radius = 12f;
+        private static bool boosting;   // a hit in progress already has the bonus
+
+        public static float RegainShareFor(Pawn golem) => Sum(golem?.TryGetComp<CompGolem>(), golem, e => e.golemRegain);
+        public static float ParryChanceFor(Pawn golem) => Sum(golem?.TryGetComp<CompGolem>(), golem, e => e.golemParry);
+        public static float DamageBonusFor(Pawn golem) => Sum(golem?.TryGetComp<CompGolem>(), golem, e => e.golemDamage);
+
+        // Called from GolemEnergyCore.ModifyChargePerHour; the handler's parent is the dormant golem's workstation
+        public static float RechargeFactorFor(Thing station) =>
+            1f + Sum((station as Building_TMGolemBase)?.GolemComp, station, e => e.golemRecharge);
+
+        // The body of the golem's master if they are close enough to the golem (or its workstation), else null
+        private static Pawn MasterInRange(CompGolem comp, Thing at)
+        {
+            if (comp?.pawnMaster == null || at == null) return null;
+            Pawn body = GolemancerLifecycle.MasterBody(comp.pawnMaster);
+            if (body == null || !body.Spawned || body.Downed) return null;
+            return body.Map == at.MapHeld && body.Position.InHorDistOf(at.PositionHeld, Radius) ? body : null;
+        }
+
+        private static float Sum(CompGolem comp, Thing at, Func<RuneplateExtension, float> bonus)
+        {
+            try
+            {
+                if (!ModOptions.ExtendedSettings.Get.runeplateSet) return 0f;
+                List<Apparel> worn = MasterInRange(comp, at)?.apparel?.WornApparel;
+                if (worn == null) return 0f;
+                float sum = 0f;
+                for (int i = 0; i < worn.Count; i++)
+                {
+                    RuneplateExtension ext = worn[i].def.GetModExtension<RuneplateExtension>();
+                    if (ext != null) sum += bonus(ext);
+                }
+                return sum;
+            }
+            catch (Exception e)
+            {
+                GolemLog.ErrorOnce("runeplate", "Runeplate bonus failed; golems work without it.", e);
+                return 0f;
+            }
+        }
+
+        // Prefix on Thing.TakeDamage, where every melee hit, projectile, explosion and ability of a golem lands.
+        // Damage passed on inside the same hit (shared or repeated damage) is not raised again.
+        public static void TakeDamage_Prefix(Thing __instance, ref DamageInfo dinfo, out bool __state)
+        {
+            __state = false;
+            if (boosting || !(dinfo.Instigator is TMPawnGolem golem) || golem == __instance) return;
+            try
+            {
+                if (!Raises(dinfo)) return;
+                float bonus = DamageBonusFor(golem);
+                if (bonus <= 0f) return;
+                dinfo.SetAmount(dinfo.Amount * (1f + bonus));
+                boosting = __state = true;
+            }
+            catch (Exception e)
+            {
+                GolemLog.ErrorOnce("runeplate-damage", "Runeplate damage bonus failed; golems deal normal damage.", e);
+            }
+        }
+
+        public static void TakeDamage_Finalizer(bool __state)
+        {
+            if (__state) boosting = false;
+        }
+
+        // Not work (mining), not harmless effects (stun, extinguishing), not shots from a carried ranged weapon
+        private static bool Raises(DamageInfo dinfo)
+        {
+            if (dinfo.Def == null || !dinfo.Def.harmsHealth || dinfo.Def == DamageDefOf.Mining) return false;
+            return dinfo.Weapon == null || !dinfo.Weapon.IsRangedWeapon || dinfo.WeaponBodyPartGroup != null || dinfo.Tool != null;
+        }
+
+        // Line on the golem and on its workstation while the bonus reaches it, or null
+        public static string InspectLine(CompGolem comp, Thing at)
+        {
+            if (Sum(comp, at, e => e.golemDamage + e.golemParry + e.golemRegain + e.golemRecharge) <= 0f) return null;
+            return "TM_GolemRuneplateInspect".Translate(comp.pawnMaster.LabelShortCap);
+        }
+    }
+}

@@ -32,6 +32,8 @@ ENDTAGS
 
 #Master, Follow master, Drafted only: assign a golemancer, and choose whether the golem guards them always or only while they are drafted.#
 
+#A master who wears runeplate armor or a runeplate helm makes their golems nearby stronger and saves their energy. See Golem Upgrades, Runes and Gems.#
+
 #Rest when idle: the golem sleeps until its drafted golemancer, a caravan or an enemy needs it. On by default for the ghost and the spheres. To answer a drafted golemancer it also needs Follow master and Drafted only.#
 
 #If a golem will not wake, check its energy, whether its workstation is switched off, and whether an upgrade or repair bill is waiting.#

@@ -256,6 +256,8 @@ namespace TorannMagic.Golems
             Extended.GolemUpgradeFlag.Expose(this);
         }
 
+        public override string CompInspectStringExtra() => Extended.GolemRuneplate.InspectLine(this, parent);
+
         public bool AbilityActive => abilityTick <= abilityMaxTicks;
 
         public LocalTargetInfo AbilityTarget => abilityTarget;

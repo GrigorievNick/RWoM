@@ -38,6 +38,7 @@
   <TM_CrabPylonInspect>Pilão: recarrega golems em {0} células ({1} energia no último pulso)</TM_CrabPylonInspect>
   <TM_CrabPylonRegainInspect>Os golems despertos próximos recuperam {0} do seu consumo básico</TM_CrabPylonRegainInspect>
   <TM_GolemRegainTip>Recuperação de energia próxima: cobre {0} do consumo básico que o éter ambiental não paga</TM_GolemRegainTip>
+  <TM_GolemRuneplateInspect>Ao alcance da armadura rúnica de {0}</TM_GolemRuneplateInspect>
   <TM_WardInspect>Proteção: {0} por disparo, a cada {1} s, {2} células</TM_WardInspect>
   <TM_WardCount>Disparos parados: {0}</TM_WardCount>
   <TM_ManaSphereInspect>Mana: {0}% a cada {1} s por mago em {2} células, {3} energia por 1%. Total dado: {4}%</TM_ManaSphereInspect>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Runeplate set: armor and helm for a golemancer. The enchantment helps the wearer; RuneplateExtension
+    holds what the wearer's own golems get (GolemRuneplate.cs). Weaker protection than Dragon Slayer Plate and
+    Paragon's Helm. The textures are RoM's.
+  -->
+
+  <ThingDef ParentName="TMSmithedApparelBase">
+    <defName>TM_RuneplateArmor</defName>
+    <label>runeplate armor</label>
+    <description>Heavy plate cut with the same runes that move a golem. It answers the golemancer who wears it, and through them every golem they command.
+
+Enchanted: Max Energy +20%.
+
+Golems whose master wears it, on the same map and within 12 cells:
+Melee and ability damage: +15%
+Energy regain while awake: 25% of basic upkeep
+Recharge while dormant: +15%
+
+The energy regain adds up with the runeplate helm and with pylon carapaces, to 90% at most. The golems get nothing while the wearer is downed.</description>
+    <graphicData>
+      <texPath>Equipment/royalarmor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>80000</WorkToMake>
+      <Mass>11</Mass>
+      <MaxHitPoints>700</MaxHitPoints>
+      <ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+      <ArmorRating_Heat>0.1</ArmorRating_Heat>
+      <ArmorRating_Alignment>0.25</ArmorRating_Alignment>
+      <Insulation_Cold>5</Insulation_Cold>
+      <Insulation_Heat>5</Insulation_Heat>
+      <StuffEffectMultiplierArmor>0.7</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.25</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.25</StuffEffectMultiplierInsulation_Heat>
+    </statBases>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>13</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>TM_ArcaneApparel</researchPrerequisite>
+    </recipeMaker>
+    <costStuffCount>400</costStuffCount>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
+    <costList>
+      <RawMagicyte>500</RawMagicyte>
+      <Silver>50</Silver>
+      <Gold>20</Gold>
+    </costList>
+    <comps>
+      <li Class="TorannMagic.Enchantment.CompProperties_EnchantedItem">
+        <hasEnchantment>true</hasEnchantment>
+        <maxMP>0.20</maxMP>
+        <maxMPTier>Crafted</maxMPTier>
+      </li>
+    </comps>
+    <generateCommonality>0.001</generateCommonality>
+    <apparel>
+      <tags>
+        <li>Arcane</li>
+      </tags>
+      <wornGraphicPath>Equipment/royalarmor</wornGraphicPath>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <bodyPartGroups>
+        <li>Shoulders</li>
+        <li>Torso</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(110,150,190)</color>
+    </colorGenerator>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.RuneplateExtension">
+        <golemDamage>0.15</golemDamage>
+        <golemRegain>0.25</golemRegain>
+        <golemRecharge>0.15</golemRecharge>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="TMSmithedApparelBase">
+    <defName>TM_RuneplateHelm</defName>
+    <label>runeplate helm</label>
+    <description>A closed helm etched with golem runes. The golemancer who wears it feels every golem at their side, and the golems stay awake longer and guard themselves better.
+
+Enchanted: Energy Regen +15%.
+
+Golems whose master wears it, on the same map and within 12 cells:
+Parry chance: +10%
+Energy regain while awake: 50% of basic upkeep
+Recharge while dormant: +25%
+
+The energy regain adds up with runeplate armor and with pylon carapaces, to 90% at most. The golems get nothing while the wearer is downed.</description>
+    <graphicData>
+      <texPath>Equipment/Royal_Helm/royalhelm_east</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>25000</WorkToMake>
+      <Mass>4.5</Mass>
+      <MaxHitPoints>250</MaxHitPoints>
+      <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <ArmorRating_Heat>0.1</ArmorRating_Heat>
+      <ArmorRating_Alignment>0.4</ArmorRating_Alignment>
+      <Insulation_Cold>1</Insulation_Cold>
+      <Insulation_Heat>1</Insulation_Heat>
+      <StuffEffectMultiplierArmor>0.65</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.10</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.05</StuffEffectMultiplierInsulation_Heat>
+    </statBases>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>13</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>TM_ArcaneApparel</researchPrerequisite>
+    </recipeMaker>
+    <costStuffCount>150</costStuffCount>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
+    <costList>
+      <RawMagicyte>100</RawMagicyte>
+      <Silver>15</Silver>
+      <Gold>3</Gold>
+    </costList>
+    <comps>
+      <li Class="TorannMagic.Enchantment.CompProperties_EnchantedItem">
+        <hasEnchantment>true</hasEnchantment>
+        <mpRegenRate>0.15</mpRegenRate>
+        <mpRegenRateTier>Crafted</mpRegenRateTier>
+      </li>
+    </comps>
+    <generateCommonality>0.001</generateCommonality>
+    <apparel>
+      <tags>
+        <li>Arcane</li>
+      </tags>
+      <wornGraphicPath>Equipment/Royal_Helm/royalhelm</wornGraphicPath>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <bodyPartGroups>
+        <li>FullHead</li>
+      </bodyPartGroups>
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(110,150,190)</color>
+    </colorGenerator>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.RuneplateExtension">
+        <golemParry>0.10</golemParry>
+        <golemRegain>0.50</golemRegain>
+        <golemRecharge>0.25</golemRecharge>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

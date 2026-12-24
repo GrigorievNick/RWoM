@@ -21,6 +21,8 @@
   <TM_Ext_WoodGolemAxeDesc>Off: the woodcutter's axe upgrade bill is hidden.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Mana concentrator</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Off: the mana concentrator is hidden in the build menu. Built ones keep working.</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_Runeplate>Runeplate armor and helm</TM_Ext_Runeplate>
+  <TM_Ext_RuneplateDesc>Off: their bills are hidden and golems get no bonus from them. Pieces already made stay and keep their armor and mana bonus.</TM_Ext_RuneplateDesc>
   <TM_Ext_GolemExtraLabor>Stone, Maharal and flesh golems mine, haul and do basic work (needs restart)</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Off: these golems get no Mining, Hauling or BasicWorker work types after the next restart. Golems pick up the change when they next wake.</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_GolemRestIdleDefault>Support golems start with "rest when idle" on</TM_Ext_GolemRestIdleDefault>

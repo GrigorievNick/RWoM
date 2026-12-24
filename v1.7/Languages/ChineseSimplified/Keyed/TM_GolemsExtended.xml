@@ -38,6 +38,7 @@
   <TM_CrabPylonInspect>充能塔：为 {0} 格内魔像充能（上次脉冲提供 {1} 能量）</TM_CrabPylonInspect>
   <TM_CrabPylonRegainInspect>附近的活动魔像恢复其基础消耗的 {0}</TM_CrabPylonRegainInspect>
   <TM_GolemRegainTip>附近能量恢复：抵消环境以太未覆盖的基础消耗的 {0}</TM_GolemRegainTip>
+  <TM_GolemRuneplateInspect>处于{0}所穿符文板甲的范围内</TM_GolemRuneplateInspect>
   <TM_WardInspect>屏障：每次拦截 {0}，每 {1} 秒触发，半径 {2} 格</TM_WardInspect>
   <TM_WardCount>已拦截射击：{0}</TM_WardCount>
   <TM_ManaSphereInspect>法力：每 {1} 秒向 {2} 格内每位法师提供 {0}% 法力（每 1% 消耗 {3} 能量）。已提供：{4}%</TM_ManaSphereInspect>

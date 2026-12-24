@@ -1,6 +1,6 @@
 ID: rwom_golem_upgrades
 Title: Golem Upgrades, Runes and Gems
-Description: The Golem Grimoire, upgrade slots, crab carapaces, runes, gem enchanting, and repairs.
+Description: The Golem Grimoire, upgrade slots, crab carapaces, runes, gem enchanting, runeplate, and repairs.
 
 ENDTAGS
 
@@ -36,6 +36,20 @@ ENDTAGS
 
 #A mage who carries an enchanting gem can right-click a dormant golem to bind the gem to it. This needs at least 50% mana. A golem holds one gem; a new one destroys the old.#
 
+#!Runeplate armor and helm#
+
+#Two pieces of heavy armor for a golemancer. They help every golem whose master wears them, as long as the golem is on the same map and within 12 cells of the wearer. Nothing happens while the wearer is downed. The pieces work alone or together, and golems in range say so when you select them.#
+
+#Armor: +20% maximum mana for the wearer. Golems deal 15% more damage with melee and abilities, regain 25% of their basic upkeep while awake, and recharge 15% faster while dormant.#
+
+#Helm: +15% mana regeneration for the wearer. Golems get +10% parry chance, regain 50% of their basic upkeep while awake, and recharge 25% faster while dormant.#
+
+#The regain of both pieces and of pylon carapaces adds up, to 90% at most, and like the pylon it covers only what ambient Aether has not paid. The full set gives 75%; with one pylon nearby it reaches 90%.#
+
+#How to make them: bills at the electric smithy, fueled smithy or arcane forge, with Crafting 13 and the magical equipment research. The armor takes a large amount of raw magicyte. Both pieces can be switched off in the mod settings.#
+
+@TM_RuneplateArmor@
+@TM_RuneplateHelm@
 @TM_CrabHauler_Workstation@
 @TM_MechaGolem_Workstation@
 @TM_GolemEnergyCore@

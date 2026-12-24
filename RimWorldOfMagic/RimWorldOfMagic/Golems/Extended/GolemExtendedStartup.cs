@@ -30,6 +30,12 @@ namespace TorannMagic.Golems.Extended
                 AccessTools.Method(typeof(Pawn), "PreApplyDamage"),
                 prefix: M(typeof(GolemParry), nameof(GolemParry.PreApplyDamage_Prefix)));
 
+            // Runeplate set
+            TryPatch(harmony, "runeplate golem damage",
+                AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage)),
+                prefix: M(typeof(GolemRuneplate), nameof(GolemRuneplate.TakeDamage_Prefix)),
+                finalizer: M(typeof(GolemRuneplate), nameof(GolemRuneplate.TakeDamage_Finalizer)));
+
             // Golem energy core
             Run("golem energy core comps", GolemEnergyCore.AddComps);
             TryPatch(harmony, "energy core bill only once",

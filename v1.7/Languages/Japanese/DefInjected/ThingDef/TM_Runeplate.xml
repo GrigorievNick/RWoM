@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_RuneplateArmor.label>ルーンプレートの鎧</TM_RuneplateArmor.label>
+  <TM_RuneplateArmor.description>ゴーレムを動かすものと同じルーンを刻んだ重装の板金鎧。着用したゴーレム使いに応え、その者が従えるすべてのゴーレムに力を届ける。\n\nエンチャント：最大エネルギー +20%\n\n着用者を主とし、同じマップの 12 マス以内にいるゴーレム：\n近接とアビリティのダメージ：+15%\n稼働中のエネルギー回復：基本消費の 25%\n休眠中の充填速度：+15%\n\nエネルギー回復はルーンプレートの兜やパイロン甲殻と加算され、最大 90%。着用者がダウンしている間、ゴーレムは効果を受けない。</TM_RuneplateArmor.description>
+  <TM_RuneplateHelm.label>ルーンプレートの兜</TM_RuneplateHelm.label>
+  <TM_RuneplateHelm.description>ゴーレムのルーンを刻んだ密閉型の兜。着用したゴーレム使いは傍らのゴーレムをすべて感じ取り、ゴーレムはより長く稼働し、より巧みに身を守る。\n\nエンチャント：エネルギー回復 +15%\n\n着用者を主とし、同じマップの 12 マス以内にいるゴーレム：\nパリィ確率：+10%\n稼働中のエネルギー回復：基本消費の 50%\n休眠中の充填速度：+25%\n\nエネルギー回復はルーンプレートの鎧やパイロン甲殻と加算され、最大 90%。着用者がダウンしている間、ゴーレムは効果を受けない。</TM_RuneplateHelm.description>
+</LanguageData>
