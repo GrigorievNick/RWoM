@@ -1,5 +1,5 @@
 ID: rwom_overview
-Title: A RimWorld of Magic: Aetheric
+Title: A RimWorld of Magic - Aetheric
 Description: Обзор классов, потоков эфира, Атласа колонии, контроля нежити и интеграций.
 
 ENDTAGS
@@ -8,6 +8,11 @@ ENDTAGS
 
 #Откройте Гримуар любого мага или воина для интерактивной энциклопедии или перейдите к разделам ниже:#
 
+~rwom_golems~
+~rwom_golem_types~
+~rwom_golem_upgrades~
+~rwom_golem_travel~
+~rwom_golem_ce~
 ~rwom_aether_flow~
 ~rwom_medieval_aether~
 ~rwom_necro_control~
