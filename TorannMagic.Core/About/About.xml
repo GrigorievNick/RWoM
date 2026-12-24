@@ -3,7 +3,7 @@
   <name>RWoM Core: Aetheric</name>
   <author>HUGINN</author>
   <packageId>huginn.rwom.core</packageId>
-  <modVersion>1.7.2.5</modVersion>
+  <modVersion>1.7.2.6</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>

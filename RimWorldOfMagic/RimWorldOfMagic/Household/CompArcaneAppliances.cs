@@ -772,26 +772,33 @@ namespace TorannMagic.Household
     public sealed class CompEnchantedBroomStand : CompArcaneAppliance
     {
         private const float Radius = 9f;
-        private static bool floatingMatChecked;
-        private static Material floatingBroomMat;
         private float lastSweepRealtime = -1f;
 
         protected override int WorkInterval => 180; // 3s at 1x speed, 1s at 3x speed
 
-        private static Material FloatingBroomMaterial
+        [StaticConstructorOnStartup]
+        private static class BroomAssets
         {
-            get
+            private static bool floatingMatChecked;
+            private static Material floatingBroomMat;
+
+            public static Material FloatingBroomMaterial
             {
-                if (!floatingMatChecked)
+                get
                 {
-                    floatingMatChecked = true;
-                    Texture2D tex = ContentFinder<Texture2D>.Get("Items/ArcaneHousehold/EnchantedBroomFloating", reportFailure: false);
-                    if (tex != null)
-                        floatingBroomMat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, Color.white);
+                    if (!floatingMatChecked)
+                    {
+                        floatingMatChecked = true;
+                        Texture2D tex = ContentFinder<Texture2D>.Get("Items/ArcaneHousehold/EnchantedBroomFloating", reportFailure: false);
+                        if (tex != null)
+                            floatingBroomMat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, Color.white);
+                    }
+                    return floatingBroomMat;
                 }
-                return floatingBroomMat;
             }
         }
+
+        private static Material FloatingBroomMaterial => BroomAssets.FloatingBroomMaterial;
 
         public override void PostDrawExtraSelectionOverlays()
             => GenDraw.DrawRadiusRing(parent.Position, Radius);

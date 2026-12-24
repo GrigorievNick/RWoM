@@ -1,186 +1,191 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-23",
-  "mods": [
-    {
-      "id": "content",
-      "packageId": "Torann.ARimworldOfMagic",
-      "workshopId": 3823345404,
-      "name": "A RimWorld of Magic",
-      "version": "1.7.2.118",
-      "updatedDate": "2026-12-23",
-      "changelog": [
-        {
-          "version": "1.7.2.118",
-          "date": "2026-12-23",
-          "note": "Classify Gunslinger and custom fighter hediffCost skills as Martial (suppress arcane VFX); add TM_GolemEnergyCore to magic quest rewards (5%) and settlement trade stock (10%); allow Paracyte to grow in darkness; add enemy progression stage-cap override and gene-matched multiclass settings (with 9-language TM_Multiclass parity); fix ChainLightning DrawStrikes skipped-slot padding."
-        },
-        {
-          "version": "1.7.2.117",
-          "date": "2026-12-23",
-          "note": "Community PR #31-#37 by GrigorievNick (Exiled Golemancer scenario, Arcane Aristocracy ideoligion with auto-pick & forced overwrite off by default, optional Medieval mecha golem research, 2->5 golems alignment across 9 languages, 20 crab carapaces, extra wood-axe upgrade, Brand Manager / Battle Branding / Brand magic use, slim Spell Bar & extended settings with 9-language parity, AA static cache resets, ScenarioLister.MarkDirty, v1.6 Keyed stub cleanup); Necromancer undead management window, colonist bar toggle & external resource multiplier compatibility; improved As above, So below II v3.0.3 multi-level & AetherFlow support (AB_MountainTop walkable fix, projectile guard, AetherFlow level isolation/risers); fixed Gladiator missing Grapple in Beta Class Progression Foundation."
-        },
-        {
-          "version": "1.7.2.116",
-          "date": "2026-12-23",
-          "note": "Full early-game & cross-system overhaul (P0-P3 + Frost Tree & Knowledge Planter): P0 fixes (TM_InfernalRift void emitter, TM_GolemEnchant_arcaneRes -> TM_ArcaneResistance, ElementalRift Mathf.Max, TM_NecroControlObelisk aether slot tax & list, medievalAtlasRecipes/enableAetherFlow sync, ClassTomeLabels.Restore, WeatherMage guards, Wiki Aether hiding, TM_AtlasCoreShard contract); P1 early-game bridge (guaranteed starting magicyte vein, research-free weathervane/brazier, campfire/arcane stove mana recipes, TM_BrewManaPotion_ArcaneStove -> TM_Enchanting, pomana sowMinSkill 4, golem craft costs 20/60, tier-1 scroll/staff trade tags, Arcane Bandits 200, Colony Atlas MainButtonWorker); P2 cross-system synergy (ElementalReactionSystem expansion, TM_StuffPower_ArcaneResistance on 7 vanilla/DLC materials incl. Leather_Thrumbo + TM_KnowledgeWood, MageHunterSuppression + CompSpellItem, CompManaSiphon, trader stock updates incl. TM_GolemEnergyCore tradeable); Section 8 cold-biome Knowledge (6-stage Frost Tree of Knowledge, Knowledge Planter with centered tree rendering, Memory Crystal Node + 3 recipes, 8 custom PNG sprites, 9-language DefInjected); P3 storyline & toggles (GameComponent_RWoMCampaign & ChoiceLetter_RWoMStory covering Leyline Whispers, Academy, legacy MageTower, Worlds Collide, Spirit Covenant; Chronicle Wiki tab; 5 new Settings toggles; 9-language TM_Campaign.xml); Aether Reservoir AutoBuffer/VentOut external-consumer fix."
-        },
-        {
-          "version": "1.7.2.115",
-          "date": "2026-12-23",
-          "note": "Demon Assault rework (TM_DemonFaction, Infernal Rift objective, rain/Light/Frost weaknesses, rebalanced lesser/greater demons, telegraphed strikes, AI cooldown/taunt fixes); unified Arcane Resistance & defense pipeline (patchable TM_ArcaneResistance stat for pawns/creatures/apparel and TM_StuffPower_ArcaneResistance for leathers/materials, fixed physical TM_* damage filter, deterministic Layer 0-3 priority, optional Aether Flow modifiers, visible Harmony/Arcane stats on Demons/Elementals/Skeletal/Sentinels/Spirit Animals/Hollow Golem, DamageDef & StuffPower_Armor_Harmony cleanup); Grimoire Class Aura selector (Auto/Hidden/owned class, saved per pawn, fixes Arcanist Auto priority); fix material (stuff) picker skipped inside RWoM Designator_Dropdown (Aether walls & doors). All new UI strings localized across 9 languages."
-        },
-        {
-          "version": "1.7.2.114",
-          "date": "2026-12-23",
-          "note": "1.7: Fix CompAbilityUserMight.InitializeSkill() PostLoadInit NRE for non-Might custom-class pawns; add enableCollapsibleSpellBar option (Display Options, 9 languages); wake sleeping golems for Dialog_EnterPortal and fix TransferableOneWayWidget.CacheTransferables lazy IEnumerable hiding golems in caravan/portal UI; add Aether Appliances & Aether Realms tables/loot rates to Grimoire Wiki (9 languages); soft-edge fade in TM_PlumeEruption shader. 1.6: Fix fatal ReadingPolicyDatabase.GenerateStartingPolicies() thingClass=null crash by removing incompatible GolemsExtended defs/patches and two missing ITab refs from v1.6/ to match the v1.6 assembly."
-        },
-        {
-          "version": "1.7.2.113",
-          "date": "2026-12-22",
-          "note": "Fixed world-map Aether Currents layer, front markers, and planetary HUD bleeding onto Odyssey orbital maps (WorldRenderMode.Background); restored local F7 overlay and F8 sub-mode cycling on orbital maps."
-        },
-        {
-          "version": "1.7.2.112",
-          "date": "2026-12-22",
-          "note": "Attenuated Orbital Aether Currents on OrbitLayer; DesignatorDropdownGroupDef cleanup for TM_RWoM (9 core + Odyssey groups, 9-language labels); split Odyssey buildings into RWoM Ship (TM_RWoM_Odyssey) tab; optional medievalAtlasRecipes toggle for Colony Heart & Sub-Core (no Plasteel/Components; uses DankPyon_IronIngot with Medieval Overhaul)."
-        },
-        {
-          "version": "1.7.2.111",
-          "date": "2026-12-22",
-          "note": "Community features by GrigorievNick (PR #25-#30), optimized & localized across 9 languages: Crab Hauler Carrier carapace (wing of 2-5 sphere golems, Wing Runes, assembly, rebuild), Mana Well carapace, Collapsible Spell Bar (coexists with Ability Bar loadouts), Brand Manager (Grimoire Brands window, Health tab right-click dispel, 1h apart auto-dispel), Battle Branding with 20% mana/regen guard, live brands counting as magic use for precepts, and Wood Golem woodcutter's axe upgrade (Plant cutting). Includes hot-path optimizations (O(1) indexes, lcm(60,250) fix, Pawn.GetChildHolders fast-skip, zero-alloc scans, StaticConstructorOnStartup & headless World guards)."
-        },
-        {
-          "version": "1.7.2.110",
-          "date": "2026-12-22",
-          "note": "Performance overhaul (Golem AI Stages 1-4: attack-target cache scans, zero-alloc workstation/UI loops, local ThinkNode state, radial patterns, batched energy regen & Caravan check; SpiritRebirthIndex & AcademyDormantIndex old-save-compatible fast paths; hot caches for ClassIdentity, SpiritHostedAura, SpiritHostedTechnoBit, AetherFlow neutral air & off-map pawns; RimThreaded receipt contract preserved), desiccated Elemental corpse reload NRE fix, Mastery Tome quest popup letters with camera jump targets (9 languages), and Aether Conduit BelowTerrain layer fix with conduit selection highlights & Wiki/Codex updates."
-        },
-        {
-          "version": "1.7.2.109",
-          "date": "2026-12-21",
-          "note": "Hotfix: Rune Carving surgery guard now preserves forced right-click context during WorkGiver_DoBill.JobOnThing and Bill.PawnAllowedToStartAnew, emits localized failure reasons across all 9 languages (TM_RuneGuard_DoctorDisabled, TM_RuneGuard_LowSkill, TM_RuneGuard_Incapable) instead of failing silently, and avoids duplicate TM_RuneGuard keys."
-        },
-        {
-          "version": "1.7.2.108",
-          "date": "2026-12-21",
-          "note": "Golems Extended by GrigorievNick (PR #9-#24: Ghost, Bone, Crab Hauler, Magic/Ward/Mana Sphere golems, Mana Concentrator, energy core, runes, gem enchanting, Brand: Melee/Arcane, labor, parry, caravan wake, tabs, rest/energy bar, proximity trap fix); structured Grimoire progression & trials panel; Kure's Explorer spell-learning & Reaper Scorn (TM_Malice*) stamina fixes; drafted Hollow Golem gizmo & UnnamedDef workstation fixes; resource bar color picker, Body Modder prosthetics toggle, magic-hand rings, IAetherPipeConsumer API, Combat Extended double-wall embrasure permeability (82%); 9-language parity for Golems Extended & Grimoire panel"
-        },
-        {
-          "version": "1.7.2.107",
-          "date": "2026-12-20",
-          "note": "Settings Hub 7-tab overhaul with 9-language tooltips and 3 runtime fixes (AIFighterMarking, cameraSnap, deathExplosionRadius); Grimoire Waylith GLSL shader spell preview theater; Stamina regen fixes (needMultiplier, arrow, clamp, full-bar rate, orphaned Need cache, lastGainPct save); martial class PostExposeData learned/Beta guard and Monk ChiBurst leak fix"
-        }
-      ]
-    },
-    {
-      "id": "core",
-      "packageId": "huginn.rwom.core",
-      "workshopId": 3833946439,
-      "name": "RWoM Core",
-      "version": "1.7.2.5",
-      "updatedDate": "2026-12-19",
-      "changelog": [
-        {
-          "version": "1.7.2.5",
-          "date": "2026-12-19",
-          "note": "Renamed to Aetheric and updated workshop preview artwork"
-        },
-        {
-          "version": "1.7.2.4",
-          "date": "2026-12-18",
-          "note": "Discord invite banner in About description"
-        },
-        {
-          "version": "1.7.2.3",
-          "date": "2026-11-28",
-          "note": "Shared core framework updates, synchronization primitives, and RimWorld 1.7 Waylith runtime stability."
-        }
-      ]
-    },
-    {
-      "id": "integrations",
-      "packageId": "huginn.rwom.integrations",
-      "workshopId": 3833946677,
-      "name": "RWoM Integrations",
-      "version": "1.7.2.39",
-      "updatedDate": "2026-12-23",
-      "changelog": [
-        {
-          "version": "1.7.2.39",
-          "date": "2026-12-23",
-          "note": "Community PR #10-#11 by GrigorievNick: Combat Extended support for the RoM golems series (CE melee stats, body shapes, stone golem smash, Brand: Melee CE parry/counter, VMM brand root loaded only without CE), rescaled golem MeleeParryChance for CE StatPart_NonHumanParry & postProcessCurve, and 8 non-English DefInjected translations for MO, Epochs, VMM, and CE compat patches."
-        },
-        {
-          "version": "1.7.2.38",
-          "date": "2026-12-23",
-          "note": "Golems Extended mod integrations by GrigorievNick (PR #8-#9: Exiled Golemancer scenario with Medieval Overhaul & Epochs Golems; Brand: Melee raises Vanilla Melee Modes parry & counter); Isekai RPG Leveling RoM tree compatibility patches; added As above, So below II (astryl.AsAboveSoBelow2) to loadAfter."
-        },
-        {
-          "version": "1.7.2.37",
-          "date": "2026-12-23",
-          "note": "Register RWoM: Aether Appliances and RWoM: Aether Realms with In-game wiki when active."
-        },
-        {
-          "version": "1.7.2.36",
-          "date": "2026-12-22",
-          "note": "Added VGE TM_GiantMagicalThruster (3x3, 4-view art, linked to GravEngine/TM_MagicalGravEngine/VGE engines, placed in RWoM Ship tab & thruster dropdown) and Royalty throne-room brazier compatibility for TM_AetherDraftBrazier."
-        },
-        {
-          "version": "1.7.2.35",
-          "date": "2026-12-21",
-          "note": "Golem mod integrations by GrigorievNick (PR #3-#7): Rules of Engagement master stance & pace, Vanilla Melee Modes stone golem parry adapter, Medieval Overhaul wild golem energy core drops & silk/mecha benches, and Magic Sphere gem support for Medieval Overhaul & House Doyle"
-        },
-        {
-          "version": "1.7.2.34",
-          "date": "2026-12-20",
-          "note": "RimHUD widgets, [LFS] UI Rethemed modules, Alpha Books Ruined Library patch, In-game wiki integration (12 EN/RU pages), Colonist Bar & map label class icon compat (CM Color Coded Mood Bar & Colony Groups), and full Turkish localization"
-        },
-        {
-          "version": "1.7.2.33",
-          "date": "2026-12-19",
-          "note": "Renamed to Aetheric and updated workshop preview artwork"
-        },
-        {
-          "version": "1.7.2.32",
-          "date": "2026-12-18",
-          "note": "Discord invite banner in About description"
-        },
-        {
-          "version": "1.7.2.31",
-          "date": "2026-12-16",
-          "note": "Expand Jewelry (kikohi.jewelry) 1:1 Diamond/Ruby/Sapphire gem substitution to all 12 Jade-consuming Arcane Prosthetic & Implanter recipes (56 RWoM recipes total) with legacy bill filter preservation and AbilityAI ritual autocast guard"
-        },
-        {
-          "version": "1.7.2.30",
-          "date": "2026-12-15",
-          "note": "Fix TM_Royalty_ArchiveMarket orbital trader arrival null TitleRequiredToTrade {0_label} grammar error, enforce ArchiveTradeShip permit gate via CanCommunicateWith, and add RimLayersAdapter for cross-floor embrasure sill height & adjacent cover lean-over"
-        },
-        {
-          "version": "1.7.2.29",
-          "date": "2026-12-14",
-          "note": "Register Multiplayer sync for RespecSkillPoints alongside Atmosphere Overhaul adapter, EcosystemIntegrations SafeIsHostile self-faction guard, and 8-language parity."
-        },
-        {
-          "version": "1.7.2.28",
-          "date": "2026-12-14",
-          "note": "Fix EcosystemIntegrations SafeIsHostile self-faction RelationWith error during Weather Mage Fertile Rain."
-        }
-      ]
-    },
-    {
-      "id": "kure",
-      "packageId": "Kure.AROM",
-      "workshopId": 3823397177,
-      "name": "Kure's Rimworld of Magic Class Expansion Pack (1.7)",
-      "version": "",
-      "updatedDate": "2026-12-14",
-      "changelog": [
-        {
-          "version": "1.7",
-          "date": "2026-12-14",
-          "note": "RimWorld 1.7 compatibility updates for Kure's expansion classes, Troubadour songs, and multi-class progression."
-        }
-      ]
-    }
-  ]
+    "schemaVersion":  1,
+    "updatedAt":  "2026-12-24",
+    "mods":  [
+                 {
+                     "id":  "content",
+                     "packageId":  "Torann.ARimworldOfMagic",
+                     "workshopId":  3823345404,
+                     "name":  "A RimWorld of Magic",
+                     "version":  "1.7.2.119",
+                     "updatedDate":  "2026-12-24",
+                     "changelog":  [
+                                       {
+                                           "version":  "1.7.2.119",
+                                           "date":  "2026-12-24",
+                                           "note":  "Arcane Stove rework (internal ingredient chamber, recipe picker incl. 6 alchemy/culinary recipes, 0.5h cycle, auto-hauler, missing-ingredients readout); Enchanted Broom Stand fix + animated hovering Variant #6 sprite; Tree of Knowledge starvation withering toggle (9 languages); Wild Mana Bloom map cap \u0026 spacing settings; FIFO undead Flesh Development plan + apply-to-all \u0026 native ThingFilter corpse filter; deep perf pass (streamline mesh GC -85.1%, viscous solver 2.5x, hollow golem mote churn -72.6%, tick alloc cuts); support spheres \u0026 ghost golem melee disabled; Gladiator Foundation TM_Grapple backfill; scoped hideUndeadOnColonistBar \u0026 MO-less research cleanup; forward IAetherPipeConsumer to Core \u0026 emit AetherSilenceDetonated."
+                                       },
+                                       {
+                                           "version":  "1.7.2.118",
+                                           "date":  "2026-12-23",
+                                           "note":  "Classify Gunslinger and custom fighter hediffCost skills as Martial (suppress arcane VFX); add TM_GolemEnergyCore to magic quest rewards (5%) and settlement trade stock (10%); allow Paracyte to grow in darkness; add enemy progression stage-cap override and gene-matched multiclass settings (with 9-language TM_Multiclass parity); fix ChainLightning DrawStrikes skipped-slot padding."
+                                       },
+                                       {
+                                           "version":  "1.7.2.117",
+                                           "date":  "2026-12-23",
+                                           "note":  "Community PR #31-#37 by GrigorievNick (Exiled Golemancer scenario, Arcane Aristocracy ideoligion with auto-pick \u0026 forced overwrite off by default, optional Medieval mecha golem research, 2-\u003e5 golems alignment across 9 languages, 20 crab carapaces, extra wood-axe upgrade, Brand Manager / Battle Branding / Brand magic use, slim Spell Bar \u0026 extended settings with 9-language parity, AA static cache resets, ScenarioLister.MarkDirty, v1.6 Keyed stub cleanup); Necromancer undead management window, colonist bar toggle \u0026 external resource multiplier compatibility; improved As above, So below II v3.0.3 multi-level \u0026 AetherFlow support (AB_MountainTop walkable fix, projectile guard, AetherFlow level isolation/risers); fixed Gladiator missing Grapple in Beta Class Progression Foundation."
+                                       },
+                                       {
+                                           "version":  "1.7.2.116",
+                                           "date":  "2026-12-23",
+                                           "note":  "Full early-game \u0026 cross-system overhaul (P0-P3 + Frost Tree \u0026 Knowledge Planter): P0 fixes (TM_InfernalRift void emitter, TM_GolemEnchant_arcaneRes -\u003e TM_ArcaneResistance, ElementalRift Mathf.Max, TM_NecroControlObelisk aether slot tax \u0026 list, medievalAtlasRecipes/enableAetherFlow sync, ClassTomeLabels.Restore, WeatherMage guards, Wiki Aether hiding, TM_AtlasCoreShard contract); P1 early-game bridge (guaranteed starting magicyte vein, research-free weathervane/brazier, campfire/arcane stove mana recipes, TM_BrewManaPotion_ArcaneStove -\u003e TM_Enchanting, pomana sowMinSkill 4, golem craft costs 20/60, tier-1 scroll/staff trade tags, Arcane Bandits 200, Colony Atlas MainButtonWorker); P2 cross-system synergy (ElementalReactionSystem expansion, TM_StuffPower_ArcaneResistance on 7 vanilla/DLC materials incl. Leather_Thrumbo + TM_KnowledgeWood, MageHunterSuppression + CompSpellItem, CompManaSiphon, trader stock updates incl. TM_GolemEnergyCore tradeable); Section 8 cold-biome Knowledge (6-stage Frost Tree of Knowledge, Knowledge Planter with centered tree rendering, Memory Crystal Node + 3 recipes, 8 custom PNG sprites, 9-language DefInjected); P3 storyline \u0026 toggles (GameComponent_RWoMCampaign \u0026 ChoiceLetter_RWoMStory covering Leyline Whispers, Academy, legacy MageTower, Worlds Collide, Spirit Covenant; Chronicle Wiki tab; 5 new Settings toggles; 9-language TM_Campaign.xml); Aether Reservoir AutoBuffer/VentOut external-consumer fix."
+                                       },
+                                       {
+                                           "version":  "1.7.2.115",
+                                           "date":  "2026-12-23",
+                                           "note":  "Demon Assault rework (TM_DemonFaction, Infernal Rift objective, rain/Light/Frost weaknesses, rebalanced lesser/greater demons, telegraphed strikes, AI cooldown/taunt fixes); unified Arcane Resistance \u0026 defense pipeline (patchable TM_ArcaneResistance stat for pawns/creatures/apparel and TM_StuffPower_ArcaneResistance for leathers/materials, fixed physical TM_* damage filter, deterministic Layer 0-3 priority, optional Aether Flow modifiers, visible Harmony/Arcane stats on Demons/Elementals/Skeletal/Sentinels/Spirit Animals/Hollow Golem, DamageDef \u0026 StuffPower_Armor_Harmony cleanup); Grimoire Class Aura selector (Auto/Hidden/owned class, saved per pawn, fixes Arcanist Auto priority); fix material (stuff) picker skipped inside RWoM Designator_Dropdown (Aether walls \u0026 doors). All new UI strings localized across 9 languages."
+                                       },
+                                       {
+                                           "version":  "1.7.2.114",
+                                           "date":  "2026-12-23",
+                                           "note":  "1.7: Fix CompAbilityUserMight.InitializeSkill() PostLoadInit NRE for non-Might custom-class pawns; add enableCollapsibleSpellBar option (Display Options, 9 languages); wake sleeping golems for Dialog_EnterPortal and fix TransferableOneWayWidget.CacheTransferables lazy IEnumerable hiding golems in caravan/portal UI; add Aether Appliances \u0026 Aether Realms tables/loot rates to Grimoire Wiki (9 languages); soft-edge fade in TM_PlumeEruption shader. 1.6: Fix fatal ReadingPolicyDatabase.GenerateStartingPolicies() thingClass=null crash by removing incompatible GolemsExtended defs/patches and two missing ITab refs from v1.6/ to match the v1.6 assembly."
+                                       },
+                                       {
+                                           "version":  "1.7.2.113",
+                                           "date":  "2026-12-22",
+                                           "note":  "Fixed world-map Aether Currents layer, front markers, and planetary HUD bleeding onto Odyssey orbital maps (WorldRenderMode.Background); restored local F7 overlay and F8 sub-mode cycling on orbital maps."
+                                       },
+                                       {
+                                           "version":  "1.7.2.112",
+                                           "date":  "2026-12-22",
+                                           "note":  "Attenuated Orbital Aether Currents on OrbitLayer; DesignatorDropdownGroupDef cleanup for TM_RWoM (9 core + Odyssey groups, 9-language labels); split Odyssey buildings into RWoM Ship (TM_RWoM_Odyssey) tab; optional medievalAtlasRecipes toggle for Colony Heart \u0026 Sub-Core (no Plasteel/Components; uses DankPyon_IronIngot with Medieval Overhaul)."
+                                       },
+                                       {
+                                           "version":  "1.7.2.111",
+                                           "date":  "2026-12-22",
+                                           "note":  "Community features by GrigorievNick (PR #25-#30), optimized \u0026 localized across 9 languages: Crab Hauler Carrier carapace (wing of 2-5 sphere golems, Wing Runes, assembly, rebuild), Mana Well carapace, Collapsible Spell Bar (coexists with Ability Bar loadouts), Brand Manager (Grimoire Brands window, Health tab right-click dispel, 1h apart auto-dispel), Battle Branding with 20% mana/regen guard, live brands counting as magic use for precepts, and Wood Golem woodcutter\u0027s axe upgrade (Plant cutting). Includes hot-path optimizations (O(1) indexes, lcm(60,250) fix, Pawn.GetChildHolders fast-skip, zero-alloc scans, StaticConstructorOnStartup \u0026 headless World guards)."
+                                       },
+                                       {
+                                           "version":  "1.7.2.110",
+                                           "date":  "2026-12-22",
+                                           "note":  "Performance overhaul (Golem AI Stages 1-4: attack-target cache scans, zero-alloc workstation/UI loops, local ThinkNode state, radial patterns, batched energy regen \u0026 Caravan check; SpiritRebirthIndex \u0026 AcademyDormantIndex old-save-compatible fast paths; hot caches for ClassIdentity, SpiritHostedAura, SpiritHostedTechnoBit, AetherFlow neutral air \u0026 off-map pawns; RimThreaded receipt contract preserved), desiccated Elemental corpse reload NRE fix, Mastery Tome quest popup letters with camera jump targets (9 languages), and Aether Conduit BelowTerrain layer fix with conduit selection highlights \u0026 Wiki/Codex updates."
+                                       },
+                                       {
+                                           "version":  "1.7.2.109",
+                                           "date":  "2026-12-21",
+                                           "note":  "Hotfix: Rune Carving surgery guard now preserves forced right-click context during WorkGiver_DoBill.JobOnThing and Bill.PawnAllowedToStartAnew, emits localized failure reasons across all 9 languages (TM_RuneGuard_DoctorDisabled, TM_RuneGuard_LowSkill, TM_RuneGuard_Incapable) instead of failing silently, and avoids duplicate TM_RuneGuard keys."
+                                       },
+                                       {
+                                           "version":  "1.7.2.108",
+                                           "date":  "2026-12-21",
+                                           "note":  "Golems Extended by GrigorievNick (PR #9-#24: Ghost, Bone, Crab Hauler, Magic/Ward/Mana Sphere golems, Mana Concentrator, energy core, runes, gem enchanting, Brand: Melee/Arcane, labor, parry, caravan wake, tabs, rest/energy bar, proximity trap fix); structured Grimoire progression \u0026 trials panel; Kure\u0027s Explorer spell-learning \u0026 Reaper Scorn (TM_Malice*) stamina fixes; drafted Hollow Golem gizmo \u0026 UnnamedDef workstation fixes; resource bar color picker, Body Modder prosthetics toggle, magic-hand rings, IAetherPipeConsumer API, Combat Extended double-wall embrasure permeability (82%); 9-language parity for Golems Extended \u0026 Grimoire panel"
+                                       }
+                                   ]
+                 },
+                 {
+                     "id":  "core",
+                     "packageId":  "huginn.rwom.core",
+                     "workshopId":  3833946439,
+                     "name":  "RWoM Core",
+                     "version":  "1.7.2.6",
+                     "updatedDate":  "2026-12-24",
+                     "changelog":  [
+                                       {
+                                           "version":  "1.7.2.6",
+                                           "date":  "2026-12-24",
+                                           "note":  "Expose IAetherPipeConsumer contract and AetherSilenceDetonated event in the public Core API for addon interoperability."
+                                       },
+                                       {
+                                           "version":  "1.7.2.5",
+                                           "date":  "2026-12-19",
+                                           "note":  "Renamed to Aetheric and updated workshop preview artwork"
+                                       },
+                                       {
+                                           "version":  "1.7.2.4",
+                                           "date":  "2026-12-18",
+                                           "note":  "Discord invite banner in About description"
+                                       },
+                                       {
+                                           "version":  "1.7.2.3",
+                                           "date":  "2026-11-28",
+                                           "note":  "Shared core framework updates, synchronization primitives, and RimWorld 1.7 Waylith runtime stability."
+                                       }
+                                   ]
+                 },
+                 {
+                     "id":  "integrations",
+                     "packageId":  "huginn.rwom.integrations",
+                     "workshopId":  3833946677,
+                     "name":  "RWoM Integrations",
+                     "version":  "1.7.2.40",
+                     "updatedDate":  "2026-12-24",
+                     "changelog":  [
+                                       {
+                                           "version":  "1.7.2.40",
+                                           "date":  "2026-12-24",
+                                           "note":  "Add Smart Colony Groups class icon adapter (Ribbon.DrawCaption)."
+                                       },
+                                       {
+                                           "version":  "1.7.2.39",
+                                           "date":  "2026-12-23",
+                                           "note":  "Community PR #10-#11 by GrigorievNick: Combat Extended support for the RoM golems series (CE melee stats, body shapes, stone golem smash, Brand: Melee CE parry/counter, VMM brand root loaded only without CE), rescaled golem MeleeParryChance for CE StatPart_NonHumanParry \u0026 postProcessCurve, and 8 non-English DefInjected translations for MO, Epochs, VMM, and CE compat patches."
+                                       },
+                                       {
+                                           "version":  "1.7.2.38",
+                                           "date":  "2026-12-23",
+                                           "note":  "Golems Extended mod integrations by GrigorievNick (PR #8-#9: Exiled Golemancer scenario with Medieval Overhaul \u0026 Epochs Golems; Brand: Melee raises Vanilla Melee Modes parry \u0026 counter); Isekai RPG Leveling RoM tree compatibility patches; added As above, So below II (astryl.AsAboveSoBelow2) to loadAfter."
+                                       },
+                                       {
+                                           "version":  "1.7.2.37",
+                                           "date":  "2026-12-23",
+                                           "note":  "Register RWoM: Aether Appliances and RWoM: Aether Realms with In-game wiki when active."
+                                       },
+                                       {
+                                           "version":  "1.7.2.36",
+                                           "date":  "2026-12-22",
+                                           "note":  "Added VGE TM_GiantMagicalThruster (3x3, 4-view art, linked to GravEngine/TM_MagicalGravEngine/VGE engines, placed in RWoM Ship tab \u0026 thruster dropdown) and Royalty throne-room brazier compatibility for TM_AetherDraftBrazier."
+                                       },
+                                       {
+                                           "version":  "1.7.2.35",
+                                           "date":  "2026-12-21",
+                                           "note":  "Golem mod integrations by GrigorievNick (PR #3-#7): Rules of Engagement master stance \u0026 pace, Vanilla Melee Modes stone golem parry adapter, Medieval Overhaul wild golem energy core drops \u0026 silk/mecha benches, and Magic Sphere gem support for Medieval Overhaul \u0026 House Doyle"
+                                       },
+                                       {
+                                           "version":  "1.7.2.34",
+                                           "date":  "2026-12-20",
+                                           "note":  "RimHUD widgets, [LFS] UI Rethemed modules, Alpha Books Ruined Library patch, In-game wiki integration (12 EN/RU pages), Colonist Bar \u0026 map label class icon compat (CM Color Coded Mood Bar \u0026 Colony Groups), and full Turkish localization"
+                                       },
+                                       {
+                                           "version":  "1.7.2.33",
+                                           "date":  "2026-12-19",
+                                           "note":  "Renamed to Aetheric and updated workshop preview artwork"
+                                       },
+                                       {
+                                           "version":  "1.7.2.32",
+                                           "date":  "2026-12-18",
+                                           "note":  "Discord invite banner in About description"
+                                       },
+                                       {
+                                           "version":  "1.7.2.31",
+                                           "date":  "2026-12-16",
+                                           "note":  "Expand Jewelry (kikohi.jewelry) 1:1 Diamond/Ruby/Sapphire gem substitution to all 12 Jade-consuming Arcane Prosthetic \u0026 Implanter recipes (56 RWoM recipes total) with legacy bill filter preservation and AbilityAI ritual autocast guard"
+                                       },
+                                       {
+                                           "version":  "1.7.2.30",
+                                           "date":  "2026-12-15",
+                                           "note":  "Fix TM_Royalty_ArchiveMarket orbital trader arrival null TitleRequiredToTrade {0_label} grammar error, enforce ArchiveTradeShip permit gate via CanCommunicateWith, and add RimLayersAdapter for cross-floor embrasure sill height \u0026 adjacent cover lean-over"
+                                       },
+                                       {
+                                           "version":  "1.7.2.29",
+                                           "date":  "2026-12-14",
+                                           "note":  "Register Multiplayer sync for RespecSkillPoints alongside Atmosphere Overhaul adapter, EcosystemIntegrations SafeIsHostile self-faction guard, and 8-language parity."
+                                       }
+                                   ]
+                 },
+                 {
+                     "id":  "kure",
+                     "packageId":  "Kure.AROM",
+                     "workshopId":  3823397177,
+                     "name":  "Kure\u0027s Rimworld of Magic Class Expansion Pack (1.7)",
+                     "version":  "",
+                     "updatedDate":  "2026-12-14",
+                     "changelog":  [
+                                       {
+                                           "version":  "1.7",
+                                           "date":  "2026-12-14",
+                                           "note":  "RimWorld 1.7 compatibility updates for Kure\u0027s expansion classes, Troubadour songs, and multi-class progression."
+                                       }
+                                   ]
+                 }
+             ]
 }
