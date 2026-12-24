@@ -249,6 +249,170 @@ internal static class FleshProgressTests
             Check.Equal(2, forData.SkillPoints, "foreign SP untouched");
             Check.Equal(1, forData.GetRank(FleshSkill.Devour), "foreign ranks untouched");
         });
+        yield return new("FleshProgress.CorpseFilterAllowsByDefaultAndFiltersOnTopOfSafety", _ => {
+            var prevGame = Current.Game;
+            var game = (Game)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            game.questManager = new RimWorld.QuestManager();
+            Current.Game = game;
+            try {
+                var playerFaction = new RimWorld.Faction { loadID = 1, def = new RimWorld.FactionDef { isPlayer = true } };
+                var hostileFaction = new RimWorld.Faction { loadID = 2, def = new RimWorld.FactionDef { isPlayer = false, permanentEnemy = true } };
+                // Mark factions hostile via relation
+                typeof(RimWorld.Faction).GetField("relations", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                    ?.SetValue(hostileFaction, new List<RimWorld.FactionRelation> { new() { other = playerFaction, kind = RimWorld.FactionRelationKind.Hostile } });
+                typeof(RimWorld.Faction).GetField("relations", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                    ?.SetValue(playerFaction, new List<RimWorld.FactionRelation> { new() { other = hostileFaction, kind = RimWorld.FactionRelationKind.Hostile } });
+
+                var undead = OwnedPawn(playerFaction, "TM_UndeadHD", null);
+                var data = FleshRepository.Ensure(undead);
+
+                var allowedDef = UninitializedThingDef("TMTest_CorpseAllowed", typeof(Corpse));
+                var blockedDef = UninitializedThingDef("TMTest_CorpseBlocked", typeof(Corpse));
+                var valuableDef = UninitializedThingDef("TMTest_CorpseValuable", typeof(Corpse));
+
+                var allowedCorpse = TestCorpse(allowedDef, hostileFaction, isAnimal: false, valuable: false);
+                var blockedCorpse = TestCorpse(blockedDef, hostileFaction, isAnimal: false, valuable: false);
+                var valuableCorpse = TestCorpse(valuableDef, null, isAnimal: true, valuable: true);
+
+                // Null filter preserves legacy allow-all behavior (still respecting ProtectValuableCorpses).
+                Check.NotNull(allowedCorpse.InnerPawn, "allowedCorpse.InnerPawn");
+                Check.Same(hostileFaction, allowedCorpse.InnerPawn.Faction, "allowedCorpse faction");
+                Check.Equal(true, RimWorld.FactionUtility.HostileTo(hostileFaction, playerFaction), "hostileFaction.HostileTo(playerFaction)");
+                Check.Equal(true, JobGiver_UndeadScavenge.UnprotectedBody(undead, allowedCorpse), "UnprotectedBody A");
+                Check.Equal(false, JobGiver_UndeadScavenge.IsClaimedByColony(allowedCorpse), "IsClaimedByColony A");
+                Check.Equal(false, JobGiver_UndeadScavenge.IsValuableCorpse(allowedCorpse), "IsValuableCorpse A");
+                Check.Equal(true, JobGiver_UndeadScavenge.EligibleForAutoDevour(undead, data, allowedCorpse), "null filter allows A");
+                Check.Equal(true, JobGiver_UndeadScavenge.EligibleForAutoDevour(undead, data, blockedCorpse), "null filter allows B");
+                Check.Equal(false, JobGiver_UndeadScavenge.EligibleForAutoDevour(undead, data, valuableCorpse), "ProtectValuable blocks valuable corpse even with null filter");
+
+                // Custom filter restricts to allowedDef & valuableDef only.
+                var filter = new ThingFilter();
+                filter.SetDisallowAll();
+                filter.SetAllow(allowedDef, true);
+                filter.SetAllow(valuableDef, true);
+                FleshActions.SetCorpseFilter(undead, filter);
+
+                // Mutating the caller's filter must not leak into saved state (cloning contract).
+                filter.SetAllow(allowedDef, false);
+
+                Check.Equal(true, JobGiver_UndeadScavenge.EligibleForAutoDevour(undead, data, allowedCorpse), "cloned filter allows A");
+                Check.Equal(false, JobGiver_UndeadScavenge.EligibleForAutoDevour(undead, data, blockedCorpse), "custom filter blocks B");
+                Check.Equal(false, JobGiver_UndeadScavenge.EligibleForAutoDevour(undead, data, valuableCorpse), "ProtectValuable still wins on top of custom filter");
+
+                // Turning off ProtectValuable lets the allowed valuable corpse through.
+                data.ProtectValuableCorpses = false;
+                Check.Equal(true, JobGiver_UndeadScavenge.EligibleForAutoDevour(undead, data, valuableCorpse), "valuable allowed once protection is disabled");
+            } finally {
+                Current.Game = prevGame;
+            }
+        });
+        yield return new("FleshProgress.CorpseFilterApplyToAllOwnedAndResetRespectsOwner", _ => {
+            var playerFaction = new RimWorld.Faction { def = new RimWorld.FactionDef { isPlayer = true } };
+            var ownerA = OwnedPawn(playerFaction, null, null);
+            var ownerB = OwnedPawn(playerFaction, null, null);
+            var u1 = OwnedPawn(playerFaction, "TM_UndeadHD", ownerA);
+            var u2 = OwnedPawn(playerFaction, "TM_UndeadHD", ownerA);
+            var foreign = OwnedPawn(playerFaction, "TM_UndeadHD", ownerB);
+
+            var d1 = FleshRepository.Ensure(u1);
+            var d2 = FleshRepository.Ensure(u2);
+            var dF = FleshRepository.Ensure(foreign);
+
+            var defA = UninitializedThingDef("TMTest_CorpseScopeA", typeof(Corpse));
+            var filter = new ThingFilter();
+            filter.SetDisallowAll();
+            filter.SetAllow(defA, true);
+
+            Check.Equal(false, FleshActions.AnyOwnedCustomCorpseFilter(ownerA), "initially no custom filter");
+            Check.Equal<Pawn?>(null, FleshActions.FirstOwnedUndeadWithCorpseFilter(ownerA), "initially no filter template");
+
+            int applied = FleshActions.ApplyCorpseFilterToAllOwned(ownerA, filter);
+            Check.Equal(2, applied, "both ownerA undead updated");
+            Check.NotNull(d1.DevourCorpseFilter, "u1 filter set");
+            Check.NotNull(d2.DevourCorpseFilter, "u2 filter set");
+            Check.Equal(true, d1.DevourCorpseFilter!.Allows(defA), "u1 allows defA");
+            Check.Equal(true, d2.DevourCorpseFilter!.Allows(defA), "u2 allows defA");
+            Check.Equal<ThingFilter?>(null, dF.DevourCorpseFilter, "foreign undead untouched");
+            var template = FleshActions.FirstOwnedUndeadWithCorpseFilter(ownerA);
+            Check.Equal(true, ReferenceEquals(template, u1) || ReferenceEquals(template, u2), "template found among ownerA undead");
+
+            // Ensure u1 and u2 hold independent clones.
+            d1.DevourCorpseFilter.SetAllow(defA, false);
+            Check.Equal(true, d2.DevourCorpseFilter.Allows(defA), "u2 clone isolated from u1 mutation");
+
+            int reset = FleshActions.ResetCorpseFilterForAllOwned(ownerA);
+            Check.Equal(2, reset, "both ownerA undead reset");
+            Check.Equal<ThingFilter?>(null, d1.DevourCorpseFilter, "u1 reset to null");
+            Check.Equal<ThingFilter?>(null, d2.DevourCorpseFilter, "u2 reset to null");
+        });
+        yield return new("FleshProgress.CorpseFilterScribeRoundTrip", fixture => {
+            var pawn = PawnWith("TM_UndeadHD");
+            var data = FleshRepository.Ensure(pawn);
+            var allowedDef = UninitializedThingDef("TMTest_ScribeCorpseA", typeof(Corpse));
+            var blockedDef = UninitializedThingDef("TMTest_ScribeCorpseB", typeof(Corpse));
+
+            // Register transiently so Scribe can resolve ThingDef by defName if needed.
+            var origDefs = DefDatabase<ThingDef>.AllDefsListForReading;
+            bool addedA = !origDefs.Contains(allowedDef), addedB = !origDefs.Contains(blockedDef);
+            if (addedA) DefDatabase<ThingDef>.Add(allowedDef);
+            if (addedB) DefDatabase<ThingDef>.Add(blockedDef);
+            try {
+                var filter = new ThingFilter();
+                filter.SetDisallowAll();
+                filter.SetAllow(allowedDef, true);
+                data.DevourCorpseFilter = filter;
+
+                string xml = Save(fixture, pawn);
+                var loadedPawn = PawnWith("TM_UndeadHD");
+                Load(fixture, xml, loadedPawn);
+                var loaded = FleshRepository.TryGet(loadedPawn);
+                Check.NotNull(loaded.DevourCorpseFilter, "round-trip filter present");
+                Check.Equal(true, loaded.DevourCorpseFilter!.Allows(allowedDef), "allowed def preserved");
+                Check.Equal(false, loaded.DevourCorpseFilter.Allows(blockedDef), "blocked def preserved");
+
+                // Legacy save without devourCorpseFilter loads null.
+                var legacy = PawnWith("TM_UndeadHD");
+                Load(fixture, "<regression><data><TM_FleshDevelopment><level>2</level></TM_FleshDevelopment></data></regression>", legacy);
+                Check.Equal<ThingFilter?>(null, FleshRepository.TryGet(legacy).DevourCorpseFilter, "legacy save has null filter");
+            } finally {
+                if (addedA) origDefs.Remove(allowedDef);
+                if (addedB) origDefs.Remove(blockedDef);
+            }
+        });
+    }
+
+    private static ThingDef UninitializedThingDef(string defName, Type? thingClass = null) {
+        var def = (ThingDef)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        def.defName = defName;
+        def.thingClass = thingClass;
+        def.virtualDefs = new List<ThingDef>();
+        return def;
+    }
+
+    private static Corpse TestCorpse(ThingDef corpseDef, RimWorld.Faction? faction, bool isAnimal, bool valuable) {
+        var raceDef = (ThingDef)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        raceDef.race = new RaceProperties {
+            intelligence = isAnimal ? Intelligence.Animal : Intelligence.Humanlike,
+            meatDef = UninitializedThingDef("Meat_TMTest")
+        };
+        typeof(RaceProperties).GetField("fleshType", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
+            .SetValue(raceDef.race, RimWorld.FleshTypeDefOf.Normal ?? new RimWorld.FleshTypeDef { defName = "Normal", isOrganic = true });
+        if (valuable) {
+            raceDef.butcherProducts = new List<ThingDefCountClass> { new() { thingDef = UninitializedThingDef("TMTest_Horn"), count = 1 } };
+            if (RimWorld.StatDefOf.MarketValue != null)
+                raceDef.statBases = new List<RimWorld.StatModifier> { new() { stat = RimWorld.StatDefOf.MarketValue, value = 2000f } };
+        }
+        raceDef.stackLimit = 1;
+        var inner = new Pawn { def = raceDef, stackCount = 1 };
+        typeof(Thing).GetField("factionInt", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.SetValue(inner, faction);
+        var corpse = (Corpse)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(Corpse));
+        corpse.def = corpseDef;
+        var innerField = typeof(Corpse).GetField("innerContainer", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        var container = new ThingOwner<Pawn>(corpse, true);
+        bool added = container.TryAdd(inner, false);
+        Check.Equal(true, added, "TestCorpse inner pawn added");
+        innerField!.SetValue(corpse, container);
+        return corpse;
     }
 
     private static Pawn OwnedPawn(RimWorld.Faction faction, string? marker, Pawn? owner) {

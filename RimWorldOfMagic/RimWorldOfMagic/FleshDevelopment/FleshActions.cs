@@ -370,5 +370,62 @@ namespace TorannMagic.FleshDevelopment
             foreach (Pawn pawn in FleshRepository.AliveOwnedConstructs(owner, true))
                 SetProtectValuable(pawn, enabled);
         }
+
+        public static bool AnyOwnedCustomCorpseFilter(Pawn owner)
+            => owner != null && FleshRepository.AliveOwnedConstructs(owner, false).Any(p => FleshRepository.TryGet(p)?.DevourCorpseFilter != null);
+
+        public static Pawn FirstOwnedUndeadWithCorpseFilter(Pawn owner)
+        {
+            if (owner == null || owner.Dead || owner.Faction?.IsPlayer != true) return null;
+            foreach (Pawn pawn in FleshRepository.AliveOwnedConstructs(owner, true))
+            {
+                if (!CanControl(pawn)) continue;
+                var p = FleshRepository.TryGet(pawn);
+                if (p?.DevourCorpseFilter != null) return pawn;
+            }
+            return null;
+        }
+
+        public static void SetCorpseFilter(Pawn undead, ThingFilter filter)
+        {
+            if (!CanControl(undead)) return;
+            var p = FleshRepository.TryGet(undead);
+            if (p == null) return;
+            p.DevourCorpseFilter = FleshCorpseFilter.Clone(filter);
+            CancelAutonomousFeedingOrFeastCast(undead, onlyProtectedCorpses: true);
+        }
+
+        public static void ResetCorpseFilter(Pawn undead)
+        {
+            if (!CanControl(undead)) return;
+            var p = FleshRepository.TryGet(undead);
+            if (p != null) p.DevourCorpseFilter = null;
+        }
+
+        public static int ApplyCorpseFilterToAllOwned(Pawn owner, ThingFilter filter)
+        {
+            if (owner == null || owner.Dead || owner.Faction?.IsPlayer != true) return 0;
+            int updated = 0;
+            foreach (Pawn pawn in FleshRepository.AliveOwnedConstructs(owner, true))
+            {
+                if (!CanControl(pawn)) continue;
+                SetCorpseFilter(pawn, filter);
+                updated++;
+            }
+            return updated;
+        }
+
+        public static int ResetCorpseFilterForAllOwned(Pawn owner)
+        {
+            if (owner == null || owner.Dead || owner.Faction?.IsPlayer != true) return 0;
+            int updated = 0;
+            foreach (Pawn pawn in FleshRepository.AliveOwnedConstructs(owner, true))
+            {
+                if (!CanControl(pawn)) continue;
+                ResetCorpseFilter(pawn);
+                updated++;
+            }
+            return updated;
+        }
     }
 }

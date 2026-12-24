@@ -87,4 +87,13 @@
   <TM_Flesh_PlanRowButton>Plan</TM_Flesh_PlanRowButton>
   <TM_Flesh_PlanRowButtonCount>Plan [{0}]</TM_Flesh_PlanRowButtonCount>
   <TM_Flesh_PlanBulkDesc>Copiar el plan de niveles de {0} ({1} pasos) a todos los no muertos de este nigromante y gastar los puntos de habilidad disponibles.</TM_Flesh_PlanBulkDesc>
+  <TM_Flesh_CorpseFilter>Filtro de cadáveres</TM_Flesh_CorpseFilter>
+  <TM_Flesh_CorpseFilterActive>Filtro de cadáveres ●</TM_Flesh_CorpseFilterActive>
+  <TM_Flesh_CorpseFilterTitle>Filtro de cadáveres (autodevorar) — {0}</TM_Flesh_CorpseFilterTitle>
+  <TM_Flesh_CorpseFilterDesc>Elige qué cadáveres pueden devorarse automáticamente. Funciona sobre las reglas de seguridad (colonos, prisioneros, peones de misión, depósitos/designaciones y «Proteger cadáveres valiosos» siguen bloqueando el autodevorado). Las órdenes manuales ignoran este filtro.</TM_Flesh_CorpseFilterDesc>
+  <TM_Flesh_CorpseFilterApplyAll>Aplicar a todos</TM_Flesh_CorpseFilterApplyAll>
+  <TM_Flesh_CorpseFilterAppliedAll>Filtro de cadáveres aplicado a {0} no muertos.</TM_Flesh_CorpseFilterAppliedAll>
+  <TM_Flesh_CorpseFilterReset>Restablecer (todos)</TM_Flesh_CorpseFilterReset>
+  <TM_Flesh_CorpseFilterResetDone>Filtro de cadáveres restablecido a todos los cadáveres orgánicos elegibles.</TM_Flesh_CorpseFilterResetDone>
+  <TM_Flesh_CorpseFilterSave>Guardar</TM_Flesh_CorpseFilterSave>
 </LanguageData>

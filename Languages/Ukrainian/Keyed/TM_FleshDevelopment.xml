@@ -87,4 +87,13 @@
   <TM_Flesh_PlanRowButton>План</TM_Flesh_PlanRowButton>
   <TM_Flesh_PlanRowButtonCount>План [{0}]</TM_Flesh_PlanRowButtonCount>
   <TM_Flesh_PlanBulkDesc>Скопіювати план прокачування {0} ({1} кроків) всій нежиті цього некроманта й одразу витратити вільні очки навичок.</TM_Flesh_PlanBulkDesc>
+  <TM_Flesh_CorpseFilter>Фільтр трупів</TM_Flesh_CorpseFilter>
+  <TM_Flesh_CorpseFilterActive>Фільтр трупів ●</TM_Flesh_CorpseFilterActive>
+  <TM_Flesh_CorpseFilterTitle>Фільтр поїдання трупів — {0}</TM_Flesh_CorpseFilterTitle>
+  <TM_Flesh_CorpseFilterDesc>Виберіть, які трупи можна автоматично поїдати. Працює поверх захистів (колоністи, полонені, квестові пішаки, склади/позначки та «Берегти цінні трупи» все одно захищені). Ручний наказ «Поїдання плоті» ігнорує цей фільтр.</TM_Flesh_CorpseFilterDesc>
+  <TM_Flesh_CorpseFilterApplyAll>Застосувати до всіх</TM_Flesh_CorpseFilterApplyAll>
+  <TM_Flesh_CorpseFilterAppliedAll>Фільтр трупів застосовано до {0} од. нежиті.</TM_Flesh_CorpseFilterAppliedAll>
+  <TM_Flesh_CorpseFilterReset>Скинути (їсти всі)</TM_Flesh_CorpseFilterReset>
+  <TM_Flesh_CorpseFilterResetDone>Фільтр трупів скинуто: дозволені всі придатні органічні трупи.</TM_Flesh_CorpseFilterResetDone>
+  <TM_Flesh_CorpseFilterSave>Зберегти</TM_Flesh_CorpseFilterSave>
 </LanguageData>

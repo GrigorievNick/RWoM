@@ -97,23 +97,36 @@ namespace TorannMagic.Hud
 
             // Bulk action row
             float bx = inRect.x;
-            float btnW = 135f;
+            float btnW = 128f;
+            float btnGap = 6f;
             if (Widgets.ButtonText(new Rect(bx, y, btnW, 26f), "TM_NecroUndead_DraftAll".Translate()))
             {
                 SetAllDrafted(undead, true);
             }
-            bx += btnW + 8f;
+            bx += btnW + btnGap;
             if (Widgets.ButtonText(new Rect(bx, y, btnW, 26f), "TM_NecroUndead_UndraftAll".Translate()))
             {
                 SetAllDrafted(undead, false);
             }
-            bx += btnW + 8f;
+            bx += btnW + btnGap;
             if (undead.Count > 0 && Widgets.ButtonText(new Rect(bx, y, btnW, 26f), "TM_NecroUndead_AutoDevourAll".Translate()))
             {
                 bool target = !FleshActions.AnyOwnedAutoDevour(owner);
                 FleshActions.SetAllAutoDevour(owner, target);
             }
-            bx += btnW + 8f;
+            bx += btnW + btnGap;
+            if (undead.Count > 0)
+            {
+                bool hasCustomFilter = FleshActions.AnyOwnedCustomCorpseFilter(owner);
+                string filterLabel = (hasCustomFilter ? "TM_Flesh_CorpseFilterActive" : "TM_Flesh_CorpseFilter").Translate();
+                Rect filterRect = new Rect(bx, y, 148f, 26f);
+                TooltipHandler.TipRegion(filterRect, "TM_Flesh_CorpseFilterDesc".Translate());
+                if (Widgets.ButtonText(filterRect, filterLabel))
+                {
+                    Window_FleshCorpseFilter.OpenForOwner(owner);
+                }
+                bx += 148f + btnGap;
+            }
             Pawn planSource = undead.Count > 0 ? FleshActions.FirstOwnedUndeadWithPlan(owner) : null;
             if (planSource != null)
             {

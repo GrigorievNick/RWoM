@@ -87,4 +87,13 @@
   <TM_Flesh_PlanRowButton>Plan</TM_Flesh_PlanRowButton>
   <TM_Flesh_PlanRowButtonCount>Plan [{0}]</TM_Flesh_PlanRowButtonCount>
   <TM_Flesh_PlanBulkDesc>Copy {0}'s level plan ({1} steps) to all undead owned by this necromancer and spend any available skill points.</TM_Flesh_PlanBulkDesc>
+  <TM_Flesh_CorpseFilter>Corpse filter</TM_Flesh_CorpseFilter>
+  <TM_Flesh_CorpseFilterActive>Corpse filter ●</TM_Flesh_CorpseFilterActive>
+  <TM_Flesh_CorpseFilterTitle>Auto-devour corpse filter — {0}</TM_Flesh_CorpseFilterTitle>
+  <TM_Flesh_CorpseFilterDesc>Choose which corpses auto-devour may consume. Works on top of safety rules (colonists, prisoners, quest pawns, stockpiles/designations, and Protect valuable corpses still block auto-devour). Manual Devour Flesh orders ignore this filter.</TM_Flesh_CorpseFilterDesc>
+  <TM_Flesh_CorpseFilterApplyAll>Apply to all</TM_Flesh_CorpseFilterApplyAll>
+  <TM_Flesh_CorpseFilterAppliedAll>Corpse filter applied to {0} undead.</TM_Flesh_CorpseFilterAppliedAll>
+  <TM_Flesh_CorpseFilterReset>Reset (allow all)</TM_Flesh_CorpseFilterReset>
+  <TM_Flesh_CorpseFilterResetDone>Corpse filter reset to all eligible organic corpses.</TM_Flesh_CorpseFilterResetDone>
+  <TM_Flesh_CorpseFilterSave>Save</TM_Flesh_CorpseFilterSave>
 </LanguageData>

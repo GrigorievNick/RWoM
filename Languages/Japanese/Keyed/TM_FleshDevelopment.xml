@@ -87,4 +87,13 @@
   <TM_Flesh_PlanRowButton>計画</TM_Flesh_PlanRowButton>
   <TM_Flesh_PlanRowButtonCount>計画 [{0}]</TM_Flesh_PlanRowButtonCount>
   <TM_Flesh_PlanBulkDesc>{0} の育成計画（{1}手）をこのネクロマンサーの全アンデッドにコピーし、未使用スキルポイントを消費します。</TM_Flesh_PlanBulkDesc>
+  <TM_Flesh_CorpseFilter>死体フィルター</TM_Flesh_CorpseFilter>
+  <TM_Flesh_CorpseFilterActive>死体フィルター ●</TM_Flesh_CorpseFilterActive>
+  <TM_Flesh_CorpseFilterTitle>自動捕食の死体フィルター — {0}</TM_Flesh_CorpseFilterTitle>
+  <TM_Flesh_CorpseFilterDesc>自動捕食で食べてよい死体を選びます。安全ルールの上に重ねて機能します（入植者・囚人・クエストNPC・備蓄/指定済み死体・「貴重な死体を保護」は引き続き有効）。手動の「肉体の捕食」指示はこのフィルターを無視します。</TM_Flesh_CorpseFilterDesc>
+  <TM_Flesh_CorpseFilterApplyAll>全員に適用</TM_Flesh_CorpseFilterApplyAll>
+  <TM_Flesh_CorpseFilterAppliedAll>{0}体のアンデッドに死体フィルターを適用しました。</TM_Flesh_CorpseFilterAppliedAll>
+  <TM_Flesh_CorpseFilterReset>リセット（全て許可）</TM_Flesh_CorpseFilterReset>
+  <TM_Flesh_CorpseFilterResetDone>死体フィルターをリセットし、すべての有機死体を許可しました。</TM_Flesh_CorpseFilterResetDone>
+  <TM_Flesh_CorpseFilterSave>保存</TM_Flesh_CorpseFilterSave>
 </LanguageData>

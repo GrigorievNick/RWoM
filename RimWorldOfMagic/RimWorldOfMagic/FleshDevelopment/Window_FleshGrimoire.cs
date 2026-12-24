@@ -55,19 +55,19 @@ namespace TorannMagic.FleshDevelopment
             GUI.enabled = true;
             Widgets.Label(new Rect(295, 138, rect.width - 295, 36), data.FeastRage ? "TM_Flesh_Rage".Translate() : "TM_Flesh_StopDesc".Translate());
 
-            // Level plan toolbar
+            // Level plan & corpse filter toolbar
             int planCount = data.AutoLevelPlan.Count;
             string planToggleLabel = planCount > 0 ? "TM_Flesh_PlanModeCount".Translate(planCount).ToString() : "TM_Flesh_PlanMode".Translate().ToString();
             Color prevColor = GUI.color;
             if (planMode) GUI.color = new Color(1f, 0.85f, 0.55f);
-            if (Widgets.ButtonText(new Rect(0, 178, 210, 30), planToggleLabel)) planMode = !planMode;
+            if (Widgets.ButtonText(new Rect(0, 178, 178, 30), planToggleLabel)) planMode = !planMode;
             GUI.color = prevColor;
 
             bool hasOwner = owner != null && owner.Faction == Faction.OfPlayer && !owner.Dead;
             GUI.enabled = control && planCount > 0 && data.SkillPoints > 0;
-            if (Widgets.ButtonText(new Rect(220, 178, 150, 30), "TM_Flesh_PlanApplyNow".Translate())) FleshActions.ApplyPlanNow(pawn);
+            if (Widgets.ButtonText(new Rect(186, 178, 134, 30), "TM_Flesh_PlanApplyNow".Translate())) FleshActions.ApplyPlanNow(pawn);
 
-            Rect applyAllRect = new Rect(380, 178, 220, 30);
+            Rect applyAllRect = new Rect(328, 178, 188, 30);
             TooltipHandler.TipRegion(applyAllRect, "TM_Flesh_PlanApplyAllDesc".Translate());
             GUI.enabled = control && hasOwner && planCount > 0;
             if (Widgets.ButtonText(applyAllRect, "TM_Flesh_PlanApplyAll".Translate()))
@@ -77,7 +77,12 @@ namespace TorannMagic.FleshDevelopment
             }
 
             GUI.enabled = control && planCount > 0;
-            if (Widgets.ButtonText(new Rect(610, 178, 150, 30), "TM_Flesh_PlanClear".Translate())) FleshActions.ClearPlan(pawn);
+            if (Widgets.ButtonText(new Rect(524, 178, 118, 30), "TM_Flesh_PlanClear".Translate())) FleshActions.ClearPlan(pawn);
+            GUI.enabled = control;
+            string filterBtnLabel = (data.DevourCorpseFilter != null ? "TM_Flesh_CorpseFilterActive" : "TM_Flesh_CorpseFilter").Translate();
+            Rect filterBtnRect = new Rect(650, 178, Mathf.Max(140f, width - 650f), 30);
+            TooltipHandler.TipRegion(filterBtnRect, "TM_Flesh_CorpseFilterDesc".Translate());
+            if (Widgets.ButtonText(filterBtnRect, filterBtnLabel)) Window_FleshCorpseFilter.OpenForUndead(pawn);
             GUI.enabled = true;
 
             if (showPlanBar)

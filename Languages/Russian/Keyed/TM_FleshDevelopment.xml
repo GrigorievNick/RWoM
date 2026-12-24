@@ -87,4 +87,13 @@
   <TM_Flesh_PlanRowButton>План</TM_Flesh_PlanRowButton>
   <TM_Flesh_PlanRowButtonCount>План [{0}]</TM_Flesh_PlanRowButtonCount>
   <TM_Flesh_PlanBulkDesc>Скопировать план прокачки {0} ({1} шагов) всей нежити этого некроманта и сразу потратить доступные очки навыков.</TM_Flesh_PlanBulkDesc>
+  <TM_Flesh_CorpseFilter>Фильтр трупов</TM_Flesh_CorpseFilter>
+  <TM_Flesh_CorpseFilterActive>Фильтр трупов ●</TM_Flesh_CorpseFilterActive>
+  <TM_Flesh_CorpseFilterTitle>Фильтр поедания трупов — {0}</TM_Flesh_CorpseFilterTitle>
+  <TM_Flesh_CorpseFilterDesc>Выберите, какие трупы можно автоматически поедать. Работает поверх защит (колонисты, пленники, квестовые пешки, склады/метки и «Беречь ценные трупы» всё равно защищены). Ручной приказ «Поедание плоти» игнорирует этот фильтр.</TM_Flesh_CorpseFilterDesc>
+  <TM_Flesh_CorpseFilterApplyAll>Применить ко всем</TM_Flesh_CorpseFilterApplyAll>
+  <TM_Flesh_CorpseFilterAppliedAll>Фильтр трупов применён к {0} ед. нежити.</TM_Flesh_CorpseFilterAppliedAll>
+  <TM_Flesh_CorpseFilterReset>Сбросить (есть все)</TM_Flesh_CorpseFilterReset>
+  <TM_Flesh_CorpseFilterResetDone>Фильтр трупов сброшен: разрешены все подходящие органические трупы.</TM_Flesh_CorpseFilterResetDone>
+  <TM_Flesh_CorpseFilterSave>Сохранить</TM_Flesh_CorpseFilterSave>
 </LanguageData>

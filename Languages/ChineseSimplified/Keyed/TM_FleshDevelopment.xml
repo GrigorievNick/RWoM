@@ -87,4 +87,13 @@
   <TM_Flesh_PlanRowButton>计划</TM_Flesh_PlanRowButton>
   <TM_Flesh_PlanRowButtonCount>计划 [{0}]</TM_Flesh_PlanRowButtonCount>
   <TM_Flesh_PlanBulkDesc>将 {0} 的升级计划（{1} 步）复制给此死灵法师的全部亡灵并立即消耗可用技能点。</TM_Flesh_PlanBulkDesc>
+  <TM_Flesh_CorpseFilter>尸体过滤</TM_Flesh_CorpseFilter>
+  <TM_Flesh_CorpseFilterActive>尸体过滤 ●</TM_Flesh_CorpseFilterActive>
+  <TM_Flesh_CorpseFilterTitle>自动吞噬尸体过滤 — {0}</TM_Flesh_CorpseFilterTitle>
+  <TM_Flesh_CorpseFilterDesc>选择允许自动吞噬的尸体类型。此过滤在安全规则之上生效（殖民者、囚犯、任务角色、仓库/标记的尸体以及“保护贵重尸体”仍会拦截自动吞噬）。手动“吞噬血肉”命令不受此过滤限制。</TM_Flesh_CorpseFilterDesc>
+  <TM_Flesh_CorpseFilterApplyAll>应用至全部</TM_Flesh_CorpseFilterApplyAll>
+  <TM_Flesh_CorpseFilterAppliedAll>已将尸体过滤应用到 {0} 名亡灵。</TM_Flesh_CorpseFilterAppliedAll>
+  <TM_Flesh_CorpseFilterReset>重置（允许全部）</TM_Flesh_CorpseFilterReset>
+  <TM_Flesh_CorpseFilterResetDone>尸体过滤已重置为允许所有合适的有机尸体。</TM_Flesh_CorpseFilterResetDone>
+  <TM_Flesh_CorpseFilterSave>保存</TM_Flesh_CorpseFilterSave>
 </LanguageData>

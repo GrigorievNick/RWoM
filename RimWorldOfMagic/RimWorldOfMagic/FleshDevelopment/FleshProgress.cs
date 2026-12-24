@@ -19,6 +19,7 @@ namespace TorannMagic.FleshDevelopment
         private Dictionary<FleshSkill, int> ranks = new Dictionary<FleshSkill, int>();
         private Dictionary<FleshSkill, int> readyTicks = new Dictionary<FleshSkill, int>();
         private List<FleshSkill> autoLevelPlan = new List<FleshSkill>();
+        public ThingFilter DevourCorpseFilter;
 
         public IReadOnlyList<FleshSkill> AutoLevelPlan => autoLevelPlan ?? (IReadOnlyList<FleshSkill>)Array.Empty<FleshSkill>();
 
@@ -237,6 +238,7 @@ namespace TorannMagic.FleshDevelopment
             Scribe_Collections.Look(ref ranks, "ranks", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref readyTicks, "readyTicks", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref autoLevelPlan, "autoLevelPlan", LookMode.Value);
+            Scribe_Deep.Look(ref DevourCorpseFilter, "devourCorpseFilter");
             if (Scribe.mode == LoadSaveMode.PostLoadInit) SanitizePlan();
         }
     }

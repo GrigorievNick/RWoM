@@ -128,6 +128,7 @@ namespace TorannMagic.FleshDevelopment
         {
             if (!UnprotectedBody(pawn, corpse) || IsClaimedByColony(corpse)) return false;
             if ((state?.ProtectValuableCorpses ?? true) && IsValuableCorpse(corpse)) return false;
+            if (!FleshCorpseFilter.Allows(state, corpse)) return false;
             return true;
         }
     }

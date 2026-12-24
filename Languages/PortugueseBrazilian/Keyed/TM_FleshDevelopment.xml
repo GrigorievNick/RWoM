@@ -87,4 +87,13 @@
   <TM_Flesh_PlanRowButton>Plano</TM_Flesh_PlanRowButton>
   <TM_Flesh_PlanRowButtonCount>Plano [{0}]</TM_Flesh_PlanRowButtonCount>
   <TM_Flesh_PlanBulkDesc>Copiar o plano de níveis de {0} ({1} passos) para todos os mortos-vivos deste necromante e gastar pontos de habilidade disponíveis.</TM_Flesh_PlanBulkDesc>
+  <TM_Flesh_CorpseFilter>Filtro de cadáveres</TM_Flesh_CorpseFilter>
+  <TM_Flesh_CorpseFilterActive>Filtro de cadáveres ●</TM_Flesh_CorpseFilterActive>
+  <TM_Flesh_CorpseFilterTitle>Filtro de cadáveres (autodevorar) — {0}</TM_Flesh_CorpseFilterTitle>
+  <TM_Flesh_CorpseFilterDesc>Escolha quais cadáveres podem ser devorados automaticamente. Funciona sobre as regras de segurança (colonos, prisioneiros, peões de missão, estoques/designações e «Proteger cadáveres valiosos» continuam ativos). Ordens manuais ignoram este filtro.</TM_Flesh_CorpseFilterDesc>
+  <TM_Flesh_CorpseFilterApplyAll>Aplicar a todos</TM_Flesh_CorpseFilterApplyAll>
+  <TM_Flesh_CorpseFilterAppliedAll>Filtro de cadáveres aplicado a {0} mortos-vivos.</TM_Flesh_CorpseFilterAppliedAll>
+  <TM_Flesh_CorpseFilterReset>Redefinir (todos)</TM_Flesh_CorpseFilterReset>
+  <TM_Flesh_CorpseFilterResetDone>Filtro de cadáveres redefinido para todos os cadáveres orgânicos elegíveis.</TM_Flesh_CorpseFilterResetDone>
+  <TM_Flesh_CorpseFilterSave>Salvar</TM_Flesh_CorpseFilterSave>
 </LanguageData>

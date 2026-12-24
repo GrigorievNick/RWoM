@@ -87,4 +87,13 @@
   <TM_Flesh_PlanRowButton>Plan</TM_Flesh_PlanRowButton>
   <TM_Flesh_PlanRowButtonCount>Plan [{0}]</TM_Flesh_PlanRowButtonCount>
   <TM_Flesh_PlanBulkDesc>{0} ölümsüzünün seviye planını ({1} adım) bu nekromanserin tüm ölümsüzlerine kopyalar ve mevcut beceri puanlarını harcar.</TM_Flesh_PlanBulkDesc>
+  <TM_Flesh_CorpseFilter>Ceset filtresi</TM_Flesh_CorpseFilter>
+  <TM_Flesh_CorpseFilterActive>Ceset filtresi ●</TM_Flesh_CorpseFilterActive>
+  <TM_Flesh_CorpseFilterTitle>Otomatik yeme ceset filtresi — {0}</TM_Flesh_CorpseFilterTitle>
+  <TM_Flesh_CorpseFilterDesc>Otomatik yemenin hangi cesetleri tüketebileceğini seçin. Güvenlik kurallarının üzerine uygulanır (koloniciler, mahkumlar, görev piyonları, depolar/işaretler ve «Değerli cesetleri koru» etkin kalır). Manuel Et Yeme emirleri bu filtreyi yok sayar.</TM_Flesh_CorpseFilterDesc>
+  <TM_Flesh_CorpseFilterApplyAll>Tümüne uygula</TM_Flesh_CorpseFilterApplyAll>
+  <TM_Flesh_CorpseFilterAppliedAll>Ceset filtresi {0} ölümsüze uygulandı.</TM_Flesh_CorpseFilterAppliedAll>
+  <TM_Flesh_CorpseFilterReset>Sıfırla (tümü)</TM_Flesh_CorpseFilterReset>
+  <TM_Flesh_CorpseFilterResetDone>Ceset filtresi tüm uygun organik cesetlere sıfırlandı.</TM_Flesh_CorpseFilterResetDone>
+  <TM_Flesh_CorpseFilterSave>Kaydet</TM_Flesh_CorpseFilterSave>
 </LanguageData>
