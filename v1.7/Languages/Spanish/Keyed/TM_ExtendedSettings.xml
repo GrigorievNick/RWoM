@@ -37,6 +37,8 @@
   <TM_Ext_StoneParryReductionDesc>Cuánto daño de un golpe parado se bloquea.</TM_Ext_StoneParryReductionDesc>
   <TM_Ext_StoneCounterChance>Probabilidad de contraataque tras una parada:</TM_Ext_StoneCounterChance>
   <TM_Ext_StoneCounterChanceDesc>Probabilidad de que un gólem contraataque tras una parada.</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_EnergyCoreRecipe>Fabricar núcleos de energía de gólem</TM_Ext_EnergyCoreRecipe>
+  <TM_Ext_EnergyCoreRecipeDesc>Añade una receta de herrería: 100 de magicita en bruto y 30 de acero hacen un núcleo de energía de gólem. Desactivado: la receta se oculta y las tareas ya en cola no empiezan. Los núcleos existentes siguen funcionando.</TM_Ext_EnergyCoreRecipeDesc>
   <TM_Ext_EnergyCoreRegen>Multiplicador de recarga del núcleo de energía:</TM_Ext_EnergyCoreRegen>
   <TM_Ext_EnergyCoreRegenDesc>Velocidad de recarga de un gólem con un núcleo de energía instalado.</TM_Ext_EnergyCoreRegenDesc>
   <TM_Ext_EnergyCoreCapacity>Multiplicador de capacidad del núcleo de energía:</TM_Ext_EnergyCoreCapacity>

@@ -37,6 +37,8 @@
   <TM_Ext_StoneParryReductionDesc>How much of a parried hit's damage is blocked.</TM_Ext_StoneParryReductionDesc>
   <TM_Ext_StoneCounterChance>Counterattack chance after a parry:</TM_Ext_StoneCounterChance>
   <TM_Ext_StoneCounterChanceDesc>Chance that a golem strikes back after a parry.</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_EnergyCoreRecipe>Craft golem energy cores</TM_Ext_EnergyCoreRecipe>
+  <TM_Ext_EnergyCoreRecipeDesc>Adds a smithing recipe: 100 raw magicyte and 30 steel make one golem energy core. Off: the recipe is hidden and bills already queued don't start. Existing cores keep working.</TM_Ext_EnergyCoreRecipeDesc>
   <TM_Ext_EnergyCoreRegen>Energy core recharge multiplier:</TM_Ext_EnergyCoreRegen>
   <TM_Ext_EnergyCoreRegenDesc>Recharge speed of a golem with an energy core installed.</TM_Ext_EnergyCoreRegenDesc>
   <TM_Ext_EnergyCoreCapacity>Energy core capacity multiplier:</TM_Ext_EnergyCoreCapacity>

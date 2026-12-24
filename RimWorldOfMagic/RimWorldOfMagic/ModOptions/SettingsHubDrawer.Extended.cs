@@ -59,6 +59,7 @@ namespace TorannMagic.ModOptions
                     Pct(e.stoneParryReduction), e.stoneParryReduction, 0f, 1f, "0%", "100%", 0.05f, x, iw, ref cy, q);
                 e.stoneCounterChance = XSlider("TM_Ext_StoneCounterChance", "Counterattack chance after a parry:", "Chance that a golem strikes back after a parry.",
                     Pct(e.stoneCounterChance), e.stoneCounterChance, 0f, 1f, "0%", "100%", 0.05f, x, iw, ref cy, q);
+                XCheck("TM_Ext_EnergyCoreRecipe", "Craft golem energy cores", "Adds a smithing recipe: 100 raw magicyte and 30 steel make one golem energy core. Off: the recipe is hidden and bills already queued don't start. Existing cores keep working.", ref e.energyCoreRecipe, x, iw, ref cy, q);
                 e.energyCoreRegen = XSlider("TM_Ext_EnergyCoreRegen", "Energy core recharge multiplier:", "Recharge speed of a golem with an energy core installed.",
                     "x" + e.energyCoreRegen.ToString("0.#"), e.energyCoreRegen, 1f, 20f, "x1", "x20", 0.5f, x, iw, ref cy, q);
                 e.energyCoreCapacity = XSlider("TM_Ext_EnergyCoreCapacity", "Energy core capacity multiplier:", "Stored energy of a golem with an energy core installed.",
