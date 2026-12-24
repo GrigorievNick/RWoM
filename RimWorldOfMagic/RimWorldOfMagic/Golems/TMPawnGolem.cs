@@ -204,6 +204,13 @@ namespace TorannMagic.Golems
         // Names of the work types this golem already had at its last wake-up; null in older saves
         private List<string> knownWorkTypes = null;
 
+        // Older versions gave golems a colonist's work before they were ever awake. A comp ages only while its golem is
+        // awake, so a resting golem of age 0 has never been: it gets its own defaults like a new one.
+        public void ForgetWorkFromBeforeFirstWaking()
+        {
+            if (knownWorkTypes == null && Golem?.age == 0) this.workSettings = null;
+        }
+
         public TMPawnGolem()
         {
             
@@ -215,6 +222,7 @@ namespace TorannMagic.Golems
             if (Golem.JustLoaded)
             {
                 if (knownWorkTypes == null) RememberWorkTypes(false);
+                TurnOffOtherWork();
                 return;
             }
             UpdateGolemWork();
@@ -671,6 +679,7 @@ namespace TorannMagic.Golems
         {
             Extended.GolemWorkFix.EnsureTableSize(this.workSettings);
             if (knownWorkTypes == null) RememberWorkTypes(!Golem.JustLoaded);
+            TurnOffOtherWork();
             // work whose tool or mod option is gone
             for (int i = knownWorkTypes.Count - 1; i >= 0; i--)
             {
@@ -689,6 +698,16 @@ namespace TorannMagic.Golems
                 skill.levelInt = Math.Max(skill.levelInt, SkillLevelFor(gwt));
             }
             Extended.BoneGolem.ApplySkills(this);
+        }
+
+        // The player cannot give a golem work its type does not have, so such work is a leftover
+        private void TurnOffOtherWork()
+        {
+            Extended.GolemWorkFix.EnsureTableSize(this.workSettings);
+            foreach (WorkTypeDef wtd in DefDatabase<WorkTypeDef>.AllDefs)
+            {
+                if (!this.GolemDef.golemWorkTypes.Any(x => x.workTypeDef == wtd)) this.workSettings.SetPriority(wtd, 0);
+            }
         }
 
         private void AddNewWorkTypes()
