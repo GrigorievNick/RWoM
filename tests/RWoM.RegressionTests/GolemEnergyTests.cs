@@ -17,6 +17,11 @@ internal static class GolemEnergyTests
         yield return new("GolemEnergy.LoadKeepsAwakeGolemsOwnEnergy", LoadKeepsEnergy);
         yield return new("GolemEnergy.LoadKeepsVesselEnergyAboveMaximum", LoadKeepsVesselEnergy);
         yield return new("GolemEnergy.WakingAfterLoadUsesWorkstationEnergy", WakeAfterLoad);
+        yield return new("GolemLoad.KeepsWorkPrioritiesAndSkills", LoadKeepsWork);
+        yield return new("GolemLoad.KeepsThreatResponse", LoadKeepsResponse);
+        yield return new("GolemLoad.KeepsOrderToRest", LoadKeepsRestOrder);
+        yield return new("GolemLoad.KeepsValidThreatTarget", LoadKeepsTarget);
+        yield return new("GolemLoad.WakingStillAppliesDefaults", WakingAppliesDefaults);
         yield return new("GolemEnergy.LowPowerGolemKeepsWalkingHome", LowPowerWalking);
         yield return new("GolemEnergy.LowPowerUnreachableHomeKeepsGolemIntact", LowPowerUnreachable);
         yield return new("GolemEnergy.ImpossibleHomeKeepsEmergencyFlag", ImpossibleHome);
@@ -374,6 +379,8 @@ internal static class GolemEnergyTests
         world.Load(carriesWorkstation: true);
         world.ApplyNeeds();
         Check.Equal(300f, world.Need.CurLevel, "the load keeps the golem's energy");
+        world.Load(carriesWorkstation: false);
+        world.Comp.dormantThing = world.Station;
         world.ApplyNeeds();
         Check.Equal(2200f, world.Need.CurLevel, "the next waking uses the workstation again");
     }
@@ -422,6 +429,162 @@ internal static class GolemEnergyTests
         public void ApplyNeeds() => CallPrivate(Comp, "ApplyNeeds");
 
         public void Dispose() => TorannMagicDefOf.TM_GolemEnergy = previous;
+    }
+
+    private static void LoadKeepsWork(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        world.Load();
+        world.Initialize();
+        Check.Equal(1, world.Priorities[world.Hauling], "a load keeps the priority the player set");
+        Check.Equal(4, world.Priorities[world.Cleaning], "a load keeps work the player turned on");
+        Check.Equal(9, world.Golem.skills.GetSkill(world.Skill).levelInt, "a load keeps the saved skill level");
+    }
+
+    private static void LoadKeepsResponse(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        world.Load();
+        world.Initialize();
+        Check.Equal(HostilityResponseMode.Flee, world.Golem.playerSettings.hostilityResponse, "a load keeps the threat response the player set");
+    }
+
+    private static void LoadKeepsRestOrder(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        world.Comp.shouldDespawn = true;
+        world.Load();
+        world.Initialize();
+        Check.Equal(true, world.Comp.shouldDespawn, "a golem walking home still goes to rest after a load");
+
+        world.Comp.dormantMap = world.OtherMap;
+        world.Load();
+        world.Initialize();
+        Check.Equal(false, world.Comp.shouldDespawn, "a rest place on another map drops the order");
+    }
+
+    private static void LoadKeepsTarget(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        var target = new Thing { def = Blank<ThingDef>() };
+        FleshStatTests.Set(target, "mapIndexOrState", (sbyte)0);
+        world.Comp.threatTarget = target;
+        world.Load();
+        world.Initialize();
+        Check.Same(target, world.Comp.threatTarget, "a target on the golem's map survives a load");
+
+        FleshStatTests.Set(target, "mapIndexOrState", (sbyte)1);
+        world.Load();
+        world.Initialize();
+        Check.Equal(null, world.Comp.threatTarget, "a target on another map is dropped");
+
+        world.Comp.threatTarget = target;
+        FleshStatTests.Set(target, "mapIndexOrState", (sbyte)-2);
+        world.Load();
+        world.Initialize();
+        Check.Equal(null, world.Comp.threatTarget, "a destroyed target is dropped");
+    }
+
+    private static void WakingAppliesDefaults(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        world.Load();
+        world.Initialize(); // uses the load up; everything after it is a real waking
+        world.Comp.shouldDespawn = true;
+        world.Comp.threatTarget = world.Station;
+        world.Initialize();
+        Check.Equal(3, world.Priorities[world.Hauling], "waking applies the golem's own priority");
+        Check.Equal(0, world.Priorities[world.Cleaning], "waking turns other work off");
+        Check.Equal(6, world.Golem.skills.GetSkill(world.Skill).levelInt, "waking applies the golem's own skill");
+        Check.Equal(HostilityResponseMode.Attack, world.Golem.playerSettings.hostilityResponse, "waking sets the response to attack");
+        Check.Equal(false, world.Comp.shouldDespawn, "waking clears the order to rest");
+        Check.Equal(null, world.Comp.threatTarget, "waking takes the target from the workstation");
+    }
+
+    // Leaves out the steps that need a real body and a placed workstation
+    private sealed class BodilessGolemComp : CompGolem
+    {
+        protected override void ClearHediffs() { }
+        protected override void ApplyNeeds() { }
+        protected override void ApplyUpgrades() { }
+        protected override void DeSpawnGolemWorkstation() { }
+    }
+
+    // An awake golem whose player changed the work, the response and the skill
+    private sealed class LoadedGolem : IDisposable
+    {
+        public readonly TMPawnGolem Golem = new();
+        public readonly CompGolem Comp;
+        public readonly Building_TMGolemBase Station = Blank<Building_TMGolemBase>();
+        public readonly Map OtherMap = Blank<Map>();
+        public readonly WorkTypeDef Hauling = new() { defName = "GolemLoadHauling" }, Cleaning = new() { defName = "GolemLoadCleaning" };
+        public readonly SkillDef Skill = new() { defName = "GolemLoadSkill" };
+        public readonly DefMap<WorkTypeDef, int> Priorities;
+        private readonly Game oldGame = Current.Game;
+        private readonly WorkTypeDef[] oldWork = DefDatabase<WorkTypeDef>.AllDefs.ToArray();
+        private readonly SkillDef[] oldSkills = DefDatabase<SkillDef>.AllDefs.ToArray();
+
+        public LoadedGolem()
+        {
+            Fill([Hauling, Cleaning]);
+            Fill([Skill]);
+            var game = Blank<Game>();
+            var map = Blank<Map>();
+            FleshStatTests.Set(game, "tickManager", new TickManager());
+            FleshStatTests.Set(game, "maps", new List<Map> { map, OtherMap });
+            Current.Game = game;
+            var race = Blank<ThingDef>();
+            race.defName = "GolemLoadPawn"; race.race = new RaceProperties { intelligence = Intelligence.Humanlike };
+            Golem.def = race;
+            Golem.kindDef = new PawnKindDef { defName = "GolemLoadPawn", race = race };
+            FleshStatTests.Set(Golem, "mapIndexOrState", (sbyte)0);
+            FleshStatTests.Set(Golem, "cachedDisabledWorkTypes", new List<WorkTypeDef>());
+            FleshStatTests.Set(Golem, "cachedDisabledWorkTypesPermanent", new List<WorkTypeDef>());
+            Golem.health = new Pawn_HealthTracker(Golem);
+            Golem.playerSettings = Blank<Pawn_PlayerSettings>();
+            Golem.playerSettings.hostilityResponse = HostilityResponseMode.Flee;
+            Golem.skills = new Pawn_SkillTracker(Golem);
+            Golem.skills.GetSkill(Skill).levelInt = 9;
+            Golem.workSettings = new Pawn_WorkSettings(Golem);
+            Priorities = new DefMap<WorkTypeDef, int>();
+            FleshStatTests.Set(Golem.workSettings, "priorities", Priorities);
+            Priorities[Hauling] = 1;
+            Priorities[Cleaning] = 4;
+            var definition = Blank<TorannMagic.TMDefs.TM_GolemDef>();
+            definition.defName = "GolemLoad";
+            definition.golemWorkTypes = [];
+            definition.golemWorkTypes.Add(new() { workTypeDef = Hauling, priority = 3, upgradedSkill = Skill, initialSkillLevel = 6 });
+            FleshStatTests.Set(Golem, "golemDef", definition);
+            Comp = new BodilessGolemComp { parent = Golem, dormantMap = map, Golem = new TM_Golem { golemDef = definition } };
+            FleshStatTests.Set(Golem, "comps", new List<ThingComp> { Comp });
+            FleshStatTests.Set(Golem, "cachedCompGolem", Comp);
+        }
+
+        public void Load()
+        {
+            Comp.dormantThing = null;
+            var carried = new ThingOwner<Thing>(Comp);
+            FleshStatTests.Set(carried, "innerList", new List<Thing> { Station });
+            FleshStatTests.Set(Comp, "innerContainer", carried);
+            Scribe.mode = LoadSaveMode.PostLoadInit;
+            try { Comp.PostExposeData(); }
+            finally { Scribe.mode = LoadSaveMode.Inactive; }
+        }
+
+        public void Initialize() => CallPrivate(Comp, "Initialize");
+
+        public void Dispose()
+        {
+            Current.Game = oldGame;
+            Fill(oldWork);
+            Fill(oldSkills);
+        }
+
+        private static void Fill<T>(T[] definitions) where T : Def, new()
+        {
+            DefDatabase<T>.Clear();
+            foreach (var definition in definitions) DefDatabase<T>.Add(definition);
+        }
     }
 
     public sealed class BatterySave : IExposable

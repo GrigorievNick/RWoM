@@ -140,6 +140,7 @@ namespace TorannMagic.Golems
         private AbilityTargetType abilityTargetType = AbilityTargetType.None;
         private Effecter effecter;
         private bool loadedAwake = false; // set by a load, used up by the next Initialize
+        public bool JustLoaded => loadedAwake;
 
         public float EnergyCostModifier
         {
@@ -366,13 +367,28 @@ namespace TorannMagic.Golems
 
         protected virtual void Initialize()
         {
-            this.shouldDespawn = false;
+            // After a load the golem keeps its saved orders and settings
+            if (loadedAwake)
+            {
+                if (dormantMap != Pawn.Map)
+                {
+                    this.shouldDespawn = false;
+                }
+                if (ActiveThreat == null || !threatTarget.Spawned || threatTarget.Map != Pawn.Map)
+                {
+                    threatTarget = null;
+                }
+            }
+            else
+            {
+                this.shouldDespawn = false;
+            }
             this.despawnNow = false;
             foreach(HediffDef hd in Golem.hediffs)
             {
                 HealthUtility.AdjustSeverity(Pawn, hd, hd.initialSeverity);
             }
-            if (Pawn.playerSettings != null)
+            if (Pawn.playerSettings != null && !loadedAwake)
             {
                 if (Pawn.playerSettings != null)
                 {
@@ -394,6 +410,7 @@ namespace TorannMagic.Golems
             ApplyDamages();            
             DeSpawnGolemWorkstation();             
             PawnGolem.PostGolemActivate();
+            loadedAwake = false;
         }
 
         protected virtual void ClearHediffs()
@@ -436,7 +453,6 @@ namespace TorannMagic.Golems
             {
                 need_ge.CurLevel = Mathf.Min(savedLevel, need_ge.MaxLevel);
             }
-            loadedAwake = false;
         }
 
         protected virtual void ApplyUpgrades()
