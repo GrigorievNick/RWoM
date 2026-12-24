@@ -24,17 +24,17 @@ namespace TorannMagic.Golems.Extended
         public const float Radius = 24f;
         private static bool boosting;   // a hit in progress already has the bonus
 
-        public static float RegainShareFor(Pawn golem) => Sum(golem?.TryGetComp<CompGolem>(), golem, e => e.golemRegain);
-        public static float ParryChanceFor(Pawn golem) => Sum(golem?.TryGetComp<CompGolem>(), golem, e => e.golemParry);
-        public static float DamageBonusFor(Pawn golem) => Sum(golem?.TryGetComp<CompGolem>(), golem, e => e.golemDamage);
+        public static float RegainShareFor(Pawn golem) => Sum(golem, e => e.golemRegain);
+        public static float ParryChanceFor(Pawn golem) => Sum(golem, e => e.golemParry);
+        public static float DamageBonusFor(Pawn golem) => Sum(golem, e => e.golemDamage);
 
         // Awake golems only: a dormant one is not spawned
         public static float WorkSpeedFactorFor(Pawn golem) =>
-            golem != null && golem.Spawned ? 1f + Sum(golem.TryGetComp<CompGolem>(), golem, e => e.golemWorkSpeed) : 1f;
+            golem != null && golem.Spawned ? 1f + Sum(golem, e => e.golemWorkSpeed) : 1f;
 
         // Called from GolemEnergyCore.ModifyChargePerHour; the handler's parent is the dormant golem's workstation
         public static float RechargeFactorFor(Thing station) =>
-            1f + Sum((station as Building_TMGolemBase)?.GolemComp, station, e => e.golemRecharge);
+            1f + Sum(station, e => e.golemRecharge);
 
         // The body of the golem's master if they are close enough to the golem (or its workstation), else null
         private static Pawn MasterInRange(CompGolem comp, Thing at)
@@ -45,11 +45,13 @@ namespace TorannMagic.Golems.Extended
             return body.Map == at.MapHeld && body.Position.InHorDistOf(at.PositionHeld, Radius) ? body : null;
         }
 
-        private static float Sum(CompGolem comp, Thing at, Func<RuneplateExtension, float> bonus)
+        // at: the golem, or its workstation while it is dormant. The setting comes first, before any comp lookup.
+        private static float Sum(Thing at, Func<RuneplateExtension, float> bonus)
         {
             try
             {
                 if (!ModOptions.ExtendedSettings.Get.runeplateSet) return 0f;
+                CompGolem comp = at is Building_TMGolemBase station ? station.GolemComp : (at as Pawn)?.TryGetComp<CompGolem>();
                 List<Apparel> worn = MasterInRange(comp, at)?.apparel?.WornApparel;
                 if (worn == null) return 0f;
                 float sum = 0f;
@@ -102,7 +104,7 @@ namespace TorannMagic.Golems.Extended
         // Line on the golem and on its workstation while the bonus reaches it, or null
         public static string InspectLine(CompGolem comp, Thing at)
         {
-            if (Sum(comp, at, e => e.golemDamage + e.golemParry + e.golemRegain + e.golemRecharge + e.golemWorkSpeed) <= 0f) return null;
+            if (Sum(at, e => e.golemDamage + e.golemParry + e.golemRegain + e.golemRecharge + e.golemWorkSpeed) <= 0f) return null;
             return "TM_GolemRuneplateInspect".Translate(comp.pawnMaster.LabelShortCap);
         }
     }
