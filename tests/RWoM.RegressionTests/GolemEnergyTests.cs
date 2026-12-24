@@ -14,6 +14,9 @@ internal static class GolemEnergyTests
     {
         yield return new("GolemEnergy.UpgradedBatterySurvivesSaveLoad", SaveLoad);
         yield return new("GolemEnergy.ActivationUsesUpgradedCapacity", Activate);
+        yield return new("GolemEnergy.LoadKeepsAwakeGolemsOwnEnergy", LoadKeepsEnergy);
+        yield return new("GolemEnergy.LoadKeepsVesselEnergyAboveMaximum", LoadKeepsVesselEnergy);
+        yield return new("GolemEnergy.WakingAfterLoadUsesWorkstationEnergy", WakeAfterLoad);
         yield return new("GolemEnergy.LowPowerGolemKeepsWalkingHome", LowPowerWalking);
         yield return new("GolemEnergy.LowPowerUnreachableHomeKeepsGolemIntact", LowPowerUnreachable);
         yield return new("GolemEnergy.ImpossibleHomeKeepsEmergencyFlag", ImpossibleHome);
@@ -317,6 +320,108 @@ internal static class GolemEnergyTests
             Check.Equal(2200f, need.CurLevel, "activation does not clamp charge to constructor capacity");
         }
         finally { TorannMagicDefOf.TM_GolemEnergy = previous; }
+    }
+
+    // The workstation inside an awake golem still holds the 2200 energy of the last wake-up.
+    private static void LoadKeepsEnergy(RuntimeFixture fixture)
+    {
+        using var world = new AwakeGolem();
+        world.Need.CurLevel = 1200f;
+        world.Load(carriesWorkstation: true);
+        world.ApplyNeeds();
+        Check.Equal(1200f, world.Need.CurLevel, "a load does not refill the golem to its wake-up energy");
+        Check.Equal(2500f, world.Need.MaxLevel, "the upgraded maximum is still applied on load");
+
+        world.Need.CurLevel = 2400f;
+        world.Load(carriesWorkstation: true);
+        world.ApplyNeeds();
+        Check.Equal(2400f, world.Need.CurLevel, "energy above the wake-up and base values survives a second load");
+
+        // In a caravan the golem is not initialized until it reaches a map
+        world.Load(carriesWorkstation: true);
+        world.Need.CurLevel = 900f;
+        world.ApplyNeeds();
+        Check.Equal(900f, world.Need.CurLevel, "energy spent between the load and the first tick stays spent");
+    }
+
+    private static void LoadKeepsVesselEnergy(RuntimeFixture fixture)
+    {
+        using var world = new AwakeGolem();
+        var rune = new TorannMagic.Golems.Extended.Hediff_RuneVessel { stored = 100f };
+        world.Golem.health.hediffSet.hediffs.Add(rune);
+        world.ApplyNeeds();
+        Check.Equal(2750f, world.Need.MaxLevel, "the rune raises the maximum on waking");
+        Check.Equal(2300f, world.Need.CurLevel, "waking adds the rune's stored energy");
+        Check.Equal(0f, rune.stored, "waking empties the rune");
+
+        world.Need.CurLevel = 2700f;
+        world.Load(carriesWorkstation: true);
+        world.ApplyNeeds();
+        Check.Equal(2750f, world.Need.MaxLevel, "the rune still raises the maximum on load");
+        Check.Equal(2700f, world.Need.CurLevel, "energy above the normal maximum survives a load");
+    }
+
+    private static void WakeAfterLoad(RuntimeFixture fixture)
+    {
+        using var world = new AwakeGolem();
+        world.Need.CurLevel = 300f;
+        world.Load(carriesWorkstation: false); // resting: the golem is inside the workstation
+        world.Comp.dormantThing = world.Station;
+        world.ApplyNeeds();
+        Check.Equal(2200f, world.Need.CurLevel, "a golem loaded at rest wakes with the workstation's energy");
+
+        world.Need.CurLevel = 300f;
+        world.Load(carriesWorkstation: true);
+        world.ApplyNeeds();
+        Check.Equal(300f, world.Need.CurLevel, "the load keeps the golem's energy");
+        world.ApplyNeeds();
+        Check.Equal(2200f, world.Need.CurLevel, "the next waking uses the workstation again");
+    }
+
+    private sealed class AwakeGolem : IDisposable
+    {
+        public readonly Pawn Golem = new();
+        public readonly CompGolem Comp;
+        public readonly Need_GolemEnergy Need = Blank<Need_GolemEnergy>();
+        public readonly Building_TMGolemBase Station = Blank<Building_TMGolemBase>();
+        private readonly NeedDef previous = TorannMagicDefOf.TM_GolemEnergy;
+
+        public AwakeGolem()
+        {
+            var race = Blank<ThingDef>();
+            race.defName = "GolemEnergyAwake"; race.race = new RaceProperties();
+            Golem.def = race;
+            FleshStatTests.Set(Golem, "comps", new List<ThingComp>());
+            Golem.health = new Pawn_HealthTracker(Golem);
+            Golem.needs = new Pawn_NeedsTracker(Golem);
+            Need.def = new NeedDef { defName = "TM_GolemEnergy", needClass = typeof(Need_GolemEnergy) };
+            Need.maxEnergy = 2750f;
+            Need.energyEfficiency = .5f;
+            Golem.needs.AllNeeds.Add(Need);
+            TorannMagicDefOf.TM_GolemEnergy = Need.def;
+            var energy = new BatterySave().Energy;
+            energy.Upgrade_StoredEnergy(3);
+            energy.SetEnergy(2200f);
+            energy.parent = Station;
+            FleshStatTests.Set(Station, "comps", new List<ThingComp> { energy });
+            Comp = new CompGolem { parent = Golem, dormantThing = Station };
+        }
+
+        // The last load pass. The link to the workstation is not saved, only the workstation the golem carries.
+        public void Load(bool carriesWorkstation)
+        {
+            Comp.dormantThing = null;
+            var carried = new ThingOwner<Thing>(Comp);
+            if (carriesWorkstation) FleshStatTests.Set(carried, "innerList", new List<Thing> { Station });
+            FleshStatTests.Set(Comp, "innerContainer", carried);
+            Scribe.mode = LoadSaveMode.PostLoadInit;
+            try { Comp.PostExposeData(); }
+            finally { Scribe.mode = LoadSaveMode.Inactive; }
+        }
+
+        public void ApplyNeeds() => CallPrivate(Comp, "ApplyNeeds");
+
+        public void Dispose() => TorannMagicDefOf.TM_GolemEnergy = previous;
     }
 
     public sealed class BatterySave : IExposable
