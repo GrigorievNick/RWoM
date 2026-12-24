@@ -4,6 +4,8 @@ Description: What each golem is good at - workers, fighters, and the ghost and s
 
 ENDTAGS
 
+#Every golem with melee attacks can parry melee hits from the front, and sometimes strikes back. That is all of them except the ghost and the spheres. The chance is the same for each golem: see "Golem parry chance" in the mod settings. Combat Extended changes this.#
+
 #!Workers#
 
 #Straw golem: grows, hauls and cleans. Cheap and fragile.#
@@ -18,14 +20,14 @@ ENDTAGS
 #Bone golem: made from a humanlike corpse. A slow servant that hauls and cleans; carve its skull to make it useful at cooking and tending animals (it cannot tame). Fit one tool at a time: pickaxe to mine, axe to cut plants, shovel to grow. It is ugly to have around.#
 @TM_BoneGolem@
 
-#Crab hauler: carries very large loads at home and in caravans, builds and repairs. It never fights.#
+#Crab hauler: carries very large loads at home and in caravans, builds and repairs. It never starts a fight.#
 @TM_CrabHaulerGolem@
 
 #!Fighters#
 
 #Stone golem: slow and tough. It smashes the ground around its target. A compactor upgrade lets it crush chunks into blocks while dormant.#
 
-#The material decides the variant. Sandstone, limestone, granite, slate and marble blocks each give their own golem. Any other stony material, such as jade, gives the plain stone golem, the only one that can parry melee blows from the front and sometimes strike back.#
+#The material decides the variant. Sandstone, limestone, granite, slate and marble blocks each give their own golem. Any other stony material, such as jade, gives the plain stone golem.#
 @TM_StoneGolem@
 @TM_SandstoneGolem@
 @TM_LimestoneGolem@
