@@ -27,12 +27,15 @@ Shared, vendor-neutral **Ability Framework & integration API** for **A RimWorld 
 
 ## Included Features
 
-- **Stable Spell Identifiers & Lookup** — identify abilities independently of localized display names.
-- **Need-Based Resource Access** — read, spend, and restore existing mana/stamina pools within normal limits.
-- **Read-Only Spell Knowledge** — query learned abilities, ranks, upgrades, and saved autocast settings supplied by the main mod.
-- **Read-Only Class Information** — inspect new progression paths, classic classes, hybrids, and progression stages.
-- **Cast Eligibility Queries** — check manual and AI cast eligibility respecting RWoM restrictions without spending resources or starting casts.
-- **External Cast Ownership Registration** — allow automatic casting to yield to another add-on (e.g., Ability AI / VPE) without Core depending on it.
+- **Stable Spell Identifiers & Lookup (`AbilityCore`, `SpellIdentityExtension`)** — identify abilities independently of localized display names or `defName` renames.
+- **Unified Pawn Resource Access (`TMResource`)** — read, spend, and restore mana, stamina, spirit, hediff energies (`Chi`, `Blood`, `Psionic`, `Hate`, `Light`, `Herbs`), and custom add-on resource providers.
+- **Read-Only Spell Knowledge (`PawnSpellKnowledge`)** — query learned abilities, ranks, upgrades, and saved autocast settings supplied by the main mod.
+- **Read-Only Class Information (`PawnDisciplines`)** — inspect new progression paths, classic/Kure classes, hybrids, and progression stages.
+- **Cast Eligibility Queries (`AbilityCasting`)** — check manual and AI cast eligibility respecting RWoM restrictions without spending resources or starting casts.
+- **External Cast Ownership (`CastOwnership`)** — allow automatic casting to yield to another add-on (e.g., Ability AI / VPE) without Core depending on it.
+- **Lifecycle Event Bus (`RWoMEvents`)** — exception-isolated events for `SpellCast`, `ClassChanged`, `AtlasNodeChanged`, and `AetherSilenceDetonated`.
+- **Aether Pipe Consumer Contract (`IAetherPipeConsumer`)** — build add-on structures connected to `AetherPipeNetwork` (Pure Mana `-1` and impurities `0..3`) depending on Core only.
+- **Colony Atlas Satellite Cluster API (`AtlasClusterBuilder`, `AtlasClusterRegistry`)** — register external sub-constellations on the Atlas rim and query node/custom bonus state.
 - **Developer Docs & Examples** — start with [`Docs/README.md`](./Docs/README.md), [`Docs/API.md`](./Docs/API.md), `Docs/Examples`, and `Docs/AGENTS.md`.
 
 ### What Core Does Not Do
