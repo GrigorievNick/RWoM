@@ -30,7 +30,10 @@ namespace TorannMagic.Golems.Extended
         public const float IdleAwaken = 0.1f;
         // RoM's default, used when the old wake threshold was never recorded
         public const float RomDefaultAwaken = 1f;
+        // a golem that left its drafted golemancer to recharge answers again this far above its rest level
+        public const float RechargeMargin = 0.1f;
 
+        private readonly HashSet<string> recharging = new HashSet<string>();
         private HashSet<string> on = new HashSet<string>();
         private HashSet<string> defaulted = new HashSet<string>();
         private Dictionary<string, float> savedAwaken = new Dictionary<string, float>();
@@ -57,6 +60,23 @@ namespace TorannMagic.Golems.Extended
                 on.Remove(golem.ThingID);
                 RestoreAwaken(golem, comp);
             }
+        }
+
+        // Ghosts and spheres go to recharge even near a drafted golemancer. Without this the same draft would wake them again at once.
+        public static void Notify_GoesToRecharge(Pawn golem, CompGolem comp)
+        {
+            if (MasterCalls(comp, golem.Map)) Get()?.recharging.Add(golem.ThingID);
+        }
+
+        // A forming caravan still calls it: it would be left behind
+        private bool StillRecharging(Pawn golem, CompGolem comp, float energy)
+        {
+            if (!recharging.Contains(golem.ThingID)) return false;
+            float rest = comp.energyPctShouldRest;
+            // above 98% it would leave again at once, however full it is
+            if (rest > 0.98f || energy < Mathf.Min(rest + RechargeMargin, 0.99f)) return MasterCaravanLord(comp.pawnMaster) == null;
+            recharging.Remove(golem.ThingID);
+            return false;
         }
 
         private void ForceIdleAwaken(Pawn golem, CompGolem comp)
@@ -141,6 +161,7 @@ namespace TorannMagic.Golems.Extended
                     CompFlickable flick = ws.Flickable;
                     if (flick != null && !flick.SwitchIsOn) continue;
                     if (ws.GolemDef != null && ws.Energy != null && ws.Energy.StoredEnergyPct < ws.GolemDef.minimumEnergyPctToActivate) continue;
+                    if (ws.Energy != null && StillRecharging(g, comp, ws.Energy.StoredEnergyPct)) continue;
                     if (!ws.CanActivate(out _)) continue;
                     ws.activating = true;
                 }
