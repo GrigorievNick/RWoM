@@ -42,7 +42,7 @@ ENDTAGS
 
 #!Energy cores#
 
-#A golem energy core cannot be crafted. It comes from rare quest rewards, arcane caravans and settlements, and campaign events. Install it with a bill at any dormant golem, once per golem: energy regenerates much faster and the capacity grows.#
+#A golem energy core comes from rare quest rewards, arcane caravans and settlements, and campaign events. It can also be forged from 100 raw magicyte and 30 steel at a smithy (at the forge with Outland) after golem theory research, if "Craft golem energy cores" is on in the mod settings; it is off by default. Install it with a bill at any dormant golem, once per golem: energy regenerates much faster and the capacity grows.#
 
 @TM_StrawGolem_Workstation@
 @TM_WoodGolem_Workstation@

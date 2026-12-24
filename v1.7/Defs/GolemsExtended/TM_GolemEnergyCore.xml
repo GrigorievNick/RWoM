@@ -75,4 +75,54 @@
     </recipeUsers>
   </RecipeDef>
 
+  <!-- Hidden unless the mod setting "Craft golem energy cores" is on (GolemFeatureToggles). The def is always loaded, so saves with
+       a bill or an unfinished core stay valid. Patches/GolemsExtended/TM_GolemEnergyCore.xml moves it to the Outland forge. -->
+  <RecipeDef>
+    <defName>TM_Make_GolemEnergyCore</defName>
+    <label>make golem energy core</label>
+    <description>Forge a golem energy core from raw magicyte and steel. Install it at a dormant golem's workstation: the golem's energy then regenerates much faster and its capacity grows.</description>
+    <jobString>Forging golem energy core.</jobString>
+    <workAmount>6000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <researchPrerequisite>TM_GolemCraftRD</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>100</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawMagicyte</li>
+        <li>Steel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_GolemEnergyCore>1</TM_GolemEnergyCore>
+    </products>
+    <recipeUsers>
+      <li>FueledSmithy</li>
+      <li>ElectricSmithy</li>
+    </recipeUsers>
+  </RecipeDef>
+
 </Defs>

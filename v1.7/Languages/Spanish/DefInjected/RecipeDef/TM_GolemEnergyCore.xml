@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Make_GolemEnergyCore.label>fabricar núcleo de energía de gólem</TM_Make_GolemEnergyCore.label>
+  <TM_Make_GolemEnergyCore.description>Forja un núcleo de energía de gólem con magicita en bruto y acero. Instálalo en la estación de un gólem inactivo: la energía se regenera mucho más rápido y la capacidad aumenta.</TM_Make_GolemEnergyCore.description>
+  <TM_Make_GolemEnergyCore.jobString>Forjando núcleo de energía de gólem.</TM_Make_GolemEnergyCore.jobString>
+</LanguageData>

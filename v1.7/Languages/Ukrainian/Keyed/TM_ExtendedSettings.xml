@@ -41,6 +41,8 @@
   <TM_Ext_StoneParryReductionDesc>Яка частка шкоди від парируваного удару блокується.</TM_Ext_StoneParryReductionDesc>
   <TM_Ext_StoneCounterChance>Шанс контратаки після парирування:</TM_Ext_StoneCounterChance>
   <TM_Ext_StoneCounterChanceDesc>Ймовірність того, що голем завдасть удару у відповідь після парирування.</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_EnergyCoreRecipe>Виготовлення енергоядер големів</TM_Ext_EnergyCoreRecipe>
+  <TM_Ext_EnergyCoreRecipeDesc>Додає рецепт у кузні: зі 100 необробленого магіциту та 30 сталі виходить одне енергоядро голема. Вимк.: рецепт прихований, уже поставлені завдання не починаються. Наявні енергоядра продовжують працювати.</TM_Ext_EnergyCoreRecipeDesc>
   <TM_Ext_EnergyCoreRegen>Множник підзарядки енергоядра:</TM_Ext_EnergyCoreRegen>
   <TM_Ext_EnergyCoreRegenDesc>Швидкість підзарядки голема зі встановленим енергоядром.</TM_Ext_EnergyCoreRegenDesc>
   <TM_Ext_EnergyCoreCapacity>Множник ємності енергоядра:</TM_Ext_EnergyCoreCapacity>

@@ -35,6 +35,7 @@ namespace TorannMagic.ModOptions
         public float stoneParryChance = 0.35f;
         public float stoneParryReduction = 0.5f;
         public float stoneCounterChance = 0.25f;
+        public bool energyCoreRecipe = false;        // off by default: cores come from trade, quests and events
         public float energyCoreRegen = 10f;
         public float energyCoreCapacity = 2f;
         public float concentratorBonus = 0.5f;
@@ -93,6 +94,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look(ref stoneParryChance, "stoneParryChance", 0.35f);
             Scribe_Values.Look(ref stoneParryReduction, "stoneParryReduction", 0.5f);
             Scribe_Values.Look(ref stoneCounterChance, "stoneCounterChance", 0.25f);
+            Scribe_Values.Look(ref energyCoreRecipe, "energyCoreRecipe", false);
             Scribe_Values.Look(ref energyCoreRegen, "energyCoreRegen", 10f);
             Scribe_Values.Look(ref energyCoreCapacity, "energyCoreCapacity", 2f);
             Scribe_Values.Look(ref concentratorBonus, "concentratorBonus", 0.5f);

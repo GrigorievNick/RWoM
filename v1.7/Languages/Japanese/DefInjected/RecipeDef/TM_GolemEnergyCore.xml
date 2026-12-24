@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Make_GolemEnergyCore.label>ゴーレムのエネルギーコアを作る</TM_Make_GolemEnergyCore.label>
+  <TM_Make_GolemEnergyCore.description>原マギサイトと鋼鉄からゴーレムのエネルギーコアを鍛造します。休眠中のゴーレムの作業台で装着すると、エネルギーの回復が大幅に速くなり、容量も増えます。</TM_Make_GolemEnergyCore.description>
+  <TM_Make_GolemEnergyCore.jobString>ゴーレムのエネルギーコアを鍛造中。</TM_Make_GolemEnergyCore.jobString>
+</LanguageData>

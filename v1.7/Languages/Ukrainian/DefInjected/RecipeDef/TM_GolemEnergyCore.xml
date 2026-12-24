@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Make_GolemEnergyCore.label>виготовити енергоядро голема</TM_Make_GolemEnergyCore.label>
+  <TM_Make_GolemEnergyCore.description>Викувати енергоядро голема з необробленого магіциту та сталі. Встановіть його на станції сплячого голема: енергія відновлюватиметься набагато швидше, а запас зросте.</TM_Make_GolemEnergyCore.description>
+  <TM_Make_GolemEnergyCore.jobString>Кує енергоядро голема.</TM_Make_GolemEnergyCore.jobString>
+</LanguageData>

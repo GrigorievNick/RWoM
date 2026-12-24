@@ -41,6 +41,8 @@
   <TM_Ext_StoneParryReductionDesc>Savuşturulan bir darbenin hasarının ne kadarının engelleneceği.</TM_Ext_StoneParryReductionDesc>
   <TM_Ext_StoneCounterChance>Savuşturma sonrası karşı saldırı şansı:</TM_Ext_StoneCounterChance>
   <TM_Ext_StoneCounterChanceDesc>Golemin bir savuşturmanın ardından karşı saldırı yapma şansı.</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_EnergyCoreRecipe>Golem enerji çekirdeği üretimi</TM_Ext_EnergyCoreRecipe>
+  <TM_Ext_EnergyCoreRecipeDesc>Bir demircilik tarifi ekler: 100 ham magicyte ve 30 çelikten bir golem enerji çekirdeği yapılır. Kapalı: tarif gizlenir ve sıradaki işler başlamaz. Var olan çekirdekler çalışmaya devam eder.</TM_Ext_EnergyCoreRecipeDesc>
   <TM_Ext_EnergyCoreRegen>Enerji çekirdeği şarj çarpanı:</TM_Ext_EnergyCoreRegen>
   <TM_Ext_EnergyCoreRegenDesc>Enerji çekirdeği takılı bir golemin şarj hızı.</TM_Ext_EnergyCoreRegenDesc>
   <TM_Ext_EnergyCoreCapacity>Enerji çekirdeği kapasite çarpanı:</TM_Ext_EnergyCoreCapacity>

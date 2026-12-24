@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Make_GolemEnergyCore.label>制作魔像能量核心</TM_Make_GolemEnergyCore.label>
+  <TM_Make_GolemEnergyCore.description>用原魔晶和钢铁锻造一个魔像能量核心。将其安装到休眠魔像的工作台后，魔像的能量恢复会快得多，容量也会增加。</TM_Make_GolemEnergyCore.description>
+  <TM_Make_GolemEnergyCore.jobString>正在锻造魔像能量核心。</TM_Make_GolemEnergyCore.jobString>
+</LanguageData>

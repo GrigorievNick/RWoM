@@ -41,6 +41,8 @@
   <TM_Ext_StoneParryReductionDesc>成功格挡时抵挡的伤害比例。</TM_Ext_StoneParryReductionDesc>
   <TM_Ext_StoneCounterChance>格挡后反击几率：</TM_Ext_StoneCounterChance>
   <TM_Ext_StoneCounterChanceDesc>魔像成功格挡后进行反击的几率。</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_EnergyCoreRecipe>制作魔像能量核心</TM_Ext_EnergyCoreRecipe>
+  <TM_Ext_EnergyCoreRecipeDesc>增加一个锻造配方：100 个原魔晶和 30 个钢铁制作一个魔像能量核心。关闭：配方隐藏，已加入队列的清单不会开始。现有核心继续有效。</TM_Ext_EnergyCoreRecipeDesc>
   <TM_Ext_EnergyCoreRegen>能量核心充能倍率：</TM_Ext_EnergyCoreRegen>
   <TM_Ext_EnergyCoreRegenDesc>安装了能量核心的魔像的充能速度。</TM_Ext_EnergyCoreRegenDesc>
   <TM_Ext_EnergyCoreCapacity>能量核心容量倍率：</TM_Ext_EnergyCoreCapacity>
