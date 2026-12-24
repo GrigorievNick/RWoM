@@ -54,7 +54,7 @@ The energy regain adds up with the runeplate helm and with pylon carapaces, to 9
     <costList>
       <RawMagicyte>500</RawMagicyte>
       <Silver>50</Silver>
-      <Gold>20</Gold>
+      <Gold>8</Gold>
     </costList>
     <comps>
       <li>
