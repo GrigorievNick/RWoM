@@ -41,6 +41,7 @@ internal static class GolemEnergyTests
         yield return new("GolemEnergy.ImpossibleHomeKeepsEmergencyFlag", ImpossibleHome);
         yield return new("GolemEnergy.EmergencyCollapseAvoidsCrushingFurniture", CollapseCell);
         yield return new("GolemEnergy.ArrivalAtRestSpotStillDespawns", Arrival);
+        foreach (TestCase test in GolemRechargeWakeTests.Cases()) yield return test;
     }
 
     // --- workshop #44: an out-of-energy golem must walk home, never collapse on
