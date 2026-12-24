@@ -106,6 +106,7 @@ namespace TorannMagic.Golems
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 GolemRecipeIngredientHarmonizer.RepairExistingWorkstationBills(this.BillStack);
+                GolemPawn?.ForgetWorkFromBeforeFirstWaking();
             }
         }
 

@@ -125,4 +125,6 @@
   <TM_CarrierPending>Dormant spheres awaiting activation: {0}</TM_CarrierPending>
   <TM_ManaWellInspect>Mana well: {0}% / {1}% stored, {2} cells</TM_ManaWellInspect>
   <TM_GolemPortalWoke>{0} sleeping golem(s) woke up to enter the portal. Those you don't take go back to sleep.</TM_GolemPortalWoke>
+  <TM_GolemTabWork>Work</TM_GolemTabWork>
+  <TM_GolemTabSettings>Settings</TM_GolemTabSettings>
 </LanguageData>

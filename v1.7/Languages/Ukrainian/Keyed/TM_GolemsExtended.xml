@@ -101,4 +101,6 @@
   <TM_CarrierPending>Сплячі сфери чекають активації: {0}</TM_CarrierPending>
   <TM_ManaWellInspect>Криниця мани: {0}% / {1}%, радіус {2} кл.</TM_ManaWellInspect>
   <TM_GolemPortalWoke>Прокинулося сплячих големів для входу в портал: {0}. Ті, кого ви не візьмете, повернуться спати.</TM_GolemPortalWoke>
+  <TM_GolemTabWork>Робота</TM_GolemTabWork>
+  <TM_GolemTabSettings>Налаштування</TM_GolemTabSettings>
 </LanguageData>
