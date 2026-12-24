@@ -89,4 +89,6 @@
   <TM_CarrierPending>Esferas latentes esperando activación: {0}</TM_CarrierPending>
   <TM_ManaWellInspect>Pozo de maná: {0}% / {1}%, {2} celdas</TM_ManaWellInspect>
   <TM_GolemPortalWoke>{0} gólem(es) dormido(s) despertaron para entrar al portal. Los que no lleves volverán a dormir.</TM_GolemPortalWoke>
+  <TM_GolemTabWork>Trabajo</TM_GolemTabWork>
+  <TM_GolemTabSettings>Ajustes</TM_GolemTabSettings>
 </LanguageData>

@@ -89,4 +89,6 @@
   <TM_CarrierPending>等待激活的休眠球体：{0}</TM_CarrierPending>
   <TM_ManaWellInspect>法力井：{0}% / {1}%，范围 {2} 格</TM_ManaWellInspect>
   <TM_GolemPortalWoke>已唤醒 {0} 个休眠魔像以进入传送门。未选中的魔像将重新休眠。</TM_GolemPortalWoke>
+  <TM_GolemTabWork>工作</TM_GolemTabWork>
+  <TM_GolemTabSettings>设置</TM_GolemTabSettings>
 </LanguageData>

@@ -253,7 +253,7 @@ namespace TorannMagic.Golems
         {
             if (pct < .1f)
             {
-                return "Never";
+                return "Never".Translate();
             }
             return pct.ToString("P2");
         }

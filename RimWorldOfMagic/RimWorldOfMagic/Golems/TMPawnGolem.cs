@@ -758,6 +758,12 @@ namespace TorannMagic.Golems
             UpdateGolemWork();
         }
 
+        // Whether this golem can do the work and has unlocked it, as of the last refresh. Cheap enough for every frame.
+        public bool HasWork(WorkTypeDef work)
+        {
+            return this.workSettings != null && this.skills != null && knownWorkTypes != null && knownWorkTypes.Contains(work.defName);
+        }
+
         public bool IsWorkOn(TM_GolemDef.GolemWorkTypes gwt)
         {
             bool notSetYet = this.workSettings == null || (knownWorkTypes != null && !knownWorkTypes.Contains(gwt.workTypeDef.defName));

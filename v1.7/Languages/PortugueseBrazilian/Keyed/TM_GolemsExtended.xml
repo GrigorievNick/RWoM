@@ -89,4 +89,6 @@
   <TM_CarrierPending>Esferas dormentes aguardando ativação: {0}</TM_CarrierPending>
   <TM_ManaWellInspect>Poço de mana: {0}% / {1}%, {2} células</TM_ManaWellInspect>
   <TM_GolemPortalWoke>{0} golem(s) adormecido(s) acordaram para entrar no portal. Os que não levar voltarão a dormir.</TM_GolemPortalWoke>
+  <TM_GolemTabWork>Trabalho</TM_GolemTabWork>
+  <TM_GolemTabSettings>Configurações</TM_GolemTabSettings>
 </LanguageData>
