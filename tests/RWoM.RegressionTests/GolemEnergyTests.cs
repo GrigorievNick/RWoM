@@ -25,9 +25,11 @@ internal static class GolemEnergyTests
         yield return new("GolemWake.LaterWakingKeepsPlayerSettings", LaterWakingKeepsSettings);
         yield return new("GolemWake.WakingAddsOnlyNewWork", WakingAddsNewWork);
         yield return new("GolemWake.OlderSaveIsNotTreatedAsNew", OlderSaveKeepsSettings);
+        yield return new("GolemWake.OlderSaveNeverAwakeGetsDefaults", OlderSaveNeverAwake);
         yield return new("GolemWindow.ShowsAndSetsThisGolemsWork", WindowSetsOwnWork);
         yield return new("GolemWindow.WorksBeforeFirstWaking", WindowBeforeFirstWaking);
         yield return new("GolemWindow.OlderLoadTurnsNothingOn", WindowAfterOlderLoad);
+        yield return new("GolemWindow.OlderSaveNeverAwakeShowsDefaults", WindowOlderNeverAwake);
         yield return new("GolemWorkColumns.OneColumnPerWorkType", OneColumnPerWorkType);
         yield return new("GolemWorkColumns.BlankWithoutTheWork", BlankWithoutWork);
         yield return new("GolemWorkColumns.NeverAwakeGolemKeepsPriority", ColumnBeforeFirstWaking);
@@ -448,7 +450,7 @@ internal static class GolemEnergyTests
         world.Load();
         world.Initialize();
         Check.Equal(1, world.Priorities[world.Hauling], "a load keeps the priority the player set");
-        Check.Equal(4, world.Priorities[world.Cleaning], "a load keeps work the player turned on");
+        Check.Equal(0, world.Priorities[world.Cleaning], "a load turns off work the golem type does not have");
         Check.Equal(9, world.Golem.skills.GetSkill(world.Skill).levelInt, "a load keeps the saved skill level");
     }
 
@@ -517,7 +519,7 @@ internal static class GolemEnergyTests
         using var world = new LoadedGolem();
         world.Wake();
         Check.Equal(1, world.Priority(world.Hauling), "waking keeps the priority the player set");
-        Check.Equal(4, world.Priority(world.Cleaning), "waking keeps work the player turned on");
+        Check.Equal(0, world.Priority(world.Cleaning), "waking turns off work the golem type does not have");
         Check.Equal(HostilityResponseMode.Flee, world.Golem.playerSettings.hostilityResponse, "waking keeps the threat response");
         Check.Equal(9, world.Golem.skills.GetSkill(world.Skill).levelInt, "waking does not lower a skill the golem earned");
         world.Golem.skills.GetSkill(world.Skill).levelInt = 2;
@@ -555,7 +557,7 @@ internal static class GolemEnergyTests
         world.Priorities[world.Hauling] = 0;
         world.Wake();
         Check.Equal(0, world.Priority(world.Hauling), "work turned off in an older save stays off");
-        Check.Equal(4, world.Priority(world.Cleaning), "other priorities of an older save stay");
+        Check.Equal(0, world.Priority(world.Cleaning), "work the golem type does not have goes off");
         Check.Equal(2, world.Priority(world.Cutting), "an upgrade made at rest before the update still unlocks its work");
 
         using var awake = new LoadedGolem();
@@ -564,6 +566,28 @@ internal static class GolemEnergyTests
         awake.Initialize();
         awake.Wake();
         Check.Equal(0, awake.Priority(awake.Cutting), "an awake golem's work turned off in an older save stays off");
+    }
+
+    // Older versions saved a colonist's work list for golems that were never awake
+    private static void OlderSaveNeverAwake(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        world.Priorities[world.Hauling] = 0;
+        world.LoadResting(age: 0);
+        world.Wake();
+        Check.Equal(3, world.Priority(world.Hauling), "the first waking turns the golem's own work on");
+        Check.Equal(0, world.Priority(world.Cleaning), "and a colonist's work off");
+        Check.Equal(HostilityResponseMode.Attack, world.Golem.playerSettings.hostilityResponse, "it gets the default response");
+        world.Golem.workSettings.SetPriority(world.Hauling, 0);
+        world.LoadResting(age: 0);
+        world.Wake();
+        Check.Equal(0, world.Priority(world.Hauling), "settings made since the update stay");
+
+        using var used = new LoadedGolem();
+        used.Priorities[used.Hauling] = 0;
+        used.LoadResting(age: 2);
+        used.Wake();
+        Check.Equal(0, used.Priority(used.Hauling), "a golem that was awake even once keeps its settings");
     }
 
     private static void WindowSetsOwnWork(RuntimeFixture fixture)
@@ -580,7 +604,7 @@ internal static class GolemEnergyTests
         Check.Equal(1, world.Priority(world.Hauling), "turning on work that is on keeps the priority");
         world.Golem.SetWorkOn(work, false);
         Check.Equal(0, world.Priority(world.Hauling), "turning work off stops it");
-        Check.Equal(4, world.Priority(world.Cleaning), "the other work stays");
+        Check.Equal(0, world.Priority(world.Cleaning), "work the golem type does not have is off");
         Check.Equal(true, work.enabled, "the golem type is not changed");
         world.Wake();
         Check.Equal(false, world.Golem.IsWorkOn(work), "the work stays off after a rest");
@@ -606,6 +630,20 @@ internal static class GolemEnergyTests
         Check.Equal(0, world.Priority(world.Hauling), "work turned off before the first waking stays off");
         Check.Equal(0, world.Priority(world.Cutting), "new work turned off before the waking stays off");
         Check.Equal(HostilityResponseMode.Attack, world.Golem.playerSettings.hostilityResponse, "the first defaults still apply");
+    }
+
+    private static void WindowOlderNeverAwake(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        world.Priorities[world.Hauling] = 0;
+        world.LoadResting(age: 0);
+        world.Golem.RefreshWork();
+        Check.Equal(3, world.Priority(world.Hauling), "the window shows the defaults, not the older save's colonist work");
+        Check.Equal(0, world.Priority(world.Cleaning), "a colonist's work is off");
+        world.Golem.SetWorkOn(world.Golem.GolemDef.golemWorkTypes[0], false);
+        world.LoadResting(age: 0);
+        world.Wake();
+        Check.Equal(0, world.Priority(world.Hauling), "work turned off in the window stays off after a load and the first waking");
     }
 
     private static void WindowAfterOlderLoad(RuntimeFixture fixture)
@@ -679,6 +717,7 @@ internal static class GolemEnergyTests
         using var world = new LoadedGolem();
         world.Join();
         world.Golem.RefreshWork();
+        world.Golem.workSettings.SetPriority(world.Cleaning, 4);
         List<Pawn> pawns = [world.Golem];
         PawnColumnWorker_GolemWork.ChangeAll(pawns, world.Cleaning, true, true);
         Check.Equal(4, world.Priority(world.Cleaning), "work the golem does not have is not changed");
@@ -787,6 +826,13 @@ internal static class GolemEnergyTests
             Scribe.mode = LoadSaveMode.PostLoadInit;
             try { Comp.PostExposeData(); }
             finally { Scribe.mode = LoadSaveMode.Inactive; }
+        }
+
+        // What its workstation does at the end of a load
+        public void LoadResting(int age)
+        {
+            Comp.age = age;
+            Golem.ForgetWorkFromBeforeFirstWaking();
         }
 
         public void Initialize() => CallPrivate(Comp, "Initialize");
