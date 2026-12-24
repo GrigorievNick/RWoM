@@ -269,7 +269,7 @@
     <defName>TM_CrabPylonHD</defName>
     <hediffClass>HediffWithComps</hediffClass>
     <label>pylon carapace</label>
-    <description>A magicyte pylon fused onto the carapace. The crab can no longer carry anything, but it shares its energy with nearby golems.</description>
+    <description>A magicyte pylon fused onto the carapace. The crab can no longer carry anything, but it shares its energy with nearby golems and lowers their energy upkeep.</description>
     <scenarioCanAdd>false</scenarioCanAdd>
     <makesSickThought>false</makesSickThought>
     <tendable>false</tendable>
@@ -694,6 +694,7 @@ Movement:	+[0.4/0.8/1.2] cells per second</description>
 - Inventory and caravan capacity drop to 0; it stops hauling.
 - Follows its golemancer.
 - Every 4 seconds gives up to 20 energy to each golem and dormant golem within 9 cells, from its own energy. Stops sharing below 25% of its own energy.
+- Awake golems within 9 cells regain 50% of their basic energy upkeep, at no cost to the crab. Several pylons add up, to 90% at most.
 Uses the carapace: can be replaced by the carrier carapace or mana well.</description>
     <maxLevel>1</maxLevel>
     <recipe>TM_Crab_Pylon</recipe>
@@ -851,15 +852,15 @@ Uses the carapace: replaces the pylon carapace or carrier carapace.</description
   <RecipeDef ParentName="TM_Crab_Recipe_Base">
     <defName>TM_Crab_Pylon</defName>
     <label>pylon carapace</label>
-    <description>Fuses a magicyte pylon onto the crab's carapace. The crab stops carrying and hauling, but it shares its energy with golems within 9 cells. Can be replaced by the carrier carapace or mana well.</description>
+    <description>Fuses a magicyte pylon onto the crab's carapace. The crab stops carrying and hauling, but it shares its energy with golems within 9 cells, and awake golems there regain 50% of their basic energy upkeep (several pylons add up, to 90% at most). Can be replaced by the carrier carapace or mana well.</description>
     <jobString>fusing pylon carapace</jobString>
     <skillRequirements><Crafting>6</Crafting></skillRequirements>
     <workAmount>6000</workAmount>
     <ingredients>
-      <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>150</count></li>
+      <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>300</count></li>
       <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>40</count></li>
       <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>10</count></li>
-      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>30</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>60</count></li>
     </ingredients>
     <fixedIngredientFilter><thingDefs><li>RawMagicyte</li><li>Silver</li><li>Gold</li><li>Steel</li></thingDefs></fixedIngredientFilter>
   </RecipeDef>

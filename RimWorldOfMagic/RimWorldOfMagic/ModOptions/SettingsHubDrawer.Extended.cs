@@ -69,6 +69,8 @@ namespace TorannMagic.ModOptions
                     e.concentratorMaxPerMap.ToString(), e.concentratorMaxPerMap, 1f, 5f, "1", "5", 1f, x, iw, ref cy, q));
                 e.crabCaravanCapacity = XSlider("TM_Ext_CrabCapacity", "Crab hauler caravan capacity:", "How much a crab hauler carries in a caravan. A crab with the pylon carapace carries nothing.",
                     e.crabCaravanCapacity.ToString("0") + " kg", e.crabCaravanCapacity, 100f, 1000f, "100", "1000", 10f, x, iw, ref cy, q);
+                e.crabPylonRegain = XSlider("TM_Ext_PylonRegain", "Pylon carapace energy regain:", "How much of the basic energy upkeep each crab hauler with a pylon carapace covers for awake golems near it. Several pylons add up, to 90% at most. 0 turns it off.",
+                    Pct(e.crabPylonRegain), e.crabPylonRegain, 0f, Golems.Extended.GolemRegain.MaxShare, "0%", "90%", 0.05f, x, iw, ref cy, q);
                 e.enchantStrength = XSlider("TM_Ext_EnchantStrength", "Gem enchanting strength:", "Scales every gem enchantment effect on golems. 1 = as designed.",
                     "x" + e.enchantStrength.ToString("0.0#"), e.enchantStrength, 0f, 2f, "0", "2", 0.05f, x, iw, ref cy, q);
                 if (MatchesFilter(q, Tr("TM_Ext_Reset", "Reset extended options"), "golem", "brand", "default"))

@@ -47,6 +47,8 @@
   <TM_Ext_ConcentratorMaxDesc>Bir haritada yalnızca bu kadar yoğunlaştırıcı sayılır; en eskiler etkin kalır.</TM_Ext_ConcentratorMaxDesc>
   <TM_Ext_CrabCapacity>Yük yengeci kervan kapasitesi:</TM_Ext_CrabCapacity>
   <TM_Ext_CrabCapacityDesc>Bir yük yengecinin kervanda ne kadar yük taşıdığı. Direk kabuğu takılı bir yengeç hiçbir şey taşımaz.</TM_Ext_CrabCapacityDesc>
+  <TM_Ext_PylonRegain>Direk kabuğu enerji geri kazanımı:</TM_Ext_PylonRegain>
+  <TM_Ext_PylonRegainDesc>Direk kabuklu her yük yengecinin, yakındaki uyanık golemlerin temel enerji tüketiminin ne kadarını karşıladığı. Birden fazla direk toplanır, en fazla %90. 0 kapatır.</TM_Ext_PylonRegainDesc>
   <TM_Ext_EnchantStrength>Mücevher büyüleme gücü:</TM_Ext_EnchantStrength>
   <TM_Ext_EnchantStrengthDesc>Golemlerdeki her mücevher büyüsü etkisini ölçekler. 1 = tasarlandığı gibi.</TM_Ext_EnchantStrengthDesc>
   <TM_Ext_MeleeBrand>Yakın Dövüş Damgası</TM_Ext_MeleeBrand>

@@ -37,6 +37,7 @@ namespace TorannMagic.ModOptions
         public float concentratorBonus = 0.5f;
         public int concentratorMaxPerMap = 2;
         public float crabCaravanCapacity = 350f;
+        public float crabPylonRegain = 0.5f;         // share of basic upkeep, per pylon
         public float enchantStrength = 1f;
 
         // Golemancer brands
@@ -92,6 +93,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look(ref concentratorBonus, "concentratorBonus", 0.5f);
             Scribe_Values.Look(ref concentratorMaxPerMap, "concentratorMaxPerMap", 2);
             Scribe_Values.Look(ref crabCaravanCapacity, "crabCaravanCapacity", 350f);
+            Scribe_Values.Look(ref crabPylonRegain, "crabPylonRegain", 0.5f);
             Scribe_Values.Look(ref enchantStrength, "enchantStrength", 1f);
 
             Scribe_Values.Look(ref meleeBrand, "meleeBrand", true);

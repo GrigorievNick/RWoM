@@ -54,6 +54,8 @@
 
   <!-- Part 19: crab hauler -->
   <TM_CrabPylonInspect>Pylon: charging golems within {0} cells (gave {1} energy last pulse)</TM_CrabPylonInspect>
+  <TM_CrabPylonRegainInspect>Awake golems nearby regain {0} of their basic upkeep</TM_CrabPylonRegainInspect>
+  <TM_GolemRegainTip>Energy regain nearby: covers {0} of the basic upkeep that ambient Aether does not pay</TM_GolemRegainTip>
 
   <!-- Part 18: ward + mana spheres -->
   <TM_WardInspect>Ward: {0} per shot, strikes every {1} s, {2} cells</TM_WardInspect>
