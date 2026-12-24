@@ -207,6 +207,8 @@ namespace TorannMagic.Golems
 
         public virtual void PostGolemActivate()
         {
+            // a load keeps the saved priorities and skills
+            if (Golem.JustLoaded) return;
             SetGolemWorkPrioritiesAndSkills();
         }
 
