@@ -1,3 +1,5 @@
+**English** | [Русский](./README.ru.md)
+
 # A RimWorld of Magic: Aetheric (RimWorld 1.7)
 
 [![RimWorld 1.7](https://img.shields.io/badge/RimWorld-1.7-blue.svg)](https://rimworldgame.com/)
