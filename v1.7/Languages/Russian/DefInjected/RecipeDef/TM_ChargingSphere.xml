@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Mana_Charging.label>зарядка големов</TM_Mana_Charging.label>
+  <TM_Mana_Charging.description>Сфера будет заряжать големов вместо того, чтобы давать ману. Расходует один свиток Charge Battery.</TM_Mana_Charging.description>
+  <TM_Mana_Charging.jobString>привязка заклинания зарядки к сфере</TM_Mana_Charging.jobString>
+  <TM_Mana_ChargeConversion.label>преобразование заряда</TM_Mana_ChargeConversion.label>
+  <TM_Mana_ChargeConversion.description>Сфера тратит на зарядку големов меньше энергии: 20% базового запаса за шаг, на 5% меньше с каждым уровнем. Нужна зарядка големов.</TM_Mana_ChargeConversion.description>
+  <TM_Mana_ChargeConversion.jobString>настройка преобразования заряда</TM_Mana_ChargeConversion.jobString>
+  <TM_Mana_ChargingRemove.label>вернуть к мане</TM_Mana_ChargingRemove.label>
+  <TM_Mana_ChargingRemove.description>Снимает зарядку големов, и сфера снова даёт ману. Свиток теряется. Уровни преобразования заряда остаются и снова заработают, если позже вернуть зарядку големов.</TM_Mana_ChargingRemove.description>
+  <TM_Mana_ChargingRemove.jobString>возвращение сферы к мане</TM_Mana_ChargingRemove.jobString>
+</LanguageData>

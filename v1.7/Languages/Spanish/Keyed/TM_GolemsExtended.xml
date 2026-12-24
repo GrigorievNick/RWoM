@@ -42,6 +42,15 @@
   <TM_WardInspect>Resguardo: {0} por disparo, golpea cada {1} s, {2} celdas</TM_WardInspect>
   <TM_WardCount>Disparos detenidos: {0}</TM_WardCount>
   <TM_ManaSphereInspect>Maná: {0}% cada {1} s a cada mago en {2} celdas, {3} energía por 1%. Total dado: {4}%</TM_ManaSphereInspect>
+  <TM_ChargingSphereCharging>Cargando a {0}</TM_ChargingSphereCharging>
+  <TM_ChargingSphereWaiting>En espera: ningún gólem despierto está por debajo del {0}</TM_ChargingSphereWaiting>
+  <TM_ChargingSphereLow>Poca energía: vuelve a cargar gólems a partir del {0}</TM_ChargingSphereLow>
+  <TM_ChargingSphereCarried>Protege a su cangrejo y no carga gólems</TM_ChargingSphereCarried>
+  <TM_ChargingSphereCost>{0} de energía por cada {1} de la energía de un gólem</TM_ChargingSphereCost>
+  <TM_ChargingSphereAlwaysRests>Una esfera de carga siempre descansa cuando está inactiva.</TM_ChargingSphereAlwaysRests>
+  <TM_ChargingSphereRemoved>La esfera vuelve a dar maná.</TM_ChargingSphereRemoved>
+  <TM_ChargeThreshold>Cargar gólems por debajo del {0}</TM_ChargeThreshold>
+  <TM_ChargeThresholdDesc>La esfera carga a los gólems despiertos con energía por debajo de este nivel, empezando por el más descargado.\n\nUn gólem cuyo umbral de descanso sea más alto se dormirá antes de que la esfera lo cargue.</TM_ChargeThresholdDesc>
   <TM_GolemEnchantGolem>Encantar {0} con {1}</TM_GolemEnchantGolem>
   <TM_GolemEnchantNoGolem>el gólem está despierto o aún no construido</TM_GolemEnchantNoGolem>
   <TM_GolemEnchantNeedMana>requiere al menos 50% de maná</TM_GolemEnchantNeedMana>

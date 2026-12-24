@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Charging upgrade for sphere golems (CompChargingSphere). The mana sphere has it: its comp, upgrade list and bills refer to these defs.
+  With it the sphere charges awake golems below a set energy level instead of giving mana, and sleeps the rest of the time.
+  One step per second gives a golem 10% of its own maximum and costs the sphere 20 / 15 / 10 / 5% of its base capacity
+  at charge conversion level 0 / 1 / 2 / 3.
+-->
+<Defs>
+
+  <JobDef>
+    <defName>TM_ChargeGolem</defName>
+    <driverClass>TorannMagic.Golems.Extended.JobDriver_ChargeGolem</driverClass>
+    <reportString>charging TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>TM_GolemRestHere</defName>
+    <driverClass>TorannMagic.Golems.Extended.JobDriver_GolemRestHere</driverClass>
+    <reportString>going to sleep.</reportString>
+  </JobDef>
+
+  <!-- ================= Upgrades ================= -->
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Mana_Charging</defName>
+    <label>golem charging</label>
+    <description>The sphere charges golems instead of giving mana. It sleeps until an awake golem on the map drops below the energy level set on the sphere, charges the emptiest one first, and sleeps again. If it follows its golemancer, it sleeps close to them.
+
+It never charges sleeping golems, other charging spheres, crabs with a pylon carapace, or a crab that carries a charging sphere.</description>
+    <recipe>TM_Mana_Charging</recipe>
+    <maxLevel>1</maxLevel>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Mana_ChargeConversion</defName>
+    <label>charge conversion</label>
+    <description>The sphere spends less energy on charging. For every 10% of a golem's energy it spends 20% / 15% / 10% / 5% of its own base capacity (80 / 60 / 40 / 20 energy). It stops at 10% of its energy.
+
+Needs golem charging.</description>
+    <recipe>TM_Mana_ChargeConversion</recipe>
+    <maxLevel>3</maxLevel>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <!-- ================= Bills on the dormant sphere ================= -->
+
+  <RecipeDef ParentName="TM_Mana_Recipe_Base">
+    <defName>TM_Mana_Charging</defName>
+    <label>golem charging</label>
+    <description>Makes the sphere charge golems instead of giving mana. Uses up one Charge Battery scroll.</description>
+    <jobString>binding a charge spell to the sphere</jobString>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <workAmount>3000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>SpellOf_ChargeBattery</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>100</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>SpellOf_ChargeBattery</li><li>RawMagicyte</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Mana_Recipe_Base">
+    <defName>TM_Mana_ChargeConversion</defName>
+    <label>charge conversion</label>
+    <description>The sphere spends less energy on charging golems: 20% of its base capacity per step, 5% less with each level. Needs golem charging.</description>
+    <jobString>tuning charge conversion</jobString>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <workAmount>3000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>50</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RawMagicyte</li><li>Silver</li></thingDefs></fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemUpgradeNeededExtension">
+        <upgrade>TM_Mana_Charging</upgrade>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Mana_Recipe_Base">
+    <defName>TM_Mana_ChargingRemove</defName>
+    <label>return to mana</label>
+    <description>Removes golem charging, so the sphere gives mana again. The scroll is lost. Charge conversion levels stay and work again if you add golem charging later.</description>
+    <jobString>returning the sphere to mana</jobString>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>RawMagicyte</li></thingDefs></fixedIngredientFilter>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemUpgradeNeededExtension">
+        <upgrade>TM_Mana_Charging</upgrade>
+      </li>
+      <li Class="TorannMagic.Golems.Extended.GolemUpgradeRemoveExtension">
+        <upgrade>TM_Mana_Charging</upgrade>
+        <message>TM_ChargingSphereRemoved</message>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+</Defs>

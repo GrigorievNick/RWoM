@@ -9,6 +9,8 @@
   <TM_Ext_WardSphereDesc>Вимк.: рецепт станції захисної сфери та завдання на її покращення приховані.</TM_Ext_WardSphereDesc>
   <TM_Ext_ManaSphere>Сфера мани</TM_Ext_ManaSphere>
   <TM_Ext_ManaSphereDesc>Вимк.: рецепт станції сфери мани та завдання на її покращення приховані.</TM_Ext_ManaSphereDesc>
+  <TM_Ext_ChargingSphere>Сфера мани: зарядка големів</TM_Ext_ChargingSphere>
+  <TM_Ext_ChargingSphereDesc>Вимк.: завдання на зарядку приховані, а сфери з цим покращенням знову дають ману.</TM_Ext_ChargingSphereDesc>
   <TM_Ext_CrabHauler>Краб-носій</TM_Ext_CrabHauler>
   <TM_Ext_CrabHaulerDesc>Вимк.: рецепт станції краба-носія та завдання на його покращення приховані.</TM_Ext_CrabHaulerDesc>
   <TM_Ext_CrabCarapaces>Панцирі краба: носій, руни ланки, криниця мани</TM_Ext_CrabCarapaces>

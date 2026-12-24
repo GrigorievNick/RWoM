@@ -880,6 +880,8 @@ Health:		+[10/20/30]%</description>
           <subNodes>
             <!-- in combat: hold a standoff cell (kites out of melee, seeks cover, hides when hurt) -->
             <li Class="TorannMagic.Golems.Extended.JobGiver_SphereStandoff" />
+            <!-- charging upgrade: charge golems, sleep when done -->
+            <li Class="TorannMagic.Golems.Extended.JobGiver_ChargingSphere" />
             <li Class="TorannMagic.Golems.JobGiver_GolemGetEnergy" />
             <li Class="TorannMagic.Golems.Extended.JobGiver_SphereStayNear" />
             <li Class="ThinkNode_Tagger">

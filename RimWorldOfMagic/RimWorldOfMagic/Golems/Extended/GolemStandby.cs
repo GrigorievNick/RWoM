@@ -37,6 +37,7 @@ namespace TorannMagic.Golems.Extended
         private readonly Dictionary<int, int> idleSince = new Dictionary<int, int>();
         private readonly HashSet<int> sentToRest = new HashSet<int>();
         private readonly List<Pawn> tmpGolems = new List<Pawn>();
+        private readonly List<Pawn> beingCharged = new List<Pawn>();   // golems a charging sphere is waking up for
 
         public GolemStandbyState(Game game) { }
 
@@ -92,13 +93,13 @@ namespace TorannMagic.Golems.Extended
             Set(golem, true, comp);
         }
 
-        // the golemancer wants this golem awake
+        // the golemancer wants this golem awake; a charging sphere sleeps through a draft but not through a caravan
         public static bool MasterCalls(CompGolem comp, Map map)
         {
             if (comp == null || !comp.followsMaster || !comp.followsMasterDrafted) return false;
             Pawn m = comp.pawnMaster;
             if (m == null || m.Dead || !m.Spawned || m.Map != map) return false;
-            return m.Drafted || MasterCaravanLord(m) != null;
+            return MasterCaravanLord(m) != null || (m.Drafted && !CompChargingSphere.IsRoaming(comp.parent as Pawn));
         }
 
         private static Lord MasterCaravanLord(Pawn m)
@@ -126,6 +127,13 @@ namespace TorannMagic.Golems.Extended
             try { GolemCaravanWake.WarnDormantInCaravans(map); }
             catch (Exception e) { GolemLog.ErrorOnce("golem-caravan-dormant", "Checking forming caravans for dormant golems failed; no warning shown.", e); }
 
+            beingCharged.Clear();
+            foreach (Building_TMGolemBase ws in map.listerBuildings.AllBuildingsColonistOfClass<Building_TMGolemBase>())
+            {
+                Pawn target = ws.activating ? CompChargingSphere.Of(ws.GolemPawn)?.WakeTarget : null;
+                if (target != null) beingCharged.Add(target);
+            }
+
             // dormant golems: wake when called
             foreach (Building_TMGolemBase ws in map.listerBuildings.AllBuildingsColonistOfClass<Building_TMGolemBase>())
             {
@@ -135,13 +143,18 @@ namespace TorannMagic.Golems.Extended
                     CompGolem comp = ws.GolemComp;
                     if (g == null || comp == null) continue;
                     ApplyDefaults(g, comp);
+                    CompChargingSphere charging = CompChargingSphere.Of(g);
+                    charging?.SyncRest(this, comp);
                     if (!IsOn(g)) continue;
                     ForceIdleAwaken(g, comp);
-                    if (ws.activating || !MasterCalls(comp, map)) continue;
+                    if (ws.activating) continue;
+                    bool called = MasterCalls(comp, map);
+                    if (!called && (charging == null || !charging.WantsToWake(ws, comp, map, beingCharged))) continue;
                     CompFlickable flick = ws.Flickable;
                     if (flick != null && !flick.SwitchIsOn) continue;
                     if (ws.GolemDef != null && ws.Energy != null && ws.Energy.StoredEnergyPct < ws.GolemDef.minimumEnergyPctToActivate) continue;
                     if (!ws.CanActivate(out _)) continue;
+                    charging?.Notify_Waking(called);
                     ws.activating = true;
                 }
                 catch (Exception e) { GolemLog.ErrorOnce("golem-standby-wake-" + ws.ThingID, "Golem rest-when-idle wake check failed for " + ws.LabelShort + "; skipped.", e); }
@@ -162,11 +175,14 @@ namespace TorannMagic.Golems.Extended
                     CompGolem comp = p.TryGetComp<CompGolem>();
                     if (comp == null) continue;
                     ApplyDefaults(p, comp);
+                    CompChargingSphere charging = CompChargingSphere.Of(p);
+                    charging?.SyncRest(this, comp);
                     if (!IsOn(p)) { idleSince.Remove(p.thingIDNumber); continue; }
 
                     TryJoinCaravan(p, comp);
 
-                    if (StayUp(p, comp))
+                    bool walkingToBed = charging != null && p.CurJobDef != null && p.CurJobDef == GolemRestSpot.RestJob;
+                    if (StayUp(p, comp) || (charging != null && charging.Busy()))
                     {
                         idleSince.Remove(p.thingIDNumber);
                         if (sentToRest.Remove(p.thingIDNumber) && comp.shouldDespawn)
@@ -176,9 +192,15 @@ namespace TorannMagic.Golems.Extended
                             comp.despawnNow = false;
                             if (p.CurJobDef == JobDefOf.Goto) p.jobs.EndCurrentJob(JobCondition.InterruptForced);
                         }
+                        else if (walkingToBed) p.jobs.EndCurrentJob(JobCondition.InterruptForced);
                         continue;
                     }
-                    if (comp.shouldDespawn) continue; // already heading to rest
+                    if (comp.shouldDespawn || walkingToBed) continue; // already heading to rest
+                    if (charging != null && charging.Roams && charging.WokeItself)
+                    {
+                        GoRest(p, comp);
+                        continue;
+                    }
                     if (!idleSince.TryGetValue(p.thingIDNumber, out int since)) { idleSince[p.thingIDNumber] = now; continue; }
                     if (now - since < IdleTicks) continue;
                     idleSince.Remove(p.thingIDNumber);
@@ -211,11 +233,20 @@ namespace TorannMagic.Golems.Extended
             return false;
         }
 
+        public static void MarkSentToRest(Pawn p) => Get()?.sentToRest.Add(p.thingIDNumber);
+
         // walk back to the workstation and sleep there, or sleep where it stands; also used by GolemCaravanWake
         public static void GoRest(Pawn p, CompGolem comp)
         {
             Map map = p.Map;
-            Get()?.sentToRest.Add(p.thingIDNumber);
+            CompChargingSphere charging = CompChargingSphere.Of(p);
+            if (charging != null && charging.Roams)
+            {
+                Job rest = charging.RestJob(comp);
+                if (rest != null) p.jobs.StartJob(rest, JobCondition.InterruptForced);
+                return;
+            }
+            MarkSentToRest(p);
             comp.shouldDespawn = true;
             if (comp.dormantMap == map && comp.dormantPosition.IsValid && comp.dormantPosition.InBounds(map)
                 && comp.dormantPosition.Walkable(map) && comp.dormantPosition.Standable(map)
@@ -251,7 +282,7 @@ namespace TorannMagic.Golems.Extended
     {
         private static Command_Toggle Make(Pawn golem, CompGolem comp)
         {
-            return new Command_Toggle
+            var toggle = new Command_Toggle
             {
                 defaultLabel = "TM_GolemRestIdle".Translate(),
                 defaultDesc = "TM_GolemRestIdleDesc".Translate(),
@@ -263,6 +294,8 @@ namespace TorannMagic.Golems.Extended
                     s?.Set(golem, !s.IsOn(golem), comp);
                 },
             };
+            if (CompChargingSphere.IsCharging(golem)) toggle.Disable("TM_ChargingSphereAlwaysRests".Translate());
+            return toggle;
         }
 
         // TMPawnGolem.GetGizmos: energy bar first, rest-when-idle toggle last
@@ -274,6 +307,7 @@ namespace TorannMagic.Golems.Extended
                 CompGolem comp = golem.TryGetComp<CompGolem>();
                 if (comp == null || GolemStandbyState.Get() == null) return gizmos;
                 IEnumerable<Gizmo> bar = ModOptions.ExtendedSettings.Get.golemEnergyGizmo ? new Gizmo[] { new Gizmo_GolemEnergy(comp) } : new Gizmo[0];
+                if (CompChargingSphere.IsCharging(golem)) bar = bar.Concat(new Gizmo[] { new Gizmo_ChargeThreshold(CompChargingSphere.Of(golem)) });
                 return bar.Concat(gizmos).Concat(new Gizmo[] { Make(golem, comp) });
             }
             catch (Exception e)
@@ -292,6 +326,7 @@ namespace TorannMagic.Golems.Extended
                 Pawn g = ws.GolemPawn;
                 CompGolem comp = ws.GolemComp;
                 if (g == null || comp == null || GolemStandbyState.Get() == null) return Enumerable.Empty<Gizmo>();
+                if (CompChargingSphere.IsCharging(g)) return new Gizmo[] { new Gizmo_ChargeThreshold(CompChargingSphere.Of(g)), Make(g, comp) };
                 return new Gizmo[] { Make(g, comp) };
             }
             catch (Exception e)

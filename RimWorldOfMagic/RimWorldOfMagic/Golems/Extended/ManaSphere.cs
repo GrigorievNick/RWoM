@@ -72,7 +72,7 @@ namespace TorannMagic.Golems.Extended
     }
 
     // Mana sphere: turns its golem energy into mana for its golemancer (first) and other mages in range.
-    // Drafted mages are topped up below 95%, idle ones below 60%.
+    // Drafted mages are topped up below 95%, idle ones below 60%. With the charging upgrade it gives no mana.
     public class CompManaSphere : ThingComp
     {
         private float given;
@@ -99,7 +99,7 @@ namespace TorannMagic.Golems.Extended
         private void Pulse()
         {
             Pawn s = Sphere;
-            if (s == null || !s.Spawned || s.Dead || s.Downed || s.Faction == null) return;
+            if (s == null || !s.Spawned || s.Dead || s.Downed || s.Faction == null || CompChargingSphere.IsCharging(s)) return;
             Need_GolemEnergy energy = s.TryGetComp<CompGolem>()?.Energy;
             if (energy == null) return;
 
@@ -130,6 +130,7 @@ namespace TorannMagic.Golems.Extended
 
         public override string CompInspectStringExtra()
         {
+            if (CompChargingSphere.IsCharging(Sphere)) return null;
             try
             {
                 return "TM_ManaSphereInspect".Translate((Flow * 100f).ToString("0.#"), (Props.intervalTicks / 60f).ToString("0.#"),

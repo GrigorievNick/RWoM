@@ -22,6 +22,8 @@ namespace TorannMagic.Golems.Extended
             Recipe("TM_Crab_Carrier", () => S.crabHauler && S.crabCarapaces);
             Recipe("TM_Crab_WingRunes", () => S.crabHauler && S.crabCarapaces);
             Recipe("TM_Crab_ManaWell", () => S.crabHauler && S.crabCarapaces);
+            Recipe("TM_Mana_Charging", () => S.manaSphere && S.chargingSphere);
+            Recipe("TM_Mana_ChargeConversion", () => S.manaSphere && S.chargingSphere);
             Recipe("TM_Make_BoneGolem", () => S.boneGolem);
             Recipe("TM_WoodGolem_Axe", () => S.woodGolemAxe);
             Recipe("Make_TM_RuneplateArmor", () => S.runeplateSet);
@@ -86,7 +88,7 @@ namespace TorannMagic.Golems.Extended
             if (!__result) return;
             try
             {
-                if (Hidden(__instance?.recipe)) __result = false;
+                if (Hidden(__instance?.recipe) || GolemUpgradeGroup.NeedsMissingUpgrade(__instance)) __result = false;
             }
             catch (Exception e) { GolemLog.ErrorOnce("toggles-bill", "Feature switch check (bills) failed.", e); }
         }

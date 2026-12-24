@@ -188,6 +188,16 @@ namespace TorannMagic.Golems.Extended
             RegisterSelf();
         }
 
+        // A charged carrier crab would refill its docked charging spheres, so charging spheres leave it alone
+        public static bool CarriesChargingSphere(Pawn crab)
+        {
+            List<Pawn> spheres = crab?.TryGetComp<CompCrabCarrier>()?.wing;
+            if (spheres == null) return false;
+            for (int i = 0; i < spheres.Count; i++)
+                if (CompChargingSphere.IsCharging(spheres[i])) return true;
+            return false;
+        }
+
         public static CompCrabCarrier CarrierOf(Pawn sphere)
         {
             if (sphere == null) return null;

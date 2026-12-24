@@ -9,6 +9,8 @@
   <TM_Ext_WardSphereDesc>Desactivado: se ocultan la receta de la estación de la esfera de resguardo y sus tareas de mejora.</TM_Ext_WardSphereDesc>
   <TM_Ext_ManaSphere>Esfera de maná</TM_Ext_ManaSphere>
   <TM_Ext_ManaSphereDesc>Desactivado: se ocultan la receta de la estación de la esfera de maná y sus tareas de mejora.</TM_Ext_ManaSphereDesc>
+  <TM_Ext_ChargingSphere>Esfera de maná: carga de gólems</TM_Ext_ChargingSphere>
+  <TM_Ext_ChargingSphereDesc>Desactivado: se ocultan las tareas de carga, y las esferas que ya tienen la mejora vuelven a dar maná.</TM_Ext_ChargingSphereDesc>
   <TM_Ext_CrabHauler>Cangrejo de carga</TM_Ext_CrabHauler>
   <TM_Ext_CrabHaulerDesc>Desactivado: se ocultan la receta de la estación del cangrejo de carga y sus tareas de mejora.</TM_Ext_CrabHaulerDesc>
   <TM_Ext_CrabCarapaces>Caparazones de cangrejo: portaaviones, runas de ala, pozo de maná</TM_Ext_CrabCarapaces>

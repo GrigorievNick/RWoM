@@ -42,6 +42,15 @@
   <TM_WardInspect>Proteção: {0} por disparo, a cada {1} s, {2} células</TM_WardInspect>
   <TM_WardCount>Disparos barrados: {0}</TM_WardCount>
   <TM_ManaSphereInspect>Mana: {0}% a cada {1} s por mago em {2} células, {3} energia por 1%. Total dado: {4}%</TM_ManaSphereInspect>
+  <TM_ChargingSphereCharging>Carregando {0}</TM_ChargingSphereCharging>
+  <TM_ChargingSphereWaiting>Esperando: nenhum golem acordado está abaixo de {0}</TM_ChargingSphereWaiting>
+  <TM_ChargingSphereLow>Pouca energia: volta a carregar golems a partir de {0}</TM_ChargingSphereLow>
+  <TM_ChargingSphereCarried>Protege seu caranguejo e não carrega golems</TM_ChargingSphereCarried>
+  <TM_ChargingSphereCost>{0} de energia por {1} da energia de um golem</TM_ChargingSphereCost>
+  <TM_ChargingSphereAlwaysRests>Uma esfera de carga sempre descansa quando está ociosa.</TM_ChargingSphereAlwaysRests>
+  <TM_ChargingSphereRemoved>A esfera voltou a dar mana.</TM_ChargingSphereRemoved>
+  <TM_ChargeThreshold>Carregar golems abaixo de {0}</TM_ChargeThreshold>
+  <TM_ChargeThresholdDesc>A esfera carrega os golems acordados com energia abaixo deste nível, começando pelo mais descarregado.\n\nUm golem com um limite de descanso mais alto dorme antes de a esfera carregá-lo.</TM_ChargeThresholdDesc>
   <TM_GolemEnchantGolem>Encantar {0} com {1}</TM_GolemEnchantGolem>
   <TM_GolemEnchantNoGolem>golem acordado ou ainda não construído</TM_GolemEnchantNoGolem>
   <TM_GolemEnchantNeedMana>precisa de pelo menos 50% de mana</TM_GolemEnchantNeedMana>

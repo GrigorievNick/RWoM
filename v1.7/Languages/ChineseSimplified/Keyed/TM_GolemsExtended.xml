@@ -42,6 +42,15 @@
   <TM_WardInspect>屏障：每次拦截 {0}，每 {1} 秒触发，半径 {2} 格</TM_WardInspect>
   <TM_WardCount>已拦截射击：{0}</TM_WardCount>
   <TM_ManaSphereInspect>法力：每 {1} 秒向 {2} 格内每位法师提供 {0}% 法力（每 1% 消耗 {3} 能量）。已提供：{4}%</TM_ManaSphereInspect>
+  <TM_ChargingSphereCharging>正在充能：{0}</TM_ChargingSphereCharging>
+  <TM_ChargingSphereWaiting>等待中：没有低于 {0} 的清醒魔像</TM_ChargingSphereWaiting>
+  <TM_ChargingSphereLow>能量不足：达到 {0} 后再次为魔像充能</TM_ChargingSphereLow>
+  <TM_ChargingSphereCarried>正在护卫所属的蟹，不为魔像充能</TM_ChargingSphereCarried>
+  <TM_ChargingSphereCost>魔像每 {1} 能量消耗 {0} 能量</TM_ChargingSphereCost>
+  <TM_ChargingSphereAlwaysRests>充能球体空闲时总会休眠。</TM_ChargingSphereAlwaysRests>
+  <TM_ChargingSphereRemoved>球体重新提供法力。</TM_ChargingSphereRemoved>
+  <TM_ChargeThreshold>为低于 {0} 的魔像充能</TM_ChargeThreshold>
+  <TM_ChargeThresholdDesc>球体会为能量低于此值的清醒魔像充能，从能量最少的开始。\n\n如果魔像自身的休息阈值更高，它会在球体充能之前入睡。</TM_ChargeThresholdDesc>
   <TM_GolemEnchantGolem>使用 {1} 附魔 {0}</TM_GolemEnchantGolem>
   <TM_GolemEnchantNoGolem>魔像正在活动或尚未建成</TM_GolemEnchantNoGolem>
   <TM_GolemEnchantNeedMana>需要至少 50% 法力</TM_GolemEnchantNeedMana>

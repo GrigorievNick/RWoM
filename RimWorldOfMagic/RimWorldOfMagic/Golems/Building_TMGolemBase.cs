@@ -307,6 +307,7 @@ namespace TorannMagic.Golems
 
         public void IncreaseUpgrade_Recipe(RecipeDef rec)
         {
+            if (Extended.GolemUpgradeGroup.TryRemove(this, rec)) return;
             foreach (TM_GolemUpgrade gu in Upgrades)
             {
                 if (gu.golemUpgradeDef.recipe == rec)
@@ -1065,6 +1066,8 @@ namespace TorannMagic.Golems
             //sb.AppendLine("TM_GolemCharge".Translate(this.Energy.StoredEnergyPct));
             string runeplate = Extended.GolemRuneplate.InspectLine(GolemComp, this);
             if (runeplate != null) sb.AppendLine(runeplate);
+            string charging = Extended.CompChargingSphere.StationLine(this);
+            if (charging != null) sb.AppendLine(charging);
             sb.AppendLine(InspectStringPartsFromComps());
             return Extended.GolemInspect.AppendRunes(this, GenText.TrimEndNewlines(sb.ToString()));
             //return baseStr;

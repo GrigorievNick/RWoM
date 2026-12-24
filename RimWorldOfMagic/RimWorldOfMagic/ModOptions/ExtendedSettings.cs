@@ -16,6 +16,7 @@ namespace TorannMagic.ModOptions
         public bool magicSphere = true;
         public bool wardSphere = true;
         public bool manaSphere = true;
+        public bool chargingSphere = true;
         public bool crabHauler = true;
         public bool crabCarapaces = true;
         public bool boneGolem = true;
@@ -74,6 +75,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look(ref magicSphere, "magicSphere", true);
             Scribe_Values.Look(ref wardSphere, "wardSphere", true);
             Scribe_Values.Look(ref manaSphere, "manaSphere", true);
+            Scribe_Values.Look(ref chargingSphere, "chargingSphere", true);
             Scribe_Values.Look(ref crabHauler, "crabHauler", true);
             Scribe_Values.Look(ref crabCarapaces, "crabCarapaces", true);
             Scribe_Values.Look(ref boneGolem, "boneGolem", true);

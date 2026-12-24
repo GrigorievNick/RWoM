@@ -9,6 +9,8 @@
   <TM_Ext_WardSphereDesc>Desativado: a receita da estação da esfera de proteção e suas tarefas de melhoria ficam ocultas.</TM_Ext_WardSphereDesc>
   <TM_Ext_ManaSphere>Esfera de mana</TM_Ext_ManaSphere>
   <TM_Ext_ManaSphereDesc>Desativado: a receita da estação da esfera de mana e suas tarefas de melhoria ficam ocultas.</TM_Ext_ManaSphereDesc>
+  <TM_Ext_ChargingSphere>Esfera de mana: carga de golems</TM_Ext_ChargingSphere>
+  <TM_Ext_ChargingSphereDesc>Desativado: as tarefas de carga ficam ocultas e as esferas que já têm a melhoria voltam a dar mana.</TM_Ext_ChargingSphereDesc>
   <TM_Ext_CrabHauler>Caranguejo de carga</TM_Ext_CrabHauler>
   <TM_Ext_CrabHaulerDesc>Desativado: a receita da estação do caranguejo de carga e suas tarefas de melhoria ficam ocultas.</TM_Ext_CrabHaulerDesc>
   <TM_Ext_CrabCarapaces>Carapaças de caranguejo: porta-esferas, runas de ala, poço de mana</TM_Ext_CrabCarapaces>

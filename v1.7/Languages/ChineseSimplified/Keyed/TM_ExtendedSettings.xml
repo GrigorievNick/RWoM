@@ -9,6 +9,8 @@
   <TM_Ext_WardSphereDesc>关闭：隐藏屏障球体的工作台配方及其升级清单。</TM_Ext_WardSphereDesc>
   <TM_Ext_ManaSphere>法力球体</TM_Ext_ManaSphere>
   <TM_Ext_ManaSphereDesc>关闭：隐藏法力球体的工作台配方及其升级清单。</TM_Ext_ManaSphereDesc>
+  <TM_Ext_ChargingSphere>法力球体：魔像充能</TM_Ext_ChargingSphere>
+  <TM_Ext_ChargingSphereDesc>关闭：隐藏充能清单，已有此升级的球体重新提供法力。</TM_Ext_ChargingSphereDesc>
   <TM_Ext_CrabHauler>搬运蟹</TM_Ext_CrabHauler>
   <TM_Ext_CrabHaulerDesc>关闭：隐藏搬运蟹的工作台配方及其升级清单。</TM_Ext_CrabHaulerDesc>
   <TM_Ext_CrabCarapaces>蟹壳升级：母舰、编队符文、法力井</TM_Ext_CrabCarapaces>
