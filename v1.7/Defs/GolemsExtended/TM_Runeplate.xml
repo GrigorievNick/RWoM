@@ -7,7 +7,7 @@
     Paragon's Helm. The textures are RoM's.
   -->
 
-  <ThingDef ParentName="TMSmithedApparelBase">
+  <ThingDef Name="TM_RuneplateArmor" ParentName="TMSmithedApparelBase">
     <defName>TM_RuneplateArmor</defName>
     <label>runeplate armor</label>
     <description>Heavy plate cut with the same runes that move a golem. It answers the golemancer who wears it, and through them every golem they command.
@@ -94,7 +94,7 @@ The energy regain adds up with the runeplate helm and with pylon carapaces, to 9
     </modExtensions>
   </ThingDef>
 
-  <ThingDef ParentName="TMSmithedApparelBase">
+  <ThingDef Name="TM_RuneplateHelm" ParentName="TMSmithedApparelBase">
     <defName>TM_RuneplateHelm</defName>
     <label>runeplate helm</label>
     <description>A closed helm etched with golem runes. The golemancer who wears it feels every golem at their side, and the golems stay awake longer and guard themselves better.
@@ -174,6 +174,58 @@ The energy regain adds up with runeplate armor and with pylon carapaces, to 90% 
         <golemRecharge>0.25</golemRecharge>
       </li>
     </modExtensions>
+  </ThingDef>
+
+  <!-- Gilded versions: everything from the plain piece, plus social impact, for much more gold. -->
+  <ThingDef ParentName="TM_RuneplateArmor">
+    <defName>TM_GildedRuneplateArmor</defName>
+    <label>gilded runeplate armor</label>
+    <description>Runeplate armor with gold poured into every rune. The golems serve its wearer as well as in plain runeplate, and people listen more closely too.
+
+Enchanted: Max Energy +20%.
+Social Impact: +15%
+
+Golems whose master wears it, on the same map and within 24 cells:
+Melee and ability damage: +15%
+Work speed: +20%
+Energy regain while awake: 25% of basic upkeep
+Recharge while dormant: +15%
+
+The energy regain adds up with the runeplate helm and with pylon carapaces, to 90% at most. The golems get nothing while the wearer is downed.</description>
+    <equippedStatOffsets>
+      <SocialImpact>0.15</SocialImpact>
+    </equippedStatOffsets>
+    <costList>
+      <Gold>150</Gold>
+    </costList>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(230,190,90)</color>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_RuneplateHelm">
+    <defName>TM_GildedRuneplateHelm</defName>
+    <label>gilded runeplate helm</label>
+    <description>A runeplate helm with gold poured into every rune. The golems notice no difference. People do, and they give more weight to what its wearer says.
+
+Enchanted: Energy Regen +15%.
+Social Impact: +15%
+
+Golems whose master wears it, on the same map and within 24 cells:
+Parry chance: +10%
+Energy regain while awake: 50% of basic upkeep
+Recharge while dormant: +25%
+
+The energy regain adds up with runeplate armor and with pylon carapaces, to 90% at most. The golems get nothing while the wearer is downed.</description>
+    <equippedStatOffsets>
+      <SocialImpact>0.15</SocialImpact>
+    </equippedStatOffsets>
+    <costList>
+      <Gold>40</Gold>
+    </costList>
+    <colorGenerator Class="ColorGenerator_Single">
+      <color>(230,190,90)</color>
+    </colorGenerator>
   </ThingDef>
 
 </Defs>

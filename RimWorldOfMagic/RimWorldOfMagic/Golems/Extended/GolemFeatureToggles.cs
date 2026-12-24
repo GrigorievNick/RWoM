@@ -26,6 +26,8 @@ namespace TorannMagic.Golems.Extended
             Recipe("TM_WoodGolem_Axe", () => S.woodGolemAxe);
             Recipe("Make_TM_RuneplateArmor", () => S.runeplateSet);
             Recipe("Make_TM_RuneplateHelm", () => S.runeplateSet);
+            Recipe("Make_TM_GildedRuneplateArmor", () => S.runeplateSet);
+            Recipe("Make_TM_GildedRuneplateHelm", () => S.runeplateSet);
             Recipe("Make_SpellOf_BrandMelee", () => S.meleeBrand);
             Recipe("Make_SpellOf_BrandArcane", () => S.arcaneBrand);
 
