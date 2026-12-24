@@ -92,6 +92,7 @@ namespace TorannMagic.Golems
             {
                 table = CreateTable();
             }
+            RefreshWork();
             SetDirty();
         }
 
@@ -107,8 +108,28 @@ namespace TorannMagic.Golems
             }
         }
 
+        // Not every frame: creates the work settings of golems that were never awake and adds newly unlocked work
+        private void RefreshWork()
+        {
+            List<Pawn> golems = Pawns.ToList();
+            foreach (Pawn pawn in golems)
+            {
+                if (!(pawn is TMPawnGolem golem) || golem.Faction != Faction.OfPlayer) continue;
+                try
+                {
+                    golem.RefreshWork();
+                }
+                catch (Exception e)
+                {
+                    Extended.GolemLog.ErrorOnce("window-work", "Could not read the work of " + golem.LabelShort + " for the Golems window.", e);
+                }
+            }
+            PawnColumnWorker_GolemWork.Refresh(PawnTableDef.columns, golems);
+        }
+
         public void Notify_PawnsChanged()
         {
+            RefreshWork();
             SetDirty();
         }
 

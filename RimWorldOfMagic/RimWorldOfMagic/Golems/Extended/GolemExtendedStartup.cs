@@ -111,6 +111,8 @@ namespace TorannMagic.Golems.Extended
             Run("golem gem slots", GolemEnchant.AddComps);
             Run("arcane brand golem spell power", () => GolemSpellPower.Multiplier = ArcaneBrand.Multiplier);
 
+            Run("work columns in the Golems window", PawnColumnWorker_GolemWork.AddColumns);
+
             // Mod-setting switches (hide bills and build menu entries of switched-off features)
             Run("feature switches", GolemFeatureToggles.Init);
             TryPatch(harmony, "feature switches (bill list)",
