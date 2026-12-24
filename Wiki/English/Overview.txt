@@ -1,5 +1,5 @@
 ID: rwom_overview
-Title: A RimWorld of Magic: Aetheric
+Title: A RimWorld of Magic - Aetheric
 Description: Overview of arcane/martial classes, Aether Flow, Colony Atlas, Necromancy Control, and mod integrations.
 
 ENDTAGS
@@ -8,6 +8,11 @@ ENDTAGS
 
 #Open any classed pawn's Grimoire for the interactive encyclopedia, or browse the guides below:#
 
+~rwom_golems~
+~rwom_golem_types~
+~rwom_golem_upgrades~
+~rwom_golem_travel~
+~rwom_golem_ce~
 ~rwom_aether_flow~
 ~rwom_medieval_aether~
 ~rwom_necro_control~

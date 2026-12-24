@@ -467,7 +467,7 @@
     <label>dormant crab hauler</label>
     <description>A giant stone crab curled up with its legs tucked in. When activated it becomes a crab hauler: a tireless carrier that only hauls, moving four times a colonist's load per trip and 350 kg in a caravan.
 
-It has a very large energy reserve. Its upgrades only improve movement and energy, except the pylon carapace, which turns it into a walking charger for other golems (it can never carry again).
+It has a very large energy reserve. Its upgrades only improve movement and energy, except the pylon carapace, which turns it into a walking charger for other golems (it carries nothing while the pylon is fitted).
 
 While dormant, the crab may be modified or upgraded. It recharges energy slowly on its own. This golem takes up to 5 seconds to activate.</description>
     <castEdgeShadows>true</castEdgeShadows>
@@ -690,10 +690,11 @@ Movement:	+[0.4/0.8/1.2] cells per second</description>
   <TorannMagic.TMDefs.TM_GolemUpgradeDef>
     <defName>TM_Crab_Pylon</defName>
     <label>pylon carapace</label>
-    <description>Fuses a magicyte pylon onto the carapace. PERMANENT.
+    <description>Fuses a magicyte pylon onto the carapace.
 - Inventory and caravan capacity drop to 0; it stops hauling.
 - Follows its golemancer.
-- Every 4 seconds gives up to 20 energy to each golem and dormant golem within 9 cells, from its own energy. Stops sharing below 25% of its own energy.</description>
+- Every 4 seconds gives up to 20 energy to each golem and dormant golem within 9 cells, from its own energy. Stops sharing below 25% of its own energy.
+Uses the carapace: can be replaced by the carrier carapace or mana well.</description>
     <maxLevel>1</maxLevel>
     <recipe>TM_Crab_Pylon</recipe>
     <bodypart>TM_Crab_Carapace</bodypart>
@@ -850,7 +851,7 @@ Uses the carapace: replaces the pylon carapace or carrier carapace.</description
   <RecipeDef ParentName="TM_Crab_Recipe_Base">
     <defName>TM_Crab_Pylon</defName>
     <label>pylon carapace</label>
-    <description>Fuses a magicyte pylon onto the crab's carapace. PERMANENT: the crab can never carry or haul again, but it shares its energy with golems within 9 cells.</description>
+    <description>Fuses a magicyte pylon onto the crab's carapace. The crab stops carrying and hauling, but it shares its energy with golems within 9 cells. Can be replaced by the carrier carapace or mana well.</description>
     <jobString>fusing pylon carapace</jobString>
     <skillRequirements><Crafting>6</Crafting></skillRequirements>
     <workAmount>6000</workAmount>

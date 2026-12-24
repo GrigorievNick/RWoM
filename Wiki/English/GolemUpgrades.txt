@@ -1,0 +1,44 @@
+ID: rwom_golem_upgrades
+Title: Golem Upgrades, Runes and Gems
+Description: The Golem Grimoire, upgrade slots, crab carapaces, runes, gem enchanting, and repairs.
+
+ENDTAGS
+
+#!Upgrades#
+
+#Upgrades are bills on the dormant golem. The easiest way to plan them is the Golem Grimoire button on the golem or its workstation: it lists every upgrade, orders missing components, queues the work and recalls the golem.#
+
+#A golem stays dormant while its upgrade or repair bills are waiting. Activating it by hand throws away work in progress.#
+
+#Most golems can improve their energy capacity, efficiency and recharge, and their frame or legs. The bone golem has no energy upgrades. Weapons, tools and special parts depend on the type, and many need equipment research.#
+
+#Some upgrades share one slot, such as the mecha golem's axe and sword. Fitting one removes the other. The Grimoire warns you before you do it.#
+
+#A destroyed part takes its upgrade with it. The part restoration bill replaces lost parts that need no upgrade; build the others again.#
+
+#!Crab hauler carapaces#
+
+#A crab wears one carapace at a time; fitting another replaces it. Pylon: shares its energy with golems nearby, but the crab no longer hauls or carries.#
+
+#Mana well: stores mana from idle mages who are nearly full and gives it to those who need it. The crab stops hauling.#
+
+#Carrier: a hangar for magic, ward and mana spheres. They recharge and heal inside, launch when enemies come near and dock again when it is calm. With its golemancer close by, the crab can also assemble spheres. Wing runes make the spheres stronger and need the carrier.#
+
+#!Runes#
+
+#A golemancer who knows Rune Carving can carve runes on a resting golem, also as a bill. It costs mana and can fail, using up the ingredients. Each part holds one rune, and the rune is lost if the part is destroyed. Any crafter can scour a rune away to make room.#
+
+#Hardening adds armor, flow adds speed (legs), warding protects from heat and magic, the vessel adds energy capacity, drawing returns some of the energy spent (torso), and runic carving makes an arm or leg work better.#
+
+#!Enchanting gems#
+
+#A mage who carries an enchanting gem can right-click a dormant golem to bind the gem to it. This needs at least 50% mana. A golem holds one gem; a new one destroys the old.#
+
+@TM_CrabHauler_Workstation@
+@TM_MechaGolem_Workstation@
+@TM_GolemEnergyCore@
+
+~rwom_golems~
+~rwom_golem_types~
+~rwom_golem_travel~
+~rwom_golem_ce~

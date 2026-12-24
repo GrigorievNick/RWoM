@@ -1,6 +1,6 @@
 ID: rwom_integrations
 Title: Mod Integrations & UI Support
-Description: RimHUD, [LFS] UI Rethemed, Alpha Books, Medieval Overhaul, ICE: Codex, and In-game wiki.
+Description: RimHUD, [LFS] UI Rethemed, Alpha Books, Medieval Overhaul, ICE Codex, and In-game wiki.
 
 ENDTAGS
 

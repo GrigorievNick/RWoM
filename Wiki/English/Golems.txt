@@ -1,0 +1,51 @@
+ID: rwom_golems
+Title: Golems - Getting Started
+Description: Building a golem, the workstation it sleeps in, energy, golem tab settings, and energy cores.
+
+ENDTAGS
+
+#!Building a golem#
+
+#A golem starts as a "dormant golem", made by a bill at an ordinary bench. Place it like furniture. It is both the golem asleep and its workstation: energy, upgrades and repairs all happen there. Any colony can build and use golems, but only a golemancer can be a golem's master.#
+
+#No research: straw, wood and silk golems (crafting spot, smithy, tailoring bench or arcane forge, depending on the golem), and the ghost and the three spheres (art bench).#
+
+#Golem theory: stone golem and crab hauler (stonecutter's table), Maharal golem (stonecutter's table or crafting spot), and the mana concentrator. Bone, mecha, flesh and hollow golems each need their own research after it.#
+
+#!Energy#
+
+#An awake golem spends energy; a dormant one slowly regains it and heals. Select the dormant golem and press Activate (needs at least 10% energy). When energy runs low the golem walks back to its dormant position. At 0% it shuts down.#
+
+#Deactivate sends the golem back to sleep. Press it a second time to put the golem to sleep where it stands. You can also assign a new dormant position.#
+
+#Mecha golems recharge faster from a power grid, flesh golems from fresh meat, and hollow golems draw on mana around them, which slows the mana regeneration of nearby mages. A mana concentrator speeds up every dormant golem on the map; by default only two work on one map.#
+
+#!Golem tab settings#
+
+#Activate threshold: the energy at which a dormant golem wakes by itself. At 10% or less it never does.#
+
+#Rest threshold: the energy at which it goes back to recharge. Ability threshold: below this it stops using abilities that cost energy.#
+
+#Threat range: an enemy this close wakes a dormant golem, and an awake golem engages it. Set it to 0 to keep a dormant golem asleep.#
+
+#Master, Follow master, Drafted only: assign a golemancer, and choose whether the golem guards them always or only while they are drafted.#
+
+#Rest when idle: the golem sleeps until its drafted golemancer, a caravan or an enemy needs it. On by default for the ghost and the spheres. To answer a drafted golemancer it also needs Follow master and Drafted only.#
+
+#If a golem will not wake, check its energy, whether its workstation is switched off, and whether an upgrade or repair bill is waiting.#
+
+#!Energy cores#
+
+#A golem energy core cannot be crafted. It comes from rare quest rewards, arcane caravans and settlements, and campaign events. Install it with a bill at any dormant golem, once per golem: energy regenerates much faster and the capacity grows.#
+
+@TM_StrawGolem_Workstation@
+@TM_WoodGolem_Workstation@
+@TM_SilkGolem_Workstation@
+@TM_GolemEnergyCore@
+@TM_ManaConcentrator@
+
+~rwom_golem_types~
+~rwom_golem_upgrades~
+~rwom_golem_travel~
+~rwom_golem_ce~
+~rwom_aether_flow~

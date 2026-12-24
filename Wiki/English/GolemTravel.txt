@@ -1,0 +1,31 @@
+ID: rwom_golem_travel
+Title: Golems in Caravans and Portals
+Description: How sleeping golems wake for caravans and portals, and how not to leave one behind.
+
+ENDTAGS
+
+#!Caravans#
+
+#Only an awake golem can travel. When you open the caravan window, sleeping golems on the map wake up so that you can pick them. Those you do not take go back to sleep. You can turn this off in the mod settings.#
+
+#A golem stays asleep if its energy is below 10%, its workstation is switched off, or an upgrade or repair bill is waiting.#
+
+#If a golem you picked falls asleep while the caravan is forming, the game warns you that the caravan is waiting for it. Wake it or take it off the list.#
+
+#!Portals#
+
+#The same happens when you open the window to enter a portal: sleeping golems wake so you can choose them, and the rest go back to sleep.#
+
+#!Away from home#
+
+#Away from its workstation, a golem that rests falls asleep on the spot. A sleeping golem is left behind when the caravan leaves. Before you reform the caravan, wake it, or draft its golemancer if it uses Rest when idle with Follow master and Drafted only.#
+
+#Bring golems with full energy. A crab hauler greatly raises what a caravan can carry, unless it wears the pylon carapace.#
+
+@TM_CrabHaulerGolem@
+@TM_GolemEnergyCore@
+
+~rwom_golems~
+~rwom_golem_types~
+~rwom_golem_upgrades~
+~rwom_golem_ce~
