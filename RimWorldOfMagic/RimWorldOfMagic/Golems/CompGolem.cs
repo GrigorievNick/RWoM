@@ -139,6 +139,7 @@ namespace TorannMagic.Golems
         private TM_GolemAbility activeAbility = null;
         private AbilityTargetType abilityTargetType = AbilityTargetType.None;
         private Effecter effecter;
+        private bool loadedAwake = false; // set by a load, used up by the next Initialize
 
         public float EnergyCostModifier
         {
@@ -256,6 +257,11 @@ namespace TorannMagic.Golems
             Scribe_Values.Look<float>(ref this.energyPctShouldAwaken, "energyPctShouldAwaken", 1f);
             Scribe_Deep.Look<Name>(ref this.golemName, "golemName");
             Extended.GolemUpgradeFlag.Expose(this);
+            // Only an awake golem carries its workstation; a resting one is inside it
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                loadedAwake = innerContainer != null && InnerWorkstation != null;
+            }
         }
 
         public override string CompInspectStringExtra() => Extended.GolemRuneplate.InspectLine(this, parent);
@@ -407,11 +413,14 @@ namespace TorannMagic.Golems
 
         protected virtual void ApplyNeeds()
         {
+            Need_GolemEnergy need_ge = null;
+            float savedLevel = 0f;
             if (Pawn.needs != null)
             {
-                Need_GolemEnergy need_ge = Pawn.needs.TryGetNeed(TorannMagicDefOf.TM_GolemEnergy) as Need_GolemEnergy;
+                need_ge = Pawn.needs.TryGetNeed(TorannMagicDefOf.TM_GolemEnergy) as Need_GolemEnergy;
                 if (need_ge != null)
                 {
+                    savedLevel = need_ge.CurLevel;
                     CompGolemEnergyHandler cgeh = InnerWorkstation.Energy;
                     if (cgeh != null)
                     {
@@ -422,6 +431,12 @@ namespace TorannMagic.Golems
                 }
             }
             Extended.VesselUtil.OnApplyNeeds(this);
+            // The workstation holds the energy from the last wake-up: after a load keep the golem's own
+            if (loadedAwake && need_ge != null)
+            {
+                need_ge.CurLevel = Mathf.Min(savedLevel, need_ge.MaxLevel);
+            }
+            loadedAwake = false;
         }
 
         protected virtual void ApplyUpgrades()
@@ -838,6 +853,7 @@ namespace TorannMagic.Golems
             spawnedThing.pauseFor = 300;
             spawnedThing.ToggleGlowing();
             this.initialized = false;
+            this.loadedAwake = false;
             this.parent.DeSpawn(DestroyMode.Vanish);
             PawnGolem.PostGolemDeActivate();
         }
