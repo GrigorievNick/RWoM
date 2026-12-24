@@ -15,6 +15,10 @@ namespace TorannMagic.Golems
     {
         protected override Job TryGiveJob(Pawn pawn)
         {
+            if (Extended.GolemStanceUtil.IsPeaceful(pawn))
+            {
+                return null;
+            }
             CompGolem cg = pawn.TryGetComp<CompGolem>();
             TMPawnGolem pg = pawn as TMPawnGolem;
             Thing meleeThreat = pg.TargetCurrentlyAimingAt.Thing;

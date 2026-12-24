@@ -13,6 +13,15 @@ namespace TorannMagic.Golems
 {
     public class JobGiver_GolemDefendMaster : JobGiver_AIDefendPawn
     {
+        protected override Job TryGiveJob(Pawn pawn)
+        {
+            if (Extended.GolemStanceUtil.IsPeaceful(pawn))
+            {
+                return null;
+            }
+            return base.TryGiveJob(pawn);
+        }
+
         protected override Pawn GetDefendee(Pawn pawn)
         {
             return ClassProgression.GolemancerLifecycle.MasterBody(pawn.TryGetComp<CompGolem>()?.pawnMaster);

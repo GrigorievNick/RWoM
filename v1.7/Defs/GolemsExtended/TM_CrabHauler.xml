@@ -330,7 +330,7 @@
   <ThingDef ParentName="TM_Golem_Base">
     <defName>TM_CrabHaulerGolem</defName>
     <label>crab hauler</label>
-    <description>A giant crab of carved stone, animated by a magicyte core. It has no claws, only small mouthparts under its rim, and exists to carry. It hauls huge loads around the colony (four times a colonist's stack per trip) and can carry 350 kg in a caravan. It also builds and repairs (construction skill 12) and never fights.</description>
+    <description>A giant crab of carved stone, animated by a magicyte core. It has no claws, only small mouthparts under its rim, and exists to carry. It hauls huge loads around the colony (four times a colonist's stack per trip) and can carry 350 kg in a caravan. It also builds and repairs (construction skill 12) and never starts a fight.</description>
     <soundImpactDefault>BulletImpact_Ground</soundImpactDefault>
     <statBases>
       <MarketValue>900</MarketValue>
@@ -399,6 +399,7 @@
       </li>
       <li Class="TorannMagic.Golems.Extended.GolemRoleExtension">
         <support>true</support>
+        <peaceful>true</peaceful>
       </li>
     </modExtensions>
     <butcherProducts>
