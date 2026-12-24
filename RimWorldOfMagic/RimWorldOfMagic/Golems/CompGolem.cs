@@ -127,6 +127,8 @@ namespace TorannMagic.Golems
 
         //unsaved variables
         private bool initialized = false;
+        // Just woken: the energy need is still an old value until Initialize copies the workstation's energy
+        public bool WaitsForEnergy => !initialized && InnerWorkstation != null;
         public bool shouldDespawn = false;
         public bool despawnNow = false;
         private int nextCollapseAttempt;
