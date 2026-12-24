@@ -204,6 +204,7 @@ namespace TorannMagic.Golems.Extended
         // Dormant sphere: a golem needs it, or its golemancer has settled too far away
         public bool WantsToWake(Building_TMGolemBase station, CompGolem comp, Map map, List<Pawn> taken)
         {
+            wokeItself = false;   // when the player wakes it by hand it stays up like any golem
             if (!Roams || station.Energy == null || station.Energy.StoredEnergyPct < Props.wakeEnergy || ManaBillWaiting(station, comp)) return false;
             int now = Find.TickManager.TicksGame;
             if (now >= noTripsBefore)
