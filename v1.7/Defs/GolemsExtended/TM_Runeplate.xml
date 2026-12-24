@@ -16,6 +16,7 @@ Enchanted: Max Energy +20%.
 
 Golems whose master wears it, on the same map and within 12 cells:
 Melee and ability damage: +15%
+Work speed: +20%
 Energy regain while awake: 25% of basic upkeep
 Recharge while dormant: +15%
 
@@ -83,6 +84,7 @@ The energy regain adds up with the runeplate helm and with pylon carapaces, to 9
     <modExtensions>
       <li Class="TorannMagic.Golems.Extended.RuneplateExtension">
         <golemDamage>0.15</golemDamage>
+        <golemWorkSpeed>0.20</golemWorkSpeed>
         <golemRegain>0.25</golemRegain>
         <golemRecharge>0.15</golemRecharge>
       </li>

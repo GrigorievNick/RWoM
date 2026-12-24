@@ -40,7 +40,9 @@ ENDTAGS
 
 #Two pieces of heavy armor for a golemancer. They help every golem whose master wears them, as long as the golem is on the same map and within 12 cells of the wearer. Nothing happens while the wearer is downed. The pieces work alone or together, and golems in range say so when you select them.#
 
-#Armor: +20% maximum mana for the wearer. Golems deal 15% more damage with melee and abilities, regain 25% of their basic upkeep while awake, and recharge 15% faster while dormant.#
+#Armor: +20% maximum mana for the wearer. Golems deal 15% more damage with melee and abilities, work 20% faster, regain 25% of their basic upkeep while awake, and recharge 15% faster while dormant.#
+
+#The work speed counts for mining, building, plant work, cooking and cleaning. It does not change hauling, taming and training, talking to prisoners, the mecha golem's mining laser, or the flesh golem's own way of felling and harvesting.#
 
 #Helm: +15% mana regeneration for the wearer. Golems get +10% parry chance, regain 50% of their basic upkeep while awake, and recharge 25% faster while dormant.#
 

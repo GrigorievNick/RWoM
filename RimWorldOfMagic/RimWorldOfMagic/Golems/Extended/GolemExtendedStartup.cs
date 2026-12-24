@@ -35,6 +35,7 @@ namespace TorannMagic.Golems.Extended
                 AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage)),
                 prefix: M(typeof(GolemRuneplate), nameof(GolemRuneplate.TakeDamage_Prefix)),
                 finalizer: M(typeof(GolemRuneplate), nameof(GolemRuneplate.TakeDamage_Finalizer)));
+            Run("runeplate golem work speed", StatPart_GolemRuneplate.Install);
 
             // Golem energy core
             Run("golem energy core comps", GolemEnergyCore.AddComps);
