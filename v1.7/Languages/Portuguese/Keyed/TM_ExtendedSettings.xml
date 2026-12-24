@@ -37,6 +37,8 @@
   <TM_Ext_StoneParryReductionDesc>Quanto do dano de um golpe aparado é bloqueado.</TM_Ext_StoneParryReductionDesc>
   <TM_Ext_StoneCounterChance>Hipótese de contra-ataque após aparar:</TM_Ext_StoneCounterChance>
   <TM_Ext_StoneCounterChanceDesc>Probabilidade de um golem contra-atacar após aparar.</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_EnergyCoreRecipe>Fabricar núcleos de energia de golem</TM_Ext_EnergyCoreRecipe>
+  <TM_Ext_EnergyCoreRecipeDesc>Adiciona uma receita de forja: 100 de magicite bruta e 30 de aço fazem um núcleo de energia de golem. Desativado: a receita fica oculta e as tarefas já na fila não começam. Os núcleos existentes continuam a funcionar.</TM_Ext_EnergyCoreRecipeDesc>
   <TM_Ext_EnergyCoreRegen>Multiplicador de recarga do núcleo de energia:</TM_Ext_EnergyCoreRegen>
   <TM_Ext_EnergyCoreRegenDesc>Velocidade de recarga de um golem com um núcleo de energia instalado.</TM_Ext_EnergyCoreRegenDesc>
   <TM_Ext_EnergyCoreCapacity>Multiplicador de capacidade do núcleo de energia:</TM_Ext_EnergyCoreCapacity>

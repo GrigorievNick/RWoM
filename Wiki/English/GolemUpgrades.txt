@@ -34,6 +34,10 @@ ENDTAGS
 
 #A mage who carries an enchanting gem can right-click a dormant golem to bind the gem to it. This needs at least 50% mana. A golem holds one gem; a new one destroys the old.#
 
+#!Energy core#
+
+#An energy core makes a golem recharge much faster and hold more energy. Cores are found, or forged from 100 raw magicyte and 30 steel once you turn on "Craft golem energy cores" in the mod settings.#
+
 @TM_CrabHauler_Workstation@
 @TM_MechaGolem_Workstation@
 @TM_GolemEnergyCore@

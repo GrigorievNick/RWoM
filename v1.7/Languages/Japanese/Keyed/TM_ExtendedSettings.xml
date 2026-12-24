@@ -37,6 +37,8 @@
   <TM_Ext_StoneParryReductionDesc>パリィした攻撃のダメージをどれだけ防ぐかです。</TM_Ext_StoneParryReductionDesc>
   <TM_Ext_StoneCounterChance>パリィ後の反撃確率：</TM_Ext_StoneCounterChance>
   <TM_Ext_StoneCounterChanceDesc>ゴーレムがパリィ後に反撃する確率です。</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_EnergyCoreRecipe>ゴーレムのエネルギーコアを製作</TM_Ext_EnergyCoreRecipe>
+  <TM_Ext_EnergyCoreRecipeDesc>鍛冶レシピを追加します。原マギサイト100個と鋼鉄30個でゴーレムのエネルギーコアを1個作ります。オフ：レシピが非表示になり、登録済みの作業も開始されません。既存のコアは引き続き動作します。</TM_Ext_EnergyCoreRecipeDesc>
   <TM_Ext_EnergyCoreRegen>エネルギーコア充電倍率：</TM_Ext_EnergyCoreRegen>
   <TM_Ext_EnergyCoreRegenDesc>エネルギーコアを装着したゴーレムの充電速度です。</TM_Ext_EnergyCoreRegenDesc>
   <TM_Ext_EnergyCoreCapacity>エネルギーコア容量倍率：</TM_Ext_EnergyCoreCapacity>

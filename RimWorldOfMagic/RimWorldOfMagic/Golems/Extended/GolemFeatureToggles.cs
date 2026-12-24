@@ -24,6 +24,7 @@ namespace TorannMagic.Golems.Extended
             Recipe("TM_Crab_ManaWell", () => S.crabHauler && S.crabCarapaces);
             Recipe("TM_Make_BoneGolem", () => S.boneGolem);
             Recipe("TM_WoodGolem_Axe", () => S.woodGolemAxe);
+            Recipe("TM_Make_GolemEnergyCore", () => S.energyCoreRecipe);
             Recipe("Make_SpellOf_BrandMelee", () => S.meleeBrand);
             Recipe("Make_SpellOf_BrandArcane", () => S.arcaneBrand);
 

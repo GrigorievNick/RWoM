@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Make_GolemEnergyCore.label>изготовить энергоядро голема</TM_Make_GolemEnergyCore.label>
+  <TM_Make_GolemEnergyCore.description>Выковать энергоядро голема из необработанного магицита и стали. Установите его на станции спящего голема: энергия будет восстанавливаться намного быстрее, а запас вырастет.</TM_Make_GolemEnergyCore.description>
+  <TM_Make_GolemEnergyCore.jobString>Куёт энергоядро голема.</TM_Make_GolemEnergyCore.jobString>
+</LanguageData>

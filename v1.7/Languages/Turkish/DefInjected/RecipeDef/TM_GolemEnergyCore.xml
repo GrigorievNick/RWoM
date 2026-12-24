@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Make_GolemEnergyCore.label>golem enerji çekirdeği yap</TM_Make_GolemEnergyCore.label>
+  <TM_Make_GolemEnergyCore.description>Ham magicyte ve çelikten bir golem enerji çekirdeği döver. Uyuyan bir golemin istasyonuna takın: enerji çok daha hızlı yenilenir ve kapasite artar.</TM_Make_GolemEnergyCore.description>
+  <TM_Make_GolemEnergyCore.jobString>Golem enerji çekirdeği dövülüyor.</TM_Make_GolemEnergyCore.jobString>
+</LanguageData>
