@@ -23,12 +23,12 @@ namespace TorannMagic.ModOptions
             var done = new List<string>();
 
             Step("golemancer", done, () => SpawnGolemancer(map, c));
-            Step("stone golem workstation", done, () => SpawnBuilding(DefDatabase<ThingDef>.GetNamedSilentFail("TM_StoneGolem_Workstation"), map, c, 8));
+            Step("stone golem workstation", done, () => TM_GolemDebugSpawner.Building(DefDatabase<ThingDef>.GetNamedSilentFail("TM_StoneGolem_Workstation"), null, map, c, 8) != null);
             Step("materials", done, () =>
             {
-                Drop(ThingDefOf.MedicineIndustrial, 20, map, c);
-                Drop(DefDatabase<ThingDef>.GetNamedSilentFail("ManaPotion"), 300, map, c);
-                Drop(DefDatabase<ThingDef>.GetNamedSilentFail("RawMagicyte"), 3000, map, c);
+                TM_GolemDebugSpawner.Drop(ThingDefOf.MedicineIndustrial, null, 20, map, c);
+                TM_GolemDebugSpawner.Drop(DefDatabase<ThingDef>.GetNamedSilentFail("ManaPotion"), null, 300, map, c);
+                TM_GolemDebugSpawner.Drop(DefDatabase<ThingDef>.GetNamedSilentFail("RawMagicyte"), null, 3000, map, c);
                 return true;
             });
 
@@ -132,55 +132,6 @@ namespace TorannMagic.ModOptions
             // beta progression: golemancer foundation (Rune Carving + Golemancy); otherwise the classic trait
             return ClassProgression.ClassInitiation.TryGrantStartingFoundation(pawn, golemancer)
                 || TM_DebugTools.ApplyClassTrait(pawn, golemancer, 0, -1, null, true, false);
-        }
-
-        private static bool SpawnBuilding(ThingDef def, Map map, IntVec3 near, int radius)
-        {
-            if (def == null)
-            {
-                return false;
-            }
-            IntVec3 spot = IntVec3.Invalid;
-            foreach (IntVec3 cell in GenRadial.RadialCellsAround(near, radius, false))
-            {
-                if (!cell.InBounds(map))
-                {
-                    continue;
-                }
-                CellRect rect = GenAdj.OccupiedRect(cell, Rot4.North, def.size);
-                if (!rect.InBounds(map))
-                {
-                    continue;
-                }
-                if (rect.Cells.All(x => x.Standable(map) && x.GetEdifice(map) == null && x.GetFirstPawn(map) == null && x.GetFirstItem(map) == null))
-                {
-                    spot = cell;
-                    break;
-                }
-            }
-            if (!spot.IsValid)
-            {
-                return false;
-            }
-            Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
-            t.SetFactionDirect(Faction.OfPlayer);
-            GenSpawn.Spawn(t, spot, map, Rot4.North);
-            return true;
-        }
-
-        private static void Drop(ThingDef def, int count, Map map, IntVec3 c)
-        {
-            if (def == null)
-            {
-                return;
-            }
-            while (count > 0)
-            {
-                Thing t = ThingMaker.MakeThing(def);
-                t.stackCount = Math.Min(count, def.stackLimit);
-                count -= t.stackCount;
-                GenPlace.TryPlaceThing(t, c, map, ThingPlaceMode.Near);
-            }
         }
     }
 }

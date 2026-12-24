@@ -81,6 +81,9 @@ Enchanted: Energy Regen +5%, Damage Boost +10%.</description>
         <cooldownTime>1.1</cooldownTime>
       </li>
     </tools>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemItemExtension" />
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="TM_BaseWand">
@@ -137,6 +140,9 @@ Enchanted: Max Energy +15%, Energy Regen +15%.</description>
         <cooldownTime>1.6</cooldownTime>
       </li>
     </tools>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemItemExtension" />
+    </modExtensions>
   </ThingDef>
 
   <!-- Plain bullet (RoM spell projectiles need a mage caster, so the orb gets its own) -->
