@@ -35,7 +35,7 @@ namespace TorannMagic.Golems.Extended
         public const float MinThreshold = 0.05f;
         public const float MaxThreshold = 0.95f;
         private const float WorthTheTrip = 0.05f;  // spare energy, as a share of the maximum, needed to start on a golem
-        private const int FailedTripWait = 2500;   // no new trip for this long after one that charged nothing
+        private const int FailedTripWait = 2500;   // no new trip for this long after one that charged nothing or got nowhere
 
         private static JobDef chargeJob;
         public static JobDef ChargeJob => chargeJob ??= DefDatabase<JobDef>.GetNamedSilentFail("TM_ChargeGolem");
@@ -46,6 +46,8 @@ namespace TorannMagic.Golems.Extended
         private bool wokeForGolem;
         private bool charged;
         private int noTripsBefore;
+        private int noMovesBefore;     // the same wait for following; not saved, a load allows one extra try
+        private IntVec3 movingTo = IntVec3.Invalid;   // where the golemancer was when it woke up to follow
         private IntVec3 masterCell;
         private int masterSince;
         private Pawn wakeTarget;       // the golem it is waking up for
@@ -194,6 +196,7 @@ namespace TorannMagic.Golems.Extended
         public bool WantsToWake(Building_TMGolemBase station, CompGolem comp, Map map, List<Pawn> taken)
         {
             wokeItself = false;   // when the player wakes it by hand it stays up like any golem
+            CheckLastMove(station.Position);
             if (!Roams || station.Energy == null || station.Energy.StoredEnergyPct < Props.wakeEnergy || ManaBillWaiting(station, comp)) return false;
             int now = Find.TickManager.TicksGame;
             if (now >= noTripsBefore)
@@ -207,8 +210,17 @@ namespace TorannMagic.Golems.Extended
                 }
             }
             wakeTarget = null;
-            return MasterSettledFarAway(station.Position, comp, map, now)
+            return MasterSettledFarAway(station.Position, comp, map, now) && now >= noMovesBefore
                 && GolemRestSpot.TryFind(map, masterCell, 1.5f, Props.nearCells, station.Position, null, station.def, station.Rotation, out _);
+        }
+
+        // Asleep again after waking up to follow. If it did not arrive, for example because of a forbidden door, it waits
+        // before the next try. Charging trips are not held up.
+        private void CheckLastMove(IntVec3 at)
+        {
+            if (movingTo.IsValid && at.DistanceTo(movingTo) > Props.farCells)
+                noMovesBefore = Find.TickManager.TicksGame + FailedTripWait;
+            movingTo = IntVec3.Invalid;
         }
 
         // A drafted golemancer never makes it move
@@ -250,6 +262,7 @@ namespace TorannMagic.Golems.Extended
         {
             wokeItself = !called;
             wokeForGolem = !called && wakeTarget != null;
+            movingTo = !called && wakeTarget == null ? masterCell : IntVec3.Invalid;
             charged = false;
         }
 
