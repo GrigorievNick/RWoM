@@ -35,6 +35,18 @@ namespace TorannMagic.Golems
             base.forcePause = true;
         }
 
+        private readonly Dictionary<TM_GolemDef.GolemWorkTypes, bool> enabledOnOpen = new Dictionary<TM_GolemDef.GolemWorkTypes, bool>();
+
+        public override void PreOpen()
+        {
+            base.PreOpen();
+            if (cg?.Golem?.golemDef?.golemWorkTypes == null) return;
+            foreach (TM_GolemDef.GolemWorkTypes gwt in cg.Golem.golemDef.golemWorkTypes)
+            {
+                enabledOnOpen[gwt] = gwt.enabled;
+            }
+        }
+
         public override void Close(bool doCloseSound = true)
         {
             try
@@ -82,7 +94,10 @@ namespace TorannMagic.Golems
                         cg.PawnGolem.ValidRangedVerbs(true);
                     }
                 }
-                cg?.PawnGolem?.SetGolemWorkPrioritiesAndSkills();
+                foreach (KeyValuePair<TM_GolemDef.GolemWorkTypes, bool> pair in enabledOnOpen)
+                {
+                    if (pair.Key.enabled != pair.Value) cg.PawnGolem?.ApplyWorkToggle(pair.Key);
+                }
             }
             catch (NullReferenceException)
             {

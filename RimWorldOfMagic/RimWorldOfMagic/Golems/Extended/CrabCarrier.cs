@@ -546,9 +546,9 @@ namespace TorannMagic.Golems.Extended
             if (CountBlocks(inv) < Props.rebuildBlocks || inv.TotalStackCountOfDef(ThingDefOf.Silver) < Props.rebuildSilver) return;
 
             Pawn p = wreck.InnerPawn;
-            // resurrection touches work settings, which golems may not have
-            bool noWork = p.workSettings == null;
-            if (noWork) p.workSettings = new Pawn_WorkSettings(p);
+            // resurrection needs work settings and resets them: give it a spare set and put the golem's own back
+            Pawn_WorkSettings work = p.workSettings;
+            p.workSettings = new Pawn_WorkSettings(p);
             bool ok;
             try
             {
@@ -556,7 +556,7 @@ namespace TorannMagic.Golems.Extended
             }
             finally
             {
-                if (noWork) p.workSettings = null;
+                p.workSettings = work;
             }
             if (!ok || p.Dead) return;
 
