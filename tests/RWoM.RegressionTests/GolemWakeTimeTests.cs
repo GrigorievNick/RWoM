@@ -20,6 +20,7 @@ internal static class GolemWakeTimeTests
         yield return new("GolemWakeTime.ImpossibleActivationStops", StopsWhenImpossible);
         yield return new("GolemWakeTime.PeriodsAreNotSkipped", PeriodsNotSkipped);
         yield return new("GolemWakeTime.SavedActivationContinues", SavedActivation);
+        yield return new("GolemWakeTime.SalvoHasTheSameShots", SameSalvo);
     }
 
     private static void SameActivation(RuntimeFixture fixture)
@@ -104,6 +105,31 @@ internal static class GolemWakeTimeTests
         world.Run(15); // first call after a load
         int ticks = 15 + world.RunUntilAwake(15);
         Check.Equal(true, ticks >= 50 && ticks <= 75, $"{ticks} ticks for the last 50");
+    }
+
+    private static void SameSalvo(RuntimeFixture fixture)
+    {
+        foreach (int delta in new[] { 1, 7, 15 })
+        {
+            for (int offset = 0; offset < 4; offset++)
+            {
+                using var world = new Station(0f);
+                world.Run(20 + offset);
+                var cannon = new CountingCannon { ticksBetweenBursts = 4, effectDuration = 48 };
+                cannon.startTick = Find.TickManager.TicksGame + delta; // the workstation starts it during its next call
+                FleshStatTests.Set(world.Building, "activeEffects", new List<GolemWorkstationEffect> { cannon });
+                world.Run(delta);
+                Check.Equal(1, cannon.Shots, $"the first shot comes at the start, delta {delta}, offset {offset}");
+                for (int ticks = 0; ticks < 90; ticks += delta) world.Run(delta);
+                Check.Equal(12, cannon.Shots, $"shots per salvo at delta {delta}, offset {offset}");
+            }
+        }
+    }
+
+    private sealed class CountingCannon : GolemWorkstationEffect_LaunchThing
+    {
+        public int Shots;
+        protected override void Shoot(Building_TMGolemBase golem_building) => Shots++;
     }
 
     private sealed class TestStation : Building_TMGolemBase

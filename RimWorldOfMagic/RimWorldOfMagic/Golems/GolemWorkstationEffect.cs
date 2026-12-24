@@ -36,6 +36,9 @@ namespace TorannMagic.Golems
 
         public bool EffectActive => (startTick + effectDuration) > Find.TickManager.TicksGame;
 
+        // The game calls a workstation every few ticks: an effect that counts ticks also needs the call after its end
+        public virtual bool HasTicksLeft(int intervalTicks) => EffectActive;
+
         public virtual float LevelModifier => (1f + (effectLevelModifier * currentLevel));
 
         public virtual void ExposeData()
