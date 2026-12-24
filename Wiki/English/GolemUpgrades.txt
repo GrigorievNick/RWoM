@@ -18,7 +18,7 @@ ENDTAGS
 
 #!Crab hauler carapaces#
 
-#A crab wears one carapace at a time. Pylon: shares its energy with golems nearby, but the crab no longer hauls or carries.#
+#A crab wears one carapace at a time; fitting another replaces it. Pylon: shares its energy with golems nearby, but the crab no longer hauls or carries.#
 
 #Mana well: stores mana from idle mages who are nearly full and gives it to those who need it. The crab stops hauling.#
 
