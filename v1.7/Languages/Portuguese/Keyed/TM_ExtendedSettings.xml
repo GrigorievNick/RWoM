@@ -31,12 +31,12 @@
   <TM_Ext_GolemEnergyGizmoDesc>Desativado: o botão da barra de energia nos golens fica oculto.</TM_Ext_GolemEnergyGizmoDesc>
   <TM_Ext_GolemCaravanWake>Acordar golens adormecidos ao formar uma caravana</TM_Ext_GolemCaravanWake>
   <TM_Ext_GolemCaravanWakeDesc>Desativado: golens adormecidos não são acordados quando a janela da caravana abre. O aviso sobre golens adormecidos mantém-se.</TM_Ext_GolemCaravanWakeDesc>
-  <TM_Ext_StoneParryChance>Hipótese de aparar do golem de pedra:</TM_Ext_StoneParryChance>
-  <TM_Ext_StoneParryChanceDesc>Probabilidade de um golem de pedra aparar um golpe corpo a corpo de frente. 0 desativa aparar.</TM_Ext_StoneParryChanceDesc>
+  <TM_Ext_StoneParryChance>Hipótese de aparar dos golems:</TM_Ext_StoneParryChance>
+  <TM_Ext_StoneParryChanceDesc>Probabilidade de um golem com ataques corpo a corpo aparar um golpe corpo a corpo de frente. 0 desativa aparar.</TM_Ext_StoneParryChanceDesc>
   <TM_Ext_StoneParryReduction>Dano bloqueado ao aparar:</TM_Ext_StoneParryReduction>
   <TM_Ext_StoneParryReductionDesc>Quanto do dano de um golpe aparado é bloqueado.</TM_Ext_StoneParryReductionDesc>
   <TM_Ext_StoneCounterChance>Hipótese de contra-ataque após aparar:</TM_Ext_StoneCounterChance>
-  <TM_Ext_StoneCounterChanceDesc>Probabilidade de um golem de pedra contra-atacar após aparar.</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_StoneCounterChanceDesc>Probabilidade de um golem contra-atacar após aparar.</TM_Ext_StoneCounterChanceDesc>
   <TM_Ext_EnergyCoreRegen>Multiplicador de recarga do núcleo de energia:</TM_Ext_EnergyCoreRegen>
   <TM_Ext_EnergyCoreRegenDesc>Velocidade de recarga de um golem com um núcleo de energia instalado.</TM_Ext_EnergyCoreRegenDesc>
   <TM_Ext_EnergyCoreCapacity>Multiplicador de capacidade do núcleo de energia:</TM_Ext_EnergyCoreCapacity>

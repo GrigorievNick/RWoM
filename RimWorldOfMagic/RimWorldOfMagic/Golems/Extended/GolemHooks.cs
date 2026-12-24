@@ -3,7 +3,7 @@ using Verse;
 
 namespace TorannMagic.Golems.Extended
 {
-    // Stone golem parry extension for add-ons; RoM's own parry works without one
+    // Golem parry extension for add-ons; RoM's own parry works without one
     public interface IGolemParryAdapter
     {
         float ParryChanceOffset(Pawn golem);
@@ -18,7 +18,7 @@ namespace TorannMagic.Golems.Extended
     // Extension points other mods can set (RWoM Integrations sets them for third-party mods); defaults keep RoM's behaviour
     public static class GolemHooks
     {
-        // Optional stone golem parry adapter; null means RoM's own chances and texts, no battle log entry
+        // Optional golem parry adapter; null means RoM's own chances and texts, no battle log entry
         public static IGolemParryAdapter Parry;
 
         public static float ParryChanceOffset(Pawn golem) => Call("parry-offset", () => Parry?.ParryChanceOffset(golem) ?? 0f, 0f);

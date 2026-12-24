@@ -31,12 +31,12 @@
   <TM_Ext_GolemEnergyGizmoDesc>Выкл.: кнопка-шкала энергии на големах скрыта.</TM_Ext_GolemEnergyGizmoDesc>
   <TM_Ext_GolemCaravanWake>Будить спящих големов при сборе каравана</TM_Ext_GolemCaravanWake>
   <TM_Ext_GolemCaravanWakeDesc>Выкл.: спящие големы не просыпаются при открытии окна каравана. Предупреждение о спящих големах остаётся.</TM_Ext_GolemCaravanWakeDesc>
-  <TM_Ext_StoneParryChance>Шанс парирования каменного голема:</TM_Ext_StoneParryChance>
-  <TM_Ext_StoneParryChanceDesc>Вероятность того, что каменный голем парирует удар ближнего боя спереди. 0 отключает парирование.</TM_Ext_StoneParryChanceDesc>
+  <TM_Ext_StoneParryChance>Шанс парирования голема:</TM_Ext_StoneParryChance>
+  <TM_Ext_StoneParryChanceDesc>Вероятность того, что голем, способный атаковать в ближнем бою, парирует удар ближнего боя спереди. 0 отключает парирование.</TM_Ext_StoneParryChanceDesc>
   <TM_Ext_StoneParryReduction>Урон, блокируемый парированием:</TM_Ext_StoneParryReduction>
   <TM_Ext_StoneParryReductionDesc>Какая доля урона от парированного удара блокируется.</TM_Ext_StoneParryReductionDesc>
   <TM_Ext_StoneCounterChance>Шанс контратаки после парирования:</TM_Ext_StoneCounterChance>
-  <TM_Ext_StoneCounterChanceDesc>Вероятность того, что каменный голем нанесёт ответный удар после парирования.</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_StoneCounterChanceDesc>Вероятность того, что голем нанесёт ответный удар после парирования.</TM_Ext_StoneCounterChanceDesc>
   <TM_Ext_EnergyCoreRegen>Множитель подзарядки энергоядра:</TM_Ext_EnergyCoreRegen>
   <TM_Ext_EnergyCoreRegenDesc>Скорость подзарядки голема с установленным энергоядром.</TM_Ext_EnergyCoreRegenDesc>
   <TM_Ext_EnergyCoreCapacity>Множитель ёмкости энергоядра:</TM_Ext_EnergyCoreCapacity>

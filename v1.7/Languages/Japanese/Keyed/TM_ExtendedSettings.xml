@@ -31,12 +31,12 @@
   <TM_Ext_GolemEnergyGizmoDesc>オフ：ゴーレムのエネルギーバーのボタンが非表示になります。</TM_Ext_GolemEnergyGizmoDesc>
   <TM_Ext_GolemCaravanWake>キャラバン編成時に休眠中のゴーレムを起こす</TM_Ext_GolemCaravanWake>
   <TM_Ext_GolemCaravanWakeDesc>オフ：キャラバン画面を開いても休眠中のゴーレムを起こしません。休眠中ゴーレムに関する警告は表示されます。</TM_Ext_GolemCaravanWakeDesc>
-  <TM_Ext_StoneParryChance>石のゴーレムのパリィ確率：</TM_Ext_StoneParryChance>
-  <TM_Ext_StoneParryChanceDesc>石のゴーレムが正面からの近接攻撃をパリィする確率です。0 でパリィ無効になります。</TM_Ext_StoneParryChanceDesc>
+  <TM_Ext_StoneParryChance>ゴーレムのパリィ確率：</TM_Ext_StoneParryChance>
+  <TM_Ext_StoneParryChanceDesc>近接攻撃を持つゴーレムが正面からの近接攻撃をパリィする確率です。0 でパリィ無効になります。</TM_Ext_StoneParryChanceDesc>
   <TM_Ext_StoneParryReduction>パリィで軽減するダメージ：</TM_Ext_StoneParryReduction>
   <TM_Ext_StoneParryReductionDesc>パリィした攻撃のダメージをどれだけ防ぐかです。</TM_Ext_StoneParryReductionDesc>
   <TM_Ext_StoneCounterChance>パリィ後の反撃確率：</TM_Ext_StoneCounterChance>
-  <TM_Ext_StoneCounterChanceDesc>石のゴーレムがパリィ後に反撃する確率です。</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_StoneCounterChanceDesc>ゴーレムがパリィ後に反撃する確率です。</TM_Ext_StoneCounterChanceDesc>
   <TM_Ext_EnergyCoreRegen>エネルギーコア充電倍率：</TM_Ext_EnergyCoreRegen>
   <TM_Ext_EnergyCoreRegenDesc>エネルギーコアを装着したゴーレムの充電速度です。</TM_Ext_EnergyCoreRegenDesc>
   <TM_Ext_EnergyCoreCapacity>エネルギーコア容量倍率：</TM_Ext_EnergyCoreCapacity>
