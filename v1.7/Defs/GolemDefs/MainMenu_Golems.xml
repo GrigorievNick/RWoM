@@ -15,6 +15,7 @@
     <workerClass>PawnTable_PlayerPawns</workerClass>
     <columns>
       <li>Label</li>
+      <li>TM_GolemGrimoire</li>
 	  <li>GapTiny</li>
       <li>TM_GolemAge</li>
       <li>GapSmall</li>
@@ -35,6 +36,11 @@
     </columns>
   </PawnTableDef>
   
+  <PawnColumnDef>
+    <defName>TM_GolemGrimoire</defName>
+    <workerClass>TorannMagic.Golems.PawnColumnWorker_GolemGrimoire</workerClass>
+  </PawnColumnDef>
+
   <PawnColumnDef>
     <defName>TM_GolemAge</defName>
     <workerClass>TorannMagic.Golems.PawnColumnWorker_GolemAge</workerClass>
