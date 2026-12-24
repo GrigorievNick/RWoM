@@ -92,7 +92,7 @@ namespace TorannMagic.Golems
 
         public override void DoGolemWorkingEffect()
         {
-            if (Find.TickManager.TicksGame % 41 == 0)
+            if (PeriodsPassed(41) > 0)
             {
                 Vector3 effectPos = this.DrawPos;
                 effectPos.x += Rand.Range(-.3f, .3f);
