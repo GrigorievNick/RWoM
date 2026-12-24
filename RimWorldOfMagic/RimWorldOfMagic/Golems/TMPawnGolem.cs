@@ -670,7 +670,7 @@ namespace TorannMagic.Golems
         private void UpdateGolemWork()
         {
             Extended.GolemWorkFix.EnsureTableSize(this.workSettings);
-            if (knownWorkTypes == null) RememberWorkTypes(true);
+            if (knownWorkTypes == null) RememberWorkTypes(!Golem.JustLoaded);
             // work whose tool or mod option is gone
             for (int i = knownWorkTypes.Count - 1; i >= 0; i--)
             {
@@ -731,19 +731,26 @@ namespace TorannMagic.Golems
             return level;
         }
 
-        // The player switched one work type in the Abilities window
-        public void ApplyWorkToggle(TM_GolemDef.GolemWorkTypes gwt)
+        // The Abilities window shows and changes the work of this golem, also before its first wake-up
+        public void RefreshWork()
         {
-            if (this.workSettings == null || !WorkUnlocked(gwt)) return;
+            if (this.GolemDef == null) return;
+            EnsureWorkSettings();
+            UpdateGolemWork();
+        }
+
+        public bool IsWorkOn(TM_GolemDef.GolemWorkTypes gwt)
+        {
+            bool notSetYet = this.workSettings == null || (knownWorkTypes != null && !knownWorkTypes.Contains(gwt.workTypeDef.defName));
+            if (notSetYet) return gwt.enabled;
             Extended.GolemWorkFix.EnsureTableSize(this.workSettings);
-            if (!gwt.enabled)
-            {
-                this.workSettings.SetPriority(gwt.workTypeDef, 0);
-            }
-            else if (this.workSettings.GetPriority(gwt.workTypeDef) == 0)
-            {
-                this.workSettings.SetPriority(gwt.workTypeDef, gwt.priority);
-            }
+            return this.workSettings.GetPriority(gwt.workTypeDef) > 0;
+        }
+
+        public void SetWorkOn(TM_GolemDef.GolemWorkTypes gwt, bool on)
+        {
+            if (this.workSettings == null || IsWorkOn(gwt) == on) return;
+            this.workSettings.SetPriority(gwt.workTypeDef, on ? gwt.priority : 0);
         }
 
         private List<WorkGiver> workGiversCache = null;
