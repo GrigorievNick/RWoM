@@ -48,7 +48,7 @@
   <TM_Ext_CrabCapacity>Capacidade de caravana do caranguejo de carga:</TM_Ext_CrabCapacity>
   <TM_Ext_CrabCapacityDesc>Quanto um caranguejo de carga carrega em uma caravana. Um caranguejo com a carapaça de pilão não carrega nada.</TM_Ext_CrabCapacityDesc>
   <TM_Ext_PylonRegain>Recuperação de energia da carapaça de pilão:</TM_Ext_PylonRegain>
-  <TM_Ext_PylonRegainDesc>Que parte do gasto básico de energia a carapaça de pilão do caranguejo de carga cobre para os golems despertos próximos. 0 desativa.</TM_Ext_PylonRegainDesc>
+  <TM_Ext_PylonRegainDesc>Que parte do gasto básico de energia cada caranguejo de carga com carapaça de pilão cobre para os golems despertos próximos. Vários pilões se somam, até 90%. 0 desativa.</TM_Ext_PylonRegainDesc>
   <TM_Ext_EnchantStrength>Força do encantamento com gemas:</TM_Ext_EnchantStrength>
   <TM_Ext_EnchantStrengthDesc>Ajusta cada efeito de encantamento com gemas em golens. 1 = padrão planejado.</TM_Ext_EnchantStrengthDesc>
   <TM_Ext_MeleeBrand>Marca Corpo a Corpo</TM_Ext_MeleeBrand>

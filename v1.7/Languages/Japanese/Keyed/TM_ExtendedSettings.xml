@@ -48,7 +48,7 @@
   <TM_Ext_CrabCapacity>運搬ガニのキャラバン積載量：</TM_Ext_CrabCapacity>
   <TM_Ext_CrabCapacityDesc>キャラバンで運搬ガニが運べる積載量です。パイロン甲殻を装着したカニは運べません。</TM_Ext_CrabCapacityDesc>
   <TM_Ext_PylonRegain>パイロン甲殻のエネルギー回復：</TM_Ext_PylonRegain>
-  <TM_Ext_PylonRegainDesc>運搬ガニのパイロン甲殻が、周囲の稼働中ゴーレムの基本エネルギー消費をどれだけ補うか。0 で無効。</TM_Ext_PylonRegainDesc>
+  <TM_Ext_PylonRegainDesc>パイロン甲殻を持つ運搬ガニ 1 体が、周囲の稼働中ゴーレムの基本エネルギー消費をどれだけ補うか。複数のパイロンは加算され、最大 90%。0 で無効。</TM_Ext_PylonRegainDesc>
   <TM_Ext_EnchantStrength>宝石付与強化の強度：</TM_Ext_EnchantStrength>
   <TM_Ext_EnchantStrengthDesc>ゴーレムのすべての宝石付与強化効果に倍率をかけます。1 = 設計値。</TM_Ext_EnchantStrengthDesc>
   <TM_Ext_MeleeBrand>近接刻印</TM_Ext_MeleeBrand>

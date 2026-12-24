@@ -48,7 +48,7 @@
   <TM_Ext_CrabCapacity>Capacidad de caravana del cangrejo de carga:</TM_Ext_CrabCapacity>
   <TM_Ext_CrabCapacityDesc>Cuánto carga un cangrejo de carga en una caravana. Un cangrejo con caparazón pilón no carga nada.</TM_Ext_CrabCapacityDesc>
   <TM_Ext_PylonRegain>Recuperación de energía del caparazón pilón:</TM_Ext_PylonRegain>
-  <TM_Ext_PylonRegainDesc>Qué parte del consumo básico de energía cubre el caparazón pilón del cangrejo de carga para los gólems despiertos cercanos. 0 lo desactiva.</TM_Ext_PylonRegainDesc>
+  <TM_Ext_PylonRegainDesc>Qué parte del consumo básico de energía cubre cada cangrejo de carga con caparazón pilón para los gólems despiertos cercanos. Varios pilones se suman, hasta un 90%. 0 lo desactiva.</TM_Ext_PylonRegainDesc>
   <TM_Ext_EnchantStrength>Potencia del encantamiento con gemas:</TM_Ext_EnchantStrength>
   <TM_Ext_EnchantStrengthDesc>Escala cada efecto de encantamiento con gemas en gólems. 1 = según diseño.</TM_Ext_EnchantStrengthDesc>
   <TM_Ext_MeleeBrand>Marca cuerpo a cuerpo</TM_Ext_MeleeBrand>

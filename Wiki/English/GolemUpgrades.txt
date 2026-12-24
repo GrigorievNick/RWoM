@@ -18,7 +18,7 @@ ENDTAGS
 
 #!Crab hauler carapaces#
 
-#A crab wears one carapace at a time; fitting another replaces it. Pylon: shares its energy with golems nearby and covers most of the basic energy upkeep of the awake ones, but the crab no longer hauls or carries.#
+#A crab wears one carapace at a time; fitting another replaces it. Pylon: shares its energy with golems nearby and covers half of the basic energy upkeep of the awake ones, but the crab no longer hauls or carries. Several pylons add up, to 90% of the upkeep at most. Such bonuses never keep a golem awake forever; only ambient Aether of 125% or more does.#
 
 #Mana well: stores mana from idle mages who are nearly full and gives it to those who need it. The crab stops hauling.#
 

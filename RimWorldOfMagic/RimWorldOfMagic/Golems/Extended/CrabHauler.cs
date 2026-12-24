@@ -102,11 +102,12 @@ namespace TorannMagic.Golems.Extended
             }
         }
 
-        // Share of basic upkeep the pylons give this golem. Two pylons don't add up, and a crab gets nothing from its own.
+        // Share of basic upkeep the pylons in range give this golem. They add up (GolemRegain caps the total); a crab gets nothing from its own.
         public static float RegainShareFor(Pawn golem)
         {
             float share = ModOptions.ExtendedSettings.Get.crabPylonRegain;
             if (share <= 0f) return 0f;
+            float total = 0f;
             IReadOnlyList<Pawn> pawns = golem.Map.mapPawns.SpawnedPawnsInFaction(golem.Faction);
             for (int i = 0; i < pawns.Count; i++)
             {
@@ -114,9 +115,9 @@ namespace TorannMagic.Golems.Extended
                 CompCrabPylon pylon = crab.TryGetComp<CompCrabPylon>();
                 if (pylon == null) continue;
                 float radius = pylon.Props.radius;
-                if ((crab.Position - golem.Position).LengthHorizontalSquared <= radius * radius && pylon.Active) return share;
+                if ((crab.Position - golem.Position).LengthHorizontalSquared <= radius * radius && pylon.Active) total += share;
             }
-            return 0f;
+            return total;
         }
 
         public override void PostExposeData()
