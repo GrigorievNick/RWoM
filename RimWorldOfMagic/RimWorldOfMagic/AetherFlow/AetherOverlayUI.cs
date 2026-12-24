@@ -17,7 +17,7 @@ namespace TorannMagic.AetherFlow
     public sealed class WorldLayer_AetherCurrents : WorldDrawLayer
     {
         private const int ChunkSize = 2500;
-        private const int GlobeStreamCount = 420;
+        private const int GlobeStreamCount = 320;
         private const int StreamTrailNodes = 6;
 
         private static readonly float[] GlobeNodeWidthProfile =
@@ -56,9 +56,17 @@ namespace TorannMagic.AetherFlow
         private int viewportCursor;
 
         private readonly List<Vector3> sVerts = new List<Vector3>(GlobeStreamCount * StreamTrailNodes * 2);
-        private readonly List<Vector2> sUvs = new List<Vector2>(GlobeStreamCount * StreamTrailNodes * 2);
+        private readonly List<Vector4> sUvs4 = new List<Vector4>(GlobeStreamCount * StreamTrailNodes * 2);
         private readonly List<Color32> sCols = new List<Color32>(GlobeStreamCount * StreamTrailNodes * 2);
-        private readonly List<int> sTris = new List<int>(GlobeStreamCount * (StreamTrailNodes - 1) * 12);
+        private readonly Vector3[] globeDirsBuf = new Vector3[StreamTrailNodes];
+        private int globeBuiltStreamCount;
+        private float globeAccum;
+        private const float GlobeStepDt = 1f / 20f;
+        private bool globeHasBuiltMesh;
+        private Vector3[] sVertArr;
+        private Vector4[] sUvArr;
+        private Color32[] sColArr;
+        private int[] sTriArr;
 
         public override bool Visible =>
             base.Visible
@@ -356,12 +364,46 @@ namespace TorannMagic.AetherFlow
             float nodeAngleRad = 0.015f * Mathf.Pow(zoomScale, 0.80f);
             float angularSpeedScale = 0.22f * Mathf.Pow(zoomScale, 0.65f) * (isOrbit ? WorldComponent_AetherCurrents.OrbitWindMultiplier : 1f);
 
-            int subSteps = 1;
+            int subSteps = 0;
             if (!globePrewarmed)
             {
                 globePrewarmed = true;
                 subSteps = 14;
                 dt = 0.04f;
+                globeAccum = 0f;
+                globeHasBuiltMesh = false;
+            }
+            else
+            {
+                globeAccum = Mathf.Min(0.15f, globeAccum + dt);
+                while (globeAccum >= GlobeStepDt)
+                {
+                    globeAccum -= GlobeStepDt;
+                    subSteps++;
+                }
+                dt = GlobeStepDt;
+            }
+
+            if (subSteps == 0 && globeHasBuiltMesh)
+            {
+                if (globeBuiltStreamCount > 0)
+                {
+                    if (Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+                    {
+                        Material gpuGlobeMat = Visuals.TM_WaylithShaderEngine.GetAetherStreamMaterial(AetherStreamlineRenderer.GetOrBuildRibbonTexture(), worldLayer: true);
+                        if (gpuGlobeMat != null)
+                        {
+                            var block = Visuals.TM_WaylithShaderEngine.SharedBlock;
+                            block.Clear();
+                            block.SetVector(Visuals.TM_WaylithShaderEngine.PropStreamParams,
+                                new Vector4(now, Visuals.TM_WaylithShaderEngine.TierShaderValue, 0.92f, 0f));
+                            Graphics.DrawMesh(globeStreamMesh, Matrix4x4.identity, gpuGlobeMat, WorldCameraManager.WorldLayer, cam, 0, block);
+                            return;
+                        }
+                    }
+                    Graphics.DrawMesh(globeStreamMesh, Matrix4x4.identity, globeStreamMat, WorldCameraManager.WorldLayer, cam);
+                }
+                return;
             }
 
             for (int step = 0; step < subSteps; step++)
@@ -430,11 +472,10 @@ namespace TorannMagic.AetherFlow
             }
 
             sVerts.Clear();
-            sUvs.Clear();
+            sUvs4.Clear();
             sCols.Clear();
-            sTris.Clear();
 
-            Vector3[] dirs = new Vector3[StreamTrailNodes];
+            Vector3[] dirs = globeDirsBuf;
             for (int i = 0; i < GlobeStreamCount; i++)
             {
                 ref readonly GlobeParticle p = ref globeParticles[i];
@@ -490,38 +531,86 @@ namespace TorannMagic.AetherFlow
                     byte fadeB = (byte)Mathf.Clamp(Mathf.RoundToInt(lifeFade * ComputeLayerBorderFade(d) * 255f), 0, 255);
                     sVerts.Add(centerPos - side);
                     sVerts.Add(centerPos + side);
-                    sUvs.Add(new Vector2(u, v0Uv));
-                    sUvs.Add(new Vector2(u, v1Uv));
+                    sUvs4.Add(new Vector4(u, v0Uv, 0f, 0f));
+                    sUvs4.Add(new Vector4(u, v1Uv, 0f, 0f));
                     sCols.Add(new Color32(255, 0, phaseB, fadeB));
                     sCols.Add(new Color32(255, 255, phaseB, fadeB));
                 }
+            }
 
-                for (int n = 0; n < StreamTrailNodes - 1; n++)
+            int activeVerts = sVerts.Count;
+            globeHasBuiltMesh = true;
+            if (activeVerts == 0)
+            {
+                globeBuiltStreamCount = 0;
+                return;
+            }
+
+            int vertsPerStream = StreamTrailNodes * 2;
+            int activeStreams = activeVerts / vertsPerStream;
+            int targetStreams = globeBuiltStreamCount;
+            if (activeStreams > targetStreams || targetStreams > activeStreams + 96)
+                targetStreams = ((activeStreams + 63) & ~63);
+
+            int targetVerts = targetStreams * vertsPerStream;
+            bool triDirty = targetStreams != globeBuiltStreamCount;
+            if (targetVerts > activeVerts)
+            {
+                int pad = targetVerts - activeVerts;
+                for (int k = 0; k < pad; k++)
                 {
-                    int v0 = baseV + n * 2;
-                    sTris.Add(v0);
-                    sTris.Add(v0 + 2);
-                    sTris.Add(v0 + 1);
-                    sTris.Add(v0 + 1);
-                    sTris.Add(v0 + 2);
-                    sTris.Add(v0 + 3);
-
-                    sTris.Add(v0 + 1);
-                    sTris.Add(v0 + 2);
-                    sTris.Add(v0);
-                    sTris.Add(v0 + 3);
-                    sTris.Add(v0 + 2);
-                    sTris.Add(v0 + 1);
+                    sVerts.Add(default);
+                    sUvs4.Add(default);
+                    sCols.Add(default);
                 }
             }
 
-            if (sVerts.Count == 0) return;
+            if (sVertArr == null || sVertArr.Length != targetVerts)
+            {
+                sVertArr = new Vector3[targetVerts];
+                sUvArr = new Vector4[targetVerts];
+                sColArr = new Color32[targetVerts];
+            }
+            sVerts.CopyTo(0, sVertArr, 0, targetVerts);
+            sUvs4.CopyTo(0, sUvArr, 0, targetVerts);
+            sCols.CopyTo(0, sColArr, 0, targetVerts);
 
-            globeStreamMesh.Clear();
-            globeStreamMesh.SetVertices(sVerts);
-            globeStreamMesh.SetUVs(0, sUvs);
-            globeStreamMesh.SetColors(sCols);
-            globeStreamMesh.SetTriangles(sTris, 0, calculateBounds: true);
+            globeStreamMesh.SetVertices(sVertArr);
+            globeStreamMesh.SetUVs(0, sUvArr);
+            globeStreamMesh.SetColors(sColArr);
+
+            if (triDirty)
+            {
+                globeBuiltStreamCount = targetStreams;
+                int triCount = targetStreams * (StreamTrailNodes - 1) * 12;
+                if (sTriArr == null || sTriArr.Length != triCount)
+                {
+                    sTriArr = new int[triCount];
+                    int tIdx = 0;
+                    for (int s = 0; s < targetStreams; s++)
+                    {
+                        int baseV = s * vertsPerStream;
+                        for (int n = 0; n < StreamTrailNodes - 1; n++)
+                        {
+                            int v0 = baseV + n * 2;
+                            sTriArr[tIdx++] = v0;
+                            sTriArr[tIdx++] = v0 + 2;
+                            sTriArr[tIdx++] = v0 + 1;
+                            sTriArr[tIdx++] = v0 + 1;
+                            sTriArr[tIdx++] = v0 + 2;
+                            sTriArr[tIdx++] = v0 + 3;
+
+                            sTriArr[tIdx++] = v0 + 1;
+                            sTriArr[tIdx++] = v0 + 2;
+                            sTriArr[tIdx++] = v0;
+                            sTriArr[tIdx++] = v0 + 3;
+                            sTriArr[tIdx++] = v0 + 2;
+                            sTriArr[tIdx++] = v0 + 1;
+                        }
+                    }
+                }
+                globeStreamMesh.SetTriangles(sTriArr, 0, calculateBounds: true);
+            }
 
             if (Visuals.TM_WaylithShaderEngine.UseGpuShaders)
             {
@@ -1373,6 +1462,10 @@ namespace TorannMagic.AetherFlow
     [HarmonyPatch(typeof(MapInterface), nameof(MapInterface.MapInterfaceOnGUI_BeforeMainTabs))]
     public static class AetherOverlay_MapInterfaceOnGUI_Patch
     {
+        private static KeyBindingDef cachedToggleKey;
+        private static KeyBindingDef cachedCycleKey;
+        private static bool keysResolved;
+
         public static void Postfix()
         {
             if (!AetherFlowToggleUtility.IsEnabled)
@@ -1389,15 +1482,20 @@ namespace TorannMagic.AetherFlow
 
             AetherOverlayUI.EnsureDefaultAetherHotkeysInitialized();
 
-            KeyBindingDef kbToggle = DefDatabase<KeyBindingDef>.GetNamedSilentFail("TM_Key_ToggleAetherOverlay");
-            if (kbToggle != null && kbToggle.MainKey != KeyCode.None && kbToggle.KeyDownEvent)
+            if (!keysResolved)
+            {
+                cachedToggleKey = DefDatabase<KeyBindingDef>.GetNamedSilentFail("TM_Key_ToggleAetherOverlay");
+                cachedCycleKey = DefDatabase<KeyBindingDef>.GetNamedSilentFail("TM_Key_CycleAetherSubMode");
+                keysResolved = true;
+            }
+
+            if (cachedToggleKey != null && cachedToggleKey.MainKey != KeyCode.None && cachedToggleKey.KeyDownEvent)
             {
                 MapComponent_AetherFlow.ToggleLocalOverlayOrPlacementPreview(Find.CurrentMap);
                 Event.current?.Use();
             }
 
-            KeyBindingDef kbCycle = DefDatabase<KeyBindingDef>.GetNamedSilentFail("TM_Key_CycleAetherSubMode");
-            if (kbCycle != null && kbCycle.MainKey != KeyCode.None && kbCycle.KeyDownEvent)
+            if (cachedCycleKey != null && cachedCycleKey.MainKey != KeyCode.None && cachedCycleKey.KeyDownEvent)
             {
                 AetherOverlayUI.CycleLocalOverlaySubMode(Find.CurrentMap);
                 Event.current?.Use();
@@ -1414,6 +1512,9 @@ namespace TorannMagic.AetherFlow
     [HarmonyPatch(typeof(WorldInterface), nameof(WorldInterface.WorldInterfaceOnGUI))]
     public static class AetherOverlay_WorldInterfaceOnGUI_Patch
     {
+        private static KeyBindingDef cachedWorldToggleKey;
+        private static bool worldKeyResolved;
+
         public static void Postfix()
         {
             if (!AetherFlowToggleUtility.IsEnabled)
@@ -1425,8 +1526,12 @@ namespace TorannMagic.AetherFlow
 
             AetherOverlayUI.EnsureDefaultAetherHotkeysInitialized();
 
-            KeyBindingDef kbToggle = DefDatabase<KeyBindingDef>.GetNamedSilentFail("TM_Key_ToggleAetherOverlay");
-            if (kbToggle != null && kbToggle.MainKey != KeyCode.None && kbToggle.KeyDownEvent)
+            if (!worldKeyResolved)
+            {
+                cachedWorldToggleKey = DefDatabase<KeyBindingDef>.GetNamedSilentFail("TM_Key_ToggleAetherOverlay");
+                worldKeyResolved = true;
+            }
+            if (cachedWorldToggleKey != null && cachedWorldToggleKey.MainKey != KeyCode.None && cachedWorldToggleKey.KeyDownEvent)
             {
                 MapComponent_AetherFlow.ShowWorldManaOverlay = !MapComponent_AetherFlow.ShowWorldManaOverlay;
                 if (PlanetLayer.Selected != null)

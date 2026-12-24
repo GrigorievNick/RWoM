@@ -851,12 +851,12 @@ namespace TorannMagic
                     if (this.Pawn.IsColonist)
                     {
                         ResolveEnchantments();
-                        for (int i = 0; i < this.summonedMinions.Count; i++)
+                        for (int i = this.summonedMinions.Count - 1; i >= 0; i--)
                         {
                             Pawn evaluateMinion = this.summonedMinions[i] as Pawn;
                             if (evaluateMinion == null || evaluateMinion.Dead || evaluateMinion.Destroyed)
                             {
-                                this.summonedMinions.Remove(this.summonedMinions[i]);
+                                this.summonedMinions.RemoveAt(i);
                             }
                         }
                         ResolveMinions();
@@ -6294,21 +6294,12 @@ namespace TorannMagic
 
             if (this.summonedMinions.Count > 0)
             {
-                for (int i = 0; i < this.summonedMinions.Count(); i++)
+                for (int i = this.summonedMinions.Count - 1; i >= 0; i--)
                 {
                     Pawn minion = this.summonedMinions[i] as Pawn;
-                    if (minion != null)
+                    if (minion == null || minion.DestroyedOrNull() || minion.Dead)
                     {
-                        if (minion.DestroyedOrNull() || minion.Dead)
-                        {
-                            this.summonedMinions.Remove(this.summonedMinions[i]);
-                            i--;
-                        }
-                    }
-                    else
-                    {
-                        this.summonedMinions.Remove(this.summonedMinions[i]);
-                        i--;
+                        this.summonedMinions.RemoveAt(i);
                     }
                 }
             }
@@ -6395,9 +6386,9 @@ namespace TorannMagic
 
             if ((this.Pawn.story.traits.HasTrait(TorannMagicDefOf.BloodMage) || ClassProgression.ClassIdentity.IsBloodMage(this.Pawn)) || (isCustom && (this.customClass.classMageAbilities.Contains(TorannMagicDefOf.TM_BloodGift) || this.customClass.classHediff == TorannMagicDefOf.TM_BloodHD)))
             {
-                if (!this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_BloodHD")))
+                if (!this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BloodHD))
                 {
-                    HealthUtility.AdjustSeverity(this.Pawn, HediffDef.Named("TM_BloodHD"), .1f);
+                    HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BloodHD, .1f);
                     for (int i = 0; i < 4; i++)
                     {
                         TM_MoteMaker.ThrowBloodSquirt(this.Pawn.DrawPos, this.Pawn.Map, Rand.Range(.5f, .8f));
@@ -6481,11 +6472,20 @@ namespace TorannMagic
                 }
             }
 
-            if (this.MagicUserLevel >= 20 && (this.spell_Teach == false || !this.MagicData.MagicPowersStandalone.FirstOrDefault<MagicPower>((MagicPower x) => x.abilityDef == TorannMagicDefOf.TM_TeachMagic).learned))
+            if (this.MagicUserLevel >= 20)
             {
-                this.AddPawnAbility(TorannMagicDefOf.TM_TeachMagic);
-                this.MagicData.MagicPowersStandalone.FirstOrDefault<MagicPower>((MagicPower x) => x.abilityDef == TorannMagicDefOf.TM_TeachMagic).learned = true;
-                this.spell_Teach = true;
+                MagicPower teachPower = null;
+                var standalone = this.MagicData.MagicPowersStandalone;
+                for (int pi = 0; pi < standalone.Count; pi++)
+                {
+                    if (standalone[pi].abilityDef == TorannMagicDefOf.TM_TeachMagic) { teachPower = standalone[pi]; break; }
+                }
+                if (this.spell_Teach == false || (teachPower != null && !teachPower.learned))
+                {
+                    this.AddPawnAbility(TorannMagicDefOf.TM_TeachMagic);
+                    if (teachPower != null) teachPower.learned = true;
+                    this.spell_Teach = true;
+                }
             }
 
             if (earthSpriteType != 0 && (Pawn.story.traits.HasTrait(TorannMagicDefOf.Geomancer) || ClassProgression.ClassIdentity.IsGeomancer(Pawn) || flagCM || isCustom))
@@ -6495,11 +6495,11 @@ namespace TorannMagic
 
             if (this.lightningTraps.Count > 0)
             {
-                for (int i = 0; i < this.lightningTraps.Count(); i++)
+                for (int i = this.lightningTraps.Count - 1; i >= 0; i--)
                 {
                     if (lightningTraps[i].DestroyedOrNull())
                     {
-                        this.lightningTraps.Remove(this.lightningTraps[i]);
+                        this.lightningTraps.RemoveAt(i);
                     }
                 }
             }
@@ -6510,9 +6510,9 @@ namespace TorannMagic
             }
             else if (this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Lich))
             {
-                if (!this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_LichHD")))
+                if (!this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_LichHD))
                 {
-                    HealthUtility.AdjustSeverity(this.Pawn, HediffDef.Named("TM_LichHD"), .5f);
+                    HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_LichHD, .5f);
                 }
                 if (this.spell_Flight != true)
                 {
@@ -6527,18 +6527,24 @@ namespace TorannMagic
             {
                 if (this.Pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Bard))
                 {
-                    MagicPowerSkill bardtraining_pwr = this.Pawn.GetCompAbilityUserMagic().MagicData.MagicPowerSkill_BardTraining.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_BardTraining_pwr");
+                    MagicPowerSkill bardtraining_pwr = null;
+                    var bardSkills = this.MagicData.MagicPowerSkill_BardTraining;
+                    for (int si = 0; si < bardSkills.Count; si++)
+                    {
+                        if (bardSkills[si].label == "TM_BardTraining_pwr") { bardtraining_pwr = bardSkills[si]; break; }
+                    }
 
                     List<Trait> traits = this.Pawn.story.traits.allTraits;
                     for (int i = 0; i < traits.Count; i++)
                     {
-                        if (traits[i].def.defName == "TM_Bard")
+                        if (traits[i].def == TorannMagicDefOf.TM_Bard && bardtraining_pwr != null)
                         {
                             if (traits[i].Degree != bardtraining_pwr.level)
                             {
-                                traits.Remove(traits[i]);
+                                traits.RemoveAt(i);
                                 this.Pawn.story.traits.GainTrait(new Trait(TorannMagicDefOf.TM_Bard, bardtraining_pwr.level, false));
                                 FleckMaker.ThrowHeatGlow(this.Pawn.Position, this.Pawn.Map, 2);
+                                break;
                             }
                         }
                     }
@@ -6548,11 +6554,21 @@ namespace TorannMagic
                     ClassProgression.DemonRitual.RefreshControl(this);
             }
 
-            if (this.IsMagicUser && !this.Pawn.Dead & !this.Pawn.Downed && (ClassProgression.ClassIdentity.IsBard(this.Pawn) || (isCustom && this.customClass.classMageAbilities.Contains(TorannMagicDefOf.TM_Inspire))))
+            if (this.IsMagicUser && !this.Pawn.Dead && !this.Pawn.Downed && (ClassProgression.ClassIdentity.IsBard(this.Pawn) || (isCustom && this.customClass.classMageAbilities.Contains(TorannMagicDefOf.TM_Inspire))))
             {
-                if (!this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_InspirationalHD")) && this.MagicData.MagicPowersB.FirstOrDefault((MagicPower x) => x.abilityDef == TorannMagicDefOf.TM_Inspire).learned)
+                HediffDef inspHd = cachedInspirationalHd ??= DefDatabase<HediffDef>.GetNamedSilentFail("TM_InspirationalHD");
+                if (inspHd != null && !this.Pawn.health.hediffSet.HasHediff(inspHd))
                 {
-                    HealthUtility.AdjustSeverity(this.Pawn, HediffDef.Named("TM_InspirationalHD"), 0.95f);
+                    bool learnedInsp = false;
+                    var bp = this.MagicData.MagicPowersB;
+                    for (int pi = 0; pi < bp.Count; pi++)
+                    {
+                        if (bp[pi].abilityDef == TorannMagicDefOf.TM_Inspire) { learnedInsp = bp[pi].learned; break; }
+                    }
+                    if (learnedInsp)
+                    {
+                        HealthUtility.AdjustSeverity(this.Pawn, inspHd, 0.95f);
+                    }
                 }
             }
         }
@@ -6572,6 +6588,9 @@ namespace TorannMagic
             ResolveEnchantments(false);
         }
 
+        private static readonly List<TraitDef> tmpEnchantmentTraits = new List<TraitDef>(8);
+        private static HediffDef cachedInspirationalHd;
+
         private void ResolveEnchantments(bool applyOriginalBody)
         {
             float _maxMP = 0;
@@ -6588,10 +6607,11 @@ namespace TorannMagic
             float _arcalleumCooldown = 0f;
 
             //Determine trait adjustments
-            IEnumerable<TMDefs.DefModExtension_TraitEnchantments> traitEnum = ClassProgression.ClassPassiveEffects.EnchantmentSources(this.Pawn)
-                .Select(trait => trait.GetModExtension<TMDefs.DefModExtension_TraitEnchantments>());
-            foreach (TMDefs.DefModExtension_TraitEnchantments e in traitEnum)
+            var enchantTraitBuf = tmpEnchantmentTraits;
+            ClassProgression.ClassPassiveEffects.FillEnchantmentSources(this.Pawn, enchantTraitBuf);
+            for (int ti = 0; ti < enchantTraitBuf.Count; ti++)
             {
+                TMDefs.DefModExtension_TraitEnchantments e = enchantTraitBuf[ti]?.GetModExtension<TMDefs.DefModExtension_TraitEnchantments>();
                 if (e != null)
                 {
                     _maxMP += e.maxMP;
@@ -6603,6 +6623,7 @@ namespace TorannMagic
                     _arcaneDmg += e.arcaneDmg;
                 }
             }
+            enchantTraitBuf.Clear();
 
             //Determine hediff adjustments
             foreach(Hediff hd in this.Pawn.health.hediffSet.hediffs)

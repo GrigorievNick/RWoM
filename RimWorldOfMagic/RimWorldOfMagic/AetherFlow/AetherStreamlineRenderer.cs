@@ -30,10 +30,10 @@ namespace TorannMagic.AetherFlow
         public const int BandSurgeVioletGold = BandSurgeSolarGold;
         public const int BandDuctGold = BandDuctAmber;
 
-        private const int MinParticles = 280;
-        private const int MaxParticles = 780;
+        private const int MinParticles = 220;
+        private const int MaxParticles = 520;
         private const int TrailNodes = 7; // 6 curved segments
-        private const float StepDt = 1f / 30f;
+        private const float StepDt = 1f / 20f;
 
         private static readonly float[] NodeWidthProfile =
         {
@@ -67,9 +67,21 @@ namespace TorannMagic.AetherFlow
         private static Texture2D sharedRibbonTexColorblind;
 
         private readonly List<Vector3> verts = new List<Vector3>(MaxParticles * (TrailNodes - 1) * 4);
-        private readonly List<Vector2> uvs = new List<Vector2>(MaxParticles * (TrailNodes - 1) * 4);
+        private readonly List<Vector4> uvs4 = new List<Vector4>(MaxParticles * (TrailNodes - 1) * 4);
         private readonly List<Color32> cols32 = new List<Color32>(MaxParticles * (TrailNodes - 1) * 4);
-        private readonly List<int> tris = new List<int>(MaxParticles * (TrailNodes - 1) * 12);
+        private readonly Vector2[] ptsBuf = new Vector2[TrailNodes];
+        private readonly Vector2[] normalsBuf = new Vector2[TrailNodes];
+
+        private int builtTriQuadCount;
+        private bool hasBuiltMesh;
+        private AetherOverlaySubMode lastBuiltSubMode;
+        private float lastBuiltCamSize = -1f;
+        private int lastBuiltSolverStep = -1;
+        private bool lastBuiltColorblind;
+        private Vector3[] vertArrCache;
+        private Vector4[] uvArrCache;
+        private Color32[] colArrCache;
+        private int[] triArrCache;
 
         private float lastRealtime = -1f;
         private float accum;
@@ -316,13 +328,14 @@ namespace TorannMagic.AetherFlow
             if (clamped.Width <= 1 || clamped.Height <= 1) return;
 
             int area = clamped.Width * clamped.Height;
-            int targetCount = Mathf.Clamp(area / 5, MinParticles, MaxParticles);
+            int targetCount = Mathf.Clamp(area / 7, MinParticles, MaxParticles);
 
             if (!prewarmed)
             {
                 prewarmed = true;
                 for (int s = 0; s < 22; s++)
                     StepParticles(solver, clamped, targetCount, StepDt);
+                hasBuiltMesh = false;
             }
 
             float now = Time.realtimeSinceStartup;
@@ -337,13 +350,35 @@ namespace TorannMagic.AetherFlow
                 lastRealtime = now;
             }
 
+            bool stepped = false;
             while (accum >= StepDt)
             {
                 accum -= StepDt;
                 StepParticles(solver, clamped, targetCount, StepDt);
+                stepped = true;
             }
 
-            BuildAndDrawMesh(comp.map, solver, targetCount);
+            float camSizeNow = Find.CameraDriver != null ? Find.CameraDriver.RootSize : 18f;
+            AetherOverlaySubMode subNow = MapComponent_AetherFlow.OverlaySubMode;
+            bool cbNow = TMAetherImpurityRegistry.UseColorblindPalette;
+            bool needRebuild = !hasBuiltMesh
+                || stepped
+                || subNow != lastBuiltSubMode
+                || cbNow != lastBuiltColorblind
+                || solver.CompletedSteps != lastBuiltSolverStep
+                || Mathf.Abs(camSizeNow - lastBuiltCamSize) > 0.25f;
+
+            if (needRebuild)
+            {
+                BuildMesh(comp.map, solver, targetCount, camSizeNow, subNow);
+                lastBuiltSubMode = subNow;
+                lastBuiltCamSize = camSizeNow;
+                lastBuiltSolverStep = solver.CompletedSteps;
+                lastBuiltColorblind = cbNow;
+                hasBuiltMesh = true;
+            }
+
+            DrawCachedMesh();
         }
 
         private static Vector2 FollowNodeAtArcSpacing(Vector2 leader, Vector2 follower, float spacing)
@@ -498,22 +533,18 @@ namespace TorannMagic.AetherFlow
             return v + swirl;
         }
 
-        private void BuildAndDrawMesh(Map map, ViscousAetherSolver solver, int count)
+        private void BuildMesh(Map map, ViscousAetherSolver solver, int count, float camSize, AetherOverlaySubMode subMode)
         {
             verts.Clear();
-            uvs.Clear();
+            uvs4.Clear();
             cols32.Clear();
-            tris.Clear();
 
             float y = AltitudeLayer.MetaOverlays.AltitudeFor() + 0.05f;
-            float camSize = Find.CameraDriver != null ? Find.CameraDriver.RootSize : 18f;
             float baseHalfWidth = Mathf.Clamp(0.098f * Mathf.Sqrt(camSize / 14f), 0.072f, 0.185f);
 
             FogGrid fog = map?.fogGrid;
-            AetherOverlaySubMode subMode = MapComponent_AetherFlow.OverlaySubMode;
-
-            Vector2[] pts = new Vector2[TrailNodes];
-            Vector2[] normals = new Vector2[TrailNodes];
+            Vector2[] pts = ptsBuf;
+            Vector2[] normals = normalsBuf;
 
             for (int i = 0; i < count; i++)
             {
@@ -557,6 +588,11 @@ namespace TorannMagic.AetherFlow
                 }
 
                 // Per-segment color band sampling: each segment reflects the exact local mana density & impurity at that point!
+                byte phaseByte = (byte)((i * 37) & 255);
+                byte fadeByte = (byte)Mathf.Clamp(Mathf.RoundToInt(fade * 255f), 0, 255);
+                Color32 c0 = new Color32(255, 0, phaseByte, fadeByte);
+                Color32 c1 = new Color32(255, 255, phaseByte, fadeByte);
+
                 for (int n = 0; n < TrailNodes - 1; n++)
                 {
                     Vector2 mid = (pts[n] + pts[n + 1]) * 0.5f;
@@ -573,47 +609,101 @@ namespace TorannMagic.AetherFlow
                     float u0 = n / (float)(TrailNodes - 1);
                     float u1 = (n + 1) / (float)(TrailNodes - 1);
 
-                    int vIdx = verts.Count;
                     verts.Add(new Vector3(pts[n].x - normals[n].x, y, pts[n].y - normals[n].y));
                     verts.Add(new Vector3(pts[n].x + normals[n].x, y, pts[n].y + normals[n].y));
                     verts.Add(new Vector3(pts[n + 1].x - normals[n + 1].x, y, pts[n + 1].y - normals[n + 1].y));
                     verts.Add(new Vector3(pts[n + 1].x + normals[n + 1].x, y, pts[n + 1].y + normals[n + 1].y));
 
-                    uvs.Add(new Vector2(u0, v0Uv));
-                    uvs.Add(new Vector2(u0, v1Uv));
-                    uvs.Add(new Vector2(u1, v0Uv));
-                    uvs.Add(new Vector2(u1, v1Uv));
+                    uvs4.Add(new Vector4(u0, v0Uv, 0f, 0f));
+                    uvs4.Add(new Vector4(u0, v1Uv, 0f, 0f));
+                    uvs4.Add(new Vector4(u1, v0Uv, 0f, 0f));
+                    uvs4.Add(new Vector4(u1, v1Uv, 0f, 0f));
 
-                    byte phaseByte = (byte)((i * 37) & 255);
-                    byte fadeByte = (byte)Mathf.Clamp(Mathf.RoundToInt(fade * 255f), 0, 255);
-                    cols32.Add(new Color32(255, 0, phaseByte, fadeByte));
-                    cols32.Add(new Color32(255, 255, phaseByte, fadeByte));
-                    cols32.Add(new Color32(255, 0, phaseByte, fadeByte));
-                    cols32.Add(new Color32(255, 255, phaseByte, fadeByte));
-
-                    tris.Add(vIdx);
-                    tris.Add(vIdx + 1);
-                    tris.Add(vIdx + 2);
-                    tris.Add(vIdx + 1);
-                    tris.Add(vIdx + 3);
-                    tris.Add(vIdx + 2);
-
-                    tris.Add(vIdx);
-                    tris.Add(vIdx + 2);
-                    tris.Add(vIdx + 1);
-                    tris.Add(vIdx + 1);
-                    tris.Add(vIdx + 2);
-                    tris.Add(vIdx + 3);
+                    cols32.Add(c0);
+                    cols32.Add(c1);
+                    cols32.Add(c0);
+                    cols32.Add(c1);
                 }
             }
 
-            if (verts.Count == 0) return;
+            int activeVerts = verts.Count;
+            if (activeVerts == 0)
+            {
+                if (builtTriQuadCount > 0)
+                {
+                    builtTriQuadCount = 0;
+                    ribbonMesh.Clear();
+                }
+                return;
+            }
 
-            ribbonMesh.Clear();
-            ribbonMesh.SetVertices(verts);
-            ribbonMesh.SetUVs(0, uvs);
-            ribbonMesh.SetColors(cols32);
-            ribbonMesh.SetTriangles(tris, 0, calculateBounds: true);
+            // Pad to cached fixed high-water mark so index buffer (SetTriangles) is uploaded ONCE instead of every frame.
+            int activeQuads = activeVerts >> 2;
+            int targetQuads = builtTriQuadCount;
+            if (activeQuads > targetQuads)
+            {
+                // Grow in coarse buckets (512 quads) to minimize SetTriangles rebuilds while zooming.
+                targetQuads = ((activeQuads + 511) & ~511);
+            }
+            else if (targetQuads > activeQuads + 1024)
+            {
+                targetQuads = ((activeQuads + 511) & ~511);
+            }
+
+            int targetVerts = targetQuads << 2;
+            bool triDirty = targetQuads != builtTriQuadCount;
+            if (targetVerts > activeVerts)
+            {
+                int pad = targetVerts - activeVerts;
+                for (int k = 0; k < pad; k++)
+                {
+                    verts.Add(default);
+                    uvs4.Add(default);
+                    cols32.Add(default);
+                }
+            }
+
+            if (vertArrCache == null || vertArrCache.Length != targetVerts)
+            {
+                vertArrCache = new Vector3[targetVerts];
+                uvArrCache = new Vector4[targetVerts];
+                colArrCache = new Color32[targetVerts];
+            }
+            verts.CopyTo(0, vertArrCache, 0, targetVerts);
+            uvs4.CopyTo(0, uvArrCache, 0, targetVerts);
+            cols32.CopyTo(0, colArrCache, 0, targetVerts);
+
+            ribbonMesh.SetVertices(vertArrCache);
+            ribbonMesh.SetUVs(0, uvArrCache);
+            ribbonMesh.SetColors(colArrCache);
+
+            if (triDirty)
+            {
+                builtTriQuadCount = targetQuads;
+                int triCount = targetQuads * 6;
+                if (triArrCache == null || triArrCache.Length != triCount)
+                {
+                    triArrCache = new int[triCount];
+                    for (int q = 0; q < targetQuads; q++)
+                    {
+                        int vIdx = q << 2;
+                        int tIdx = q * 6;
+                        // Single-sided +Y facing winding for flat top-down map camera
+                        triArrCache[tIdx] = vIdx;
+                        triArrCache[tIdx + 1] = vIdx + 1;
+                        triArrCache[tIdx + 2] = vIdx + 2;
+                        triArrCache[tIdx + 3] = vIdx + 1;
+                        triArrCache[tIdx + 4] = vIdx + 3;
+                        triArrCache[tIdx + 5] = vIdx + 2;
+                    }
+                }
+                ribbonMesh.SetTriangles(triArrCache, 0, calculateBounds: true);
+            }
+        }
+
+        private void DrawCachedMesh()
+        {
+            if (builtTriQuadCount <= 0 || ribbonMesh == null) return;
 
             if (Visuals.TM_WaylithShaderEngine.UseGpuShaders)
             {

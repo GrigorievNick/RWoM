@@ -565,29 +565,24 @@ namespace TorannMagic
                         }
                         if (Find.TickManager.TicksGame % 30 == 0)
                         {
-                            bool flag6 = this.Pawn.TargetCurrentlyAimingAt != null;
-                            if (flag6)
+                            var aimTarget = this.Pawn.TargetCurrentlyAimingAt;
+                            if (aimTarget != null && aimTarget.Thing is Pawn targetPawn && targetPawn.RaceProps.Humanlike && targetPawn.Faction != this.Pawn.Faction)
                             {
-                                if (this.Pawn.TargetCurrentlyAimingAt.Thing is Pawn)
+                                var hs = this.Pawn.health.hediffSet;
+                                bool hasDisguise = hs.HasHediff(TorannMagicDefOf.TM_DisguiseHD)
+                                    || hs.HasHediff(TorannMagicDefOf.TM_DisguiseHD_I)
+                                    || hs.HasHediff(TorannMagicDefOf.TM_DisguiseHD_II)
+                                    || hs.HasHediff(TorannMagicDefOf.TM_DisguiseHD_III);
+                                if (hasDisguise)
                                 {
-                                    Pawn targetPawn = this.Pawn.TargetCurrentlyAimingAt.Thing as Pawn;
-                                    if (targetPawn.RaceProps.Humanlike)
+                                    var hediffs = hs.hediffs;
+                                    for (int hi = 0; hi < hediffs.Count; hi++)
                                     {
-                                        bool flag7 = (this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_DisguiseHD")) || this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_DisguiseHD_I")) || this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_DisguiseHD_II")) || this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_DisguiseHD_III")));
-                                        if (targetPawn.Faction != this.Pawn.Faction && flag7)
+                                        Hediff rec = hediffs[hi];
+                                        if (rec.def == TorannMagicDefOf.TM_DisguiseHD || rec.def == TorannMagicDefOf.TM_DisguiseHD_I || rec.def == TorannMagicDefOf.TM_DisguiseHD_II || rec.def == TorannMagicDefOf.TM_DisguiseHD_III)
                                         {
-                                            using (IEnumerator<Hediff> enumerator = this.Pawn.health.hediffSet.hediffs.GetEnumerator())
-                                            {
-                                                while (enumerator.MoveNext())
-                                                {
-                                                    Hediff rec = enumerator.Current;
-                                                    if (rec.def == TorannMagicDefOf.TM_DisguiseHD || rec.def == TorannMagicDefOf.TM_DisguiseHD_I || rec.def == TorannMagicDefOf.TM_DisguiseHD_II || rec.def == TorannMagicDefOf.TM_DisguiseHD_III)
-                                                    {
-                                                        this.Pawn.health.RemoveHediff(rec);
-                                                        break;
-                                                    }
-                                                }
-                                            }
+                                            this.Pawn.health.RemoveHediff(rec);
+                                            break;
                                         }
                                     }
                                 }

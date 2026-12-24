@@ -2016,6 +2016,8 @@ namespace TorannMagic.AetherFlow
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.PreApplyDamage))]
     public static class AetherCombat_PawnPreApplyDamage_Patch
     {
+        private static HediffDef cachedAntimagicClarityHd;
+
         [HarmonyPriority(Priority.Normal)]
         public static void Prefix(Pawn __instance, ref DamageInfo dinfo)
         {
@@ -2025,7 +2027,7 @@ namespace TorannMagic.AetherFlow
             // 1. Antimagic Clarity on Non-Gifted Pawns in Aether Vacuum: -40% incoming magical / ability damage!
             if (dinfo.Amount > 0f && __instance.health?.hediffSet != null && AetherTacticalCombatUtility.IsNonGiftedPawn(__instance))
             {
-                HediffDef clarityDef = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AntimagicClarityHD");
+                HediffDef clarityDef = cachedAntimagicClarityHd ??= DefDatabase<HediffDef>.GetNamedSilentFail("TM_AntimagicClarityHD");
                 if (clarityDef != null
                     && __instance.health.hediffSet.HasHediff(clarityDef)
                     && AetherTacticalCombatUtility.IsMagicalOrAbilityDamage(dinfo))

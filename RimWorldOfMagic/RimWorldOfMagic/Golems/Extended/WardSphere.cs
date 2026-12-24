@@ -59,6 +59,9 @@ namespace TorannMagic.Golems.Extended
             return p != null && p.Spawned && !p.Dead && !p.Downed && p.Faction != null;
         }
 
+        private static SoundDef cachedBlockSound;
+        private static bool blockSoundResolved;
+
         // Roll once against this projectile; starts the cooldown either way
         public bool Roll(Vector3 at, int now)
         {
@@ -73,7 +76,12 @@ namespace TorannMagic.Golems.Extended
             FleckMaker.ConnectingLine(p.DrawPos, at, FleckDefOf.LineEMP, map, 1f);
             FleckMaker.Static(at, map, FleckDefOf.ExplosionFlash, 1.2f);
             FleckMaker.ThrowMicroSparks(at, map);
-            DefDatabase<SoundDef>.GetNamedSilentFail("Interceptor_BlockProjectile")?.PlayOneShot(new TargetInfo(at.ToIntVec3(), map));
+            if (!blockSoundResolved)
+            {
+                cachedBlockSound = DefDatabase<SoundDef>.GetNamedSilentFail("Interceptor_BlockProjectile");
+                blockSoundResolved = true;
+            }
+            cachedBlockSound?.PlayOneShot(new TargetInfo(at.ToIntVec3(), map));
             intercepted++;
             return true;
         }

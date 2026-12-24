@@ -91,11 +91,27 @@ namespace TorannMagic.Golems
             base.Tick();
             if(shouldDrawHoverMote && this.Map != null)
             {
-                if (Find.TickManager.TicksGame % 4 == 0 && (this.Rotation == Rot4.West || this.Rotation == Rot4.East))
+                if (Find.TickManager.TicksGame % 4 == 0 && (this.Rotation == Rot4.West || this.Rotation == Rot4.East) && this.Map.flecks != null)
                 {
-                    ThingDef rndMote = TorannMagicDefOf.Mote_BlackSmokeLow;
-                    TM_MoteMaker.ThrowGenericMote(rndMote, MoteDrawPos, this.Map, Rand.Range(.2f, .4f), .1f, 0f, Rand.Range(.1f, .2f), Rand.Range(-40, 40), Rand.Range(.2f, .3f), Rand.Range(150, 180), Rand.Range(0, 360));
-                    TM_MoteMaker.ThrowGenericMote(rndMote, MoteDrawPos, this.Map, Rand.Range(.2f, .4f), .1f, 0f, Rand.Range(.1f, .2f), Rand.Range(-40, 40), Rand.Range(.2f, .3f), Rand.Range(180, 210), Rand.Range(0, 360));
+                    Vector3 basePos = MoteDrawPos;
+                    FleckCreationData f1 = FleckMaker.GetDataStatic(basePos, this.Map, FleckDefOf.Smoke, Rand.Range(0.38f, 0.72f));
+                    f1.rotationRate = Rand.Range(-40, 40);
+                    f1.velocityAngle = Rand.Range(150, 180);
+                    f1.velocitySpeed = Rand.Range(0.2f, 0.3f);
+                    f1.rotation = Rand.Range(0, 360);
+                    f1.solidTimeOverride = Rand.Range(0.1f, 0.2f);
+                    f1.instanceColor = new Color(0.08f, 0.08f, 0.11f, 0.75f);
+                    this.Map.flecks.CreateFleck(f1);
+
+                    FleckCreationData f2 = f1;
+                    f2.spawnPosition = MoteDrawPos;
+                    f2.scale = Rand.Range(0.38f, 0.72f);
+                    f2.rotationRate = Rand.Range(-40, 40);
+                    f2.velocityAngle = Rand.Range(180, 210);
+                    f2.velocitySpeed = Rand.Range(0.2f, 0.3f);
+                    f2.rotation = Rand.Range(0, 360);
+                    f2.solidTimeOverride = Rand.Range(0.1f, 0.2f);
+                    this.Map.flecks.CreateFleck(f2);
                 }
             }
             if (this.IsHashIntervalTick(360))

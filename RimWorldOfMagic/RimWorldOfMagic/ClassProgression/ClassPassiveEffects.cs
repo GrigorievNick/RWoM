@@ -11,17 +11,29 @@ namespace TorannMagic.ClassProgression
     {
         internal static IEnumerable<TraitDef> EnchantmentSources(Pawn pawn)
         {
-            foreach (var trait in pawn.story.traits.allTraits)
-                if (!trait.Suppressed) yield return trait.def;
-            if (SpiritRebirthTraitEffects.HostEnchantment(pawn) is TraitDef possessed) yield return possessed;
-            if (SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn)) yield break;
-            foreach (var source in DisciplineTraitEffects.AdditionalSources(pawn)) yield return source;
+            var list = new List<TraitDef>(8);
+            FillEnchantmentSources(pawn, list);
+            return list;
+        }
+
+        internal static void FillEnchantmentSources(Pawn pawn, List<TraitDef> target)
+        {
+            target.Clear();
+            var allTraits = pawn.story.traits.allTraits;
+            for (int i = 0; i < allTraits.Count; i++)
+            {
+                var trait = allTraits[i];
+                if (!trait.Suppressed) target.Add(trait.def);
+            }
+            if (SpiritRebirthTraitEffects.HostEnchantment(pawn) is TraitDef possessed) target.Add(possessed);
+            if (SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn)) return;
+            foreach (var source in DisciplineTraitEffects.AdditionalSources(pawn)) target.Add(source);
             var empath = Empath(pawn);
-            if (empath != null) yield return empath;
+            if (empath != null) target.Add(empath);
             var golemancer = Golemancer(pawn);
-            if (golemancer != null) yield return golemancer;
+            if (golemancer != null) target.Add(golemancer);
             var weather = Weather(pawn);
-            if (weather != null) yield return weather;
+            if (weather != null) target.Add(weather);
         }
 
         private static TraitDef Priest(Pawn pawn)
