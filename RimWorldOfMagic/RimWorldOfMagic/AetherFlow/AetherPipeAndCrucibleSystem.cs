@@ -1,9 +1,12 @@
+using System.Runtime.CompilerServices;
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
+
+[assembly: TypeForwardedTo(typeof(TorannMagic.AetherFlow.IAetherPipeConsumer))]
 
 namespace TorannMagic.AetherFlow
 {
@@ -148,16 +151,7 @@ namespace TorannMagic.AetherFlow
     }
 
     // ==================== 1. Pressurized Pump Conduit Network ====================
-
-    /// <summary>
-    /// Public extension point for add-on buildings that connect to an <see cref="AetherPipeNetwork"/>
-    /// and consume pressurized Pure Mana (-1) or dissolved impurities (0..3) directly from pipes.
-    /// </summary>
-    public interface IAetherPipeConsumer
-    {
-        bool CanAcceptFromPipe { get; }
-        float AcceptFluidFromPipe(int impuritySlot, float offeredPipeUnits);
-    }
+    // IAetherPipeConsumer now lives in TorannMagic.Core (forwarded from TorannMagic.dll for compatibility).
 
     /// <summary>
     /// Connected graph of TM_AetherConduit pipes, Selective Pumps, Pump Outlets, Reservoirs, and Crystallizers.

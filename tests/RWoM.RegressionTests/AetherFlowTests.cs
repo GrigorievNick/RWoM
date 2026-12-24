@@ -1757,8 +1757,26 @@ internal static class AetherFlowTests
         Check.Equal(0f, dmgRes.totalDamageDealt, "Silence blast DamageWorker deals 0 physical HP damage");
 
         // 2. Detonate Void Silence Grenade at (14,14): mutes mage, burns 40% mana, collapses cell to 0% vacuum, grants Antimagic Clarity to ordinary soldier!
-        int silenced = Projectile_AetherSilenceGrenade.DetonateSilenceGrenade(sb.Map, new IntVec3(14, 0, 14), isVoidCollapse: true, radius: 3.8f, muteSeverity: 1.0f, manaBurnFraction: 0.40f);
+        TorannMagic.Core.AetherSilenceDetonatedEvent? capturedSilence = null;
+        void OnSilence(TorannMagic.Core.AetherSilenceDetonatedEvent ev) => capturedSilence = ev;
+        TorannMagic.Core.RWoMEvents.AetherSilenceDetonated += OnSilence;
+        int silenced;
+        try
+        {
+            silenced = Projectile_AetherSilenceGrenade.DetonateSilenceGrenade(sb.Map, new IntVec3(14, 0, 14), isVoidCollapse: true, radius: 3.8f, muteSeverity: 1.0f, manaBurnFraction: 0.40f);
+        }
+        finally
+        {
+            TorannMagic.Core.RWoMEvents.AetherSilenceDetonated -= OnSilence;
+        }
         Check.Equal(1, silenced, "Void Silence Grenade silences the mage in radius");
+        Check.Equal(true, capturedSilence.HasValue, "Core RWoMEvents.AetherSilenceDetonated fires on detonation");
+        Check.Same(sb.Map, capturedSilence!.Value.Map, "Event reports detonation map");
+        Check.Equal(new IntVec3(14, 0, 14), capturedSilence.Value.Center, "Event reports detonation center");
+        Check.Equal(true, capturedSilence.Value.IsVoidCollapse, "Event reports void collapse flag");
+        Check.Equal(1, capturedSilence.Value.SilencedCount, "Event reports silenced mage count");
+        Check.Equal(true, capturedSilence.Value.AffectedPawns.Contains(enemyMage) && capturedSilence.Value.AffectedPawns.Contains(ordinarySoldier),
+            "Event reports affected pawns inside blast radius");
         Check.Equal(true, AetherTacticalCombatUtility.IsAetherMuted(enemyMage), "Mage receives TM_AetherMuteHD");
         Check.Equal(true, enemyMagic.Mana.CurLevel <= 0.61f, $"Void Silence Grenade burns 40% mana (left={enemyMagic.Mana.CurLevel:F2})");
         Check.Equal(true, sb.Flow.SampleCell(new IntVec3(14, 0, 14)).Density < 0.05f, "Void Silence Grenade collapses ambient mana to 0% vacuum");

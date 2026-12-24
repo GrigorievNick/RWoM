@@ -615,8 +615,14 @@ namespace TorannMagic.AetherFlow
             }
 
             int silencedMages = 0;
+            System.Collections.Generic.List<Pawn> affectedPawns = null;
             var pawns = map.mapPawns?.AllPawnsSpawned;
-            if (pawns == null) return 0;
+            if (pawns == null)
+            {
+                Core.RWoMEvents.RaiseAetherSilenceDetonated(
+                    map, center, isVoidCollapse, radius, muteSeverity, manaBurnFraction, 0, null);
+                return 0;
+            }
 
             float radSq = radius * radius;
             HediffDef necroHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_AetherNecroticChillHD");
@@ -630,6 +636,8 @@ namespace TorannMagic.AetherFlow
                     continue;
                 if (!Compatibility.TrueLevelsCompat.AreOnSameValidLevel(map, center, p.Position))
                     continue;
+
+                (affectedPawns ??= new System.Collections.Generic.List<Pawn>()).Add(p);
 
                 if (AetherTacticalCombatUtility.ApplyAetherMute(p, muteSeverity, manaBurnFraction))
                 {
@@ -663,6 +671,16 @@ namespace TorannMagic.AetherFlow
                     }
                 }
             }
+
+            Core.RWoMEvents.RaiseAetherSilenceDetonated(
+                map,
+                center,
+                isVoidCollapse,
+                radius,
+                muteSeverity,
+                manaBurnFraction,
+                silencedMages,
+                affectedPawns);
 
             return silencedMages;
         }

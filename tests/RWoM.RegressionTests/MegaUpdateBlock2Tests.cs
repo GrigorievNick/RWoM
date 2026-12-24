@@ -261,6 +261,42 @@ internal static class MegaUpdateBlock2Tests
             Check.Equal(true, atlas.TryAdvanceNode(firstNode.Id, freeGodMode: true), "upgrade Atlas node to Lv 2");
             Check.Equal(2, atlasHits, "AtlasNodeChanged emitted on upgrade");
             Check.Equal(2, lastAtlasLevel, "AtlasNodeChanged reports Lv 2");
+
+            // IAetherPipeConsumer lives in TorannMagic.Core and is type-forwarded from TorannMagic.dll.
+            var corePipeConsumer = core.GetType("TorannMagic.AetherFlow.IAetherPipeConsumer", true)!;
+            var forwardedPipeConsumer = typeof(TorannMagic.TM_Action).Assembly.GetType("TorannMagic.AetherFlow.IAetherPipeConsumer", true)!;
+            Check.Same(corePipeConsumer, forwardedPipeConsumer, "IAetherPipeConsumer forwarded from TorannMagic.dll to Core");
+            Check.Equal("TorannMagic.Core", corePipeConsumer.Assembly.GetName().Name, "IAetherPipeConsumer lives in TorannMagic.Core");
+
+            // AetherSilenceDetonated event contract & exception isolation
+            var silenceEvent = eventsType.GetEvent("AetherSilenceDetonated")!;
+            int silenceHits = 0;
+            bool lastVoid = false;
+            int lastSilenced = -1;
+            var dSilenceThrow = Wrap(silenceEvent, OnSpellThrow);
+            var dSilenceOk = Wrap(silenceEvent, ev =>
+            {
+                silenceHits++;
+                lastVoid = (bool)ev.GetType().GetProperty("IsVoidCollapse")!.GetValue(ev)!;
+                lastSilenced = (int)ev.GetType().GetProperty("SilencedCount")!.GetValue(ev)!;
+            });
+            silenceEvent.AddEventHandler(null, dSilenceThrow);
+            silenceEvent.AddEventHandler(null, dSilenceOk);
+            try
+            {
+                var dummyMap = (Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
+                eventsType.GetMethod("RaiseAetherSilenceDetonated")!.Invoke(null,
+                    [dummyMap, new IntVec3(5, 0, 5), true, 3.7f, 0.85f, 0.4f, 2, Array.Empty<Pawn>()]);
+                RuntimeLog.Clear();
+                Check.Equal(1, silenceHits, "healthy AetherSilenceDetonated listener runs after throwing listener");
+                Check.Equal(true, lastVoid, "AetherSilenceDetonated reports IsVoidCollapse");
+                Check.Equal(2, lastSilenced, "AetherSilenceDetonated reports SilencedCount");
+            }
+            finally
+            {
+                silenceEvent.RemoveEventHandler(null, dSilenceThrow);
+                silenceEvent.RemoveEventHandler(null, dSilenceOk);
+            }
         }
         finally
         {
