@@ -4,7 +4,7 @@
   <!--
     Runeplate set: armor and helm for a golemancer. The enchantment helps the wearer; RuneplateExtension
     holds what the wearer's own golems get (GolemRuneplate.cs). Weaker protection than Dragon Slayer Plate and
-    Paragon's Helm. The textures are RoM's.
+    Paragon's Helm. The textures were drawn for this set.
   -->
 
   <ThingDef Name="TM_RuneplateArmor" ParentName="TMSmithedApparelBase">
@@ -23,7 +23,7 @@ Recharge while dormant: +15%
 
 The energy regain adds up with the runeplate helm and with pylon carapaces, to 90% at most. The golems get nothing while the wearer is downed.</description>
     <graphicData>
-      <texPath>Equipment/royalarmor</texPath>
+      <texPath>Equipment/Runeplate/runeplate</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>1.2</drawSize>
     </graphicData>
@@ -71,7 +71,7 @@ The energy regain adds up with the runeplate helm and with pylon carapaces, to 9
       <tags>
         <li>Arcane</li>
       </tags>
-      <wornGraphicPath>Equipment/royalarmor</wornGraphicPath>
+      <wornGraphicPath>Equipment/Runeplate/runeplate</wornGraphicPath>
       <layers>
         <li>Shell</li>
       </layers>
@@ -83,7 +83,7 @@ The energy regain adds up with the runeplate helm and with pylon carapaces, to 9
       </bodyPartGroups>
     </apparel>
     <colorGenerator Class="ColorGenerator_Single">
-      <color>(110,150,190)</color>
+      <color>(255,255,255)</color>
     </colorGenerator>
     <modExtensions>
       <li Class="TorannMagic.Golems.Extended.RuneplateExtension">
@@ -109,7 +109,7 @@ Recharge while dormant: +25%
 
 The energy regain adds up with runeplate armor and with pylon carapaces, to 90% at most. The golems get nothing while the wearer is downed.</description>
     <graphicData>
-      <texPath>Equipment/Royal_Helm/royalhelm_east</texPath>
+      <texPath>Equipment/Runeplate/runehelm</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>1.2</drawSize>
     </graphicData>
@@ -157,7 +157,7 @@ The energy regain adds up with runeplate armor and with pylon carapaces, to 90% 
       <tags>
         <li>Arcane</li>
       </tags>
-      <wornGraphicPath>Equipment/Royal_Helm/royalhelm</wornGraphicPath>
+      <wornGraphicPath>Equipment/Runeplate/runehelm</wornGraphicPath>
       <layers>
         <li>Overhead</li>
       </layers>
@@ -166,7 +166,7 @@ The energy regain adds up with runeplate armor and with pylon carapaces, to 90% 
       </bodyPartGroups>
     </apparel>
     <colorGenerator Class="ColorGenerator_Single">
-      <color>(110,150,190)</color>
+      <color>(255,255,255)</color>
     </colorGenerator>
     <modExtensions>
       <li Class="TorannMagic.Golems.Extended.RuneplateExtension">
