@@ -20,13 +20,13 @@ internal static class GolemSaveGapTests
 
     private static void LieDown(RuntimeFixture fixture)
     {
-        const int slowest = 15; // the game calls TickInterval at least this often
+        const int Slowest = 15; // the game calls TickInterval at least this often
         using var world = new World();
         world.Comp.DeSpawnGolem();
         Check.Equal(false, world.Golem.Spawned, "the golem left the map");
-        for (int tick = 0; tick <= slowest; tick++)
+        for (int tick = 0; tick <= Slowest; tick++)
         {
-            if (tick == slowest) world.TickStation(slowest);
+            if (tick == Slowest) world.TickStation(Slowest);
             string when = $" {tick} ticks after lying down";
             Check.Equal(1, world.Station.GetDirectlyHeldThings().Count, "one golem in the workstation" + when);
             Check.Same(world.Golem, world.Station.GolemPawn, "the same golem" + when);
