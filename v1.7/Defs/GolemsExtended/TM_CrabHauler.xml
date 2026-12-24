@@ -857,10 +857,10 @@ Uses the carapace: replaces the pylon carapace or carrier carapace.</description
     <skillRequirements><Crafting>6</Crafting></skillRequirements>
     <workAmount>6000</workAmount>
     <ingredients>
-      <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>150</count></li>
-      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>40</count></li>
-      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>10</count></li>
-      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>30</count></li>
+      <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>300</count></li>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>80</count></li>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>20</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>60</count></li>
     </ingredients>
     <fixedIngredientFilter><thingDefs><li>RawMagicyte</li><li>Silver</li><li>Gold</li><li>Steel</li></thingDefs></fixedIngredientFilter>
   </RecipeDef>
