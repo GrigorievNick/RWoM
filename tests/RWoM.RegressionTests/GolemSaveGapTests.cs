@@ -13,24 +13,28 @@ internal static class GolemSaveGapTests
 {
     public static IEnumerable<TestCase> Cases()
     {
-        yield return new("GolemSaveGap.SameTickAsLyingDown", _ => LieDown(0));
-        yield return new("GolemSaveGap.OneTickLater", _ => LieDown(1));
+        yield return new("GolemSaveGap.EveryTickFromLyingDown", LieDown);
         yield return new("GolemSaveGap.NewWorkstationMakesNoSecondGolem", NewWorkstation);
         yield return new("GolemSaveGap.JustWokenGolemKeepsItsWorkstation", JustWoken);
     }
 
-    private static void LieDown(int ticksLater)
+    private static void LieDown(RuntimeFixture fixture)
     {
+        const int slowest = 15; // the game calls TickInterval at least this often
         using var world = new World();
         world.Comp.DeSpawnGolem();
-        for (int i = 0; i < ticksLater; i++) world.TickStation();
         Check.Equal(false, world.Golem.Spawned, "the golem left the map");
-        Check.Equal(1, world.Station.GetDirectlyHeldThings().Count, "it lies in its workstation");
-        Check.Same(world.Golem, world.Station.GolemPawn, "it is the same golem");
-        Check.Equal(0, world.Comp.GetDirectlyHeldThings().Count, "the golem no longer carries the workstation");
-        var saved = world.SaveAndLoad();
-        Check.Equal(1, saved.Station.GetDirectlyHeldThings().Count, "exactly one golem after loading");
-        Check.Equal(World.GolemId, saved.Station.GetDirectlyHeldThings()[0].thingIDNumber, "it is the golem that lay down");
+        for (int tick = 0; tick <= slowest; tick++)
+        {
+            if (tick == slowest) world.TickStation(slowest);
+            string when = $" {tick} ticks after lying down";
+            Check.Equal(1, world.Station.GetDirectlyHeldThings().Count, "one golem in the workstation" + when);
+            Check.Same(world.Golem, world.Station.GolemPawn, "the same golem" + when);
+            Check.Equal(0, world.Comp.GetDirectlyHeldThings().Count, "the golem no longer carries the workstation" + when);
+            var saved = world.SaveAndLoad();
+            Check.Equal(1, saved.Station.GetDirectlyHeldThings().Count, "exactly one golem in a save made" + when);
+            Check.Equal(World.GolemId, saved.Station.GetDirectlyHeldThings()[0].thingIDNumber, "it is the golem that lay down" + when);
+        }
     }
 
     private static void NewWorkstation(RuntimeFixture fixture)
@@ -167,12 +171,12 @@ internal static class GolemSaveGapTests
             FleshStatTests.Set(thing, "mapIndexOrState", (sbyte)0);
         }
 
-        public void TickStation()
+        public void TickStation(int delta)
         {
             Station.pauseFor = 300; // only the hand-over is under test, not the resting golem's own work
             var flickable = new CompFlickable { parent = Station };
             FleshStatTests.Set(Station, "cachedFlickable", flickable);
-            Station.Tick(1);
+            Station.Tick(delta);
         }
 
         public Save SaveAndLoad()
