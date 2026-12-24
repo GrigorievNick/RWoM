@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- Mecha golem research tier option (Settings > World & Events > Advanced Matrix Editors) -->
-  <TM_MechaGolemMedievalResearch>Investigação de golem mecânico no nível Medieval (requer reinício)</TM_MechaGolemMedievalResearch>
-  <TM_MechaGolemMedievalResearchDesc>Desligado (predefinição): a investigação do golem mecânico é Industrial e requer Maquinação, tal como no Rim of Magic normal.\n\nLigado: as investigações do golem mecânico e dos seus acessórios tornam-se Medievais, e o golem mecânico passa a exigir Forja em vez de Maquinação, para que um limite tecnológico Medieval as mantenha. Construir o golem mecânico adormecido continua a exigir a bancada de maquinação e componentes, salvo se outro mod (como o adaptador de Medieval Overhaul) alterar a receita.\n\nAplicado no arranque: reinicia o jogo após alterar.</TM_MechaGolemMedievalResearchDesc>
+  <!-- Medieval mecha golem option (Settings > World & Events > Advanced Matrix Editors) -->
+  <TM_MechaGolemMedievalResearch>Golem mecânico medieval (requer reinício)</TM_MechaGolemMedievalResearch>
+  <TM_MechaGolemMedievalResearchDesc>Desligado (predefinição): o golem mecânico é Industrial, tal como no Rim of Magic normal. Requer Maquinação, uma bancada de maquinação e componentes.\n\nLigado: uma colónia medieval pode investigá-lo, construí-lo e melhorá-lo. As suas investigações tornam-se Medievais e requerem Forja em vez de Maquinação. O golem adormecido é feito numa forja, ou na forja de Outland se esse mod estiver instalado. Aço e magicita não refinada substituem os componentes no golem, na reparação, nas melhorias de energia, nos fragmentos, nos núcleos e no extintor. O canhão gatling e o laser de mineração continuam a precisar de componentes. Com Medieval Overhaul e RWoM Integrations, esse adaptador define a bancada e o custo do golem.\n\nAplicado no arranque: reinicia o jogo após alterar.</TM_MechaGolemMedievalResearchDesc>
+  <TM_MechaGolemMedievalResearchText>Combina engenharia elétrica e mecânica com a criação de golens para criar um golem robótico. Espera-se que as ferramentas de forja bastem para fabricar o golem mecânico, sem uma mesa de máquinas.</TM_MechaGolemMedievalResearchText>
 
 </LanguageData>

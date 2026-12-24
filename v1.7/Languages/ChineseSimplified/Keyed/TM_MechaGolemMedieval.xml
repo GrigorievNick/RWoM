@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- Mecha golem research tier option (Settings > World & Events > Advanced Matrix Editors) -->
-  <TM_MechaGolemMedievalResearch>机甲魔像研究设为中世纪科技等级（需重启）</TM_MechaGolemMedievalResearch>
-  <TM_MechaGolemMedievalResearchDesc>关闭（默认）：机甲魔像研究为工业时代，需要“机械加工”，与原版 Rim of Magic 一致。\n\n开启：机甲魔像与机甲附件研究变为中世纪时代，且机甲魔像改为需要“锻造”而非“机械加工”，因此中世纪科技上限的世界仍可保留它们。除非其他模组（例如 Medieval Overhaul 适配）修改配方，否则建造休眠机甲魔像仍需要机械加工台和零部件。\n\n仅在启动时应用：更改后请重启游戏。</TM_MechaGolemMedievalResearchDesc>
+  <!-- Medieval mecha golem option (Settings > World & Events > Advanced Matrix Editors) -->
+  <TM_MechaGolemMedievalResearch>中世纪机甲魔像（需重启）</TM_MechaGolemMedievalResearch>
+  <TM_MechaGolemMedievalResearchDesc>关闭（默认）：机甲魔像为工业时代，与原版 Rim of Magic 一致，需要“机械加工”、机械加工台和零部件。\n\n开启：中世纪殖民地可以研究、建造和升级机甲魔像。相关研究变为中世纪时代，并以“锻造”代替“机械加工”。休眠魔像在锻造台制作；若安装了 Outland，则在其锻炉制作。魔像本体、维修、能量升级、碎片、核心和灭火器中的零部件改为钢铁和未精炼的魔晶。加特林机炮和采矿激光仍需要零部件。若同时使用 Medieval Overhaul 和 RWoM Integrations，工作台和魔像造价由该适配决定。\n\n仅在启动时应用：更改后请重启游戏。</TM_MechaGolemMedievalResearchDesc>
+  <TM_MechaGolemMedievalResearchText>将电气工程、机械工程与魔像工艺相结合，打造出机器人般的机械魔像。制造机械魔像只需锻造工具，无需机械加工台。</TM_MechaGolemMedievalResearchText>
 
 </LanguageData>

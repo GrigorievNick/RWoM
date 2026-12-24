@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Reflection;
 using System.Xml;
 using Verse;
@@ -120,7 +121,7 @@ namespace TorannMagic.ModOptions
         }
     }
 
-    // Applies <match> only when a bool field of ExtendedSettings is on (or off, with <whenOff>true</whenOff>).
+    // Applies <match> only when a bool field of ExtendedSettings or Settings is on (or off, with <whenOff>true</whenOff>).
     // Patches run after mod settings are loaded, so a change needs a restart.
     public class PatchOperationExtendedSetting : PatchOperation
     {
@@ -131,15 +132,50 @@ namespace TorannMagic.ModOptions
 
         protected override bool ApplyWorker(XmlDocument xml)
         {
+            object owner = ExtendedSettings.Get;
             FieldInfo f = typeof(ExtendedSettings).GetField(setting ?? "", BindingFlags.Public | BindingFlags.Instance);
+            if (f == null)
+            {
+                owner = Settings.Instance;
+                f = typeof(Settings).GetField(setting ?? "", BindingFlags.Public | BindingFlags.Instance);
+            }
             if (f == null || f.FieldType != typeof(bool))
             {
                 Log.Error("[RWoM] PatchOperationExtendedSetting: unknown setting '" + setting + "'.");
                 return false;
             }
-            bool on = (bool)f.GetValue(ExtendedSettings.Get);
+            bool on = owner != null && (bool)f.GetValue(owner);
             if (on == whenOff || match == null) return true;
             return match.Apply(xml);
+        }
+    }
+
+    // Applies <match> unless every mod in <packageIds> is active.
+    public class PatchOperationUnlessModsActive : PatchOperation
+    {
+        // filled from XML
+        private List<string> packageIds = null;
+        private PatchOperation match = null;
+
+        protected override bool ApplyWorker(XmlDocument xml)
+        {
+            if (match == null) return true;
+            if (!packageIds.NullOrEmpty() && packageIds.TrueForAll(id => ModLister.GetActiveModWithIdentifier(id, true) != null)) return true;
+            return match.Apply(xml);
+        }
+    }
+
+    // Replaces the def's description with a Keyed text. Def translations are loaded after the patches, so a description
+    // set by a patch shows only in English.
+    public class KeyedDescription : DefModExtension
+    {
+        // filled from XML
+        private string key = null;
+
+        public override void ResolveReferences(Def parentDef)
+        {
+            base.ResolveReferences(parentDef);
+            if (!key.NullOrEmpty()) parentDef.description = key.Translate();
         }
     }
 }
