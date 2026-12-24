@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using RimWorld;
 using TorannMagic.ClassProgression;
+using UnityEngine;
 using Verse;
 
 namespace TorannMagic.Golems.Extended
@@ -104,6 +105,20 @@ namespace TorannMagic.Golems.Extended
             if (Sum(comp, at, e => e.golemDamage + e.golemParry + e.golemRegain + e.golemRecharge + e.golemWorkSpeed) <= 0f) return null;
             return "TM_GolemRuneplateInspect".Translate(comp.pawnMaster.LabelShortCap);
         }
+    }
+
+    // Tints runeplate with its def's colorGenerator. The game itself ignores that on metal apparel. A dyed piece keeps its dye.
+    public class CompRuneplateTint : ThingComp
+    {
+        private Color? color;
+
+        public override void Initialize(CompProperties properties)
+        {
+            base.Initialize(properties);
+            color = parent.def.colorGenerator?.NewRandomizedColor();
+        }
+
+        public override Color? ForceColor() => color;
     }
 
     // Work speed of golems near a master in runeplate. The stats for mining, building, plants, cooking

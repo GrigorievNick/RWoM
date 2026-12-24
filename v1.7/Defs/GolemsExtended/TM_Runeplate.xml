@@ -56,6 +56,9 @@ The energy regain adds up with the runeplate helm and with pylon carapaces, to 9
       <Gold>20</Gold>
     </costList>
     <comps>
+      <li>
+        <compClass>TorannMagic.Golems.Extended.CompRuneplateTint</compClass>
+      </li>
       <li Class="TorannMagic.Enchantment.CompProperties_EnchantedItem">
         <hasEnchantment>true</hasEnchantment>
         <maxMP>0.20</maxMP>
@@ -139,6 +142,9 @@ The energy regain adds up with runeplate armor and with pylon carapaces, to 90% 
       <Gold>3</Gold>
     </costList>
     <comps>
+      <li>
+        <compClass>TorannMagic.Golems.Extended.CompRuneplateTint</compClass>
+      </li>
       <li Class="TorannMagic.Enchantment.CompProperties_EnchantedItem">
         <hasEnchantment>true</hasEnchantment>
         <mpRegenRate>0.15</mpRegenRate>
