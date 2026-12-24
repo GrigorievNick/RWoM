@@ -22,6 +22,8 @@ ENDTAGS
 
 #!Golem tab settings#
 
+#Golems window (button at the bottom of the screen): a column for each work your golems can do, as in the Work tab. An empty cell means that the golem cannot do this work or has not unlocked it yet.#
+
 #Activate threshold: the energy at which a dormant golem wakes by itself. At 10% or less it never does.#
 
 #Rest threshold: the energy at which it goes back to recharge. Ability threshold: below this it stops using abilities that cost energy.#

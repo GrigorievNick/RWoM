@@ -28,6 +28,11 @@ internal static class GolemEnergyTests
         yield return new("GolemWindow.ShowsAndSetsThisGolemsWork", WindowSetsOwnWork);
         yield return new("GolemWindow.WorksBeforeFirstWaking", WindowBeforeFirstWaking);
         yield return new("GolemWindow.OlderLoadTurnsNothingOn", WindowAfterOlderLoad);
+        yield return new("GolemWorkColumns.OneColumnPerWorkType", OneColumnPerWorkType);
+        yield return new("GolemWorkColumns.BlankWithoutTheWork", BlankWithoutWork);
+        yield return new("GolemWorkColumns.NeverAwakeGolemKeepsPriority", ColumnBeforeFirstWaking);
+        yield return new("GolemWorkColumns.HeaderChangesOnlyGolemsWithTheWork", HeaderChangesOnlyOwnWork);
+        yield return new("GolemWorkColumns.PriorityDecidesWhatComesFirst", PriorityDecidesOrder);
         yield return new("GolemEnergy.LowPowerGolemKeepsWalkingHome", LowPowerWalking);
         yield return new("GolemEnergy.LowPowerUnreachableHomeKeepsGolemIntact", LowPowerUnreachable);
         yield return new("GolemEnergy.ImpossibleHomeKeepsEmergencyFlag", ImpossibleHome);
@@ -612,6 +617,107 @@ internal static class GolemEnergyTests
         Check.Equal(0, world.Priority(world.Cutting), "opening the window right after loading an older save turns nothing on");
     }
 
+    private static void OneColumnPerWorkType(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        world.Hauling.naturalPriority = 1; world.Cutting.naturalPriority = 3; world.Cleaning.naturalPriority = 2;
+        world.AddLockedWork();
+        var otherMod = Blank<TorannMagic.TMDefs.TM_GolemDef>();
+        otherMod.golemWorkTypes = [new() { workTypeDef = world.Cleaning }, new() { workTypeDef = world.Hauling }, new()];
+        var noWork = Blank<TorannMagic.TMDefs.TM_GolemDef>();
+        var columns = PawnColumnWorker_GolemWork.MakeColumns([world.Golem.GolemDef, otherMod, noWork]);
+        Check.Equal("GolemLoadCutting,GolemLoadCleaning,GolemLoadHauling", string.Join(",", columns.Select(c => c.workType.defName)),
+            "one column per work type, in the order of the Work tab");
+        world.Join();
+        world.Golem.RefreshWork();
+        PawnColumnWorker_GolemWork.Refresh(columns, [world.Golem]);
+        Check.Equal("GolemLoadHauling", string.Join(",", columns.Where(c => c.Worker.VisibleCurrently).Select(c => c.workType.defName)),
+            "only work of the golems in the list is shown");
+        PawnColumnWorker_GolemWork.Refresh(columns, []);
+        Check.Equal(0, columns.Count(c => c.Worker.VisibleCurrently), "no golems, no work columns");
+    }
+
+    private static void BlankWithoutWork(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        var axe = world.AddLockedWork();
+        world.Golem.RefreshWork();
+        Check.Equal(false, PawnColumnWorker_GolemWork.HasWork(world.Golem, world.Hauling), "a golem of no colony is blank");
+        world.Join();
+        Check.Equal(true, PawnColumnWorker_GolemWork.HasWork(world.Golem, world.Hauling), "the golem's own work is shown");
+        Check.Equal(false, PawnColumnWorker_GolemWork.HasWork(world.Golem, world.Cleaning), "work the golem cannot do is blank");
+        Check.Equal(false, PawnColumnWorker_GolemWork.HasWork(world.Golem, world.Cutting), "locked work is blank");
+        axe.currentLevel = 1;
+        world.Golem.RefreshWork();
+        Check.Equal(true, PawnColumnWorker_GolemWork.HasWork(world.Golem, world.Cutting), "unlocked work is shown");
+        axe.currentLevel = 0;
+        world.Golem.RefreshWork();
+        Check.Equal(false, PawnColumnWorker_GolemWork.HasWork(world.Golem, world.Cutting), "work of a removed tool is blank again");
+        Check.Equal(false, PawnColumnWorker_GolemWork.HasWork(null, world.Hauling), "a workstation without a golem is blank");
+    }
+
+    private static void ColumnBeforeFirstWaking(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        world.Join();
+        world.Golem.workSettings = null;
+        world.Golem.skills = null;
+        Check.Equal(false, PawnColumnWorker_GolemWork.HasWork(world.Golem, world.Hauling), "nothing to click before the refresh");
+        world.Golem.RefreshWork();
+        Check.Equal(true, PawnColumnWorker_GolemWork.HasWork(world.Golem, world.Hauling), "a golem that was never awake has its column");
+        world.Golem.workSettings.SetPriority(world.Hauling, 2);
+        Check.Equal(true, world.Golem.IsWorkOn(world.Golem.GolemDef.golemWorkTypes[0]), "the Abilities window shows the same value");
+        world.Wake();
+        Check.Equal(2, world.Priority(world.Hauling), "the priority survives the first waking");
+        world.Load();
+        world.Golem.RefreshWork();
+        Check.Equal(2, world.Priority(world.Hauling), "the priority survives a load");
+    }
+
+    private static void HeaderChangesOnlyOwnWork(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        world.Join();
+        world.Golem.RefreshWork();
+        List<Pawn> pawns = [world.Golem];
+        PawnColumnWorker_GolemWork.ChangeAll(pawns, world.Cleaning, true, true);
+        Check.Equal(4, world.Priority(world.Cleaning), "work the golem does not have is not changed");
+        var seen = new List<int>();
+        for (int i = 0; i < 5; i++)
+        {
+            PawnColumnWorker_GolemWork.ChangeAll(pawns, world.Hauling, true, true);
+            seen.Add(world.Priority(world.Hauling));
+        }
+        Check.Equal("0,4,3,2,1", string.Join(",", seen), "a left click raises the priority");
+        PawnColumnWorker_GolemWork.ChangeAll(pawns, world.Hauling, false, true);
+        Check.Equal(2, world.Priority(world.Hauling), "a right click lowers it");
+        PawnColumnWorker_GolemWork.ChangeAll(pawns, world.Hauling, true, false);
+        Check.Equal(2, world.Priority(world.Hauling), "turning on work that is on keeps the priority");
+        PawnColumnWorker_GolemWork.ChangeAll(pawns, world.Hauling, false, false);
+        Check.Equal(0, world.Priority(world.Hauling), "a right click turns the work off");
+        PawnColumnWorker_GolemWork.ChangeAll(pawns, world.Hauling, true, false);
+        Check.Equal(3, world.Priority(world.Hauling), "a left click turns it on");
+    }
+
+    // Golems choose their next job from this list, first entry first
+    private static void PriorityDecidesOrder(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        foreach (var work in new[] { world.Hauling, world.Cleaning })
+            work.workGiversByPriority = [new WorkGiverDef { defName = work.defName, workType = work, giverClass = typeof(IdleWorkGiver) }];
+        world.Hauling.naturalPriority = 1; world.Cleaning.naturalPriority = 2;
+        string First() => world.Golem.workSettings.WorkGiversInOrderNormal[0].def.defName;
+        world.Golem.workSettings.SetPriority(world.Hauling, 3);
+        world.Golem.workSettings.SetPriority(world.Cleaning, 3);
+        Check.Equal("GolemLoadCleaning", First(), "equal priorities follow the order of the Work tab");
+        world.Golem.workSettings.SetPriority(world.Hauling, 1);
+        Check.Equal("GolemLoadHauling", First(), "a higher priority comes first");
+    }
+
+    private sealed class IdleWorkGiver : WorkGiver
+    {
+    }
+
     // Leaves out the steps that need a real body and a placed workstation
     private sealed class BodilessGolemComp : CompGolem
     {
@@ -690,6 +796,14 @@ internal static class GolemEnergyTests
         {
             Comp.dormantThing = Station;
             Initialize();
+        }
+
+        // Makes the golem the player's
+        public void Join()
+        {
+            var colony = Blank<Faction>();
+            colony.def = new FactionDef { isPlayer = true };
+            FleshStatTests.Set(Golem, "factionInt", colony);
         }
 
         public int Priority(WorkTypeDef work) => Golem.workSettings.GetPriority(work);
