@@ -129,7 +129,8 @@ namespace TorannMagic.Golems
                             siphoned = flow.SiphonActiveGolemAmbientEnergy(pawn.Position, upkeep, MaxLevel - CurLevel);
                         }
                     }
-                    CurLevel = Mathf.Clamp(CurLevel - upkeep + siphoned, 0f, MaxLevel);
+                    float regained = Extended.GolemRegain.EnergyFor(pawn, upkeep, siphoned);
+                    CurLevel = Mathf.Clamp(CurLevel - upkeep + siphoned + regained, 0f, MaxLevel);
                 }
             }
         }
@@ -150,6 +151,11 @@ namespace TorannMagic.Golems
                         Mathf.RoundToInt(coveragePct));
                     tip += "\n\n" + line;
                 }
+            }
+            float regain = Extended.GolemRegain.ShareFor(pawn);
+            if (regain > 0f)
+            {
+                tip += "\n\n" + "TM_GolemRegainTip".Translate(regain.ToStringPercent());
             }
             return tip;
         }

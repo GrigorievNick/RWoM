@@ -47,6 +47,8 @@
   <TM_Ext_ConcentratorMaxDesc>每张地图最多计入此数量的聚能器；最早建造的保持生效。</TM_Ext_ConcentratorMaxDesc>
   <TM_Ext_CrabCapacity>搬运蟹商队负重：</TM_Ext_CrabCapacity>
   <TM_Ext_CrabCapacityDesc>搬运蟹在商队中的负重能力。装备充能塔甲壳的蟹无法搬运。</TM_Ext_CrabCapacityDesc>
+  <TM_Ext_PylonRegain>充能塔甲壳能量恢复：</TM_Ext_PylonRegain>
+  <TM_Ext_PylonRegainDesc>搬运蟹的充能塔甲壳为附近活动魔像抵消多少基础能量消耗。0 为关闭。</TM_Ext_PylonRegainDesc>
   <TM_Ext_EnchantStrength>宝石附魔强度：</TM_Ext_EnchantStrength>
   <TM_Ext_EnchantStrengthDesc>缩放魔像上所有宝石附魔的效果强度。1 = 设计默认值。</TM_Ext_EnchantStrengthDesc>
   <TM_Ext_MeleeBrand>近战烙印</TM_Ext_MeleeBrand>

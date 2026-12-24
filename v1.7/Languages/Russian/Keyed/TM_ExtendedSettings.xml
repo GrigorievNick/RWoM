@@ -47,6 +47,8 @@
   <TM_Ext_ConcentratorMaxDesc>Только столько концентраторов учитывается на одной карте; активными остаются самые старые.</TM_Ext_ConcentratorMaxDesc>
   <TM_Ext_CrabCapacity>Грузоподъёмность краба-носильщика в караване:</TM_Ext_CrabCapacity>
   <TM_Ext_CrabCapacityDesc>Сколько груза краб-носильщик переносит в караване. Краб с панцирем-пилоном ничего не переносит.</TM_Ext_CrabCapacityDesc>
+  <TM_Ext_PylonRegain>Восстановление энергии от панциря-пилона:</TM_Ext_PylonRegain>
+  <TM_Ext_PylonRegainDesc>Какую долю базового расхода энергии панцирь-пилон краба-носильщика покрывает бодрствующим големам рядом. 0 отключает эффект.</TM_Ext_PylonRegainDesc>
   <TM_Ext_EnchantStrength>Сила зачарования самоцветами:</TM_Ext_EnchantStrength>
   <TM_Ext_EnchantStrengthDesc>Масштабирует эффект каждого зачарования самоцветами на големах. 1 = как задумано.</TM_Ext_EnchantStrengthDesc>
   <TM_Ext_MeleeBrand>Метка ближнего боя</TM_Ext_MeleeBrand>

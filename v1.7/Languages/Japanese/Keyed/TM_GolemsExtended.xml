@@ -36,6 +36,8 @@
   <TM_SphereHoldFireDesc>魔法球の自動攻撃を停止します。氷球は引き続き消火します。</TM_SphereHoldFireDesc>
   <TM_SphereHoldingFire>射撃停止中</TM_SphereHoldingFire>
   <TM_CrabPylonInspect>パイロン：{0} セル内のゴーレムを充電（前回 {1}）</TM_CrabPylonInspect>
+  <TM_CrabPylonRegainInspect>周囲の稼働中ゴーレムは基本消費の {0} を回復</TM_CrabPylonRegainInspect>
+  <TM_GolemRegainTip>周囲からのエネルギー回復：大気エーテルで賄えない基本消費の {0} を補填</TM_GolemRegainTip>
   <TM_WardInspect>結界：1発 {0}、{1} 秒毎、半径 {2} セル</TM_WardInspect>
   <TM_WardCount>阻止した射撃：{0}</TM_WardCount>
   <TM_ManaSphereInspect>マナ：{2} セル内の魔術師に {1} 秒毎に {0}%（1%あたり {3} エネルギー）。累計：{4}%</TM_ManaSphereInspect>

@@ -47,6 +47,8 @@
   <TM_Ext_ConcentratorMaxDesc>Only this many concentrators count on one map; the oldest stay active.</TM_Ext_ConcentratorMaxDesc>
   <TM_Ext_CrabCapacity>Crab hauler caravan capacity:</TM_Ext_CrabCapacity>
   <TM_Ext_CrabCapacityDesc>How much a crab hauler carries in a caravan. A crab with the pylon carapace carries nothing.</TM_Ext_CrabCapacityDesc>
+  <TM_Ext_PylonRegain>Pylon carapace energy regain:</TM_Ext_PylonRegain>
+  <TM_Ext_PylonRegainDesc>How much of the basic energy upkeep a crab hauler's pylon carapace covers for awake golems near it. 0 turns it off.</TM_Ext_PylonRegainDesc>
   <TM_Ext_EnchantStrength>Gem enchanting strength:</TM_Ext_EnchantStrength>
   <TM_Ext_EnchantStrengthDesc>Scales every gem enchantment effect on golems. 1 = as designed.</TM_Ext_EnchantStrengthDesc>
   <TM_Ext_MeleeBrand>Melee Brand</TM_Ext_MeleeBrand>

@@ -36,6 +36,8 @@
   <TM_SphereHoldFireDesc>Запрещает магической сфере автоматически метать снаряды. Ледяная сфера всё равно тушит пожары.</TM_SphereHoldFireDesc>
   <TM_SphereHoldingFire>удерживает огонь</TM_SphereHoldingFire>
   <TM_CrabPylonInspect>Пилон: заряжает големов в радиусе {0} клеток (передано {1} энергии за последний импульс)</TM_CrabPylonInspect>
+  <TM_CrabPylonRegainInspect>Бодрствующие големы рядом восстанавливают {0} базового расхода</TM_CrabPylonRegainInspect>
+  <TM_GolemRegainTip>Восстановление энергии рядом: покрывает {0} базового расхода, не оплаченного эфиром из воздуха</TM_GolemRegainTip>
   <TM_WardInspect>Барьер: {0} за выстрел, срабатывает каждые {1} с, радиус {2} кл.</TM_WardInspect>
   <TM_WardCount>Остановлено выстрелов: {0}</TM_WardCount>
   <TM_ManaSphereInspect>Мана: {0}% каждые {1} с каждому магу в радиусе {2} кл., {3} энергии за 1%. Передано всего: {4}%</TM_ManaSphereInspect>

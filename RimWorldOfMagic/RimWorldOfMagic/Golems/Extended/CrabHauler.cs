@@ -66,7 +66,8 @@ namespace TorannMagic.Golems.Extended
     }
 
     // Pylon carapace: while installed the crab drops its inventory, stops hauling and tops up the energy of
-    // player golems (awake) and golem workstations (dormant) in radius, paid from its own energy
+    // player golems (awake) and golem workstations (dormant) in radius, paid from its own energy.
+    // It also lowers the basic upkeep of awake golems in radius (GolemRegain); that costs the crab nothing.
     public class CompCrabPylon : ThingComp
     {
         private bool followSet;
@@ -99,6 +100,23 @@ namespace TorannMagic.Golems.Extended
                     if (ups[i].golemUpgradeDef == pylonDef && ups[i].currentLevel > 0) return true;
                 return false;
             }
+        }
+
+        // Share of basic upkeep the pylons give this golem. Two pylons don't add up, and a crab gets nothing from its own.
+        public static float RegainShareFor(Pawn golem)
+        {
+            float share = ModOptions.ExtendedSettings.Get.crabPylonRegain;
+            if (share <= 0f) return 0f;
+            IReadOnlyList<Pawn> pawns = golem.Map.mapPawns.SpawnedPawnsInFaction(golem.Faction);
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                if (!(pawns[i] is TMPawnGolem crab) || crab == golem || crab.Dead || crab.Downed) continue;
+                CompCrabPylon pylon = crab.TryGetComp<CompCrabPylon>();
+                if (pylon == null) continue;
+                float radius = pylon.Props.radius;
+                if ((crab.Position - golem.Position).LengthHorizontalSquared <= radius * radius && pylon.Active) return share;
+            }
+            return 0f;
         }
 
         public override void PostExposeData()
@@ -176,7 +194,10 @@ namespace TorannMagic.Golems.Extended
             try
             {
                 if (!(parent is Pawn p) || !p.Spawned || !Active) return null;
-                return "TM_CrabPylonInspect".Translate(Props.radius.ToString("0"), lastGiven.ToString("0"));
+                string text = "TM_CrabPylonInspect".Translate(Props.radius.ToString("0"), lastGiven.ToString("0"));
+                float regain = ModOptions.ExtendedSettings.Get.crabPylonRegain;
+                if (regain > 0f) text += "\n" + "TM_CrabPylonRegainInspect".Translate(regain.ToStringPercent());
+                return text;
             }
             catch { return null; }
         }

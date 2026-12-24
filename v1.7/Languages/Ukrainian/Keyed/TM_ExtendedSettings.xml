@@ -47,6 +47,8 @@
   <TM_Ext_ConcentratorMaxDesc>Лише стільки концентраторів враховується на одній мапі; активними залишаються найстаріші.</TM_Ext_ConcentratorMaxDesc>
   <TM_Ext_CrabCapacity>Вантажопідйомність краба-носія у каравані:</TM_Ext_CrabCapacity>
   <TM_Ext_CrabCapacityDesc>Скільки вантажу краб-носій переносить у каравані. Краб із панциром-пілоном нічого не переносить.</TM_Ext_CrabCapacityDesc>
+  <TM_Ext_PylonRegain>Відновлення енергії від панцира-пілона:</TM_Ext_PylonRegain>
+  <TM_Ext_PylonRegainDesc>Яку частку базових витрат енергії панцир-пілон краба-носія покриває активним големам поруч. 0 вимикає ефект.</TM_Ext_PylonRegainDesc>
   <TM_Ext_EnchantStrength>Сила зачарування самоцвітами:</TM_Ext_EnchantStrength>
   <TM_Ext_EnchantStrengthDesc>Масштабує ефект кожного зачарування самоцвітами на големах. 1 = як задумано.</TM_Ext_EnchantStrengthDesc>
   <TM_Ext_MeleeBrand>Мітка ближнього бою</TM_Ext_MeleeBrand>
