@@ -29,6 +29,9 @@
       <li>RewardStandardLowFreq</li>
     </thingSetMakerTags>
     <tradeability>All</tradeability>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemItemExtension" />
+    </modExtensions>
   </ThingDef>
 
   <!-- Installed at a golem workstation (golem dormant), once per workstation.
