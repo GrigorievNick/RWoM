@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Mana_Charging.label>carga de gólems</TM_Mana_Charging.label>
+  <TM_Mana_Charging.description>La esfera carga gólems en lugar de dar maná. Duerme hasta que la energía de un gólem despierto del mapa baja del nivel fijado en la esfera, carga primero al más descargado y vuelve a dormir. Si sigue a su golemante, duerme cerca de él.\n\nNunca carga gólems dormidos, otras esferas de carga, cangrejos con caparazón pilón ni un cangrejo que lleve una esfera de carga.</TM_Mana_Charging.description>
+  <TM_Mana_ChargeConversion.label>conversión de carga</TM_Mana_ChargeConversion.label>
+  <TM_Mana_ChargeConversion.description>Los gólems obtienen más de la misma carga. Cada punto de energía que gasta la esfera da a un gólem 1 de energía sin esta mejora, y 2 / 3 / 4 en los niveles 1 / 2 / 3.\n\nRequiere carga de gólems.</TM_Mana_ChargeConversion.description>
+</LanguageData>

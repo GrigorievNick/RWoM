@@ -26,6 +26,20 @@ ENDTAGS
 
 #Carrier: a hangar for magic, ward and mana spheres. They recharge and heal inside, launch when enemies come near and dock again when it is calm. With its golemancer close by, the crab can also assemble spheres. Wing runes make the spheres stronger and need the carrier.#
 
+#!Charging sphere#
+
+#A dormant mana sphere can take the golem charging upgrade. It then stops giving mana and charges your golems instead. It sleeps most of the time and wakes when an awake golem on the map drops below the level set on the sphere, 30% at first. It charges the emptiest golem until it is full, then the next one, and stops when its own energy is down to 10%. Sleeping golems are never charged.#
+
+#Set the level with the slider on the sphere, awake or dormant. A golem whose own rest threshold is higher goes to sleep before the sphere charges it.#
+
+#The sphere spends 50 energy per second. Each of them gives the golem 1 energy. Three levels of charge conversion raise this to 2, 3 and 4. The energy efficiency of the sphere and the golem does not matter here.#
+
+#If the sphere follows its golemancer, it sleeps close to them and moves after them once they settle somewhere else. Drafting the golemancer alone does not wake it. It joins their caravan as other golems do.#
+
+#It does not charge other charging spheres, crabs with a pylon carapace, or a crab that carries a charging sphere. A charging sphere assigned to a carrier crab stays with the crab and charges nobody.#
+
+#How to make it: bills on the dormant mana sphere, with Crafting 6. Golem charging needs a Charge Battery scroll. The return to mana bill turns the sphere back and keeps the conversion levels. The upgrade can be switched off in the mod settings.#
+
 #!Runes#
 
 #A golemancer who knows Rune Carving can carve runes on a resting golem, also as a bill. It costs mana and can fail, using up the ingredients. Each part holds one rune, and the rune is lost if the part is destroyed. Any crafter can scour a rune away to make room.#

@@ -62,7 +62,7 @@ ENDTAGS
 #Ward sphere: tries to shoot down enemy projectiles that come into its ward. Each shot gets one chance to be stopped.#
 @TM_WardSphereGolem@
 
-#Mana sphere: turns its own energy into mana, for its golemancer first and then for other mages close by.#
+#Mana sphere: turns its own energy into mana, for its golemancer first and then for other mages close by. An upgrade makes it charge your golems instead.#
 @TM_ManaSphereGolem@
 
 ~rwom_golems~

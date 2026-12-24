@@ -42,6 +42,15 @@
   <TM_WardInspect>結界：1発 {0}、{1} 秒毎、半径 {2} セル</TM_WardInspect>
   <TM_WardCount>阻止した射撃：{0}</TM_WardCount>
   <TM_ManaSphereInspect>マナ：{2} セル内の魔術師に {1} 秒毎に {0}%（1%あたり {3} エネルギー）。累計：{4}%</TM_ManaSphereInspect>
+  <TM_ChargingSphereCharging>充電中：{0}</TM_ChargingSphereCharging>
+  <TM_ChargingSphereWaiting>待機中：{0} 未満の起きているゴーレムなし</TM_ChargingSphereWaiting>
+  <TM_ChargingSphereLow>エネルギー不足：{0} から再びゴーレムを充電</TM_ChargingSphereLow>
+  <TM_ChargingSphereCarried>カニを護衛中（ゴーレムは充電しない）</TM_ChargingSphereCarried>
+  <TM_ChargingSphereCost>1 エネルギーでゴーレムは {0} 回復</TM_ChargingSphereCost>
+  <TM_ChargingSphereAlwaysRests>充電球は待機中に必ず休眠します。</TM_ChargingSphereAlwaysRests>
+  <TM_ChargingSphereRemoved>球体は再びマナを与えます。</TM_ChargingSphereRemoved>
+  <TM_ChargeThreshold>{0} 未満のゴーレムを充電</TM_ChargeThreshold>
+  <TM_ChargeThresholdDesc>エネルギーがこの値を下回った起きているゴーレムを、最も少ないものから充電します。\n\n自身の休憩しきい値がこれより高いゴーレムは、充電される前に眠ります。</TM_ChargeThresholdDesc>
   <TM_GolemEnchantGolem>{1} で {0} を付与強化</TM_GolemEnchantGolem>
   <TM_GolemEnchantNoGolem>ゴーレムは稼働中または未建設です</TM_GolemEnchantNoGolem>
   <TM_GolemEnchantNeedMana>マナが最低50%必要です</TM_GolemEnchantNeedMana>

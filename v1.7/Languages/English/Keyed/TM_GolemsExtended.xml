@@ -62,6 +62,15 @@
   <TM_WardInspect>Ward: {0} per shot, strikes every {1} s, {2} cells</TM_WardInspect>
   <TM_WardCount>Shots stopped: {0}</TM_WardCount>
   <TM_ManaSphereInspect>Mana: {0}% per {1} s to each mage within {2} cells, {3} energy per 1%. Given so far: {4}%</TM_ManaSphereInspect>
+  <TM_ChargingSphereCharging>Charging {0}</TM_ChargingSphereCharging>
+  <TM_ChargingSphereWaiting>Waiting: no awake golem is below {0}</TM_ChargingSphereWaiting>
+  <TM_ChargingSphereLow>Low energy: it charges golems again from {0}</TM_ChargingSphereLow>
+  <TM_ChargingSphereCarried>Guards its crab and charges no golems</TM_ChargingSphereCarried>
+  <TM_ChargingSphereCost>1 energy gives a golem {0}</TM_ChargingSphereCost>
+  <TM_ChargingSphereAlwaysRests>A charging sphere always rests when idle.</TM_ChargingSphereAlwaysRests>
+  <TM_ChargingSphereRemoved>The sphere gives mana again.</TM_ChargingSphereRemoved>
+  <TM_ChargeThreshold>Charge golems below {0}</TM_ChargeThreshold>
+  <TM_ChargeThresholdDesc>The sphere charges awake golems whose energy is below this level, the emptiest one first.\n\nA golem whose own rest threshold is higher than this goes to sleep before the sphere charges it.</TM_ChargeThresholdDesc>
 
   <!-- Part 21: bone golem, gem enchanting, golemancer brands -->
   <TM_GolemEnchantGolem>Enchant {0} with {1}</TM_GolemEnchantGolem>

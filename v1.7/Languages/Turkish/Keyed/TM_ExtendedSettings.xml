@@ -9,6 +9,8 @@
   <TM_Ext_WardSphereDesc>Kapalı: koruma küresi istasyon tarifi ve geliştirme görevleri gizlenir.</TM_Ext_WardSphereDesc>
   <TM_Ext_ManaSphere>Mana küresi</TM_Ext_ManaSphere>
   <TM_Ext_ManaSphereDesc>Kapalı: mana küresi istasyon tarifi ve geliştirme görevleri gizlenir.</TM_Ext_ManaSphereDesc>
+  <TM_Ext_ChargingSphere>Mana küresi: golem şarjı</TM_Ext_ChargingSphere>
+  <TM_Ext_ChargingSphereDesc>Kapalı: şarj görevleri gizlenir ve bu geliştirmeye sahip küreler yeniden mana verir.</TM_Ext_ChargingSphereDesc>
   <TM_Ext_CrabHauler>Yük yengeci</TM_Ext_CrabHauler>
   <TM_Ext_CrabHaulerDesc>Kapalı: yük yengeci istasyon tarifi ve geliştirme görevleri gizlenir.</TM_Ext_CrabHaulerDesc>
   <TM_Ext_CrabCarapaces>Yengeç kabukları: taşıyıcı, kanat rünleri, mana kuyusu</TM_Ext_CrabCarapaces>

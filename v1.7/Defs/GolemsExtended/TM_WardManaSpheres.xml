@@ -8,6 +8,7 @@
   Mana sphere (CompManaSphere): every 2 s turns its energy into mana for its golemancer first, then other mages within 6 cells.
     Drafted mages are topped up below 95%, idle mages below 60%. Base 3% mana per pulse, 4 energy per 1% mana.
     Mana flow (5 levels): +1% per pulse per level. Mana conduit (4 levels): -12% energy cost per level.
+    Its charging upgrade (TM_ChargingSphere.xml) makes it charge golems instead.
 -->
 <Defs>
 
@@ -437,7 +438,7 @@ Strikes per second: 1 / 1.2 / 1.5 / 2 / 3.</description>
   <ThingDef ParentName="TM_Golem_Base">
     <defName>TM_ManaSphereGolem</defName>
     <label>mana sphere</label>
-    <description>A floating orb of deep blue light bound around a magicyte core. The sphere hovers at its golemancer's side and pours its own energy into mages as mana: its golemancer first, then any of your mages close by. It cannot work or attack.</description>
+    <description>A floating orb of deep blue light bound around a magicyte core. The sphere hovers at its golemancer's side and pours its own energy into mages as mana: its golemancer first, then any of your mages close by. With the golem charging upgrade it charges golems instead. It cannot work or attack.</description>
     <soundImpactDefault>BulletImpact_Ground</soundImpactDefault>
     <statBases>
       <MarketValue>800</MarketValue>
@@ -485,6 +486,25 @@ Strikes per second: 1 / 1.2 / 1.5 / 2 / 3.</description>
         <conduitPerLevel>0.12</conduitPerLevel>
         <conduitUpgrade>TM_Mana_Conduit</conduitUpgrade>
         <minEnergy>30</minEnergy>
+      </li>
+      <li Class="TorannMagic.Golems.Extended.CompProperties_ChargingSphere">
+        <chargingUpgrade>TM_Mana_Charging</chargingUpgrade>
+        <conversionUpgrade>TM_Mana_ChargeConversion</conversionUpgrade>
+        <stepSpend>50</stepSpend>
+        <multipliers>
+          <li>1</li>
+          <li>2</li>
+          <li>3</li>
+          <li>4</li>
+        </multipliers>
+        <stepTicks>60</stepTicks>
+        <range>2</range>
+        <reserve>0.1</reserve>
+        <wakeEnergy>0.25</wakeEnergy>
+        <defaultThreshold>0.3</defaultThreshold>
+        <farCells>15</farCells>
+        <nearCells>5</nearCells>
+        <settleTicks>300</settleTicks>
       </li>
     </comps>
     <butcherProducts>
@@ -567,6 +587,8 @@ Strikes per second: 1 / 1.2 / 1.5 / 2 / 3.</description>
 
 Base: every 2 seconds, 3% mana to each mage within 6 cells that needs it (drafted below 95%, idle below 60%), golemancer first. Costs 4 energy per 1% mana. Mana flow raises the amount; mana conduit lowers the energy cost.
 
+The golem charging upgrade makes the sphere charge your golems instead of giving mana.
+
 While dormant, the sphere may be modified or upgraded. It recharges energy slowly on its own. This golem takes up to 3 seconds to activate.</description>
     <castEdgeShadows>true</castEdgeShadows>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
@@ -647,6 +669,8 @@ While dormant, the sphere may be modified or upgraded. It recharges energy slowl
       <li>TM_Mana_EnergyRate</li>
       <li>TM_Mana_Flow</li>
       <li>TM_Mana_Conduit</li>
+      <li>TM_Mana_Charging</li>
+      <li>TM_Mana_ChargeConversion</li>
     </upgrades>
   </TorannMagic.TMDefs.TM_GolemDef>
 

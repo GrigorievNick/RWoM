@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Mana_Charging.label>魔像充能</TM_Mana_Charging.label>
+  <TM_Mana_Charging.description>使球体为魔像充能而不再提供法力。消耗一张 Charge Battery 卷轴。</TM_Mana_Charging.description>
+  <TM_Mana_Charging.jobString>正在将充能法术绑定到球体</TM_Mana_Charging.jobString>
+  <TM_Mana_ChargeConversion.label>充能转换</TM_Mana_ChargeConversion.label>
+  <TM_Mana_ChargeConversion.description>同样的充能让魔像获得更多能量：球体每消耗 1 能量，每级多提供 1 能量。需要魔像充能。</TM_Mana_ChargeConversion.description>
+  <TM_Mana_ChargeConversion.jobString>正在调整充能转换</TM_Mana_ChargeConversion.jobString>
+  <TM_Mana_ChargingRemove.label>恢复法力</TM_Mana_ChargingRemove.label>
+  <TM_Mana_ChargingRemove.description>移除魔像充能，球体重新提供法力。卷轴会失去。充能转换等级会保留，之后重新添加魔像充能时再次生效。</TM_Mana_ChargingRemove.description>
+  <TM_Mana_ChargingRemove.jobString>正在使球体恢复法力</TM_Mana_ChargingRemove.jobString>
+</LanguageData>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Mana_Charging.label>golem şarjı</TM_Mana_Charging.label>
+  <TM_Mana_Charging.description>Kürenin mana vermek yerine golemleri şarj etmesini sağlar. Bir Charge Battery parşömeni harcar.</TM_Mana_Charging.description>
+  <TM_Mana_Charging.jobString>küreye şarj büyüsü bağlanıyor</TM_Mana_Charging.jobString>
+  <TM_Mana_ChargeConversion.label>şarj dönüşümü</TM_Mana_ChargeConversion.label>
+  <TM_Mana_ChargeConversion.description>Golemler aynı şarjdan daha fazla kazanır: kürenin harcadığı her 1 enerji için seviye başına 1 enerji fazla. Golem şarjı gerektirir.</TM_Mana_ChargeConversion.description>
+  <TM_Mana_ChargeConversion.jobString>şarj dönüşümü ayarlanıyor</TM_Mana_ChargeConversion.jobString>
+  <TM_Mana_ChargingRemove.label>manaya döndür</TM_Mana_ChargingRemove.label>
+  <TM_Mana_ChargingRemove.description>Golem şarjını kaldırır, küre yeniden mana verir. Parşömen kaybolur. Şarj dönüşümü seviyeleri kalır ve golem şarjını sonra yeniden eklersen çalışır.</TM_Mana_ChargingRemove.description>
+  <TM_Mana_ChargingRemove.jobString>küre manaya döndürülüyor</TM_Mana_ChargingRemove.jobString>
+</LanguageData>

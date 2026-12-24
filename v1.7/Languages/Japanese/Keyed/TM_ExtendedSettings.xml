@@ -9,6 +9,8 @@
   <TM_Ext_WardSphereDesc>オフ：結界球の作業台レシピとアップグレード項目が非表示になります。</TM_Ext_WardSphereDesc>
   <TM_Ext_ManaSphere>マナ球</TM_Ext_ManaSphere>
   <TM_Ext_ManaSphereDesc>オフ：マナ球の作業台レシピとアップグレード項目が非表示になります。</TM_Ext_ManaSphereDesc>
+  <TM_Ext_ChargingSphere>マナ球：ゴーレム充電</TM_Ext_ChargingSphere>
+  <TM_Ext_ChargingSphereDesc>オフ：充電の項目が非表示になり、アップグレード済みの球体は再びマナを与えます。</TM_Ext_ChargingSphereDesc>
   <TM_Ext_CrabHauler>運搬ガニ</TM_Ext_CrabHauler>
   <TM_Ext_CrabHaulerDesc>オフ：運搬ガニの作業台レシピとアップグレード項目が非表示になります。</TM_Ext_CrabHaulerDesc>
   <TM_Ext_CrabCarapaces>カニ甲殻：空母、編隊ルーン、マナの井戸</TM_Ext_CrabCarapaces>

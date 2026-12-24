@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Mana_Charging.label>魔像充能</TM_Mana_Charging.label>
+  <TM_Mana_Charging.description>球体不再提供法力，而是为魔像充能。它会一直休眠，直到地图上某个清醒魔像的能量低于球体上设定的值，然后先为能量最少的充能，再次休眠。若跟随魔像师，它会在其附近休眠。\n\n它绝不会为休眠的魔像、其他充能球体、带充能塔甲壳的蟹或携带充能球体的蟹充能。</TM_Mana_Charging.description>
+  <TM_Mana_ChargeConversion.label>充能转换</TM_Mana_ChargeConversion.label>
+  <TM_Mana_ChargeConversion.description>同样的充能让魔像获得更多能量。球体每消耗 1 能量，没有此升级时魔像获得 1 能量，1 / 2 / 3 级时获得 2 / 3 / 4 能量。\n\n需要魔像充能。</TM_Mana_ChargeConversion.description>
+</LanguageData>

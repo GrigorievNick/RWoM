@@ -42,6 +42,15 @@
   <TM_WardInspect>Koruma: atış başına {0}, her {1} sn, {2} hücre</TM_WardInspect>
   <TM_WardCount>Durdurulan atış: {0}</TM_WardCount>
   <TM_ManaSphereInspect>Mana: {2} hücre içindeki her büyücüye her {1} sn %{0} (%1 başına {3} enerji). Toplam: %{4}</TM_ManaSphereInspect>
+  <TM_ChargingSphereCharging>Şarj ediyor: {0}</TM_ChargingSphereCharging>
+  <TM_ChargingSphereWaiting>Bekliyor: {0} altında uyanık golem yok</TM_ChargingSphereWaiting>
+  <TM_ChargingSphereLow>Düşük enerji: {0} seviyesinden itibaren yeniden şarj eder</TM_ChargingSphereLow>
+  <TM_ChargingSphereCarried>Yengecini koruyor ve golem şarj etmiyor</TM_ChargingSphereCarried>
+  <TM_ChargingSphereCost>1 enerji goleme {0} enerji verir</TM_ChargingSphereCost>
+  <TM_ChargingSphereAlwaysRests>Şarj küresi boştayken her zaman dinlenir.</TM_ChargingSphereAlwaysRests>
+  <TM_ChargingSphereRemoved>Küre yeniden mana veriyor.</TM_ChargingSphereRemoved>
+  <TM_ChargeThreshold>{0} altındaki golemleri şarj et</TM_ChargeThreshold>
+  <TM_ChargeThresholdDesc>Küre, enerjisi bu seviyenin altında olan uyanık golemleri en boş olandan başlayarak şarj eder.\n\nKendi dinlenme eşiği bundan yüksek olan golem, küre onu şarj etmeden uyur.</TM_ChargeThresholdDesc>
   <TM_GolemEnchantGolem>{0} öğesini {1} ile büyüle</TM_GolemEnchantGolem>
   <TM_GolemEnchantNoGolem>golem uyanık veya henüz yapılmadı</TM_GolemEnchantNoGolem>
   <TM_GolemEnchantNeedMana>en az %50 mana gerekir</TM_GolemEnchantNeedMana>

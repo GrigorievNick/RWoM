@@ -9,6 +9,8 @@
   <TM_Ext_WardSphereDesc>Off: the ward sphere workstation recipe and its upgrade bills are hidden.</TM_Ext_WardSphereDesc>
   <TM_Ext_ManaSphere>Mana sphere</TM_Ext_ManaSphere>
   <TM_Ext_ManaSphereDesc>Off: the mana sphere workstation recipe and its upgrade bills are hidden.</TM_Ext_ManaSphereDesc>
+  <TM_Ext_ChargingSphere>Mana sphere: golem charging</TM_Ext_ChargingSphere>
+  <TM_Ext_ChargingSphereDesc>Off: the charging bills are hidden, and spheres that already have the upgrade give mana again.</TM_Ext_ChargingSphereDesc>
   <TM_Ext_CrabHauler>Crab hauler</TM_Ext_CrabHauler>
   <TM_Ext_CrabHaulerDesc>Off: the crab hauler workstation recipe and its upgrade bills are hidden.</TM_Ext_CrabHaulerDesc>
   <TM_Ext_CrabCarapaces>Crab carapaces: carrier, wing runes, mana well</TM_Ext_CrabCarapaces>

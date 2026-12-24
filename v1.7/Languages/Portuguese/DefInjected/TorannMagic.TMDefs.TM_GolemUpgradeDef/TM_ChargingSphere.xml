@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Mana_Charging.label>carga de golems</TM_Mana_Charging.label>
+  <TM_Mana_Charging.description>A esfera carrega golems em vez de dar mana. Dorme até a energia de um golem acordado no mapa descer abaixo do nível definido na esfera, carrega primeiro o mais descarregado e volta a dormir. Se seguir o seu golemante, dorme perto dele.\n\nNunca carrega golems adormecidos, outras esferas de carga, caranguejos com carapaça de pilão nem um caranguejo que transporte uma esfera de carga.</TM_Mana_Charging.description>
+  <TM_Mana_ChargeConversion.label>conversão de carga</TM_Mana_ChargeConversion.label>
+  <TM_Mana_ChargeConversion.description>Os golems ganham mais com a mesma carga. Cada ponto de energia gasto pela esfera dá a um golem 1 de energia sem esta melhoria, e 2 / 3 / 4 nos níveis 1 / 2 / 3.\n\nRequer carga de golems.</TM_Mana_ChargeConversion.description>
+</LanguageData>

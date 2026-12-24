@@ -9,6 +9,8 @@
   <TM_Ext_WardSphereDesc>Выкл.: рецепт станции защитной сферы и задания на её улучшения скрыты.</TM_Ext_WardSphereDesc>
   <TM_Ext_ManaSphere>Сфера маны</TM_Ext_ManaSphere>
   <TM_Ext_ManaSphereDesc>Выкл.: рецепт станции сферы маны и задания на её улучшения скрыты.</TM_Ext_ManaSphereDesc>
+  <TM_Ext_ChargingSphere>Сфера маны: зарядка големов</TM_Ext_ChargingSphere>
+  <TM_Ext_ChargingSphereDesc>Выкл.: задания на зарядку скрыты, а сферы с этим улучшением снова дают ману.</TM_Ext_ChargingSphereDesc>
   <TM_Ext_CrabHauler>Краб-носильщик</TM_Ext_CrabHauler>
   <TM_Ext_CrabHaulerDesc>Выкл.: рецепт станции краба-носильщика и задания на его улучшения скрыты.</TM_Ext_CrabHaulerDesc>
   <TM_Ext_CrabCarapaces>Панцири краба: носитель, руны звена, колодец маны</TM_Ext_CrabCarapaces>

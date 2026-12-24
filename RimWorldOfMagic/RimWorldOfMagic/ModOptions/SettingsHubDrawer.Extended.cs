@@ -35,6 +35,7 @@ namespace TorannMagic.ModOptions
                 XCheck("TM_Ext_MagicSphere", "Magic sphere", "Off: the magic sphere workstation recipe and its attunement and upgrade bills are hidden.", ref e.magicSphere, x, iw, ref cy, q);
                 XCheck("TM_Ext_WardSphere", "Ward sphere", "Off: the ward sphere workstation recipe and its upgrade bills are hidden.", ref e.wardSphere, x, iw, ref cy, q);
                 XCheck("TM_Ext_ManaSphere", "Mana sphere", "Off: the mana sphere workstation recipe and its upgrade bills are hidden.", ref e.manaSphere, x, iw, ref cy, q);
+                XCheck("TM_Ext_ChargingSphere", "Mana sphere: golem charging", "Off: the charging bills are hidden, and spheres that already have the upgrade give mana again.", ref e.chargingSphere, x, iw, ref cy, q);
                 XCheck("TM_Ext_CrabHauler", "Crab hauler", "Off: the crab hauler workstation recipe and its upgrade bills are hidden.", ref e.crabHauler, x, iw, ref cy, q);
                 XCheck("TM_Ext_CrabCarapaces", "Crab carapaces: carrier, wing runes, mana well", "Off: these crab upgrade bills are hidden. The pylon carapace stays.", ref e.crabCarapaces, x, iw, ref cy, q);
                 XCheck("TM_Ext_BoneGolem", "Bone golem", "Off: the bone golem bill and its upgrade bills are hidden. Its research stays in the tree.", ref e.boneGolem, x, iw, ref cy, q);
@@ -146,7 +147,7 @@ namespace TorannMagic.ModOptions
 
         private static void SetAllGolems(ExtendedSettings e, bool on)
         {
-            e.ghostGolem = e.magicSphere = e.wardSphere = e.manaSphere = e.crabHauler = e.crabCarapaces = on;
+            e.ghostGolem = e.magicSphere = e.wardSphere = e.manaSphere = e.chargingSphere = e.crabHauler = e.crabCarapaces = on;
             e.boneGolem = e.golemEnchanting = e.woodGolemAxe = e.manaConcentrator = e.runeplateSet = on;
         }
     }

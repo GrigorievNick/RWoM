@@ -42,6 +42,15 @@
   <TM_WardInspect>Барьер: {0} за выстрел, срабатывает каждые {1} с, радиус {2} кл.</TM_WardInspect>
   <TM_WardCount>Остановлено выстрелов: {0}</TM_WardCount>
   <TM_ManaSphereInspect>Мана: {0}% каждые {1} с каждому магу в радиусе {2} кл., {3} энергии за 1%. Передано всего: {4}%</TM_ManaSphereInspect>
+  <TM_ChargingSphereCharging>Заряжает: {0}</TM_ChargingSphereCharging>
+  <TM_ChargingSphereWaiting>Ожидает: нет бодрствующих големов с энергией ниже {0}</TM_ChargingSphereWaiting>
+  <TM_ChargingSphereLow>Мало энергии: снова начнёт заряжать с {0}</TM_ChargingSphereLow>
+  <TM_ChargingSphereCarried>Охраняет своего краба и не заряжает големов</TM_ChargingSphereCarried>
+  <TM_ChargingSphereCost>1 энергия даёт голему {0}</TM_ChargingSphereCost>
+  <TM_ChargingSphereAlwaysRests>Заряжающая сфера всегда отдыхает при простое.</TM_ChargingSphereAlwaysRests>
+  <TM_ChargingSphereRemoved>Сфера снова даёт ману.</TM_ChargingSphereRemoved>
+  <TM_ChargeThreshold>Заряжать големов ниже {0}</TM_ChargeThreshold>
+  <TM_ChargeThresholdDesc>Сфера заряжает бодрствующих големов, у которых энергия ниже этого уровня, начиная с самого разряженного.\n\nГолем, у которого собственный порог отдыха выше, уснёт раньше, чем сфера его зарядит.</TM_ChargeThresholdDesc>
   <TM_GolemEnchantGolem>Зачаровать {0} с помощью {1}</TM_GolemEnchantGolem>
   <TM_GolemEnchantNoGolem>голем бодрствует или ещё не построен</TM_GolemEnchantNoGolem>
   <TM_GolemEnchantNeedMana>нужно не менее 50% маны</TM_GolemEnchantNeedMana>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Mana_Charging.label>ゴーレム充電</TM_Mana_Charging.label>
+  <TM_Mana_Charging.description>マナを与える代わりにゴーレムを充電するようになります。Charge Battery の巻物を1つ消費します。</TM_Mana_Charging.description>
+  <TM_Mana_Charging.jobString>球体に充電の呪文を結びつけています</TM_Mana_Charging.jobString>
+  <TM_Mana_ChargeConversion.label>充電変換</TM_Mana_ChargeConversion.label>
+  <TM_Mana_ChargeConversion.description>同じ充電でゴーレムがより多く回復します。球体が使う 1 エネルギーにつき、レベルごとに回復量が 1 増えます。ゴーレム充電が必要です。</TM_Mana_ChargeConversion.description>
+  <TM_Mana_ChargeConversion.jobString>充電変換を調整しています</TM_Mana_ChargeConversion.jobString>
+  <TM_Mana_ChargingRemove.label>マナに戻す</TM_Mana_ChargingRemove.label>
+  <TM_Mana_ChargingRemove.description>ゴーレム充電を外し、球体は再びマナを与えます。巻物は失われます。充電変換のレベルは残り、後でゴーレム充電を付け直すと再び働きます。</TM_Mana_ChargingRemove.description>
+  <TM_Mana_ChargingRemove.jobString>球体をマナに戻しています</TM_Mana_ChargingRemove.jobString>
+</LanguageData>
