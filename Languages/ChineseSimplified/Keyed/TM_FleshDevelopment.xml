@@ -73,4 +73,18 @@
   <TM_Flesh_SummaryFree>亡灵法力维持：已禁用或免费。</TM_Flesh_SummaryFree>
   <TM_Flesh_SummaryCapacity>法力维持：{0}（净恢复：+{1}）— 还可维持约 ~{2} 名人形亡灵（总计约 ~{3} 名，或约 ~{4} 动物战力）。</TM_Flesh_SummaryCapacity>
   <TM_Flesh_SummaryOverload>法力维持：{0}（净恢复：{1}）— 超出可持续恢复约 ~{2} 名人形亡灵（法力正在流失）。</TM_Flesh_SummaryOverload>
+  <TM_Flesh_PlanMode>升级计划</TM_Flesh_PlanMode>
+  <TM_Flesh_PlanModeCount>升级计划 [{0}]</TM_Flesh_PlanModeCount>
+  <TM_Flesh_PlanAdd>+1 加入计划</TM_Flesh_PlanAdd>
+  <TM_Flesh_PlanRemove>-1</TM_Flesh_PlanRemove>
+  <TM_Flesh_PlanCardBadge>已计划 +{0}（{1}）</TM_Flesh_PlanCardBadge>
+  <TM_Flesh_PlanApplyNow>立即应用</TM_Flesh_PlanApplyNow>
+  <TM_Flesh_PlanApplyAll>应用计划至全部</TM_Flesh_PlanApplyAll>
+  <TM_Flesh_PlanApplyAllDesc>将此亡灵的升级队列复制给同一死灵法师控制的全部已复活亡灵（按各自剩余等级上限裁剪），并立即消耗可用技能点。</TM_Flesh_PlanApplyAllDesc>
+  <TM_Flesh_PlanAppliedAll>已将升级计划应用到 {0} 名亡灵。</TM_Flesh_PlanAppliedAll>
+  <TM_Flesh_PlanClear>清空计划</TM_Flesh_PlanClear>
+  <TM_Flesh_PlanHint>队列中的步骤会在亡灵每次升级时按顺序自动加点。血肉盛宴会等待其他所有技能达到满级后再自动解锁。</TM_Flesh_PlanHint>
+  <TM_Flesh_PlanRowButton>计划</TM_Flesh_PlanRowButton>
+  <TM_Flesh_PlanRowButtonCount>计划 [{0}]</TM_Flesh_PlanRowButtonCount>
+  <TM_Flesh_PlanBulkDesc>将 {0} 的升级计划（{1} 步）复制给此死灵法师的全部亡灵并立即消耗可用技能点。</TM_Flesh_PlanBulkDesc>
 </LanguageData>

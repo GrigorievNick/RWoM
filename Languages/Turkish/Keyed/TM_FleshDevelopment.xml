@@ -73,4 +73,18 @@
   <TM_Flesh_SummaryFree>Ölümsüz mana bakımı: devre dışı veya ücretsiz.</TM_Flesh_SummaryFree>
   <TM_Flesh_SummaryCapacity>Mana bakımı: {0} (net yenilenme: +{1}) — yaklaşık ~{2} insansı ölümsüz daha sürdürülebilir (toplam ~{3} veya ~{4} hayvan savaş gücü).</TM_Flesh_SummaryCapacity>
   <TM_Flesh_SummaryOverload>Mana bakımı: {0} (net yenilenme: {1}) — sürdürülebilir yenilenmenin yaklaşık ~{2} insansı ölümsüz üzerinde (mana tükeniyor).</TM_Flesh_SummaryOverload>
+  <TM_Flesh_PlanMode>Seviye planı</TM_Flesh_PlanMode>
+  <TM_Flesh_PlanModeCount>Seviye planı [{0}]</TM_Flesh_PlanModeCount>
+  <TM_Flesh_PlanAdd>Plana +1</TM_Flesh_PlanAdd>
+  <TM_Flesh_PlanRemove>-1</TM_Flesh_PlanRemove>
+  <TM_Flesh_PlanCardBadge>+{0} planlandı ({1})</TM_Flesh_PlanCardBadge>
+  <TM_Flesh_PlanApplyNow>Şimdi uygula</TM_Flesh_PlanApplyNow>
+  <TM_Flesh_PlanApplyAll>Planı tümüne uygula</TM_Flesh_PlanApplyAll>
+  <TM_Flesh_PlanApplyAllDesc>Bu ölümsüzün seviye kuyruğunu aynı nekromansere ait tüm diriltilmiş ölümsüzlere kopyalar (her birinin kalan sınırına göre ayarlar) ve mevcut beceri puanlarını harcar.</TM_Flesh_PlanApplyAllDesc>
+  <TM_Flesh_PlanAppliedAll>Seviye planı {0} ölümsüze uygulandı.</TM_Flesh_PlanAppliedAll>
+  <TM_Flesh_PlanClear>Planı temizle</TM_Flesh_PlanClear>
+  <TM_Flesh_PlanHint>Kuyruktaki adımlar her seviye atlandığında sırayla otomatik olarak harcanır. Ziyafet, diğer tüm beceriler maksimum seviyeye ulaşana kadar bekler.</TM_Flesh_PlanHint>
+  <TM_Flesh_PlanRowButton>Plan</TM_Flesh_PlanRowButton>
+  <TM_Flesh_PlanRowButtonCount>Plan [{0}]</TM_Flesh_PlanRowButtonCount>
+  <TM_Flesh_PlanBulkDesc>{0} ölümsüzünün seviye planını ({1} adım) bu nekromanserin tüm ölümsüzlerine kopyalar ve mevcut beceri puanlarını harcar.</TM_Flesh_PlanBulkDesc>
 </LanguageData>

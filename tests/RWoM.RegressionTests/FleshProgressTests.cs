@@ -108,6 +108,161 @@ internal static class FleshProgressTests
             Check.Equal(9, data.Level, "partial load retains level"); Check.Equal(1, data.GetRank(FleshSkill.Restore), "partial ranks retained");
             Check.Equal(500, data.GetReadyTick(FleshSkill.Harden), "partial timers retained");
         });
+        yield return new("FleshProgress.LevelPlanFifoAndExperienceAutoSpend", _ => {
+            var data = new FleshProgress();
+            Fresh(data);
+            Check.Equal(true, data.TryQueuePlan(FleshSkill.Mobility), "queue Mobility #1");
+            Check.Equal(true, data.TryQueuePlan(FleshSkill.Strength), "queue Strength #2");
+            Check.Equal(true, data.TryQueuePlan(FleshSkill.Mobility), "queue Mobility #3");
+            Check.Equal(2, data.PlannedCount(FleshSkill.Mobility), "two Mobility steps queued");
+            Check.Equal("#1, #3", data.PlanStepsText(FleshSkill.Mobility), "FIFO step text");
+            Check.Equal(true, data.TryRemoveLastPlanned(FleshSkill.Mobility), "remove last Mobility");
+            Check.Equal(1, data.PlannedCount(FleshSkill.Mobility), "one Mobility step left");
+            Check.Equal(true, data.TryQueuePlan(FleshSkill.Capacity), "queue Capacity #3");
+
+            // Level 1 -> 2 needs 100 XP -> spends Mobility
+            data.AddExperience(100);
+            Check.Equal(2, data.Level, "leveled to 2");
+            Check.Equal(1, data.GetRank(FleshSkill.Mobility), "Mobility upgraded first");
+            Check.Equal(0, data.GetRank(FleshSkill.Strength), "Strength still waiting");
+            Check.Equal(0, data.SkillPoints, "SP spent automatically");
+            Check.Equal(2, data.AutoLevelPlan.Count, "two steps remain");
+
+            // Level 2 -> 5 (125 + 150 + 175 = 450 XP) -> Strength, Capacity, 1 unspent SP
+            data.AddExperience(450);
+            Check.Equal(5, data.Level, "leveled to 5");
+            Check.Equal(1, data.GetRank(FleshSkill.Strength), "Strength upgraded second");
+            Check.Equal(1, data.GetRank(FleshSkill.Capacity), "Capacity upgraded third");
+            Check.Equal(0, data.AutoLevelPlan.Count, "plan drained");
+            Check.Equal(1, data.SkillPoints, "leftover SP preserved after plan finishes");
+        });
+        yield return new("FleshProgress.LevelPlanMaxRankAndFeastGate", _ => {
+            var data = new FleshProgress();
+            Fresh(data);
+            // Queue Feast FIRST, then max out every other skill via plan.
+            Check.Equal(true, data.TryQueuePlan(FleshSkill.Feast), "Feast can be queued early");
+            Check.Equal(false, data.TryQueuePlan(FleshSkill.Feast), "Feast capped at 1 queued step");
+            foreach (FleshSkill skill in Enum.GetValues<FleshSkill>().Where(s => s != FleshSkill.Feast)) {
+                int remaining = FleshProgress.MaxRank(skill) - data.GetRank(skill);
+                for (int i = 0; i < remaining; i++) Check.Equal(true, data.TryQueuePlan(skill), "queue " + skill);
+                Check.Equal(false, data.TryQueuePlan(skill), skill + " cannot queue past cap");
+            }
+            // Spend 1 SP manually: Mobility plan must shrink by 1 immediately.
+            data.SkillPoints = 1;
+            int beforeManual = data.PlannedCount(FleshSkill.Mobility);
+            Check.Equal(true, data.TryUpgrade(FleshSkill.Mobility), "manual upgrade works");
+            Check.Equal(beforeManual - 1, data.PlannedCount(FleshSkill.Mobility), "manual upgrade trims plan cap");
+
+            // Spend 2 SP via ApplyPlanSteps: Feast stays queued while Mobility & other skills apply first.
+            data.SkillPoints = 2;
+            Check.Equal(2, data.ApplyPlanSteps(), "two eligible steps applied while Feast waits");
+            Check.Equal(0, data.GetRank(FleshSkill.Feast), "Feast still locked");
+            Check.Equal(1, data.PlannedCount(FleshSkill.Feast), "Feast retained in queue");
+
+            // Give plenty of SP: remaining skills max out and Feast immediately unlocks & applies!
+            data.SkillPoints = 60;
+            data.ApplyPlanSteps();
+            Check.Equal(true, data.CanUnlockFeast, "all prerequisites maxed");
+            Check.Equal(1, data.GetRank(FleshSkill.Feast), "Feast auto-applied once unlocked");
+            Check.Equal(0, data.AutoLevelPlan.Count, "full plan completed");
+        });
+        yield return new("FleshProgress.LevelPlanScribeRoundTripAndSanitize", fixture => {
+            var pawn = PawnWith("TM_UndeadHD");
+            var data = FleshRepository.Ensure(pawn);
+            data.TryQueuePlan(FleshSkill.Empower);
+            data.TryQueuePlan(FleshSkill.Harden);
+            data.TryQueuePlan(FleshSkill.Feast);
+            var xml = Save(fixture, pawn);
+            var loadedPawn = PawnWith("TM_UndeadHD");
+            Load(fixture, xml, loadedPawn);
+            var loaded = FleshRepository.TryGet(loadedPawn);
+            Check.Equal(3, loaded.AutoLevelPlan.Count, "round-trip plan length");
+            Check.Equal(FleshSkill.Empower, loaded.AutoLevelPlan[0], "step 0");
+            Check.Equal(FleshSkill.Harden, loaded.AutoLevelPlan[1], "step 1");
+            Check.Equal(FleshSkill.Feast, loaded.AutoLevelPlan[2], "step 2");
+
+            // Legacy save without autoLevelPlan loads empty cleanly.
+            var legacy = PawnWith("TM_UndeadHD");
+            Load(fixture, "<regression><data><TM_FleshDevelopment><level>3</level><skillPoints>1</skillPoints></TM_FleshDevelopment></data></regression>", legacy);
+            Check.Equal(0, FleshRepository.TryGet(legacy).AutoLevelPlan.Count, "legacy save has empty plan");
+
+            // Over-cap duplicate steps are sanitized on PostLoadInit.
+            var dirty = PawnWith("TM_UndeadHD");
+            Load(fixture, "<regression><data><TM_FleshDevelopment><level>1</level><autoLevelPlan><li>Feast</li><li>Feast</li><li>Capacity</li></autoLevelPlan></TM_FleshDevelopment></data></regression>", dirty);
+            var cleaned = FleshRepository.TryGet(dirty);
+            Check.Equal(2, cleaned.AutoLevelPlan.Count, "duplicate Feast removed on PostLoadInit");
+            Check.Equal(FleshSkill.Feast, cleaned.AutoLevelPlan[0], "valid Feast kept");
+            Check.Equal(FleshSkill.Capacity, cleaned.AutoLevelPlan[1], "valid Capacity kept");
+
+            // Out-of-range enum values are sanitized cleanly.
+            var planField = typeof(FleshProgress).GetField("autoLevelPlan", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+            var rawList = (List<FleshSkill>)planField.GetValue(cleaned)!;
+            rawList.Add((FleshSkill)99);
+            rawList.Add((FleshSkill)(-1));
+            cleaned.SanitizePlan();
+            Check.Equal(2, cleaned.AutoLevelPlan.Count, "invalid enum entries removed");
+        });
+        yield return new("FleshProgress.LevelPlanApplyToAllOwnedRespectsOwner", _ => {
+            var playerFaction = new RimWorld.Faction { def = new RimWorld.FactionDef { isPlayer = true } };
+            var ownerA = OwnedPawn(playerFaction, null, null);
+            var ownerB = OwnedPawn(playerFaction, null, null);
+            var source = OwnedPawn(playerFaction, "TM_UndeadHD", ownerA);
+            var sibling = OwnedPawn(playerFaction, "TM_UndeadHD", ownerA);
+            var foreign = OwnedPawn(playerFaction, "TM_UndeadHD", ownerB);
+
+            var srcData = FleshRepository.Ensure(source);
+            var sibData = FleshRepository.Ensure(sibling);
+            var forData = FleshRepository.Ensure(foreign);
+
+            // Empty source plan must not clear or touch siblings.
+            sibData.TryQueuePlan(FleshSkill.Industry);
+            Check.Equal(0, FleshActions.ApplyPlanToAllOwned(source), "empty source plan ignored");
+            Check.Equal(1, sibData.AutoLevelPlan.Count, "sibling plan preserved");
+            sibData.ClearPlan();
+
+            // Set source plan: Devour (max 3; starts at 1, so max 2 steps), Mobility, Strength.
+            srcData.TryQueuePlan(FleshSkill.Devour);
+            srcData.TryQueuePlan(FleshSkill.Devour);
+            srcData.TryQueuePlan(FleshSkill.Mobility);
+            srcData.SkillPoints = 1;
+
+            // Sibling already has Devour at rank 2 (only 1 remaining) and 2 SP.
+            sibData.SkillPoints = 1;
+            sibData.TryUpgrade(FleshSkill.Devour);
+            sibData.SkillPoints = 2;
+
+            // Foreign undead belongs to ownerB and must not be modified.
+            forData.SkillPoints = 2;
+
+            Check.Same(source, FleshActions.FirstOwnedUndeadWithPlan(ownerA), "first owned undead with plan found");
+            Check.Equal<Pawn?>(null, FleshActions.FirstOwnedUndeadWithPlan(ownerB), "other owner has no plan");
+
+            int updated = FleshActions.ApplyPlanToAllOwned(source);
+            Check.Equal(2, updated, "source and sibling updated");
+            Check.Equal(2, srcData.GetRank(FleshSkill.Devour), "source spent 1 SP on Devour");
+            Check.Equal(0, srcData.SkillPoints, "source SP drained");
+            Check.Equal(3, sibData.GetRank(FleshSkill.Devour), "sibling clamped Devour to max 3");
+            Check.Equal(1, sibData.GetRank(FleshSkill.Mobility), "sibling spent 2nd SP on Mobility");
+            Check.Equal(0, sibData.SkillPoints, "sibling SP drained");
+            Check.Equal(0, sibData.AutoLevelPlan.Count, "sibling drained clamped plan");
+            Check.Equal(0, forData.AutoLevelPlan.Count, "foreign undead untouched");
+            Check.Equal(2, forData.SkillPoints, "foreign SP untouched");
+            Check.Equal(1, forData.GetRank(FleshSkill.Devour), "foreign ranks untouched");
+        });
+    }
+
+    private static Pawn OwnedPawn(RimWorld.Faction faction, string? marker, Pawn? owner) {
+        var pawn = PawnWith(null);
+        typeof(Thing).GetField("factionInt", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.SetValue(pawn, faction);
+        if (marker != null) {
+            var type = typeof(MagicData).Assembly.GetType("TorannMagic.HediffComp_Undead")!;
+            var comp = (HediffComp)Activator.CreateInstance(type, true)!;
+            type.GetField("linkedPawn")!.SetValue(comp, owner);
+            var hediff = new HediffWithComps { pawn = pawn, def = new HediffDef { defName = marker }, comps = [comp] };
+            comp.parent = hediff;
+            pawn.health.hediffSet.hediffs.Add(hediff);
+        }
+        return pawn;
     }
 
     private static void Fresh(FleshProgress data) {

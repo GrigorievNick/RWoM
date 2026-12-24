@@ -73,4 +73,18 @@
   <TM_Flesh_SummaryFree>アンデッドのマナ維持費: 無効または無料。</TM_Flesh_SummaryFree>
   <TM_Flesh_SummaryCapacity>マナ維持費: {0}（純回復量: +{1}）— 人型アンデッドをあと約{2}体維持可能（合計約{3}体、または動物戦力換算で約{4}）。</TM_Flesh_SummaryCapacity>
   <TM_Flesh_SummaryOverload>マナ維持費: {0}（純回復量: {1}）— 維持上限を人型アンデッド約{2}体分超過しています（マナが減少中）。</TM_Flesh_SummaryOverload>
+  <TM_Flesh_PlanMode>育成計画</TM_Flesh_PlanMode>
+  <TM_Flesh_PlanModeCount>育成計画 [{0}]</TM_Flesh_PlanModeCount>
+  <TM_Flesh_PlanAdd>計画に+1</TM_Flesh_PlanAdd>
+  <TM_Flesh_PlanRemove>-1</TM_Flesh_PlanRemove>
+  <TM_Flesh_PlanCardBadge>計画中 +{0}（{1}）</TM_Flesh_PlanCardBadge>
+  <TM_Flesh_PlanApplyNow>今すぐ適用</TM_Flesh_PlanApplyNow>
+  <TM_Flesh_PlanApplyAll>全員に計画を適用</TM_Flesh_PlanApplyAll>
+  <TM_Flesh_PlanApplyAllDesc>このアンデッドの育成キューを同じネクロマンサーの支配下にある全アンデッドにコピーし（各個体の残り上限に調整）、未使用のスキルポイントを消費します。</TM_Flesh_PlanApplyAllDesc>
+  <TM_Flesh_PlanAppliedAll>{0}体のアンデッドに育成計画を適用しました。</TM_Flesh_PlanAppliedAll>
+  <TM_Flesh_PlanClear>計画をクリア</TM_Flesh_PlanClear>
+  <TM_Flesh_PlanHint>登録した手順はレベルアップ時に順番通り自動習得されます。血肉の饗宴は他の全スキルが最大ランクになるまで待機します。</TM_Flesh_PlanHint>
+  <TM_Flesh_PlanRowButton>計画</TM_Flesh_PlanRowButton>
+  <TM_Flesh_PlanRowButtonCount>計画 [{0}]</TM_Flesh_PlanRowButtonCount>
+  <TM_Flesh_PlanBulkDesc>{0} の育成計画（{1}手）をこのネクロマンサーの全アンデッドにコピーし、未使用スキルポイントを消費します。</TM_Flesh_PlanBulkDesc>
 </LanguageData>

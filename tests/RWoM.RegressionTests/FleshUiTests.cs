@@ -64,7 +64,13 @@ internal static class FleshUiTests
                 ("SetAutoEquip", new[] { typeof(Verse.Pawn), typeof(bool) }),
                 ("SetProtectValuable", new[] { typeof(Verse.Pawn), typeof(bool) }),
                 ("SetAllAutoDevour", new[] { typeof(Verse.Pawn), typeof(bool) }),
-                ("SetAllProtectValuable", new[] { typeof(Verse.Pawn), typeof(bool) }) })
+                ("SetAllProtectValuable", new[] { typeof(Verse.Pawn), typeof(bool) }),
+                ("QueuePlanStep", new[] { typeof(Verse.Pawn), typeof(TorannMagic.FleshDevelopment.FleshSkill) }),
+                ("RemoveLastPlanStep", new[] { typeof(Verse.Pawn), typeof(TorannMagic.FleshDevelopment.FleshSkill) }),
+                ("ClearPlan", new[] { typeof(Verse.Pawn) }),
+                ("ApplyPlanNow", new[] { typeof(Verse.Pawn) }),
+                ("ApplyPlanToAllOwned", new[] { typeof(Verse.Pawn) }),
+                ("FirstOwnedUndeadWithPlan", new[] { typeof(Verse.Pawn) }) })
                 Check.NotNull(actions.GetMethod(contract.Item1, contract.Item2), contract.Item1 + " command parameter contract");
             var stop = typeof(TorannMagic.FleshDevelopment.FleshMultiplayer).GetMethod("StopFeast");
             Check.NotNull(stop, "single-pawn stop command exists");

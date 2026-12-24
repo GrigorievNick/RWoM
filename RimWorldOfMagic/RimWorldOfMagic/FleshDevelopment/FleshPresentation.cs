@@ -25,11 +25,12 @@ namespace TorannMagic.FleshDevelopment
             for (FleshSkill skill = FleshSkill.Devour; skill <= FleshSkill.Feast; skill++)
                 if (data.GetRank(skill) > 0) yield return skill;
         }
-        public static void Open(Pawn pawn)
+        public static void Open(Pawn pawn) => Open(pawn, false);
+        public static void Open(Pawn pawn, bool startInPlanMode)
         {
             if (!Eligible(pawn)) return;
             Find.WindowStack.Windows.OfType<Window_FleshGrimoire>().FirstOrDefault()?.Close();
-            Find.WindowStack.Add(new Window_FleshGrimoire(pawn));
+            Find.WindowStack.Add(new Window_FleshGrimoire(pawn, startInPlanMode));
         }
         public static void Activate(Pawn pawn, FleshSkill skill)
         {

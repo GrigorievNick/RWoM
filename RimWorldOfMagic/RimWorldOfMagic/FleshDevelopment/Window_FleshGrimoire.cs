@@ -9,13 +9,17 @@ namespace TorannMagic.FleshDevelopment
     {
         private readonly Pawn pawn;
         private Vector2 scroll;
+        private bool planMode;
         private static readonly FleshSkill[] Skills = { FleshSkill.Devour, FleshSkill.Restore, FleshSkill.Empower, FleshSkill.Harden, FleshSkill.Mobility, FleshSkill.Strength, FleshSkill.Industry, FleshSkill.Capacity, FleshSkill.Feast };
         private static readonly string[] Icons = { "01-devour-flesh", "02-restore-flesh", "03-empower-flesh", "04-harden-skin", "06-mobile-flesh", "07-mighty-flesh", "08-industrious-flesh", "09-flesh-capacity", "05-feast-of-flesh" };
         public override Vector2 InitialSize => new Vector2(880f, 720f);
 
-        public Window_FleshGrimoire(Pawn pawn)
+        public Window_FleshGrimoire(Pawn pawn) : this(pawn, false) { }
+
+        public Window_FleshGrimoire(Pawn pawn, bool startInPlanMode)
         {
             this.pawn = pawn;
+            this.planMode = startInPlanMode;
             doCloseX = true;
             closeOnCancel = true;
             closeOnAccept = false;
@@ -30,7 +34,9 @@ namespace TorannMagic.FleshDevelopment
             int now = Find.TickManager.TicksGame;
             var viewport = rect;
             float width = rect.width - 20;
-            var view = new Rect(0, 0, width, Skills.Length * 250f + 500f);
+            bool showPlanBar = planMode || data.AutoLevelPlan.Count > 0;
+            float cardsTop = showPlanBar ? 248f : 220f;
+            var view = new Rect(0, 0, width, Skills.Length * 250f + cardsTop + 310f);
             Widgets.BeginScrollView(viewport, ref scroll, view);
             rect.width = width;
             Utils.TMIsekaiUI.Panel(new Rect(0, 36, width, 96), FleshPresentation.Border, FleshPresentation.Corner);
@@ -48,8 +54,43 @@ namespace TorannMagic.FleshDevelopment
             if (Widgets.ButtonText(new Rect(0, 137, 280, 30), "TM_Flesh_Stop".Translate())) FleshMultiplayer.StopFeast(pawn);
             GUI.enabled = true;
             Widgets.Label(new Rect(295, 138, rect.width - 295, 36), data.FeastRage ? "TM_Flesh_Rage".Translate() : "TM_Flesh_StopDesc".Translate());
-            for (int i = 0; i < Skills.Length; i++) Card(new Rect(0, 190 + i * 250, width, 240), Skills[i], Icons[i], data, now, control);
-            float y = 190 + Skills.Length * 250;
+
+            // Level plan toolbar
+            int planCount = data.AutoLevelPlan.Count;
+            string planToggleLabel = planCount > 0 ? "TM_Flesh_PlanModeCount".Translate(planCount).ToString() : "TM_Flesh_PlanMode".Translate().ToString();
+            Color prevColor = GUI.color;
+            if (planMode) GUI.color = new Color(1f, 0.85f, 0.55f);
+            if (Widgets.ButtonText(new Rect(0, 178, 210, 30), planToggleLabel)) planMode = !planMode;
+            GUI.color = prevColor;
+
+            bool hasOwner = owner != null && owner.Faction == Faction.OfPlayer && !owner.Dead;
+            GUI.enabled = control && planCount > 0 && data.SkillPoints > 0;
+            if (Widgets.ButtonText(new Rect(220, 178, 150, 30), "TM_Flesh_PlanApplyNow".Translate())) FleshActions.ApplyPlanNow(pawn);
+
+            Rect applyAllRect = new Rect(380, 178, 220, 30);
+            TooltipHandler.TipRegion(applyAllRect, "TM_Flesh_PlanApplyAllDesc".Translate());
+            GUI.enabled = control && hasOwner && planCount > 0;
+            if (Widgets.ButtonText(applyAllRect, "TM_Flesh_PlanApplyAll".Translate()))
+            {
+                int updated = FleshActions.ApplyPlanToAllOwned(pawn);
+                Messages.Message("TM_Flesh_PlanAppliedAll".Translate(updated), MessageTypeDefOf.NeutralEvent, false);
+            }
+
+            GUI.enabled = control && planCount > 0;
+            if (Widgets.ButtonText(new Rect(610, 178, 150, 30), "TM_Flesh_PlanClear".Translate())) FleshActions.ClearPlan(pawn);
+            GUI.enabled = true;
+
+            if (showPlanBar)
+            {
+                GUI.color = new Color(0.8f, 0.84f, 0.88f);
+                Text.Font = GameFont.Tiny;
+                Widgets.Label(new Rect(2, 212, width - 4, 32), "TM_Flesh_PlanHint".Translate());
+                Text.Font = GameFont.Small;
+                GUI.color = Color.white;
+            }
+
+            for (int i = 0; i < Skills.Length; i++) Card(new Rect(0, cardsTop + i * 250, width, 240), Skills[i], Icons[i], data, now, control);
+            float y = cardsTop + Skills.Length * 250;
             Widgets.Label(new Rect(0, y, width, 30), "TM_Flesh_Gate".Translate());
             for (int i = 0; i < Skills.Length - 1; i++) {
                 var skill = Skills[i]; int cap = FleshProgress.MaxRank(skill);
@@ -63,12 +104,27 @@ namespace TorannMagic.FleshDevelopment
             Utils.TMIsekaiUI.Panel(rect, FleshPresentation.Border, FleshPresentation.Corner);
             GUI.DrawTexture(new Rect(rect.x + 10, rect.y + 10, 54, 54), FleshGizmoPatches.Icon(icon));
             int rank = data.GetRank(skill), cap = FleshProgress.MaxRank(skill);
-            Widgets.Label(new Rect(76, rect.y + 10, rect.width - 92, 48), FleshPresentation.SkillLabel(skill) + "  " + rank + "/" + cap);
+            int planned = data.PlannedCount(skill);
+            string header = FleshPresentation.SkillLabel(skill) + "  " + rank + "/" + cap;
+            if (planned > 0) header += "  •  " + "TM_Flesh_PlanCardBadge".Translate(planned, data.PlanStepsText(skill));
+            Widgets.Label(new Rect(76, rect.y + 10, rect.width - 92, 48), header);
             Widgets.Label(new Rect(76, rect.y + 62, rect.width - 92, 94), ("TM_Flesh_" + skill + "Desc").Translate());
             bool upgrade = control && data.SkillPoints > 0 && rank < cap && (skill != FleshSkill.Feast || data.CanUnlockFeast);
             string upgradeKey = FleshPresentation.UpgradeLabelKey(data, skill);
             Rect upgradeRect = new Rect(14, rect.y + 160, rect.width - 205, 36);
-            if (upgradeKey == "TM_Flesh_Upgrade") {
+            if (planMode && control) {
+                if (rank >= cap) {
+                    Widgets.Label(upgradeRect, "TM_Flesh_MaxRank".Translate());
+                } else {
+                    float addW = planned > 0 ? upgradeRect.width - 108f : upgradeRect.width;
+                    GUI.enabled = data.CanQueuePlan(skill);
+                    if (Widgets.ButtonText(new Rect(upgradeRect.x, upgradeRect.y, addW, upgradeRect.height), "TM_Flesh_PlanAdd".Translate()))
+                        FleshActions.QueuePlanStep(pawn, skill);
+                    GUI.enabled = true;
+                    if (planned > 0 && Widgets.ButtonText(new Rect(upgradeRect.x + addW + 8f, upgradeRect.y, 100f, upgradeRect.height), "TM_Flesh_PlanRemove".Translate()))
+                        FleshActions.RemoveLastPlanStep(pawn, skill);
+                }
+            } else if (upgradeKey == "TM_Flesh_Upgrade") {
                 GUI.enabled = upgrade;
                 if (Widgets.ButtonText(upgradeRect, upgradeKey.Translate())) FleshActions.Upgrade(pawn, skill);
                 GUI.enabled = true;

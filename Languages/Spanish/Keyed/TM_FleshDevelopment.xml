@@ -73,4 +73,18 @@
   <TM_Flesh_SummaryFree>Mantenimiento de maná de no muertos: desactivado o gratuito.</TM_Flesh_SummaryFree>
   <TM_Flesh_SummaryCapacity>Mantenimiento de maná: {0} (regen. neta: +{1}) — puede mantener ~{2} no muertos humanoides más (~{3} en total, o ~{4} de poder de combate animal).</TM_Flesh_SummaryCapacity>
   <TM_Flesh_SummaryOverload>Mantenimiento de maná: {0} (regen. neta: {1}) — supera la regeneración sostenible en ~{2} no muertos humanoides (el maná se agota).</TM_Flesh_SummaryOverload>
+  <TM_Flesh_PlanMode>Planificar niveles</TM_Flesh_PlanMode>
+  <TM_Flesh_PlanModeCount>Planificar niveles [{0}]</TM_Flesh_PlanModeCount>
+  <TM_Flesh_PlanAdd>+1 al plan</TM_Flesh_PlanAdd>
+  <TM_Flesh_PlanRemove>-1</TM_Flesh_PlanRemove>
+  <TM_Flesh_PlanCardBadge>+{0} planeado ({1})</TM_Flesh_PlanCardBadge>
+  <TM_Flesh_PlanApplyNow>Aplicar ahora</TM_Flesh_PlanApplyNow>
+  <TM_Flesh_PlanApplyAll>Aplicar plan a todos</TM_Flesh_PlanApplyAll>
+  <TM_Flesh_PlanApplyAllDesc>Copiar la cola de niveles de este no muerto a todos los no muertos alzados del mismo nigromante, ajustándola al límite restante de cada uno y gastando los puntos de habilidad disponibles.</TM_Flesh_PlanApplyAllDesc>
+  <TM_Flesh_PlanAppliedAll>Plan de niveles aplicado a {0} no muertos.</TM_Flesh_PlanAppliedAll>
+  <TM_Flesh_PlanClear>Limpiar plan</TM_Flesh_PlanClear>
+  <TM_Flesh_PlanHint>Los pasos en cola se gastan automáticamente en orden cada vez que este no muerto sube de nivel. Festín espera hasta que todas las demás habilidades lleguen al rango máximo.</TM_Flesh_PlanHint>
+  <TM_Flesh_PlanRowButton>Plan</TM_Flesh_PlanRowButton>
+  <TM_Flesh_PlanRowButtonCount>Plan [{0}]</TM_Flesh_PlanRowButtonCount>
+  <TM_Flesh_PlanBulkDesc>Copiar el plan de niveles de {0} ({1} pasos) a todos los no muertos de este nigromante y gastar los puntos de habilidad disponibles.</TM_Flesh_PlanBulkDesc>
 </LanguageData>

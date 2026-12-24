@@ -18,7 +18,7 @@ namespace TorannMagic.Hud
         private readonly Pawn owner;
         private Vector2 scrollPos = Vector2.zero;
 
-        public override Vector2 InitialSize => new Vector2(720f, 480f);
+        public override Vector2 InitialSize => new Vector2(820f, 480f);
 
         public Window_NecroUndead(Pawn owner)
         {
@@ -113,6 +113,20 @@ namespace TorannMagic.Hud
                 bool target = !FleshActions.AnyOwnedAutoDevour(owner);
                 FleshActions.SetAllAutoDevour(owner, target);
             }
+            bx += btnW + 8f;
+            Pawn planSource = undead.Count > 0 ? FleshActions.FirstOwnedUndeadWithPlan(owner) : null;
+            if (planSource != null)
+            {
+                var sourcePlan = FleshRepository.TryGet(planSource);
+                int planSteps = sourcePlan?.AutoLevelPlan.Count ?? 0;
+                Rect applyPlanRect = new Rect(bx, y, Mathf.Min(210f, Mathf.Max(140f, inRect.xMax - bx)), 26f);
+                TooltipHandler.TipRegion(applyPlanRect, "TM_Flesh_PlanBulkDesc".Translate(planSource.LabelShortCap, planSteps));
+                if (Widgets.ButtonText(applyPlanRect, "TM_Flesh_PlanApplyAll".Translate()))
+                {
+                    int updated = FleshActions.ApplyPlanToAllOwned(planSource);
+                    Messages.Message("TM_Flesh_PlanAppliedAll".Translate(updated), MessageTypeDefOf.NeutralEvent, false);
+                }
+            }
             y += 34f;
 
             Widgets.DrawLineHorizontal(inRect.x, y, inRect.width);
@@ -154,10 +168,10 @@ namespace TorannMagic.Hud
                 string kindTag = u.RaceProps?.Animal == true ? "TM_NecroUndead_Animal".Translate().ToString() : "TM_NecroUndead_Humanoid".Translate().ToString();
                 float weight = Need_Mana.GetSingleUndeadUpkeepWeight(u);
                 string title = $"{u.LabelShortCap}  ({kindTag}, HP {hp:P0}, w:{weight:0.#})";
-                Widgets.Label(new Rect(row.x + 46f, row.y + 3f, row.width - 335f, 20f), title);
+                Widgets.Label(new Rect(row.x + 46f, row.y + 3f, row.width - 420f, 20f), title);
                 GUI.color = new Color(0.72f, 0.76f, 0.80f);
                 Text.Font = GameFont.Tiny;
-                Widgets.Label(new Rect(row.x + 46f, row.y + 23f, row.width - 335f, 18f), status);
+                Widgets.Label(new Rect(row.x + 46f, row.y + 23f, row.width - 420f, 18f), status);
                 Text.Font = GameFont.Small;
                 GUI.color = Color.white;
 
@@ -190,6 +204,14 @@ namespace TorannMagic.Hud
                         bool dev = progress.AutoDevour;
                         Widgets.CheckboxLabeled(new Rect(ax, row.y + 10f, 52f, 24f), "TM_NecroUndead_Eat".Translate(), ref dev);
                         if (dev != progress.AutoDevour) FleshActions.SetAutoDevour(u, dev);
+
+                        ax -= 80f;
+                        int pCount = progress.AutoLevelPlan.Count;
+                        string planLabel = pCount > 0 ? "TM_Flesh_PlanRowButtonCount".Translate(pCount).ToString() : "TM_Flesh_PlanRowButton".Translate().ToString();
+                        if (Widgets.ButtonText(new Rect(ax, row.y + 8f, 76f, 28f), planLabel))
+                        {
+                            FleshPresentation.Open(u, true);
+                        }
                     }
                 }
 

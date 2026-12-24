@@ -73,4 +73,18 @@
   <TM_Flesh_SummaryFree>Содержание нежити по мане: отключено или бесплатно.</TM_Flesh_SummaryFree>
   <TM_Flesh_SummaryCapacity>Содержание по мане: {0} (чистый реген: +{1}) — можно содержать ещё ~{2} гуманоидной нежити (всего ~{3}, или ~{4} боевой мощи животных).</TM_Flesh_SummaryCapacity>
   <TM_Flesh_SummaryOverload>Содержание по мане: {0} (чистый реген: {1}) — лимит регенерации превышен примерно на ~{2} гуманоидной нежити (мана убывает).</TM_Flesh_SummaryOverload>
+  <TM_Flesh_PlanMode>План прокачки</TM_Flesh_PlanMode>
+  <TM_Flesh_PlanModeCount>План прокачки [{0}]</TM_Flesh_PlanModeCount>
+  <TM_Flesh_PlanAdd>+1 в план</TM_Flesh_PlanAdd>
+  <TM_Flesh_PlanRemove>-1</TM_Flesh_PlanRemove>
+  <TM_Flesh_PlanCardBadge>+{0} в плане ({1})</TM_Flesh_PlanCardBadge>
+  <TM_Flesh_PlanApplyNow>Применить сейчас</TM_Flesh_PlanApplyNow>
+  <TM_Flesh_PlanApplyAll>Применить план ко всем</TM_Flesh_PlanApplyAll>
+  <TM_Flesh_PlanApplyAllDesc>Скопировать очередь прокачки этой нежити всей поднятой нежити того же некроманта (с учётом оставшихся рангов) и сразу потратить доступные очки навыков.</TM_Flesh_PlanApplyAllDesc>
+  <TM_Flesh_PlanAppliedAll>План прокачки применён к {0} ед. нежити.</TM_Flesh_PlanAppliedAll>
+  <TM_Flesh_PlanClear>Очистить план</TM_Flesh_PlanClear>
+  <TM_Flesh_PlanHint>Шаги очереди тратятся автоматически по порядку при каждом повышении уровня. Пир плоти ждёт, пока все остальные навыки не достигнут максимума.</TM_Flesh_PlanHint>
+  <TM_Flesh_PlanRowButton>План</TM_Flesh_PlanRowButton>
+  <TM_Flesh_PlanRowButtonCount>План [{0}]</TM_Flesh_PlanRowButtonCount>
+  <TM_Flesh_PlanBulkDesc>Скопировать план прокачки {0} ({1} шагов) всей нежити этого некроманта и сразу потратить доступные очки навыков.</TM_Flesh_PlanBulkDesc>
 </LanguageData>

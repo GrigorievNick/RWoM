@@ -32,19 +32,70 @@ namespace TorannMagic.FleshDevelopment
             return null;
         }
         public static bool CanActivate(Pawn pawn, FleshSkill skill) => Rejection(pawn, skill) == null;
+        public static bool CanControl(Pawn pawn) => pawn != null && !pawn.Dead && pawn.Faction?.IsPlayer == true && FleshRepository.IsRaisedUndead(pawn);
         public static void Upgrade(Pawn pawn, FleshSkill skill)
         {
-            if (pawn != null && !pawn.Dead && pawn.Faction?.IsPlayer == true && FleshRepository.IsRaisedUndead(pawn) && FleshRepository.TryGet(pawn)?.TryUpgrade(skill) == true) FleshHealth.Sync(pawn);
+            if (CanControl(pawn) && FleshRepository.TryGet(pawn)?.TryUpgrade(skill) == true) FleshHealth.Sync(pawn);
+        }
+        public static bool QueuePlanStep(Pawn pawn, FleshSkill skill)
+            => CanControl(pawn) && FleshRepository.TryGet(pawn)?.TryQueuePlan(skill) == true;
+        public static bool RemoveLastPlanStep(Pawn pawn, FleshSkill skill)
+            => CanControl(pawn) && FleshRepository.TryGet(pawn)?.TryRemoveLastPlanned(skill) == true;
+        public static void ClearPlan(Pawn pawn)
+        {
+            if (CanControl(pawn)) FleshRepository.TryGet(pawn)?.ClearPlan();
+        }
+        public static int ApplyPlanNow(Pawn pawn)
+        {
+            if (!CanControl(pawn)) return 0;
+            var data = FleshRepository.TryGet(pawn);
+            if (data == null) return 0;
+            int applied = data.ApplyPlanSteps();
+            if (applied > 0) FleshHealth.Sync(pawn);
+            return applied;
+        }
+        public static Pawn FirstOwnedUndeadWithPlan(Pawn owner)
+        {
+            if (owner == null || owner.Dead || owner.Faction?.IsPlayer != true) return null;
+            foreach (Pawn pawn in FleshRepository.AliveOwnedConstructs(owner, true))
+            {
+                if (!CanControl(pawn)) continue;
+                var data = FleshRepository.TryGet(pawn);
+                if (data != null && data.AutoLevelPlan.Count > 0) return pawn;
+            }
+            return null;
+        }
+        public static int ApplyPlanToAllOwned(Pawn sourceUndead)
+        {
+            if (!CanControl(sourceUndead)) return 0;
+            var source = FleshRepository.TryGet(sourceUndead);
+            if (source == null || source.AutoLevelPlan.Count == 0) return 0;
+            var owner = FleshRepository.Owner(sourceUndead);
+            if (owner == null || owner.Dead || owner.Faction?.IsPlayer != true) return 0;
+            int updated = 0;
+            foreach (Pawn target in FleshRepository.AliveOwnedConstructs(owner, true))
+            {
+                if (!CanControl(target)) continue;
+                var data = FleshRepository.TryGet(target);
+                if (data == null) continue;
+                if (!ReferenceEquals(target, sourceUndead))
+                    data.CopyPlanFrom(source);
+                int applied = data.ApplyPlanSteps();
+                if (applied > 0) FleshHealth.Sync(target);
+                updated++;
+            }
+            return updated;
         }
         public static void DebugLevelUp(Pawn pawn)
         {
             // MP replays debug commands under the issuing player's god-mode context.
             if (!DebugSettings.godMode) return;
-            if (pawn == null || pawn.Dead || pawn.Faction?.IsPlayer != true || !FleshRepository.IsRaisedUndead(pawn)) return;
+            if (!CanControl(pawn)) return;
             var data = FleshRepository.TryGet(pawn);
             if (data == null || data.Level == int.MaxValue || data.SkillPoints == int.MaxValue) return;
             data.Level++;
             data.SkillPoints++;
+            data.ApplyPlanSteps();
             FleshHealth.Sync(pawn);
         }
         public static bool TryActivate(Pawn pawn, FleshSkill skill)

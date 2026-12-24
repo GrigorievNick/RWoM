@@ -73,4 +73,18 @@
   <TM_Flesh_SummaryFree>Undead mana upkeep: disabled or free.</TM_Flesh_SummaryFree>
   <TM_Flesh_SummaryCapacity>Mana upkeep: {0} (net regen: +{1}) — can sustain ~{2} more humanoid undead (~{3} total, or ~{4} animal combat power).</TM_Flesh_SummaryCapacity>
   <TM_Flesh_SummaryOverload>Mana upkeep: {0} (net regen: {1}) — over sustainable regen by ~{2} humanoid undead (mana is draining).</TM_Flesh_SummaryOverload>
+  <TM_Flesh_PlanMode>Plan levels</TM_Flesh_PlanMode>
+  <TM_Flesh_PlanModeCount>Plan levels [{0}]</TM_Flesh_PlanModeCount>
+  <TM_Flesh_PlanAdd>+1 to plan</TM_Flesh_PlanAdd>
+  <TM_Flesh_PlanRemove>-1</TM_Flesh_PlanRemove>
+  <TM_Flesh_PlanCardBadge>+{0} planned ({1})</TM_Flesh_PlanCardBadge>
+  <TM_Flesh_PlanApplyNow>Apply now</TM_Flesh_PlanApplyNow>
+  <TM_Flesh_PlanApplyAll>Apply plan to all</TM_Flesh_PlanApplyAll>
+  <TM_Flesh_PlanApplyAllDesc>Copy this undead's queued level plan to every raised undead owned by the same necromancer, clamping to each undead's remaining rank caps and spending any available skill points.</TM_Flesh_PlanApplyAllDesc>
+  <TM_Flesh_PlanAppliedAll>Level plan applied to {0} undead.</TM_Flesh_PlanAppliedAll>
+  <TM_Flesh_PlanClear>Clear plan</TM_Flesh_PlanClear>
+  <TM_Flesh_PlanHint>Queued steps are spent automatically in order whenever this undead levels up. Feast waits until all other skills reach max rank.</TM_Flesh_PlanHint>
+  <TM_Flesh_PlanRowButton>Plan</TM_Flesh_PlanRowButton>
+  <TM_Flesh_PlanRowButtonCount>Plan [{0}]</TM_Flesh_PlanRowButtonCount>
+  <TM_Flesh_PlanBulkDesc>Copy {0}'s level plan ({1} steps) to all undead owned by this necromancer and spend any available skill points.</TM_Flesh_PlanBulkDesc>
 </LanguageData>

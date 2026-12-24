@@ -73,4 +73,18 @@
   <TM_Flesh_SummaryFree>Утримання нежиті за маною: вимкнено або безкоштовне.</TM_Flesh_SummaryFree>
   <TM_Flesh_SummaryCapacity>Утримання за маною: {0} (чистий реген: +{1}) — можна утримувати ще ~{2} гуманоїдної нежиті (усього ~{3}, або ~{4} бойової міці тварин).</TM_Flesh_SummaryCapacity>
   <TM_Flesh_SummaryOverload>Утримання за маною: {0} (чистий реген: {1}) — ліміт регенерації перевищено приблизно на ~{2} гуманоїдної нежиті (мана спадає).</TM_Flesh_SummaryOverload>
+  <TM_Flesh_PlanMode>План прокачування</TM_Flesh_PlanMode>
+  <TM_Flesh_PlanModeCount>План прокачування [{0}]</TM_Flesh_PlanModeCount>
+  <TM_Flesh_PlanAdd>+1 у план</TM_Flesh_PlanAdd>
+  <TM_Flesh_PlanRemove>-1</TM_Flesh_PlanRemove>
+  <TM_Flesh_PlanCardBadge>+{0} у плані ({1})</TM_Flesh_PlanCardBadge>
+  <TM_Flesh_PlanApplyNow>Застосувати зараз</TM_Flesh_PlanApplyNow>
+  <TM_Flesh_PlanApplyAll>Застосувати план до всіх</TM_Flesh_PlanApplyAll>
+  <TM_Flesh_PlanApplyAllDesc>Скопіювати чергу прокачування цієї нежиті всій піднятій нежиті того самого некроманта (з урахуванням доступних рангів) і одразу витратити вільні очки навичок.</TM_Flesh_PlanApplyAllDesc>
+  <TM_Flesh_PlanAppliedAll>План прокачування застосовано до {0} од. нежиті.</TM_Flesh_PlanAppliedAll>
+  <TM_Flesh_PlanClear>Очистити план</TM_Flesh_PlanClear>
+  <TM_Flesh_PlanHint>Кроки черги витрачаються автоматично по черзі під час кожного підвищення рівня. Бенкет плоті чекає, поки всі інші навички не досягнуть максимуму.</TM_Flesh_PlanHint>
+  <TM_Flesh_PlanRowButton>План</TM_Flesh_PlanRowButton>
+  <TM_Flesh_PlanRowButtonCount>План [{0}]</TM_Flesh_PlanRowButtonCount>
+  <TM_Flesh_PlanBulkDesc>Скопіювати план прокачування {0} ({1} кроків) всій нежиті цього некроманта й одразу витратити вільні очки навичок.</TM_Flesh_PlanBulkDesc>
 </LanguageData>

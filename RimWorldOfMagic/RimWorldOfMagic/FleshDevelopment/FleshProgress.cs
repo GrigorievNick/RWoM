@@ -18,6 +18,9 @@ namespace TorannMagic.FleshDevelopment
         public bool FeastRage;
         private Dictionary<FleshSkill, int> ranks = new Dictionary<FleshSkill, int>();
         private Dictionary<FleshSkill, int> readyTicks = new Dictionary<FleshSkill, int>();
+        private List<FleshSkill> autoLevelPlan = new List<FleshSkill>();
+
+        public IReadOnlyList<FleshSkill> AutoLevelPlan => autoLevelPlan ?? (IReadOnlyList<FleshSkill>)Array.Empty<FleshSkill>();
 
         public static int MaxRank(FleshSkill skill)
         {
@@ -44,12 +47,147 @@ namespace TorannMagic.FleshDevelopment
             }
         }
 
-        public bool TryUpgrade(FleshSkill skill)
+        public int PlannedCount(FleshSkill skill)
+        {
+            if (autoLevelPlan == null) return 0;
+            int count = 0;
+            for (int i = 0; i < autoLevelPlan.Count; i++)
+                if (autoLevelPlan[i] == skill) count++;
+            return count;
+        }
+
+        public string PlanStepsText(FleshSkill skill)
+        {
+            if (autoLevelPlan == null || autoLevelPlan.Count == 0) return string.Empty;
+            var parts = new List<string>();
+            for (int i = 0; i < autoLevelPlan.Count; i++)
+            {
+                if (autoLevelPlan[i] == skill)
+                {
+                    if (parts.Count >= 4) { parts.Add("..."); break; }
+                    parts.Add("#" + (i + 1));
+                }
+            }
+            return string.Join(", ", parts);
+        }
+
+        public int RemainingRankCapacity(FleshSkill skill)
+            => Math.Max(0, MaxRank(skill) - GetRank(skill) - PlannedCount(skill));
+
+        public bool CanQueuePlan(FleshSkill skill)
+            => Enum.IsDefined(typeof(FleshSkill), skill) && MaxRank(skill) > 0 && RemainingRankCapacity(skill) > 0;
+
+        public bool TryQueuePlan(FleshSkill skill)
+        {
+            if (!CanQueuePlan(skill)) return false;
+            if (autoLevelPlan == null) autoLevelPlan = new List<FleshSkill>();
+            autoLevelPlan.Add(skill);
+            return true;
+        }
+
+        public bool TryRemoveLastPlanned(FleshSkill skill)
+        {
+            if (autoLevelPlan == null) return false;
+            for (int i = autoLevelPlan.Count - 1; i >= 0; i--)
+            {
+                if (autoLevelPlan[i] == skill)
+                {
+                    autoLevelPlan.RemoveAt(i);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public void ClearPlan() => autoLevelPlan?.Clear();
+
+        public int CopyPlanFrom(FleshProgress source)
+        {
+            if (source == null || ReferenceEquals(source, this)) return 0;
+            if (autoLevelPlan == null) autoLevelPlan = new List<FleshSkill>();
+            else autoLevelPlan.Clear();
+            if (source.autoLevelPlan == null || source.autoLevelPlan.Count == 0) return 0;
+            int copied = 0;
+            for (int i = 0; i < source.autoLevelPlan.Count; i++)
+            {
+                FleshSkill skill = source.autoLevelPlan[i];
+                if (CanQueuePlan(skill))
+                {
+                    autoLevelPlan.Add(skill);
+                    copied++;
+                }
+            }
+            return copied;
+        }
+
+        public void SanitizePlan()
+        {
+            if (autoLevelPlan == null)
+            {
+                autoLevelPlan = new List<FleshSkill>();
+                return;
+            }
+            var seen = new Dictionary<FleshSkill, int>();
+            var cleaned = new List<FleshSkill>(autoLevelPlan.Count);
+            for (int i = 0; i < autoLevelPlan.Count; i++)
+            {
+                FleshSkill skill = autoLevelPlan[i];
+                if (!Enum.IsDefined(typeof(FleshSkill), skill)) continue;
+                int cap = MaxRank(skill);
+                if (cap <= 0) continue;
+                int available = cap - GetRank(skill);
+                seen.TryGetValue(skill, out int used);
+                if (used >= available) continue;
+                seen[skill] = used + 1;
+                cleaned.Add(skill);
+            }
+            autoLevelPlan = cleaned;
+        }
+
+        public int ApplyPlanSteps()
+        {
+            if (autoLevelPlan == null || autoLevelPlan.Count == 0 || SkillPoints <= 0) return 0;
+            int applied = 0;
+            while (SkillPoints > 0 && autoLevelPlan.Count > 0)
+            {
+                bool progressed = false;
+                for (int i = 0; i < autoLevelPlan.Count; i++)
+                {
+                    FleshSkill skill = autoLevelPlan[i];
+                    if (!Enum.IsDefined(typeof(FleshSkill), skill) || MaxRank(skill) == 0 || GetRank(skill) >= MaxRank(skill))
+                    {
+                        autoLevelPlan.RemoveAt(i);
+                        i--;
+                        continue;
+                    }
+                    if (skill == FleshSkill.Feast && !CanUnlockFeast)
+                        continue;
+                    if (TryUpgradeCore(skill))
+                    {
+                        autoLevelPlan.RemoveAt(i);
+                        applied++;
+                        progressed = true;
+                        break; // Restart from front so newly unlocked Feast applies immediately in FIFO order.
+                    }
+                }
+                if (!progressed) break;
+            }
+            return applied;
+        }
+
+        private bool TryUpgradeCore(FleshSkill skill)
         {
             if (SkillPoints <= 0 || MaxRank(skill) == 0 || GetRank(skill) >= MaxRank(skill) || (skill == FleshSkill.Feast && !CanUnlockFeast)) return false;
             if (ranks == null) ranks = new Dictionary<FleshSkill, int>();
             ranks[skill] = GetRank(skill) + 1;
             SkillPoints--;
+            return true;
+        }
+
+        public bool TryUpgrade(FleshSkill skill)
+        {
+            if (!TryUpgradeCore(skill)) return false;
+            if (autoLevelPlan != null && autoLevelPlan.Count > 0) SanitizePlan();
             return true;
         }
 
@@ -63,6 +201,8 @@ namespace TorannMagic.FleshDevelopment
                 Level++;
                 SkillPoints++;
             }
+            if (SkillPoints > 0 && autoLevelPlan != null && autoLevelPlan.Count > 0)
+                ApplyPlanSteps();
         }
 
         public void AddThirst(float amount)
@@ -96,6 +236,8 @@ namespace TorannMagic.FleshDevelopment
             Scribe_Values.Look(ref FeastRage, "feastRage");
             Scribe_Collections.Look(ref ranks, "ranks", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref readyTicks, "readyTicks", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref autoLevelPlan, "autoLevelPlan", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) SanitizePlan();
         }
     }
 }

@@ -73,4 +73,18 @@
   <TM_Flesh_SummaryFree>Manutenção de mana de mortos-vivos: desativada ou gratuita.</TM_Flesh_SummaryFree>
   <TM_Flesh_SummaryCapacity>Manutenção de mana: {0} (regen. líquida: +{1}) — pode sustentar mais ~{2} mortos-vivos humanoides (~{3} no total, ou ~{4} de poder de combate animal).</TM_Flesh_SummaryCapacity>
   <TM_Flesh_SummaryOverload>Manutenção de mana: {0} (regen. líquida: {1}) — acima da regeneração sustentável em ~{2} mortos-vivos humanoides (a mana está drenando).</TM_Flesh_SummaryOverload>
+  <TM_Flesh_PlanMode>Planejar níveis</TM_Flesh_PlanMode>
+  <TM_Flesh_PlanModeCount>Planejar níveis [{0}]</TM_Flesh_PlanModeCount>
+  <TM_Flesh_PlanAdd>+1 ao plano</TM_Flesh_PlanAdd>
+  <TM_Flesh_PlanRemove>-1</TM_Flesh_PlanRemove>
+  <TM_Flesh_PlanCardBadge>+{0} planejado ({1})</TM_Flesh_PlanCardBadge>
+  <TM_Flesh_PlanApplyNow>Aplicar agora</TM_Flesh_PlanApplyNow>
+  <TM_Flesh_PlanApplyAll>Aplicar plano a todos</TM_Flesh_PlanApplyAll>
+  <TM_Flesh_PlanApplyAllDesc>Copiar a fila de níveis deste morto-vivo para todos os mortos-vivos erguidos pelo mesmo necromante, ajustando aos limites restantes de cada um e gastando pontos de habilidade disponíveis.</TM_Flesh_PlanApplyAllDesc>
+  <TM_Flesh_PlanAppliedAll>Plano de níveis aplicado a {0} mortos-vivos.</TM_Flesh_PlanAppliedAll>
+  <TM_Flesh_PlanClear>Limpar plano</TM_Flesh_PlanClear>
+  <TM_Flesh_PlanHint>Os passos na fila são gastos automaticamente em ordem sempre que este morto-vivo sobe de nível. O Banquete aguarda até que todas as outras habilidades atinjam o nível máximo.</TM_Flesh_PlanHint>
+  <TM_Flesh_PlanRowButton>Plano</TM_Flesh_PlanRowButton>
+  <TM_Flesh_PlanRowButtonCount>Plano [{0}]</TM_Flesh_PlanRowButtonCount>
+  <TM_Flesh_PlanBulkDesc>Copiar o plano de níveis de {0} ({1} passos) para todos os mortos-vivos deste necromante e gastar pontos de habilidade disponíveis.</TM_Flesh_PlanBulkDesc>
 </LanguageData>
