@@ -66,7 +66,7 @@ DLCs are only required for features that specifically use them (e.g., Odyssey fo
 - `tests/` — headless regression test suite (`tests/run-regression-tests.ps1`).
 - `docs/` — release versioning metadata, changelogs, and technical documentation.
 - `TorannMagic.Core/` & `TorannMagic.Integrations/` — independent nested Git repositories mirrored here as ordinary file snapshots (see `docs/releases/repositories.json`).
-- `RWOM-Race-Support/` — companion addon linked as a Git submodule (`git submodule update --init`).
+- `RWOM-Aether-Appliance/`, `RWOM-Aether-Realms/`, `RWOM-Aether-Crystalloid/`, `RWOM-Race-Support/` — companion addons linked as Git submodules (`git submodule update --init`).
 
 ---
 

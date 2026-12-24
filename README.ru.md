@@ -66,7 +66,7 @@ DLC нужны только для связанных с ними функций
 - `tests/` — набор регрессионных тестов (`tests/run-regression-tests.ps1`).
 - `docs/` — метаданные версий, чейнджлоги и техническая документация.
 - `TorannMagic.Core/` и `TorannMagic.Integrations/` — независимые вложенные Git-репозитории, отслеживаемые здесь как обычные снапшоты файлов (см. `docs/releases/repositories.json`).
-- `RWOM-Race-Support/` — аддон, подключённый как Git submodule (`git submodule update --init`).
+- `RWOM-Aether-Appliance/`, `RWOM-Aether-Realms/`, `RWOM-Aether-Crystalloid/`, `RWOM-Race-Support/` — аддоны, подключённые как Git submodules (`git submodule update --init`).
 
 ---
 

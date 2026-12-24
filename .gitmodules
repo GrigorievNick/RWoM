@@ -1,3 +1,12 @@
 [submodule "RWOM-Race-Support"]
 	path = RWOM-Race-Support
 	url = https://github.com/kelnmaari/RWOM-Race-Support.git
+[submodule "RWOM-Aether-Appliance"]
+	path = RWOM-Aether-Appliance
+	url = https://github.com/kelnmaari/RWOM-Aether-Appliance.git
+[submodule "RWOM-Aether-Realms"]
+	path = RWOM-Aether-Realms
+	url = https://github.com/kelnmaari/RWOM-Aether-Realms.git
+[submodule "RWOM-Aether-Crystalloid"]
+	path = RWOM-Aether-Crystalloid
+	url = https://github.com/kelnmaari/RWOM-Aether-Crystalloid.git
