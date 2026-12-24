@@ -4,5 +4,6 @@
   <!-- Medieval mecha golem option (Settings > World & Events > Advanced Matrix Editors) -->
   <TM_MechaGolemMedievalResearch>中世メカゴーレム（再起動が必要）</TM_MechaGolemMedievalResearch>
   <TM_MechaGolemMedievalResearchDesc>オフ（既定）：メカゴーレムは通常の Rim of Magic と同じく産業時代で、「機械加工」、機械加工台、コンポーネントが必要です。\n\nオン：中世のコロニーでも研究、製作、強化ができます。研究は中世時代になり、「機械加工」の代わりに「鍛冶」が必要です。休眠状態のゴーレムは鍛冶台で、Outland 導入時はその鍛冶炉で製作します。本体、修理、エネルギー強化、シャード、コア、消火装置のコンポーネントは、スチールと未精製のマジサイトに置き換わります。ガトリング砲と採掘レーザーには引き続きコンポーネントが必要です。Medieval Overhaul と RWoM Integrations の併用時は、作業台と本体のコストは連携側が決めます。\n\n起動時に適用：変更後はゲームを再起動してください。</TM_MechaGolemMedievalResearchDesc>
+  <TM_MechaGolemMedievalResearchText>電気・機械工学とゴーレム製作技術を融合させ、機械仕掛けのゴーレムを創造する。メカゴーレムの製作には鍛冶道具があれば足り、精密工作機械は必要ない。</TM_MechaGolemMedievalResearchText>
 
 </LanguageData>

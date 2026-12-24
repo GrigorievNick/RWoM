@@ -4,5 +4,6 @@
   <!-- Medieval mecha golem option (Settings > World & Events > Advanced Matrix Editors) -->
   <TM_MechaGolemMedievalResearch>Orta Çağ meka golemi (yeniden başlatma gerekir)</TM_MechaGolemMedievalResearch>
   <TM_MechaGolemMedievalResearchDesc>Kapalı (varsayılan): meka golem, normal Rim of Magic gibi Endüstriyel seviyededir. İşleme (Machining), işleme tezgâhı ve bileşen gerektirir.\n\nAçık: Orta Çağ kolonisi onu araştırabilir, yapabilir ve geliştirebilir. Araştırmaları Orta Çağ seviyesine geçer ve İşleme yerine Demircilik (Smithing) gerektirir. Uyuyan golem demirci tezgâhında, Outland kuruluysa onun demirci ocağında yapılır. Golemin kendisinde, onarımında, enerji geliştirmelerinde, parçalarında (shard), çekirdeklerinde ve söndürücüsünde bileşenlerin yerini çelik ve ham magicyte alır. Gatling topu ve maden lazeri hâlâ bileşen gerektirir. Medieval Overhaul ve RWoM Integrations ile tezgâhı ve golem maliyetini bu uyarlayıcı belirler.\n\nBaşlangıçta uygulanır: değiştirdikten sonra oyunu yeniden başlatın.</TM_MechaGolemMedievalResearchDesc>
+  <TM_MechaGolemMedievalResearchText>Robotik bir golem yaratmak için elektrik ve makine mühendisliğini golem zanaatıyla birleştirir. Meka golemi yapmak için makine tezgâhı olmadan demirci aletlerinin yeterli olması beklenir.</TM_MechaGolemMedievalResearchText>
 
 </LanguageData>

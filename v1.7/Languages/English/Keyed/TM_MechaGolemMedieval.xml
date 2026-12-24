@@ -4,5 +4,6 @@
   <!-- Medieval mecha golem option (Settings > World & Events > Advanced Matrix Editors) -->
   <TM_MechaGolemMedievalResearch>Medieval mecha golem (needs restart)</TM_MechaGolemMedievalResearch>
   <TM_MechaGolemMedievalResearchDesc>Off (default): the mecha golem is Industrial, as in plain Rim of Magic. It needs Machining, a machining table and components.\n\nOn: a medieval colony can research, build and upgrade it. Its research becomes Medieval and needs Smithing instead of Machining. The dormant golem is made at a smithy, or at the Outland forge if that mod is installed. Steel and raw magicyte replace the components in the golem, its repair, energy upgrades, shards, cores and extinguisher. The gatling cannon and mining laser still need components. With Medieval Overhaul and RWoM Integrations, the bench and golem cost come from that adapter.\n\nApplied at startup: restart the game after changing it.</TM_MechaGolemMedievalResearchDesc>
+  <TM_MechaGolemMedievalResearchText>Combines electrical and mechanical engineering with golem craft to create a robotic golem. Smithing tools are expected to be enough to craft the mecha golem, without a machine table.</TM_MechaGolemMedievalResearchText>
 
 </LanguageData>

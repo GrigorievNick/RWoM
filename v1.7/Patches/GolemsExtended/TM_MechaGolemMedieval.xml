@@ -25,6 +25,16 @@
             <li>Smithing</li>
           </value>
         </li>
+        <!-- the description names a machine table -->
+        <li Class="PatchOperationAddModExtension">
+          <success>Always</success>
+          <xpath>Defs/ResearchProjectDef[defName="TM_MechaGolemRD"]</xpath>
+          <value>
+            <li Class="TorannMagic.ModOptions.KeyedDescription">
+              <key>TM_MechaGolemMedievalResearchText</key>
+            </li>
+          </value>
+        </li>
 
         <!-- 2. Bench and golem cost. With Medieval Overhaul, RWoM Integrations sets both. -->
         <li Class="TorannMagic.ModOptions.PatchOperationUnlessModsActive">

@@ -4,5 +4,6 @@
   <!-- Medieval mecha golem option (Settings > World & Events > Advanced Matrix Editors) -->
   <TM_MechaGolemMedievalResearch>Golem mecânico medieval (requer reinício)</TM_MechaGolemMedievalResearch>
   <TM_MechaGolemMedievalResearchDesc>Desligado (padrão): o golem mecânico é Industrial, como no Rim of Magic normal. Exige Usinagem, uma bancada de usinagem e componentes.\n\nLigado: uma colônia medieval pode pesquisá-lo, construí-lo e melhorá-lo. Suas pesquisas tornam-se Medievais e exigem Ferraria em vez de Usinagem. O golem adormecido é feito em uma ferraria, ou na forja de Outland se esse mod estiver instalado. Aço e magicita não refinada substituem os componentes no golem, no reparo, nas melhorias de energia, nos fragmentos, nos núcleos e no extintor. O canhão gatling e o laser de mineração ainda precisam de componentes. Com Medieval Overhaul e RWoM Integrations, esse adaptador define a bancada e o custo do golem.\n\nAplicado na inicialização: reinicie o jogo após alterar.</TM_MechaGolemMedievalResearchDesc>
+  <TM_MechaGolemMedievalResearchText>Combina engenharia elétrica e mecânica com a criação de golens para criar um golem robótico. Espera-se que as ferramentas de forja bastem para fabricar o golem mecânico, sem uma mesa de máquinas.</TM_MechaGolemMedievalResearchText>
 
 </LanguageData>
