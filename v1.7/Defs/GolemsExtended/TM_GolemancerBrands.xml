@@ -141,6 +141,9 @@ Brands are a semi-permanent form of magic that link two pawns. They need a const
       <texPath>Books/scroll_power</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemItemExtension" />
+    </modExtensions>
   </ThingDef>
 
 
@@ -284,6 +287,9 @@ Brands are a semi-permanent form of magic that link two pawns. They need a const
       <texPath>Books/scroll_power</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemItemExtension" />
+    </modExtensions>
   </ThingDef>
 
 </Defs>
