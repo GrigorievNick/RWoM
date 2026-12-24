@@ -72,7 +72,9 @@ namespace TorannMagic.Golems.Extended
         private bool StillRecharging(Pawn golem, CompGolem comp, float energy)
         {
             if (!recharging.Contains(golem.ThingID)) return false;
-            if (energy < Mathf.Min(comp.energyPctShouldRest + RechargeMargin, 1f)) return MasterCaravanLord(comp.pawnMaster) == null;
+            float rest = comp.energyPctShouldRest;
+            // above 98% it would leave again at once, however full it is
+            if (rest > 0.98f || energy < Mathf.Min(rest + RechargeMargin, 0.99f)) return MasterCaravanLord(comp.pawnMaster) == null;
             recharging.Remove(golem.ThingID);
             return false;
         }

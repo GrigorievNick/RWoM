@@ -17,7 +17,7 @@ internal static class GolemRechargeWakeTests
     {
         yield return new("GolemRechargeWake.StaysAsleepUntilRecharged", StaysAsleep);
         yield return new("GolemRechargeWake.OtherLowGolemsStillAnswer", OthersAnswer);
-        yield return new("GolemRechargeWake.FullRestLevelCanBeReached", FullRestLevel);
+        yield return new("GolemRechargeWake.RestLevelLimits", RestLevelLimits);
     }
 
     private static void StaysAsleep(RuntimeFixture fixture)
@@ -40,14 +40,23 @@ internal static class GolemRechargeWakeTests
         Check.Equal(false, world.WakesAt(.05f), "the minimum to activate still counts");
     }
 
-    private static void FullRestLevel(RuntimeFixture fixture)
+    private static void RestLevelLimits(RuntimeFixture fixture)
     {
         using var world = new World();
-        world.Comp.energyPctShouldRest = 1f;
+        world.Comp.energyPctShouldRest = .95f;
         world.Master.drafter.SetDrafted(true);
         world.GoRecharge(.5f);
         Check.Equal(false, world.WakesAt(.9f), "still recharging");
-        Check.Equal(true, world.WakesAt(1f), "a full golem answers");
+        Check.Equal(true, world.WakesAt(.9999f), "a golem that is almost full answers");
+
+        world.Comp.energyPctShouldRest = 1f;
+        world.GoRecharge(.9f);
+        Check.Equal(false, world.WakesAt(1f), "a golem that always wants to rest is not called back and forth");
+
+        using var never = new World();
+        never.Comp.energyPctShouldRest = 0f;
+        never.Master.drafter.SetDrafted(true);
+        Check.Equal(true, never.WakesAt(.11f), "rest level 0: only the minimum to activate counts");
     }
 
     private sealed class RechargeGiver : JobGiver_GolemGetEnergy
