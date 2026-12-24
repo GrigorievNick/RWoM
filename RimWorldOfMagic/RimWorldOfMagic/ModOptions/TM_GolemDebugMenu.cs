@@ -10,7 +10,8 @@ using Verse;
 
 namespace TorannMagic.ModOptions
 {
-    // Dev-mode menu for golem tests (Debug actions menu, "RWoM" category): materials, golems, buildings, items, upgrades
+    // Dev-mode menu for golem tests (Debug actions menu, "RWoM" category): materials, golems, buildings, items, upgrades.
+    // Test scripts open entries by their path of labels: keep the labels, and add new entries instead of renaming.
     public static class TM_GolemDebugMenu
     {
         [DebugAction("RWoM", "Golem test menu", allowedGameStates = AllowedGameStates.PlayingOnMap)]
@@ -20,28 +21,26 @@ namespace TorannMagic.ModOptions
             {
                 Menu("Spawn materials", () => new List<DebugActionNode>
                 {
-                    Menu("Golems", () => TM_GolemDebugContent.GolemStations().Where(TM_GolemDebugContent.HasCost)
-                        .Select(d => MaterialsNode(d, TM_GolemDebugContent.GolemLabel(d)))),
-                    Menu("Golem buildings", () => TM_GolemDebugContent.OtherBuildings().Where(TM_GolemDebugContent.HasCost)
-                        .Select(d => MaterialsNode(d, d.LabelCap))),
-                    Menu("Golem items", () => TM_GolemDebugContent.Items().Where(TM_GolemDebugContent.HasCost)
-                        .Select(d => MaterialsNode(d, d.LabelCap))),
-                    Menu("Upgrades and bills", () => TM_GolemDebugContent.GolemStations()
-                        .Select(d => Menu(TM_GolemDebugContent.GolemLabel(d), () => BillNodes(d)))),
+                    Menu("Golems", () => Named(TM_GolemDebugContent.GolemStations().Where(TM_GolemDebugContent.HasCost),
+                        TM_GolemDebugContent.GolemLabel, MaterialsNode)),
+                    Menu("Golem buildings", () => Named(TM_GolemDebugContent.OtherBuildings().Where(TM_GolemDebugContent.HasCost), LabelOf, MaterialsNode)),
+                    Menu("Golem items", () => Named(TM_GolemDebugContent.Items().Where(TM_GolemDebugContent.HasCost), LabelOf, MaterialsNode)),
+                    Menu("Upgrades and bills", () => Named(TM_GolemDebugContent.GolemStations(), TM_GolemDebugContent.GolemLabel,
+                        (label, d) => Menu(label, () => BillNodes(d)))),
                 }),
-                Menu("Spawn golem", () => TM_GolemDebugContent.GolemStations()
-                    .Select(d => PerStuff(TM_GolemDebugContent.GolemLabel(d), d, TM_GolemDebugContent.StuffsFor, (label, stuff) => Menu(label, () => GolemNodes(d, stuff))))),
+                Menu("Spawn golem", () => Named(TM_GolemDebugContent.GolemStations(), TM_GolemDebugContent.GolemLabel,
+                    (label, d) => PerStuff(label, d, TM_GolemDebugContent.StuffsFor, (l, stuff) => Menu(l, () => GolemNodes(d, stuff))))),
                 Menu("Spawn building", () => new List<DebugActionNode>
                 {
-                    Menu("Golem workstations", () => TM_GolemDebugContent.GolemStations().Select(BuildingNode)),
-                    Menu("Other golem buildings", () => TM_GolemDebugContent.OtherBuildings().Select(BuildingNode)),
+                    Menu("Golem workstations", () => Named(TM_GolemDebugContent.GolemStations(), LabelOf, BuildingNode)),
+                    Menu("Other golem buildings", () => Named(TM_GolemDebugContent.OtherBuildings(), LabelOf, BuildingNode)),
                 }),
-                Menu("Spawn item", () => TM_GolemDebugContent.Items().Select(ItemNode)),
+                Menu("Spawn item", () => Named(TM_GolemDebugContent.Items(), LabelOf, ItemNode)),
                 Menu("Tools", () => new List<DebugActionNode>
                 {
-                    Tool("Upgrade golem...", OpenUpgrades),
-                    Tool("Fill golem energy (a resting golem wakes when full)", FillEnergy),
-                    new DebugActionNode("Finish all golem research", DebugActionType.Action, () => Safe("research", FinishResearch)),
+                    Tool("Upgrade golem", OpenUpgrades),
+                    Tool("Fill golem energy", FillEnergy),
+                    new DebugActionNode("Finish golem research", DebugActionType.Action, () => Safe("research", FinishResearch)),
                 }),
             };
         }
@@ -60,22 +59,22 @@ namespace TorannMagic.ModOptions
                     {
                         list.Add(new DebugActionNode("(nothing here)", DebugActionType.Action, () => { }));
                     }
-                    MakeUnique(list);
                     return list;
                 }
             };
         }
 
-        // The game finds a node by its path of labels
-        private static void MakeUnique(List<DebugActionNode> list)
+        private static string LabelOf(Def def) => def.LabelCap.ToString();
+
+        // One node per def. The game finds a node by its path of labels, so defs with the same label also show their defName.
+        private static IEnumerable<DebugActionNode> Named<T>(IEnumerable<T> defs, Func<T, string> label, Func<string, T, DebugActionNode> node) where T : Def
         {
-            var seen = new HashSet<string>();
-            foreach (DebugActionNode n in list)
+            foreach (IGrouping<string, T> group in defs.GroupBy(d => label(d).Replace('\\', '/')).ToList())
             {
-                string label = n.label;
-                for (int i = 2; !seen.Add(n.label); i++)
+                bool shared = group.Count() > 1;
+                foreach (T def in group)
                 {
-                    n.label = label + " (" + i + ")";
+                    yield return node(shared ? group.Key + " [" + def.defName + "]" : group.Key, def);
                 }
             }
         }
@@ -97,7 +96,7 @@ namespace TorannMagic.ModOptions
         private static DebugActionNode PerStuff(string label, ThingDef def, Func<ThingDef, List<ThingDef>> stuffs, Func<string, ThingDef, DebugActionNode> node)
         {
             return def.MadeFromStuff
-                ? Menu(label, () => stuffs(def).Select(s => node(s.LabelCap, s)))
+                ? Menu(label, () => Named(stuffs(def), LabelOf, node))
                 : node(label, null);
         }
 
@@ -116,7 +115,7 @@ namespace TorannMagic.ModOptions
 
         // Materials
 
-        private static DebugActionNode MaterialsNode(ThingDef def, string label)
+        private static DebugActionNode MaterialsNode(string label, ThingDef def)
         {
             if (TM_GolemDebugContent.FromArchitect(def))
             {
@@ -126,7 +125,7 @@ namespace TorannMagic.ModOptions
             List<RecipeDef> recipes = TM_GolemDebugContent.RecipesMaking(def);
             return recipes.Count == 1
                 ? RecipeNode(label, def, recipes[0])
-                : Menu(label, () => recipes.Select(r => RecipeNode(r.LabelCap, def, r)));
+                : Menu(label, () => Named(recipes, LabelOf, (l, r) => RecipeNode(l, def, r)));
         }
 
         private static DebugActionNode RecipeNode(string label, ThingDef product, RecipeDef recipe)
@@ -154,15 +153,19 @@ namespace TorannMagic.ModOptions
                     }
                 });
             }
-            foreach (RecipeDef recipe in TM_GolemDebugContent.BillsOf(station))
+            foreach (DebugActionNode n in Named(TM_GolemDebugContent.BillsOf(station), LabelOf, (label, r) => BillNode(label, r, 1)))
             {
-                yield return CostTool(recipe.LabelCap, cost => TM_GolemDebugContent.AddRecipeCost(cost, recipe, null, 1));
-                int max = upgrades.FirstOrDefault(u => u.recipe == recipe)?.maxLevel ?? 1;
-                if (max > 1)
-                {
-                    yield return CostTool(recipe.LabelCap + " x" + max, cost => TM_GolemDebugContent.AddRecipeCost(cost, recipe, null, max));
-                }
+                yield return n;
             }
+            foreach (DebugActionNode n in Named(priced.Where(u => u.maxLevel > 1), u => LabelOf(u.recipe) + ", every level", (label, u) => BillNode(label, u.recipe, u.maxLevel)))
+            {
+                yield return n;
+            }
+        }
+
+        private static DebugActionNode BillNode(string label, RecipeDef recipe, int times)
+        {
+            return CostTool(label, cost => TM_GolemDebugContent.AddRecipeCost(cost, recipe, null, times));
         }
 
         private static DebugActionNode CostTool(string label, Action<Dictionary<ThingDef, int>> fill)
@@ -196,23 +199,23 @@ namespace TorannMagic.ModOptions
             });
         }
 
-        private static DebugActionNode BuildingNode(ThingDef def)
+        private static DebugActionNode BuildingNode(string label, ThingDef def)
         {
-            return PerStuff(def.LabelCap, def, TM_GolemDebugContent.StuffsFor,
-                (label, stuff) => Tool(label, (map, c) => TM_GolemDebugSpawner.Building(def, stuff, map, c)));
+            return PerStuff(label, def, TM_GolemDebugContent.StuffsFor,
+                (l, stuff) => Tool(l, (map, c) => TM_GolemDebugSpawner.Building(def, stuff, map, c)));
         }
 
-        private static DebugActionNode ItemNode(ThingDef def)
+        private static DebugActionNode ItemNode(string label, ThingDef def)
         {
             if (def.MadeFromStuff || def.stackLimit <= 1)
             {
-                return PerStuff(def.LabelCap, def, TM_GolemDebugContent.StuffsFor,
-                    (label, stuff) => Tool(label, (map, c) => TM_GolemDebugSpawner.Drop(def, stuff, 1, map, c)));
+                return PerStuff(label, def, TM_GolemDebugContent.StuffsFor,
+                    (l, stuff) => Tool(l, (map, c) => TM_GolemDebugSpawner.Drop(def, stuff, 1, map, c)));
             }
-            return Menu(def.LabelCap, () => new List<DebugActionNode>
+            return Menu(label, () => new List<DebugActionNode>
             {
-                Tool("1", (map, c) => TM_GolemDebugSpawner.Drop(def, null, 1, map, c)),
-                Tool("Full stack (" + def.stackLimit + ")", (map, c) => TM_GolemDebugSpawner.Drop(def, null, def.stackLimit, map, c)),
+                Tool("One", (map, c) => TM_GolemDebugSpawner.Drop(def, null, 1, map, c)),
+                Tool("Full stack", (map, c) => TM_GolemDebugSpawner.Drop(def, null, def.stackLimit, map, c)),
             });
         }
 
