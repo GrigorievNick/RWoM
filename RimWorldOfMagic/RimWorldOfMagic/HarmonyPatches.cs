@@ -8451,6 +8451,23 @@ namespace TorannMagic
             }
         }
 
+        [HarmonyPatch(typeof(ColonistBar), "CheckRecacheEntries")]
+        public static class ColonistBar_CheckRecacheEntries_UndeadScope_Patch
+        {
+            [ThreadStatic]
+            internal static bool InColonistBarRecache;
+
+            public static void Prefix()
+            {
+                InColonistBarRecache = true;
+            }
+
+            public static void Finalizer()
+            {
+                InColonistBarRecache = false;
+            }
+        }
+
         [HarmonyPatch(typeof(PlayerPawnsDisplayOrderUtility), "Sort", null)]
         public class GolemColonistBarInjection_Patch
         {
@@ -8472,7 +8489,10 @@ namespace TorannMagic
                         }
                     }
                 }
-                if (ModOptions.Settings.Instance != null && ModOptions.Settings.Instance.hideUndeadOnColonistBar && pawns != null)
+                if (ColonistBar_CheckRecacheEntries_UndeadScope_Patch.InColonistBarRecache
+                    && ModOptions.Settings.Instance != null
+                    && ModOptions.Settings.Instance.hideUndeadOnColonistBar
+                    && pawns != null)
                 {
                     pawns.RemoveAll(p => p != null && p.health?.hediffSet != null
                         && p.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadHD));

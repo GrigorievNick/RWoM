@@ -51,7 +51,15 @@ internal static class UndeadBarAndExternalResourceTests
             // Null Settings.Instance guard
             Settings.Instance = null;
             var nullList = new List<Pawn> { alive, zombie };
-            TorannMagicMod.GolemColonistBarInjection_Patch.Postfix(ref nullList);
+            TorannMagicMod.ColonistBar_CheckRecacheEntries_UndeadScope_Patch.Prefix();
+            try
+            {
+                TorannMagicMod.GolemColonistBarInjection_Patch.Postfix(ref nullList);
+            }
+            finally
+            {
+                TorannMagicMod.ColonistBar_CheckRecacheEntries_UndeadScope_Patch.Finalizer();
+            }
             Check.Equal(2, nullList.Count, "null Settings.Instance leaves list untouched");
 
             // Disabled (default)
@@ -59,15 +67,39 @@ internal static class UndeadBarAndExternalResourceTests
             settings.showGolemsOnColonistBar = false;
             settings.hideUndeadOnColonistBar = false;
             var shownList = new List<Pawn> { alive, zombie };
-            TorannMagicMod.GolemColonistBarInjection_Patch.Postfix(ref shownList);
+            TorannMagicMod.ColonistBar_CheckRecacheEntries_UndeadScope_Patch.Prefix();
+            try
+            {
+                TorannMagicMod.GolemColonistBarInjection_Patch.Postfix(ref shownList);
+            }
+            finally
+            {
+                TorannMagicMod.ColonistBar_CheckRecacheEntries_UndeadScope_Patch.Finalizer();
+            }
             Check.Equal(2, shownList.Count, "undead stay visible when hideUndeadOnColonistBar is false");
 
-            // Enabled
+            // Enabled, OUTSIDE ColonistBar.CheckRecacheEntries: must NOT strip pawns from unrelated Sort callers
             settings.hideUndeadOnColonistBar = true;
+            var outsideBarList = new List<Pawn> { alive, zombie };
+            TorannMagicMod.GolemColonistBarInjection_Patch.Postfix(ref outsideBarList);
+            Check.Equal(2, outsideBarList.Count, "unrelated PlayerPawnsDisplayOrderUtility.Sort callers keep undead");
+
+            // Enabled, INSIDE ColonistBar.CheckRecacheEntries: removes undead from colonist bar entries
             var hiddenList = new List<Pawn> { alive, zombie };
-            TorannMagicMod.GolemColonistBarInjection_Patch.Postfix(ref hiddenList);
-            Check.Equal(1, hiddenList.Count, "undead are removed when hideUndeadOnColonistBar is true");
+            TorannMagicMod.ColonistBar_CheckRecacheEntries_UndeadScope_Patch.Prefix();
+            try
+            {
+                TorannMagicMod.GolemColonistBarInjection_Patch.Postfix(ref hiddenList);
+            }
+            finally
+            {
+                TorannMagicMod.ColonistBar_CheckRecacheEntries_UndeadScope_Patch.Finalizer();
+            }
+            Check.Equal(1, hiddenList.Count, "undead are removed when hideUndeadOnColonistBar is true inside ColonistBar recache");
             Check.Same(alive, hiddenList[0], "living colonist remains on bar");
+            var recacheFlag = typeof(TorannMagicMod.ColonistBar_CheckRecacheEntries_UndeadScope_Patch)
+                .GetField("InColonistBarRecache", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!;
+            Check.Equal(false, (bool)recacheFlag.GetValue(null)!, "recache scope resets in Finalizer");
         }
         finally
         {

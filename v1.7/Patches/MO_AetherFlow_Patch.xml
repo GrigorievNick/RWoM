@@ -13,23 +13,45 @@
       <li>Medieval Overhaul</li>
       <li>DankPyon.Medieval.Overhaul</li>
     </mods>
-    <nomatch Class="PatchOperationRemove">
-      <xpath>Defs/ThingDef[
-        defName="TM_AetherPump_Medieval" or
-        defName="TM_AetherPump_Neolithic" or
-        defName="TM_AetherConduit_Medieval" or
-        defName="TM_AetherConduit_Neolithic" or
-        defName="TM_AetherOutlet_Medieval" or
-        defName="TM_AetherOutlet_Neolithic" or
-        defName="TM_AetherAstrolabe_Medieval" or
-        defName="TM_AetherAstrolabe_Neolithic" or
-        defName="TM_AetherCrystallizer_Medieval" or
-        defName="TM_AetherCrystallizer_Neolithic" or
-        defName="TM_ManaCrucible_Medieval" or
-        defName="TM_ManaCrucible_Neolithic" or
-        defName="TM_AetherFieldSuppressor_Medieval" or
-        defName="TM_AetherFieldSuppressor_Neolithic"
-      ]/designationCategory</xpath>
+    <nomatch Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationRemove">
+          <xpath>Defs/ThingDef[
+            defName="TM_AetherPump_Medieval" or
+            defName="TM_AetherPump_Neolithic" or
+            defName="TM_AetherConduit_Medieval" or
+            defName="TM_AetherConduit_Neolithic" or
+            defName="TM_AetherOutlet_Medieval" or
+            defName="TM_AetherOutlet_Neolithic" or
+            defName="TM_AetherAstrolabe_Medieval" or
+            defName="TM_AetherAstrolabe_Neolithic" or
+            defName="TM_AetherCrystallizer_Medieval" or
+            defName="TM_AetherCrystallizer_Neolithic" or
+            defName="TM_ManaCrucible_Medieval" or
+            defName="TM_ManaCrucible_Neolithic" or
+            defName="TM_AetherFieldSuppressor_Medieval" or
+            defName="TM_AetherFieldSuppressor_Neolithic"
+          ]/designationCategory</xpath>
+        </li>
+        <li Class="PatchOperationRemove">
+          <xpath>Defs/ThingDef[
+            defName="TM_AetherPump_Medieval" or
+            defName="TM_AetherPump_Neolithic" or
+            defName="TM_AetherConduit_Medieval" or
+            defName="TM_AetherConduit_Neolithic" or
+            defName="TM_AetherOutlet_Medieval" or
+            defName="TM_AetherOutlet_Neolithic" or
+            defName="TM_AetherAstrolabe_Medieval" or
+            defName="TM_AetherAstrolabe_Neolithic" or
+            defName="TM_AetherCrystallizer_Medieval" or
+            defName="TM_AetherCrystallizer_Neolithic" or
+            defName="TM_ManaCrucible_Medieval" or
+            defName="TM_ManaCrucible_Neolithic" or
+            defName="TM_AetherFieldSuppressor_Medieval" or
+            defName="TM_AetherFieldSuppressor_Neolithic"
+          ]/researchPrerequisites</xpath>
+        </li>
+      </operations>
     </nomatch>
     <match Class="PatchOperationSequence">
       <operations>

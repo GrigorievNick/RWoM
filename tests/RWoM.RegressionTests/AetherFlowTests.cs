@@ -4236,6 +4236,7 @@ internal static class AetherFlowTests
         Check.Equal(true, moPatchText.Contains("DankPyon_RawWood"), "MO patch swaps Neolithic WoodLog to DankPyon_RawWood");
         Check.Equal(true, moPatchText.Contains("DankPyon_Engineering") && moPatchText.Contains("DankPyon_Alchemy"), "MO patch links medieval research");
         Check.Equal(true, moPatchText.Contains("/designationCategory"), "MO patch hides Neolithic/Medieval build buttons without MO");
+        Check.Equal(true, moPatchText.Contains("/researchPrerequisites"), "MO patch removes Neolithic/Medieval research unlock entries without MO");
         string[] tierDefs = [
             "TM_AetherPump_Medieval", "TM_AetherPump_Neolithic",
             "TM_AetherConduit_Medieval", "TM_AetherConduit_Neolithic",
