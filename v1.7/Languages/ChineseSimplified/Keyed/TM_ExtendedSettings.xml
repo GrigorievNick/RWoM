@@ -31,12 +31,12 @@
   <TM_Ext_GolemEnergyGizmoDesc>关闭：隐藏魔像上的能量条按钮。</TM_Ext_GolemEnergyGizmoDesc>
   <TM_Ext_GolemCaravanWake>组建商队时唤醒休眠魔像</TM_Ext_GolemCaravanWake>
   <TM_Ext_GolemCaravanWakeDesc>关闭：打开商队窗口时不会自动唤醒休眠魔像。关于休眠魔像的警告仍会保留。</TM_Ext_GolemCaravanWakeDesc>
-  <TM_Ext_StoneParryChance>石魔像格挡几率：</TM_Ext_StoneParryChance>
-  <TM_Ext_StoneParryChanceDesc>石魔像格挡正面近战攻击的几率。设为 0 可关闭格挡。</TM_Ext_StoneParryChanceDesc>
+  <TM_Ext_StoneParryChance>魔像格挡几率：</TM_Ext_StoneParryChance>
+  <TM_Ext_StoneParryChanceDesc>拥有近战攻击的魔像格挡正面近战攻击的几率。设为 0 可关闭格挡。</TM_Ext_StoneParryChanceDesc>
   <TM_Ext_StoneParryReduction>格挡减伤比例：</TM_Ext_StoneParryReduction>
   <TM_Ext_StoneParryReductionDesc>成功格挡时抵挡的伤害比例。</TM_Ext_StoneParryReductionDesc>
   <TM_Ext_StoneCounterChance>格挡后反击几率：</TM_Ext_StoneCounterChance>
-  <TM_Ext_StoneCounterChanceDesc>石魔像成功格挡后进行反击的几率。</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_StoneCounterChanceDesc>魔像成功格挡后进行反击的几率。</TM_Ext_StoneCounterChanceDesc>
   <TM_Ext_EnergyCoreRegen>能量核心充能倍率：</TM_Ext_EnergyCoreRegen>
   <TM_Ext_EnergyCoreRegenDesc>安装了能量核心的魔像的充能速度。</TM_Ext_EnergyCoreRegenDesc>
   <TM_Ext_EnergyCoreCapacity>能量核心容量倍率：</TM_Ext_EnergyCoreCapacity>

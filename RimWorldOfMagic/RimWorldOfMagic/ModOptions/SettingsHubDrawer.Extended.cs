@@ -53,11 +53,11 @@ namespace TorannMagic.ModOptions
                     e.golemIdleSeconds.ToString("0") + " s", e.golemIdleSeconds, 5f, 60f, "5 s", "60 s", 1f, x, iw, ref cy, q);
                 XCheck("TM_Ext_GolemEnergyGizmo", "Show the golem energy bar", "Off: the energy bar button on golems is hidden.", ref e.golemEnergyGizmo, x, iw, ref cy, q);
                 XCheck("TM_Ext_GolemCaravanWake", "Wake dormant golems when forming a caravan", "Off: dormant golems are not woken when the caravan window opens. The warning about dormant golems stays.", ref e.golemCaravanWake, x, iw, ref cy, q);
-                e.stoneParryChance = XSlider("TM_Ext_StoneParryChance", "Stone golem parry chance:", "Chance that a stone golem parries a melee hit from the front. 0 turns parry off.",
+                e.stoneParryChance = XSlider("TM_Ext_StoneParryChance", "Golem parry chance:", "Chance that a golem with melee attacks parries a melee hit from the front. 0 turns parry off.",
                     Pct(e.stoneParryChance), e.stoneParryChance, 0f, 0.75f, "0%", "75%", 0.01f, x, iw, ref cy, q);
                 e.stoneParryReduction = XSlider("TM_Ext_StoneParryReduction", "Damage blocked by a parry:", "How much of a parried hit's damage is blocked.",
                     Pct(e.stoneParryReduction), e.stoneParryReduction, 0f, 1f, "0%", "100%", 0.05f, x, iw, ref cy, q);
-                e.stoneCounterChance = XSlider("TM_Ext_StoneCounterChance", "Counterattack chance after a parry:", "Chance that a stone golem strikes back after a parry.",
+                e.stoneCounterChance = XSlider("TM_Ext_StoneCounterChance", "Counterattack chance after a parry:", "Chance that a golem strikes back after a parry.",
                     Pct(e.stoneCounterChance), e.stoneCounterChance, 0f, 1f, "0%", "100%", 0.05f, x, iw, ref cy, q);
                 e.energyCoreRegen = XSlider("TM_Ext_EnergyCoreRegen", "Energy core recharge multiplier:", "Recharge speed of a golem with an energy core installed.",
                     "x" + e.energyCoreRegen.ToString("0.#"), e.energyCoreRegen, 1f, 20f, "x1", "x20", 0.5f, x, iw, ref cy, q);

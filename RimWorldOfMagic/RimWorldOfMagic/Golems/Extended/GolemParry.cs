@@ -6,11 +6,10 @@ using Verse;
 
 namespace TorannMagic.Golems.Extended
 {
-    // A player stone golem parries melee hits from the front: half damage, then a chance to counterattack.
+    // A player golem that can fight in melee parries melee hits from the front: half damage, then a chance to counterattack.
     // GolemHooks.Parry lets an add-on change chances, texts and battle log entries; any error skips the parry for that hit.
     public static class GolemParry
     {
-        public const string StoneGolemDef = "TM_StoneGolem";
         public static float Chance => ModOptions.ExtendedSettings.Get.stoneParryChance;
         public static float DamageReduction => ModOptions.ExtendedSettings.Get.stoneParryReduction;   // 0.5: a parried hit deals half damage
         public const float FrontAngle = 180f;        // parries hits from the front half
@@ -23,7 +22,7 @@ namespace TorannMagic.Golems.Extended
         {
             try
             {
-                if (__instance == null || __instance.def == null || __instance.def.defName != StoneGolemDef) return;
+                if (!CanParry(__instance)) return;
                 if (__instance.Faction != Faction.OfPlayer || !__instance.Spawned || __instance.Map == null) return;
                 if (__instance.Dead || __instance.Downed) return;
                 if (__instance.stances?.stunner != null && __instance.stances.stunner.Stunned) return;
@@ -50,8 +49,14 @@ namespace TorannMagic.Golems.Extended
             }
             catch (Exception e)
             {
-                GolemLog.ErrorOnce("golem-parry", "Stone golem parry failed; hits land as normal.", e);
+                GolemLog.ErrorOnce("golem-parry", "Golem parry failed; hits land as normal.", e);
             }
+        }
+
+        // Every golem except the kinds with canMeleeAttack off (ghost and spheres). Runs on every pawn's damage, so keep it cheap.
+        private static bool CanParry(Pawn pawn)
+        {
+            return pawn is TMPawnGolem && pawn.kindDef?.canMeleeAttack != false;
         }
 
         private static void TryCounter(Pawn golem, Pawn attacker)
@@ -79,7 +84,7 @@ namespace TorannMagic.Golems.Extended
             }
             catch (Exception e)
             {
-                GolemLog.ErrorOnce("golem-counter", "Stone golem counterattack failed; the parry still applies.", e);
+                GolemLog.ErrorOnce("golem-counter", "Golem counterattack failed; the parry still applies.", e);
             }
         }
     }

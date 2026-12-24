@@ -31,12 +31,12 @@
   <TM_Ext_GolemEnergyGizmoDesc>Desactivado: se oculta el botón de la barra de energía en los gólems.</TM_Ext_GolemEnergyGizmoDesc>
   <TM_Ext_GolemCaravanWake>Despertar gólems dormidos al formar una caravana</TM_Ext_GolemCaravanWake>
   <TM_Ext_GolemCaravanWakeDesc>Desactivado: los gólems dormidos no despiertan al abrir la ventana de caravana. El aviso sobre gólems dormidos se mantiene.</TM_Ext_GolemCaravanWakeDesc>
-  <TM_Ext_StoneParryChance>Probabilidad de parada del gólem de piedra:</TM_Ext_StoneParryChance>
-  <TM_Ext_StoneParryChanceDesc>Probabilidad de que un gólem de piedra pare un golpe cuerpo a cuerpo frontal. 0 desactiva la parada.</TM_Ext_StoneParryChanceDesc>
+  <TM_Ext_StoneParryChance>Probabilidad de parada de los gólems:</TM_Ext_StoneParryChance>
+  <TM_Ext_StoneParryChanceDesc>Probabilidad de que un gólem con ataques cuerpo a cuerpo pare un golpe cuerpo a cuerpo frontal. 0 desactiva la parada.</TM_Ext_StoneParryChanceDesc>
   <TM_Ext_StoneParryReduction>Daño bloqueado por una parada:</TM_Ext_StoneParryReduction>
   <TM_Ext_StoneParryReductionDesc>Cuánto daño de un golpe parado se bloquea.</TM_Ext_StoneParryReductionDesc>
   <TM_Ext_StoneCounterChance>Probabilidad de contraataque tras una parada:</TM_Ext_StoneCounterChance>
-  <TM_Ext_StoneCounterChanceDesc>Probabilidad de que un gólem de piedra contraataque tras una parada.</TM_Ext_StoneCounterChanceDesc>
+  <TM_Ext_StoneCounterChanceDesc>Probabilidad de que un gólem contraataque tras una parada.</TM_Ext_StoneCounterChanceDesc>
   <TM_Ext_EnergyCoreRegen>Multiplicador de recarga del núcleo de energía:</TM_Ext_EnergyCoreRegen>
   <TM_Ext_EnergyCoreRegenDesc>Velocidad de recarga de un gólem con un núcleo de energía instalado.</TM_Ext_EnergyCoreRegenDesc>
   <TM_Ext_EnergyCoreCapacity>Multiplicador de capacidad del núcleo de energía:</TM_Ext_EnergyCoreCapacity>

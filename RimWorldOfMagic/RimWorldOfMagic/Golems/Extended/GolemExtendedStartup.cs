@@ -26,7 +26,7 @@ namespace TorannMagic.Golems.Extended
                 AccessTools.Method(typeof(Pawn_JobTracker), "JobTrackerTickInterval"),
                 prefix: M(typeof(DormantGolemAI), nameof(DormantGolemAI.JobTick_Prefix)));
 
-            TryPatch(harmony, "stone golem parry",
+            TryPatch(harmony, "golem parry",
                 AccessTools.Method(typeof(Pawn), "PreApplyDamage"),
                 prefix: M(typeof(GolemParry), nameof(GolemParry.PreApplyDamage_Prefix)));
 
