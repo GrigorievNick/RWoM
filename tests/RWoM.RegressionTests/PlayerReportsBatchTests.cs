@@ -5,7 +5,9 @@ using RimWorld;
 using TorannMagic;
 using TorannMagic.ClassProgression;
 using TorannMagic.Ideology;
+using TorannMagic.Thoughts;
 using Verse;
+using Verse.AI;
 
 namespace RWoM.RegressionTests;
 
@@ -23,6 +25,8 @@ internal static class PlayerReportsBatchTests
         yield return new("PlayerReports.SuperSoldierModdedWeaponDetectionAndIndicator", SuperSoldierModdedWeaponDetectionAndIndicator);
         yield return new("PlayerReports.WitchHunterAndMartialCreedOfficiantRolesRitualsAndFactions", WitchHunterAndMartialCreedOfficiantRolesRitualsAndFactions);
         yield return new("PlayerReports.BrightmageLightTooltipPotencyAndCosts", BrightmageLightTooltipPotencyAndCosts);
+        yield return new("PlayerReports.FlyingSummonJobTrackerTickIntervalGuard", FlyingSummonJobTrackerTickIntervalGuard);
+        yield return new("PlayerReports.VoidseekerArcanePathwayInspiration", VoidseekerArcanePathwayInspiration);
         yield return new("PlayerReports.EightLanguageParity", EightLanguageParity);
     }
 
@@ -187,6 +191,175 @@ internal static class PlayerReportsBatchTests
         Check.NotNull(metrics.GetMethod("OutlinedLabel", BindingFlags.Static | BindingFlags.Public), "Outlined bar label helper exists");
         string gizmo = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/Gizmo_EnergyStatus.cs"));
         Check.Equal(false, System.Text.RegularExpressions.Regex.IsMatch(gizmo, @"Widgets\.Label\(rect2, (?!"")"), "Every resource bar number uses the outlined label");
+    }
+
+    private static void FlyingSummonJobTrackerTickIntervalGuard(RuntimeFixture f)
+    {
+        var patchType = typeof(TorannMagicMod.Demon_NoJobWhileInFlight);
+        var targetMethods = ((IEnumerable<MethodBase>)patchType
+            .GetMethod("TargetMethods", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)!
+            .Invoke(null, null)!).ToList();
+        Check.Equal(true, targetMethods.Contains(typeof(Pawn_JobTracker).GetMethod(nameof(Pawn_JobTracker.JobTrackerTick))!), "Patches Pawn_JobTracker.JobTrackerTick");
+        Check.Equal(true, targetMethods.Contains(typeof(Pawn_JobTracker).GetMethod(nameof(Pawn_JobTracker.JobTrackerTickInterval))!), "Patches Pawn_JobTracker.JobTrackerTickInterval");
+
+        var prevPoppi = TorannMagicDefOf.TM_Poppi;
+        var prevDemon = TorannMagicDefOf.TM_DemonR;
+        var prevLesser = TorannMagicDefOf.TM_LesserDemonR;
+        try
+        {
+            TorannMagicDefOf.TM_Poppi = Uninit<ThingDef>();
+            TorannMagicDefOf.TM_DemonR = Uninit<ThingDef>();
+            TorannMagicDefOf.TM_LesserDemonR = Uninit<ThingDef>();
+            var otherDef = Uninit<ThingDef>();
+            var map = Uninit<Map>();
+
+            Pawn MakePawn(ThingDef def, Map? m, bool spawned)
+            {
+                var p = Uninit<Pawn>();
+                p.def = def;
+                typeof(Thing).GetField("mapIndexOrState", BindingFlags.Instance | BindingFlags.NonPublic)!
+                    .SetValue(p, spawned ? (sbyte)0 : (sbyte)-1);
+                if (m != null)
+                {
+                    var maps = Current.Game.Maps;
+                    if (!maps.Contains(m)) maps.Add(m);
+                    typeof(Thing).GetField("mapIndexOrState", BindingFlags.Instance | BindingFlags.NonPublic)!
+                        .SetValue(p, spawned ? (sbyte)maps.IndexOf(m) : (sbyte)-1);
+                }
+                return p;
+            }
+
+            var oldGame = Current.Game;
+            var game = Uninit<Game>();
+            typeof(Game).GetField("maps", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(game, new List<Map> { map });
+            Current.Game = game;
+            try
+            {
+                Check.Equal(true, TorannMagicMod.Demon_NoJobWhileInFlight.Prefix(null!), "Null pawn passes through");
+                Check.Equal(false, TorannMagicMod.Demon_NoJobWhileInFlight.Prefix(MakePawn(TorannMagicDefOf.TM_Poppi, null, false)), "Despawned TM_Poppi skips job tracker tick");
+                Check.Equal(false, TorannMagicMod.Demon_NoJobWhileInFlight.Prefix(MakePawn(TorannMagicDefOf.TM_DemonR, null, false)), "Despawned TM_DemonR skips job tracker tick");
+                Check.Equal(false, TorannMagicMod.Demon_NoJobWhileInFlight.Prefix(MakePawn(TorannMagicDefOf.TM_LesserDemonR, null, false)), "Despawned TM_LesserDemonR skips job tracker tick");
+                Check.Equal(true, TorannMagicMod.Demon_NoJobWhileInFlight.Prefix(MakePawn(TorannMagicDefOf.TM_Poppi, map, true)), "Spawned TM_Poppi runs job tracker tick");
+                Check.Equal(true, TorannMagicMod.Demon_NoJobWhileInFlight.Prefix(MakePawn(otherDef, null, false)), "Unrelated despawned pawn is not blocked");
+            }
+            finally { Current.Game = oldGame; }
+        }
+        finally
+        {
+            TorannMagicDefOf.TM_Poppi = prevPoppi;
+            TorannMagicDefOf.TM_DemonR = prevDemon;
+            TorannMagicDefOf.TM_LesserDemonR = prevLesser;
+        }
+    }
+
+    private static void VoidseekerArcanePathwayInspiration(RuntimeFixture f)
+    {
+        var ideologyField = typeof(ModsConfig).GetField("ideologyActive", BindingFlags.Static | BindingFlags.NonPublic)!;
+        var mainThreadField = typeof(UnityData).GetField("mainThreadId", BindingFlags.Static | BindingFlags.NonPublic)!;
+        bool oldIdeology = (bool)ideologyField.GetValue(null)!;
+        int oldMainThread = (int)mainThreadField.GetValue(null)!;
+        var oldGame = Current.Game;
+        var oldGifted = TorannMagicDefOf.TM_Gifted;
+        var oldVoidSeeker = TorannMagicDefOf.TM_IdeoRole_VoidSeeker;
+        try
+        {
+            ideologyField.SetValue(null, true);
+            mainThreadField.SetValue(null, Environment.CurrentManagedThreadId);
+            var gifted = new TraitDef { defName = "TM_Gifted", degreeDatas = [new TraitDegreeData { degree = 0, label = "gifted" }] };
+            var voidRoleDef = new PreceptDef { defName = "TM_IdeoRole_VoidSeeker" };
+            TorannMagicDefOf.TM_Gifted = gifted;
+            TorannMagicDefOf.TM_IdeoRole_VoidSeeker = voidRoleDef;
+
+            var playerFaction = Uninit<Faction>();
+            playerFaction.def = new FactionDef { isPlayer = true };
+            var factionMgr = Uninit<FactionManager>();
+            typeof(FactionManager).GetField("ofPlayer", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(factionMgr, playerFaction);
+            var world = Uninit<RimWorld.Planet.World>();
+            world.factionManager = factionMgr;
+            var map = Uninit<Map>();
+            map.listerThings = new ListerThings(ListerThingsUse.Global);
+            map.passingShipManager = new PassingShipManager(map);
+            map.components = [];
+            var mapPawns = new MapPawns(map);
+            var spawnedList = (List<Pawn>)mapPawns.AllPawnsSpawned;
+            map.mapPawns = mapPawns;
+
+            var game = Uninit<Game>();
+            typeof(Game).GetField("worldInt", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(game, world);
+            typeof(Game).GetField("maps", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(game, new List<Map> { map });
+            Current.Game = game;
+
+            Ideo MakeVoidseekerIdeo(Pawn assignee)
+            {
+                var role = Uninit<Precept_RoleSingle>();
+                role.def = voidRoleDef;
+                role.chosenPawn = new IdeoRoleInstance(role) { pawn = assignee };
+                var ideo = Uninit<Ideo>();
+                typeof(Ideo).GetField("precepts", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(ideo, new List<Precept> { role });
+                ideo.cachedPossibleRoles = new List<Precept_Role> { role };
+                return ideo;
+            }
+
+            Pawn MakeColonist(bool isGifted, bool spawned)
+            {
+                var p = Uninit<Pawn>();
+                var raceDef = Uninit<ThingDef>();
+                raceDef.race = new RaceProperties { intelligence = Intelligence.Humanlike };
+                p.def = raceDef;
+                p.kindDef = new PawnKindDef { race = raceDef };
+                typeof(Thing).GetField("factionInt", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(p, playerFaction);
+                typeof(Thing).GetField("mapIndexOrState", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(p, spawned ? (sbyte)0 : (sbyte)-1);
+                var traits = new TraitSet(p);
+                if (isGifted) traits.allTraits.Add(new Trait(gifted, 0, true));
+                p.story = Uninit<Pawn_StoryTracker>();
+                p.story.traits = traits;
+                p.ageTracker = Uninit<Pawn_AgeTracker>();
+                typeof(Pawn_AgeTracker).GetField("ageBiologicalTicksInt", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(p.ageTracker, 20L * 3600000L);
+                p.health = Uninit<Pawn_HealthTracker>();
+                typeof(Pawn_HealthTracker).GetField("healthState", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(p.health, PawnHealthState.Mobile);
+                p.health.hediffSet = new HediffSet(p);
+                p.mindState = Uninit<Pawn_MindState>();
+                p.mindState.mentalStateHandler = new MentalStateHandler(p);
+                p.ideo = Uninit<Pawn_IdeoTracker>();
+                return p;
+            }
+
+            var worker = new InspirationWorker_ArcanePathway
+            {
+                def = new InspirationDef
+                {
+                    defName = "ID_ArcanePathways",
+                    allowedOnAnimals = false,
+                    allowedOnNonColonists = false,
+                    allowedOnDownedPawns = false,
+                    requiredNonDisabledStats = [],
+                    requiredSkills = []
+                }
+            };
+
+            var offMap = MakeColonist(true, false);
+            Check.Equal(false, worker.InspirationCanOccur(offMap), "Off-map pawn returns false instead of throwing NRE");
+
+            var soleVoidseeker = MakeColonist(true, true);
+            typeof(Pawn_IdeoTracker).GetField("ideo", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(soleVoidseeker.ideo, MakeVoidseekerIdeo(soleVoidseeker));
+            Check.Equal(voidRoleDef, soleVoidseeker.Ideo.GetRole(soleVoidseeker)?.def, "Test fixture assigns Voidseeker role to soleVoidseeker");
+            spawnedList.Add(soleVoidseeker);
+            Check.Equal(false, worker.InspirationCanOccur(soleVoidseeker), "Sole Voidseeker cannot satisfy their own Arcane Path inspiration");
+
+            var otherVoidseeker = MakeColonist(false, true);
+            typeof(Pawn_IdeoTracker).GetField("ideo", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(otherVoidseeker.ideo, MakeVoidseekerIdeo(otherVoidseeker));
+            Check.Equal(voidRoleDef, otherVoidseeker.Ideo.GetRole(otherVoidseeker)?.def, "Test fixture assigns Voidseeker role to otherVoidseeker");
+            spawnedList.Add(otherVoidseeker);
+            Check.Equal(true, worker.InspirationCanOccur(soleVoidseeker), "Gifted Voidseeker can receive Arcane Path inspiration when another Voidseeker is on the map");
+        }
+        finally
+        {
+            ideologyField.SetValue(null, oldIdeology);
+            mainThreadField.SetValue(null, oldMainThread);
+            Current.Game = oldGame;
+            TorannMagicDefOf.TM_Gifted = oldGifted;
+            TorannMagicDefOf.TM_IdeoRole_VoidSeeker = oldVoidSeeker;
+        }
     }
 
     private static void EightLanguageParity(RuntimeFixture f)
