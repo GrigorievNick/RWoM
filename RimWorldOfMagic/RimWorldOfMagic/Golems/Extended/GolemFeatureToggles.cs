@@ -22,11 +22,11 @@ namespace TorannMagic.Golems.Extended
             Recipe("TM_Crab_Carrier", () => S.crabHauler && S.crabCarapaces);
             Recipe("TM_Crab_WingRunes", () => S.crabHauler && S.crabCarapaces);
             Recipe("TM_Crab_ManaWell", () => S.crabHauler && S.crabCarapaces);
-            Recipe("TM_Make_GolemEnergyCore", () => S.energyCoreRecipe);
             Recipe("TM_Make_BoneGolem", () => S.boneGolem);
             Recipe("TM_WoodGolem_Axe", () => S.woodGolemAxe);
             Recipe("Make_SpellOf_BrandMelee", () => S.meleeBrand);
             Recipe("Make_SpellOf_BrandArcane", () => S.arcaneBrand);
+            Recipe("TM_Make_GolemEnergyCore", () => S.energyCoreRecipe);
 
             Workstation("TM_GhostGolem_Workstation", () => S.ghostGolem);
             Workstation("TM_MagicSphere_Workstation", () => S.magicSphere);
