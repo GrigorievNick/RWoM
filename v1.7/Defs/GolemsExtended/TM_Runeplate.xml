@@ -177,7 +177,7 @@ The energy regain adds up with runeplate armor and with pylon carapaces, to 90% 
     </modExtensions>
   </ThingDef>
 
-  <!-- Gilded versions: everything from the plain piece, plus social impact, for much more gold. -->
+  <!-- Gilded versions: everything from the plain piece, plus social impact, for more gold. -->
   <ThingDef ParentName="TM_RuneplateArmor">
     <defName>TM_GildedRuneplateArmor</defName>
     <label>gilded runeplate armor</label>
@@ -198,7 +198,7 @@ The energy regain adds up with the runeplate helm and with pylon carapaces, to 9
       <SocialImpact>0.15</SocialImpact>
     </equippedStatOffsets>
     <costList>
-      <Gold>150</Gold>
+      <Gold>40</Gold>
     </costList>
     <colorGenerator Class="ColorGenerator_Single">
       <color>(230,190,90)</color>
@@ -223,7 +223,7 @@ The energy regain adds up with runeplate armor and with pylon carapaces, to 90% 
       <SocialImpact>0.15</SocialImpact>
     </equippedStatOffsets>
     <costList>
-      <Gold>40</Gold>
+      <Gold>6</Gold>
     </costList>
     <colorGenerator Class="ColorGenerator_Single">
       <color>(230,190,90)</color>

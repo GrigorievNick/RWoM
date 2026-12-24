@@ -64,7 +64,7 @@ ENDTAGS
 
 #The regain of both pieces and of pylon carapaces adds up, to 90% at most, and like the pylon it covers only what ambient Aether has not paid. The full set gives 75%; with one pylon nearby it reaches 90%.#
 
-#Gilded runeplate armor and helm do everything the plain pieces do, and each adds 15% social impact for the wearer. They cost the same except for the gold: 150 for the armor and 40 for the helm. Plain and gilded pieces can be mixed.#
+#Gilded runeplate armor and helm do everything the plain pieces do, and each adds 15% social impact for the wearer. They cost the same except for the gold: 400 for the armor and 60 for the helm, instead of 200 and 30. Plain and gilded pieces can be mixed.#
 
 #How to make them: bills at the electric smithy, fueled smithy or arcane forge, with Crafting 13 and the magical equipment research. The armor takes a large amount of raw magicyte. All of them can be switched off in the mod settings.#
 
