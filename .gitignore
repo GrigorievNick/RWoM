@@ -13,4 +13,6 @@ docs/
 /docs/*
 !/docs/integrations/
 !/docs/releases/
+!/docs/xml-extensions.md
+!/docs/xml-extensions.ru.md
 TorannMagic.Integrations/Source/TorannMagic.Integrations/obj/
