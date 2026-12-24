@@ -170,4 +170,18 @@ namespace TorannMagic.ModOptions
             return match.Apply(xml);
         }
     }
+
+    // Replaces the def's description with a Keyed text. Def translations are loaded after the patches, so a description
+    // set by a patch shows only in English.
+    public class KeyedDescription : DefModExtension
+    {
+        // filled from XML
+        private string key = null;
+
+        public override void ResolveReferences(Def parentDef)
+        {
+            base.ResolveReferences(parentDef);
+            if (!key.NullOrEmpty()) parentDef.description = key.Translate();
+        }
+    }
 }
