@@ -1,0 +1,3 @@
+[submodule "RWOM-Race-Support"]
+	path = RWOM-Race-Support
+	url = https://github.com/kelnmaari/RWOM-Race-Support.git
