@@ -38,6 +38,7 @@
   <TM_CrabPylonInspect>Пілон: заряджає големів у радіусі {0} клітинок (передано {1} енергії за останній імпульс)</TM_CrabPylonInspect>
   <TM_CrabPylonRegainInspect>Активні големи поруч відновлюють {0} базових витрат</TM_CrabPylonRegainInspect>
   <TM_GolemRegainTip>Відновлення енергії поруч: покриває {0} базових витрат, не оплачених ефіром з повітря</TM_GolemRegainTip>
+  <TM_GolemRuneplateInspect>У зоні дії рунних лат: {0}</TM_GolemRuneplateInspect>
   <TM_WardInspect>Барʼєр: {0} за постріл, спрацьовує кожні {1} с, радіус {2} кл.</TM_WardInspect>
   <TM_WardCount>Зупинено пострілів: {0}</TM_WardCount>
   <TM_ManaSphereInspect>Мана: {0}% кожні {1} с кожному магу в радіусі {2} кл., {3} енергії за 1%. Передано всього: {4}%</TM_ManaSphereInspect>

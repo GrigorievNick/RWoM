@@ -41,6 +41,8 @@ namespace TorannMagic.Golems
                 if(gu != null && cg != null)
                 {
                     durationTicks += gu.currentLevel - 20;
+                    durationTicks = Extended.GolemRuneplate.ShortenedTicks(pawn, durationTicks);
+                    ticksLeftThisToil = durationTicks;   // the progress bar counts this down
                     cg.Energy.CurLevel -= cg.Energy.ActualNeedCost(gu.golemUpgradeDef.ability.needCost);                  
                 }   
                 else

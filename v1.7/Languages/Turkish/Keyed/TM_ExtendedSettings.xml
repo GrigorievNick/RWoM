@@ -21,6 +21,8 @@
   <TM_Ext_WoodGolemAxeDesc>Kapalı: oduncu baltası geliştirme görevi gizlenir.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Mana yoğunlaştırıcı</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Kapalı: mana yoğunlaştırıcı inşa menüsünde gizlenir. İnşa edilmiş olanlar çalışmaya devam eder.</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_Runeplate>Rün zırhı ve miğferi</TM_Ext_Runeplate>
+  <TM_Ext_RuneplateDesc>Kapalı: üretim işleri gizlenir ve golemler bunlardan bonus almaz. Yapılmış parçalar kalır; korumalarını ve mana bonuslarını sürdürür.</TM_Ext_RuneplateDesc>
   <TM_Ext_GolemExtraLabor>Taş, Maharal ve et golemleri madencilik, taşıma ve temel işler yapar (yeniden başlatma gerekir)</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Kapalı: bu golemler bir sonraki yeniden başlatmadan sonra Madencilik, Taşıma veya Temel İş türlerini almaz. Golemler değişikliği bir sonraki uyanışlarında uygular.</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_GolemRestIdleDefault>Destek golemleri "boşta dinlen" açık başlar</TM_Ext_GolemRestIdleDefault>

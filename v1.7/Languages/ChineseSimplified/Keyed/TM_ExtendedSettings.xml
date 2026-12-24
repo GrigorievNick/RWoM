@@ -21,6 +21,8 @@
   <TM_Ext_WoodGolemAxeDesc>关闭：隐藏伐木斧升级清单。</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>法力聚能器</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>关闭：在建造菜单中隐藏法力聚能器。已建成的仍会继续工作。</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_Runeplate>符文板甲与头盔</TM_Ext_Runeplate>
+  <TM_Ext_RuneplateDesc>关闭：隐藏其制作清单，魔像也不再获得其加成。已制成的装备会保留，护甲与法力加成不变。</TM_Ext_RuneplateDesc>
   <TM_Ext_GolemExtraLabor>石魔像、马哈拉尔和血肉魔像可采矿、搬运并从事基础工作（需要重启）</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>关闭：下次重启后，这些魔像将不再拥有采矿、搬运或基础工作类型。魔像在下次唤醒时应用此更改。</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_GolemRestIdleDefault>辅助魔像默认开启“空闲时休眠”</TM_Ext_GolemRestIdleDefault>

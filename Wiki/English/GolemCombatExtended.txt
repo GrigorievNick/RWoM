@@ -8,7 +8,7 @@ ENDTAGS
 
 #Armor and attacks: every golem gets Combat Extended armor, melee penetration where it has melee attacks, and a body shape for hit detection.#
 
-#Golem parry: every golem with melee attacks uses Combat Extended's own parry and riposte. The chance depends on the golem: stone golems of every kind parry most often; flesh, straw, silk and bone golems least. The parry sliders in the RWoM settings do nothing here.#
+#Golem parry: every golem with melee attacks uses Combat Extended's own parry and riposte. The chance depends on the golem: stone golems of every kind parry most often; flesh, straw, silk and bone golems least. The parry sliders in the RWoM settings do nothing here. The runeplate helm still helps: its +10% is added to Combat Extended's own parry chance.#
 
 #Stone golem smash: the blow follows Combat Extended's melee rules, so it can be dodged or parried. If it lands, it also hurts hostile pawns and buildings around the target.#
 

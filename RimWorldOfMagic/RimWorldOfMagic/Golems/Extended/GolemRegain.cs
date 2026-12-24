@@ -16,7 +16,7 @@ namespace TorannMagic.Golems.Extended
             try
             {
                 if (golem == null || !golem.Spawned || golem.Faction == null || !golem.Faction.IsPlayer) return 0f;
-                return Mathf.Clamp(CompCrabPylon.RegainShareFor(golem), 0f, MaxShare);
+                return Mathf.Clamp(CompCrabPylon.RegainShareFor(golem) + GolemRuneplate.RegainShareFor(golem), 0f, MaxShare);
             }
             catch (Exception e)
             {

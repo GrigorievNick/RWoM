@@ -21,6 +21,8 @@
   <TM_Ext_WoodGolemAxeDesc>Desactivado: se oculta la tarea de mejora del hacha de leñador.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Concentrador de maná</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Desactivado: el concentrador de maná se oculta en el menú de construcción. Los ya construidos siguen funcionando.</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_Runeplate>Armadura y yelmo rúnicos</TM_Ext_Runeplate>
+  <TM_Ext_RuneplateDesc>Desactivado: sus tareas de fabricación se ocultan y los gólems no reciben bonificación de ellos. Las piezas ya hechas permanecen y conservan su protección y su bonificación de maná.</TM_Ext_RuneplateDesc>
   <TM_Ext_GolemExtraLabor>Los gólems de piedra, Maharal y carne minan, transportan y hacen tareas básicas (requiere reiniciar)</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Desactivado: estos gólems no reciben los tipos de trabajo Minería, Transporte ni Tareas básicas tras el próximo reinicio. Los gólems aplican el cambio la próxima vez que despierten.</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_GolemRestIdleDefault>Los gólems de apoyo empiezan con "descansar inactivo" activado</TM_Ext_GolemRestIdleDefault>

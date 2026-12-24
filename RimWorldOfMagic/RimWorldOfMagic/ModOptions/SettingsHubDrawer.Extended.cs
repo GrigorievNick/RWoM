@@ -41,6 +41,7 @@ namespace TorannMagic.ModOptions
                 XCheck("TM_Ext_GolemEnchanting", "Gem enchanting of golems", "Off: the \"enchant golem\" order is hidden. Enchantments already applied stay.", ref e.golemEnchanting, x, iw, ref cy, q);
                 XCheck("TM_Ext_WoodGolemAxe", "Wood golem axe", "Off: the woodcutter's axe upgrade bill is hidden.", ref e.woodGolemAxe, x, iw, ref cy, q);
                 XCheck("TM_Ext_ManaConcentrator", "Mana concentrator", "Off: the mana concentrator is hidden in the build menu. Built ones keep working.", ref e.manaConcentrator, x, iw, ref cy, q);
+                XCheck("TM_Ext_Runeplate", "Runeplate armor and helm", "Off: their bills are hidden and golems get no bonus from them. Pieces already made stay and keep their armor and mana bonus.", ref e.runeplateSet, x, iw, ref cy, q);
             });
 
             DrawCard("ext_golem_balance", "TM_Ext_SubGolemBehavior", "Extended golems: behavior and balance",
@@ -146,7 +147,7 @@ namespace TorannMagic.ModOptions
         private static void SetAllGolems(ExtendedSettings e, bool on)
         {
             e.ghostGolem = e.magicSphere = e.wardSphere = e.manaSphere = e.crabHauler = e.crabCarapaces = on;
-            e.boneGolem = e.golemEnchanting = e.woodGolemAxe = e.manaConcentrator = on;
+            e.boneGolem = e.golemEnchanting = e.woodGolemAxe = e.manaConcentrator = e.runeplateSet = on;
         }
     }
 }

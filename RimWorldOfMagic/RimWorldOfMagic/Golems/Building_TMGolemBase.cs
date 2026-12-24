@@ -1063,6 +1063,8 @@ namespace TorannMagic.Golems
                 //baseStr += chargeString;
             }
             //sb.AppendLine("TM_GolemCharge".Translate(this.Energy.StoredEnergyPct));
+            string runeplate = Extended.GolemRuneplate.InspectLine(GolemComp, this);
+            if (runeplate != null) sb.AppendLine(runeplate);
             sb.AppendLine(InspectStringPartsFromComps());
             return Extended.GolemInspect.AppendRunes(this, GenText.TrimEndNewlines(sb.ToString()));
             //return baseStr;

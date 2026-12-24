@@ -21,6 +21,8 @@
   <TM_Ext_WoodGolemAxeDesc>Выкл.: задание улучшения «топор дровосека» скрыто.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Концентратор маны</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Выкл.: концентратор маны скрыт в меню строительства. Уже построенные продолжают работать.</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_Runeplate>Рунные латы и шлем</TM_Ext_Runeplate>
+  <TM_Ext_RuneplateDesc>Выкл.: задания на их изготовление скрыты, и големы не получают от них бонусов. Уже сделанные вещи остаются и сохраняют броню и бонус к мане.</TM_Ext_RuneplateDesc>
   <TM_Ext_GolemExtraLabor>Каменный, махарал и плотяной големы копают, переносят и выполняют базовую работу (нужен перезапуск)</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Выкл.: после следующего перезапуска эти големы не получают типы работ «Горное дело», «Переноска» и «Базовая работа». Големы применят изменение при следующем пробуждении.</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_GolemRestIdleDefault>Големы поддержки по умолчанию имеют «Отдыхать при простое»</TM_Ext_GolemRestIdleDefault>

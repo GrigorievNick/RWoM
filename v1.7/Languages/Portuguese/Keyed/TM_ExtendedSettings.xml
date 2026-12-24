@@ -21,6 +21,8 @@
   <TM_Ext_WoodGolemAxeDesc>Desativado: a tarefa de melhoria do machado de lenhador fica oculta.</TM_Ext_WoodGolemAxeDesc>
   <TM_Ext_ManaConcentrator>Concentrador de mana</TM_Ext_ManaConcentrator>
   <TM_Ext_ManaConcentratorDesc>Desativado: o concentrador de mana fica oculto no menu de construção. Os já construídos continuam a funcionar.</TM_Ext_ManaConcentratorDesc>
+  <TM_Ext_Runeplate>Armadura e elmo rúnicos</TM_Ext_Runeplate>
+  <TM_Ext_RuneplateDesc>Desativado: as tarefas de fabrico ficam ocultas e os golems não recebem bónus destas peças. As já feitas permanecem e mantêm a proteção e o bónus de mana.</TM_Ext_RuneplateDesc>
   <TM_Ext_GolemExtraLabor>Golens de pedra, Maharal e de carne mineram, transportam e fazem trabalho básico (requer reinício)</TM_Ext_GolemExtraLabor>
   <TM_Ext_GolemExtraLaborDesc>Desativado: estes golens não recebem os tipos de trabalho Mineração, Transporte ou Básico após o próximo reinício. Os golens aplicam a alteração da próxima vez que acordarem.</TM_Ext_GolemExtraLaborDesc>
   <TM_Ext_GolemRestIdleDefault>Golens de apoio começam com "descansar quando ocioso" ativado</TM_Ext_GolemRestIdleDefault>
