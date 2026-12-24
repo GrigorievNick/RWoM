@@ -10,10 +10,19 @@ namespace TorannMagic.Golems.Extended
         // Support golems (GolemRoleExtension.support on the race or kind def) never join fight stances.
         public static bool IsSupport(Pawn p)
         {
-            if (p == null) return false;
-            GolemRoleExtension ext = p.def?.GetModExtension<GolemRoleExtension>() ?? p.kindDef?.GetModExtension<GolemRoleExtension>();
+            GolemRoleExtension ext = Role(p);
             return ext != null && ext.support;
         }
+
+        // Peaceful golems (GolemRoleExtension.peaceful on the race or kind def) never attack on their own.
+        public static bool IsPeaceful(Pawn p)
+        {
+            GolemRoleExtension ext = Role(p);
+            return ext != null && ext.peaceful;
+        }
+
+        private static GolemRoleExtension Role(Pawn p) =>
+            p?.def?.GetModExtension<GolemRoleExtension>() ?? p?.kindDef?.GetModExtension<GolemRoleExtension>();
 
         public static Pawn Master(Pawn golem) => golem?.TryGetComp<CompGolem>()?.pawnMaster;
 

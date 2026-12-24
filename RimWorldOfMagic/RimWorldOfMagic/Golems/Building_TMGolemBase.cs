@@ -1072,6 +1072,11 @@ namespace TorannMagic.Golems
         private void DetermineThreats()
         {
             this.threatTarget = null;
+            // a peaceful golem only gets a target (and wakes for it) from the player's attack order
+            if (Extended.GolemStanceUtil.IsPeaceful(GolemPawn))
+            {
+                return;
+            }
             try
             {
                 Map map = this.Map;
