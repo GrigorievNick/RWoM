@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Mod setting "Medieval mecha golem" (mechaGolemMedievalResearch, off by default, needs a restart): research, bench and costs for a
+       medieval colony. In upgrades 1 component = 10 steel + 5 raw magicyte, and 2 advanced components = 75 raw magicyte.
+       Each cost step runs only while the def still asks for components, so it never adds to another mod's change.
+       The gatling cannon and the mining laser keep their parts. -->
+  <Operation Class="TorannMagic.ModOptions.PatchOperationExtendedSetting">
+    <setting>mechaGolemMedievalResearch</setting>
+    <match Class="PatchOperationSequence">
+      <operations>
+
+        <!-- 1. Research: Medieval, Smithing instead of Machining -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/ResearchProjectDef[defName="TM_MechaGolemRD" or defName="TM_MechaGolemEquipmentRD"]/techLevel</xpath>
+          <value>
+            <techLevel>Medieval</techLevel>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/ResearchProjectDef[defName="TM_MechaGolemRD"]/prerequisites[not(li="Smithing")]/li[text()="Machining"]</xpath>
+          <value>
+            <li>Smithing</li>
+          </value>
+        </li>
+
+        <!-- 2. Bench and golem cost. With Medieval Overhaul, RWoM Integrations sets both. -->
+        <li Class="TorannMagic.ModOptions.PatchOperationUnlessModsActive">
+          <packageIds>
+            <li>DankPyon.Medieval.Overhaul</li>
+            <li>huginn.rwom.integrations</li>
+          </packageIds>
+          <match Class="PatchOperationSequence">
+            <operations>
+              <li Class="PatchOperationConditional">
+                <xpath>Defs/ThingDef[defName="Outland_Forge"]</xpath>
+                <match Class="PatchOperationReplace">
+                  <success>Always</success>
+                  <xpath>Defs/ThingDef[defName="TM_MechaGolem_Workstation"]/recipeMaker/recipeUsers</xpath>
+                  <value>
+                    <recipeUsers>
+                      <li>Outland_Forge</li>
+                    </recipeUsers>
+                  </value>
+                </match>
+                <nomatch Class="PatchOperationReplace">
+                  <success>Always</success>
+                  <xpath>Defs/ThingDef[defName="TM_MechaGolem_Workstation"]/recipeMaker/recipeUsers</xpath>
+                  <value>
+                    <recipeUsers>
+                      <li>FueledSmithy</li>
+                      <li>ElectricSmithy</li>
+                    </recipeUsers>
+                  </value>
+                </nomatch>
+              </li>
+              <li Class="PatchOperationReplace">
+                <success>Always</success>
+                <xpath>Defs/ThingDef[defName="TM_MechaGolem_Workstation"]/costList[ComponentIndustrial or ComponentSpacer]</xpath>
+                <value>
+                  <costList>
+                    <Steel>250</Steel>
+                    <Plasteel>150</Plasteel>
+                    <RawMagicyte>200</RawMagicyte>
+                  </costList>
+                </value>
+              </li>
+            </operations>
+          </match>
+        </li>
+
+        <!-- 3. Upgrades and repair -->
+        <!-- Repair: 2 components -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/RecipeDef[defName="TM_Mecha-Golem_RepairComponent"]/ingredients[li/filter/thingDefs/li="ComponentIndustrial"]</xpath>
+          <value>
+            <ingredients>
+              <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>170</count></li>
+              <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>10</count></li>
+            </ingredients>
+          </value>
+        </li>
+        <!-- Energy cell: 1 component -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/RecipeDef[defName="TM_Mecha-Golem_EnergyCell"]/ingredients[li/filter/thingDefs/li="ComponentIndustrial"]</xpath>
+          <value>
+            <ingredients>
+              <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>60</count></li>
+              <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>1</count></li>
+              <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>5</count></li>
+            </ingredients>
+          </value>
+        </li>
+        <!-- Energy converter and charge: 1 component -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/RecipeDef[defName="TM_Mecha-Golem_EnergyConverter" or defName="TM_Mecha-Golem_EnergyCharge"]/ingredients[li/filter/thingDefs/li="ComponentIndustrial"]</xpath>
+          <value>
+            <ingredients>
+              <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>2</count></li>
+              <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>10</count></li>
+              <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>5</count></li>
+            </ingredients>
+          </value>
+        </li>
+        <!-- Extinguisher: 2 components -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/RecipeDef[defName="TM_Mecha-Golem_Extinguisher"]/ingredients[li/filter/thingDefs/li="ComponentIndustrial"]</xpath>
+          <value>
+            <ingredients>
+              <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>20</count></li>
+              <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>20</count></li>
+              <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>10</count></li>
+            </ingredients>
+          </value>
+        </li>
+        <!-- Cores: 2 advanced components -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/RecipeDef[defName="TM_Mecha-Golem_FlameCore" or defName="TM_Mecha-Golem_WaterCore" or defName="TM_Mecha-Golem_EarthCore" or defName="TM_Mecha-Golem_LightningCore"]/ingredients[li/filter/thingDefs/li="ComponentSpacer"]</xpath>
+          <value>
+            <ingredients>
+              <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>2</count></li>
+              <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>75</count></li>
+              <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>10</count></li>
+            </ingredients>
+          </value>
+        </li>
+        <!-- Shards: 1 component each -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/RecipeDef[defName="TM_Mecha-Golem_FlameShard"]/ingredients[li/filter/thingDefs/li="ComponentIndustrial"]</xpath>
+          <value>
+            <ingredients>
+              <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>135</count></li>
+              <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>255</count></li>
+              <li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>100</count></li>
+            </ingredients>
+          </value>
+        </li>
+        <!-- Water shard -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/RecipeDef[defName="TM_Mecha-Golem_WaterShard"]/ingredients[li/filter/thingDefs/li="ComponentIndustrial"]</xpath>
+          <value>
+            <ingredients>
+              <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>135</count></li>
+              <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>255</count></li>
+              <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>50</count></li>
+            </ingredients>
+          </value>
+        </li>
+        <!-- Earth shard; it also lists its materials in fixedIngredientFilter -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/RecipeDef[defName="TM_Mecha-Golem_EarthShard"]/ingredients[li/filter/thingDefs/li="ComponentIndustrial"]</xpath>
+          <value>
+            <ingredients>
+              <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>210</count></li>
+              <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>255</count></li>
+              <li><filter><thingDefs><li>WoodLog</li></thingDefs></filter><count>250</count></li>
+            </ingredients>
+          </value>
+        </li>
+        <li Class="PatchOperationRemove">
+          <success>Always</success>
+          <xpath>Defs/RecipeDef[defName="TM_Mecha-Golem_EarthShard"]/fixedIngredientFilter/thingDefs/li[text()="ComponentIndustrial"]</xpath>
+        </li>
+        <!-- Lightning shard -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/RecipeDef[defName="TM_Mecha-Golem_LightningShard"]/ingredients[li/filter/thingDefs/li="ComponentIndustrial"]</xpath>
+          <value>
+            <ingredients>
+              <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>25</count></li>
+              <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>10</count></li>
+              <li><filter><thingDefs><li>RawMagicyte</li></thingDefs></filter><count>255</count></li>
+              <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>4</count></li>
+            </ingredients>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>
