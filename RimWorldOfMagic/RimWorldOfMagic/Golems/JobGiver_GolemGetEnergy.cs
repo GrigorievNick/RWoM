@@ -84,6 +84,7 @@ namespace TorannMagic.Golems
             {
                 return null;
             }
+            Extended.GolemStandbyState.Notify_GoesToRecharge(pawn, Golem);
             if (Golem.dormantMap == pawn.Map && Golem.dormantPosition.Walkable(pawn.Map) && Golem.dormantPosition.Standable(pawn.Map))
             {
                 Golem.shouldDespawn = true;
