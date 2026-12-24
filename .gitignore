@@ -15,4 +15,6 @@ docs/
 !/docs/releases/
 !/docs/xml-extensions.md
 !/docs/xml-extensions.ru.md
+!/docs/custom-class-progression.md
+!/docs/custom-class-progression.ru.md
 TorannMagic.Integrations/Source/TorannMagic.Integrations/obj/

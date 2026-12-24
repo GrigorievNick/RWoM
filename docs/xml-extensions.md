@@ -1,6 +1,6 @@
 # XML Extensions & Custom Defs Reference (RWoM: Aetheric · RimWorld 1.7)
 
-[Русская версия](xml-extensions.ru.md) · [Core Developer API](../TorannMagic.Core/Docs/API.md)
+[Русская версия](xml-extensions.ru.md) · [Custom Class Progression Guide](custom-class-progression.md) · [Core Developer API](../TorannMagic.Core/Docs/API.md)
 
 Reference for public `DefModExtension` classes and key XML-extensible `Def` types available to add-on authors and patch makers across **RWoM Core**, **A RimWorld of Magic: Aetheric**, and **RWoM Integrations**.
 

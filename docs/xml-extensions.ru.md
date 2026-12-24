@@ -1,6 +1,6 @@
 # Справочник XML-расширений и пользовательских Def (RWoM: Aetheric · RimWorld 1.7)
 
-[English version](xml-extensions.md) · [API разработчика Core](../TorannMagic.Core/Docs/API.md)
+[English version](xml-extensions.md) · [Пример кастомного класса с прогрессией](custom-class-progression.ru.md) · [API разработчика Core](../TorannMagic.Core/Docs/API.md)
 
 Справочник публичных классов `DefModExtension` и основных расширяемых через XML типов `Def` для авторов аддонов и XML-патчей (**RWoM Core**, **A RimWorld of Magic: Aetheric**, **RWoM Integrations**).
 
