@@ -21,7 +21,11 @@ internal static class GolemEnergyTests
         yield return new("GolemLoad.KeepsThreatResponse", LoadKeepsResponse);
         yield return new("GolemLoad.KeepsOrderToRest", LoadKeepsRestOrder);
         yield return new("GolemLoad.KeepsValidThreatTarget", LoadKeepsTarget);
-        yield return new("GolemLoad.WakingStillAppliesDefaults", WakingAppliesDefaults);
+        yield return new("GolemWake.FirstWakingAppliesDefaults", FirstWakingAppliesDefaults);
+        yield return new("GolemWake.LaterWakingKeepsPlayerSettings", LaterWakingKeepsSettings);
+        yield return new("GolemWake.WakingAddsOnlyNewWork", WakingAddsNewWork);
+        yield return new("GolemWake.OlderSaveIsNotTreatedAsNew", OlderSaveKeepsSettings);
+        yield return new("GolemWake.WindowAppliesOnlyChangedToggles", WindowAppliesChanges);
         yield return new("GolemEnergy.LowPowerGolemKeepsWalkingHome", LowPowerWalking);
         yield return new("GolemEnergy.LowPowerUnreachableHomeKeepsGolemIntact", LowPowerUnreachable);
         yield return new("GolemEnergy.ImpossibleHomeKeepsEmergencyFlag", ImpossibleHome);
@@ -485,20 +489,106 @@ internal static class GolemEnergyTests
         Check.Equal(null, world.Comp.threatTarget, "a destroyed target is dropped");
     }
 
-    private static void WakingAppliesDefaults(RuntimeFixture fixture)
+    private static void FirstWakingAppliesDefaults(RuntimeFixture fixture)
     {
         using var world = new LoadedGolem();
-        world.Load();
-        world.Initialize(); // uses the load up; everything after it is a real waking
+        world.Golem.workSettings = null; // never awake: the game gives a golem no work settings
+        world.Golem.skills = null;
         world.Comp.shouldDespawn = true;
         world.Comp.threatTarget = world.Station;
-        world.Initialize();
-        Check.Equal(3, world.Priorities[world.Hauling], "waking applies the golem's own priority");
-        Check.Equal(0, world.Priorities[world.Cleaning], "waking turns other work off");
-        Check.Equal(6, world.Golem.skills.GetSkill(world.Skill).levelInt, "waking applies the golem's own skill");
-        Check.Equal(HostilityResponseMode.Attack, world.Golem.playerSettings.hostilityResponse, "waking sets the response to attack");
+        world.Wake();
+        Check.Equal(3, world.Priority(world.Hauling), "the first waking applies the golem's own priority");
+        Check.Equal(0, world.Priority(world.Cleaning), "the first waking turns other work off");
+        Check.Equal(6, world.Golem.skills!.GetSkill(world.Skill).levelInt, "the first waking applies the golem's own skill");
+        Check.Equal(HostilityResponseMode.Attack, world.Golem.playerSettings.hostilityResponse, "the first waking sets the response to attack");
         Check.Equal(false, world.Comp.shouldDespawn, "waking clears the order to rest");
         Check.Equal(null, world.Comp.threatTarget, "waking takes the target from the workstation");
+    }
+
+    private static void LaterWakingKeepsSettings(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        world.Wake();
+        Check.Equal(1, world.Priority(world.Hauling), "waking keeps the priority the player set");
+        Check.Equal(4, world.Priority(world.Cleaning), "waking keeps work the player turned on");
+        Check.Equal(HostilityResponseMode.Flee, world.Golem.playerSettings.hostilityResponse, "waking keeps the threat response");
+        Check.Equal(9, world.Golem.skills.GetSkill(world.Skill).levelInt, "waking does not lower a skill the golem earned");
+        world.Golem.skills.GetSkill(world.Skill).levelInt = 2;
+        world.Wake();
+        Check.Equal(6, world.Golem.skills.GetSkill(world.Skill).levelInt, "waking raises a skill to the golem's own level");
+    }
+
+    private static void WakingAddsNewWork(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        world.Golem.workSettings = null;
+        var axe = world.AddLockedWork();
+        world.Wake();
+        Check.Equal(0, world.Priority(world.Cutting), "work without its tool stays off");
+        world.Golem.workSettings!.SetPriority(world.Hauling, 0);
+        axe.currentLevel = 1;
+        world.Wake();
+        Check.Equal(2, world.Priority(world.Cutting), "work unlocked at rest is on at the next waking");
+        Check.Equal(0, world.Priority(world.Hauling), "work the player turned off stays off");
+        world.Golem.workSettings.SetPriority(world.Cutting, 0);
+        world.Wake();
+        Check.Equal(0, world.Priority(world.Cutting), "unlocked work counts as new only once");
+        world.Golem.workSettings.SetPriority(world.Cutting, 4);
+        axe.currentLevel = 0;
+        world.Wake();
+        Check.Equal(0, world.Priority(world.Cutting), "work whose tool is lost goes off");
+    }
+
+    // An older save has work settings but no list of known work types
+    private static void OlderSaveKeepsSettings(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        var axe = world.AddLockedWork();
+        axe.currentLevel = 1;
+        world.Priorities[world.Hauling] = 0;
+        world.Wake();
+        Check.Equal(0, world.Priority(world.Hauling), "work turned off in an older save stays off");
+        Check.Equal(4, world.Priority(world.Cleaning), "other priorities of an older save stay");
+        Check.Equal(2, world.Priority(world.Cutting), "an upgrade made at rest before the update still unlocks its work");
+
+        using var awake = new LoadedGolem();
+        awake.AddLockedWork().currentLevel = 1;
+        awake.Load();
+        awake.Initialize();
+        awake.Wake();
+        Check.Equal(0, awake.Priority(awake.Cutting), "an awake golem's work turned off in an older save stays off");
+    }
+
+    private static void WindowAppliesChanges(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        var works = world.Golem.GolemDef.golemWorkTypes;
+        var second = new TorannMagic.TMDefs.TM_GolemDef.GolemWorkTypes { workTypeDef = world.Cleaning, priority = 2 };
+        works.Add(second);
+        Close();
+        Check.Equal(1, world.Priority(world.Hauling), "closing the window without a change keeps the priority");
+        Close(() => second.enabled = false);
+        Check.Equal(0, world.Priority(world.Cleaning), "a toggle turned off stops that work");
+        Check.Equal(1, world.Priority(world.Hauling), "a toggle leaves the other work alone");
+        Close(() => second.enabled = true);
+        Check.Equal(2, world.Priority(world.Cleaning), "a toggle turned on uses the golem's own priority");
+
+        void Close(Action? change = null)
+        {
+            var window = Blank<GolemAbilitiesWindow>();
+            window.cg = world.Comp;
+            var opened = typeof(GolemAbilitiesWindow).GetField("enabledOnOpen", BindingFlags.Instance | BindingFlags.NonPublic);
+            opened?.SetValue(window, works.ToDictionary(work => work, work => work.enabled));
+            change?.Invoke();
+            // the game's own part of closing needs a window stack
+            try
+            {
+                window.Close(false);
+            }
+            catch (NullReferenceException)
+            {
+            }
+        }
     }
 
     // Leaves out the steps that need a real body and a placed workstation
@@ -517,7 +607,8 @@ internal static class GolemEnergyTests
         public readonly CompGolem Comp;
         public readonly Building_TMGolemBase Station = Blank<Building_TMGolemBase>();
         public readonly Map OtherMap = Blank<Map>();
-        public readonly WorkTypeDef Hauling = new() { defName = "GolemLoadHauling" }, Cleaning = new() { defName = "GolemLoadCleaning" };
+        public readonly WorkTypeDef Hauling = new() { defName = "GolemLoadHauling" }, Cleaning = new() { defName = "GolemLoadCleaning" },
+            Cutting = new() { defName = "GolemLoadCutting" };
         public readonly SkillDef Skill = new() { defName = "GolemLoadSkill" };
         public readonly DefMap<WorkTypeDef, int> Priorities;
         private readonly Game oldGame = Current.Game;
@@ -526,7 +617,7 @@ internal static class GolemEnergyTests
 
         public LoadedGolem()
         {
-            Fill([Hauling, Cleaning]);
+            Fill([Hauling, Cleaning, Cutting]);
             Fill([Skill]);
             var game = Blank<Game>();
             var map = Blank<Map>();
@@ -534,7 +625,7 @@ internal static class GolemEnergyTests
             FleshStatTests.Set(game, "maps", new List<Map> { map, OtherMap });
             Current.Game = game;
             var race = Blank<ThingDef>();
-            race.defName = "GolemLoadPawn"; race.race = new RaceProperties { intelligence = Intelligence.Humanlike };
+            race.defName = "GolemLoadPawn"; race.race = new RaceProperties { intelligence = Intelligence.ToolUser };
             Golem.def = race;
             Golem.kindDef = new PawnKindDef { defName = "GolemLoadPawn", race = race };
             FleshStatTests.Set(Golem, "mapIndexOrState", (sbyte)0);
@@ -572,6 +663,26 @@ internal static class GolemEnergyTests
         }
 
         public void Initialize() => CallPrivate(Comp, "Initialize");
+
+        // A real waking: the workstation stands on the map
+        public void Wake()
+        {
+            Comp.dormantThing = Station;
+            Initialize();
+        }
+
+        public int Priority(WorkTypeDef work) => Golem.workSettings.GetPriority(work);
+
+        public TM_GolemUpgrade AddLockedWork()
+        {
+            var definition = Blank<TorannMagic.TMDefs.TM_GolemUpgradeDef>();
+            definition.defName = "GolemLoadAxe";
+            var axe = Blank<TM_GolemUpgrade>();
+            axe.golemUpgradeDef = definition;
+            Comp.Golem.upgrades.Add(axe);
+            Golem.GolemDef.golemWorkTypes.Add(new() { workTypeDef = Cutting, priority = 2, requiresUpgrade = true, golemUpgradeDef = definition });
+            return axe;
+        }
 
         public void Dispose()
         {
