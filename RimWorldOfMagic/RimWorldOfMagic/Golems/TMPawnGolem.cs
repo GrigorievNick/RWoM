@@ -198,6 +198,17 @@ namespace TorannMagic.Golems
             Scribe_References.Look(ref activeVerb, "activeVerb");
             Scribe_Values.Look(ref rangedToggle, "rangedToggle");
             Scribe_Values.Look(ref showDormantPosition, "showDormantPosition", false);
+            Scribe_Collections.Look(ref knownWorkTypes, "knownWorkTypes", LookMode.Value);
+        }
+
+        // Names of the work types this golem already had at its last wake-up; null in older saves
+        private List<string> knownWorkTypes = null;
+
+        // Older versions gave golems a colonist's work before they were ever awake. A comp ages only while its golem is
+        // awake, so a resting golem of age 0 has never been: it gets its own defaults like a new one.
+        public void ForgetWorkFromBeforeFirstWaking()
+        {
+            if (knownWorkTypes == null && Golem?.age == 0) this.workSettings = null;
         }
 
         public TMPawnGolem()
@@ -208,8 +219,13 @@ namespace TorannMagic.Golems
         public virtual void PostGolemActivate()
         {
             // a load keeps the saved priorities and skills
-            if (Golem.JustLoaded) return;
-            SetGolemWorkPrioritiesAndSkills();
+            if (Golem.JustLoaded)
+            {
+                if (knownWorkTypes == null) RememberWorkTypes(false);
+                TurnOffOtherWork();
+                return;
+            }
+            UpdateGolemWork();
         }
 
         public virtual void PostGolemDeActivate()
@@ -240,15 +256,7 @@ namespace TorannMagic.Golems
                 this.story.Adulthood = TorannMagicDefOf.TM_GolemAdultBS;
                 this.story.title = "Golem";
             }
-            if (this.workSettings == null)
-            {
-                this.workSettings = new Pawn_WorkSettings(this);
-                this.workSettings.EnableAndInitialize();
-            }
-            if(this.skills == null)
-            {
-                this.skills = new Pawn_SkillTracker(this);
-            }
+            EnsureWorkSettings();
             if (this.Spawned && this.Map != null)
             {
                 base.Tick();
@@ -627,44 +635,134 @@ namespace TorannMagic.Golems
             }
         }
 
+        // Only for a golem that has never been awake: later wake-ups keep the player's settings
         public void SetGolemWorkPrioritiesAndSkills()
         {
             Extended.GolemWorkFix.EnsureTableSize(this.workSettings);
-            IEnumerable<WorkTypeDef> wtds = from def in DefDatabase<WorkTypeDef>.AllDefs
-                                            where (true)
-                                            select def;
-            foreach(WorkTypeDef wtd in wtds)
+            foreach (WorkTypeDef wtd in DefDatabase<WorkTypeDef>.AllDefs)
             {
                 this.workSettings.SetPriority(wtd, 0);
             }
-
-            foreach(TM_GolemDef.GolemWorkTypes gwt in this.GolemDef.golemWorkTypes)
-            {
-                if (gwt.enabled && (!gwt.requiresUpgrade || this.Golem.Upgrades.Any((TM_GolemUpgrade x) => x.golemUpgradeDef == gwt.golemUpgradeDef && x.currentLevel > 0)))
-                {
-                    this.workSettings.SetPriority(gwt.workTypeDef, gwt.priority);
-                }          
-                else
-                {
-                    this.workSettings.SetPriority(gwt.workTypeDef, 0);
-                }
-            }
-
+            knownWorkTypes = new List<string>();
+            AddNewWorkTypes();
             foreach (TM_GolemDef.GolemWorkTypes gwt in this.GolemDef.golemWorkTypes)
             {
                 if (gwt.upgradedSkill != null)
                 {
-                    skills.GetSkill(gwt.upgradedSkill).levelInt = gwt.initialSkillLevel;
-                    foreach (TM_GolemUpgrade gu in this.Golem.Upgrades)
-                    {
-                        if (gu.golemUpgradeDef == gwt.golemUpgradeDef && gu.currentLevel > 0)
-                        {
-                            skills.GetSkill(gwt.upgradedSkill).levelInt = gwt.initialSkillLevel + (gwt.skillBonusPerUpgrade * gu.currentLevel);
-                        }
-                    }
+                    skills.GetSkill(gwt.upgradedSkill).levelInt = SkillLevelFor(gwt);
                 }
             }
             Extended.BoneGolem.ApplySkills(this);
+        }
+
+        // A golem gets its work settings on its first ever wake-up and saves them from then on
+        public void EnsureWorkSettings()
+        {
+            if (this.skills == null)
+            {
+                this.skills = new Pawn_SkillTracker(this);
+            }
+            if (this.workSettings != null) return;
+            this.workSettings = new Pawn_WorkSettings(this);
+            this.workSettings.EnableAndInitialize();
+            if (this.playerSettings != null)
+            {
+                this.playerSettings.hostilityResponse = HostilityResponseMode.Attack;
+            }
+            if (this.GolemDef != null)
+            {
+                SetGolemWorkPrioritiesAndSkills();
+            }
+        }
+
+        private void UpdateGolemWork()
+        {
+            Extended.GolemWorkFix.EnsureTableSize(this.workSettings);
+            if (knownWorkTypes == null) RememberWorkTypes(true);
+            TurnOffOtherWork();
+            // work whose tool or mod option is gone
+            for (int i = knownWorkTypes.Count - 1; i >= 0; i--)
+            {
+                string name = knownWorkTypes[i];
+                if (this.GolemDef.golemWorkTypes.Any(x => x.workTypeDef?.defName == name && WorkUnlocked(x))) continue;
+                WorkTypeDef gone = DefDatabase<WorkTypeDef>.GetNamedSilentFail(name);
+                if (gone != null) this.workSettings.SetPriority(gone, 0);
+                knownWorkTypes.RemoveAt(i);
+            }
+            AddNewWorkTypes();
+            foreach (TM_GolemDef.GolemWorkTypes gwt in this.GolemDef.golemWorkTypes)
+            {
+                if (gwt.upgradedSkill == null) continue;
+                // golems learn by working: never lower a skill
+                SkillRecord skill = skills.GetSkill(gwt.upgradedSkill);
+                skill.levelInt = Math.Max(skill.levelInt, SkillLevelFor(gwt));
+            }
+            Extended.BoneGolem.ApplySkills(this);
+        }
+
+        // The player cannot give a golem work its type does not have, so such work is a leftover
+        private void TurnOffOtherWork()
+        {
+            Extended.GolemWorkFix.EnsureTableSize(this.workSettings);
+            foreach (WorkTypeDef wtd in DefDatabase<WorkTypeDef>.AllDefs)
+            {
+                if (!this.GolemDef.golemWorkTypes.Any(x => x.workTypeDef == wtd)) this.workSettings.SetPriority(wtd, 0);
+            }
+        }
+
+        private void AddNewWorkTypes()
+        {
+            foreach (TM_GolemDef.GolemWorkTypes gwt in this.GolemDef.golemWorkTypes)
+            {
+                if (!WorkUnlocked(gwt) || knownWorkTypes.Contains(gwt.workTypeDef.defName)) continue;
+                this.workSettings.SetPriority(gwt.workTypeDef, gwt.enabled ? gwt.priority : 0);
+                knownWorkTypes.Add(gwt.workTypeDef.defName);
+            }
+        }
+
+        // For saves without the list. In a resting golem, unlocked work that is off may come from an upgrade made
+        // since its last wake-up, so it still counts as new.
+        private void RememberWorkTypes(bool resting)
+        {
+            knownWorkTypes = new List<string>();
+            foreach (TM_GolemDef.GolemWorkTypes gwt in this.GolemDef.golemWorkTypes)
+            {
+                if (resting && gwt.requiresUpgrade && WorkUnlocked(gwt) && this.workSettings.GetPriority(gwt.workTypeDef) == 0) continue;
+                knownWorkTypes.AddDistinct(gwt.workTypeDef.defName);
+            }
+        }
+
+        private bool WorkUnlocked(TM_GolemDef.GolemWorkTypes gwt)
+        {
+            return !gwt.requiresUpgrade || this.Golem.Upgrades.Any(x => x.golemUpgradeDef == gwt.golemUpgradeDef && x.currentLevel > 0);
+        }
+
+        private int SkillLevelFor(TM_GolemDef.GolemWorkTypes gwt)
+        {
+            int level = gwt.initialSkillLevel;
+            foreach (TM_GolemUpgrade gu in this.Golem.Upgrades)
+            {
+                if (gu.golemUpgradeDef == gwt.golemUpgradeDef && gu.currentLevel > 0)
+                {
+                    level = gwt.initialSkillLevel + (gwt.skillBonusPerUpgrade * gu.currentLevel);
+                }
+            }
+            return level;
+        }
+
+        // The player switched one work type in the Abilities window
+        public void ApplyWorkToggle(TM_GolemDef.GolemWorkTypes gwt)
+        {
+            if (this.workSettings == null || !WorkUnlocked(gwt)) return;
+            Extended.GolemWorkFix.EnsureTableSize(this.workSettings);
+            if (!gwt.enabled)
+            {
+                this.workSettings.SetPriority(gwt.workTypeDef, 0);
+            }
+            else if (this.workSettings.GetPriority(gwt.workTypeDef) == 0)
+            {
+                this.workSettings.SetPriority(gwt.workTypeDef, gwt.priority);
+            }
         }
 
         private List<WorkGiver> workGiversCache = null;

@@ -363,6 +363,7 @@ namespace TorannMagic.Golems
 
         protected virtual void Initialize()
         {
+            PawnGolem.EnsureWorkSettings();
             // After a load the golem keeps its saved orders and settings
             if (loadedAwake)
             {
@@ -386,10 +387,6 @@ namespace TorannMagic.Golems
             }
             if (Pawn.playerSettings != null && !loadedAwake)
             {
-                if (Pawn.playerSettings != null)
-                {
-                    Pawn.playerSettings.hostilityResponse = HostilityResponseMode.Attack;
-                }
                 if (InnerWorkstation.ThreatTarget != null && (InnerWorkstation.ThreatTarget.Position - Pawn.Position).LengthHorizontal <= threatRange)
                 {
                     threatTarget = InnerWorkstation.ThreatTarget;
