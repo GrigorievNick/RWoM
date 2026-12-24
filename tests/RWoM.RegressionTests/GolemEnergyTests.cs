@@ -25,6 +25,7 @@ internal static class GolemEnergyTests
         yield return new("GolemWake.LaterWakingKeepsPlayerSettings", LaterWakingKeepsSettings);
         yield return new("GolemWake.WakingAddsOnlyNewWork", WakingAddsNewWork);
         yield return new("GolemWake.OlderSaveIsNotTreatedAsNew", OlderSaveKeepsSettings);
+        yield return new("GolemWake.OlderSaveNeverAwakeGetsDefaults", OlderSaveNeverAwake);
         yield return new("GolemWake.WindowAppliesOnlyChangedToggles", WindowAppliesChanges);
         yield return new("GolemEnergy.LowPowerGolemKeepsWalkingHome", LowPowerWalking);
         yield return new("GolemEnergy.LowPowerUnreachableHomeKeepsGolemIntact", LowPowerUnreachable);
@@ -441,7 +442,7 @@ internal static class GolemEnergyTests
         world.Load();
         world.Initialize();
         Check.Equal(1, world.Priorities[world.Hauling], "a load keeps the priority the player set");
-        Check.Equal(4, world.Priorities[world.Cleaning], "a load keeps work the player turned on");
+        Check.Equal(0, world.Priorities[world.Cleaning], "a load turns off work the golem type does not have");
         Check.Equal(9, world.Golem.skills.GetSkill(world.Skill).levelInt, "a load keeps the saved skill level");
     }
 
@@ -510,7 +511,7 @@ internal static class GolemEnergyTests
         using var world = new LoadedGolem();
         world.Wake();
         Check.Equal(1, world.Priority(world.Hauling), "waking keeps the priority the player set");
-        Check.Equal(4, world.Priority(world.Cleaning), "waking keeps work the player turned on");
+        Check.Equal(0, world.Priority(world.Cleaning), "waking turns off work the golem type does not have");
         Check.Equal(HostilityResponseMode.Flee, world.Golem.playerSettings.hostilityResponse, "waking keeps the threat response");
         Check.Equal(9, world.Golem.skills.GetSkill(world.Skill).levelInt, "waking does not lower a skill the golem earned");
         world.Golem.skills.GetSkill(world.Skill).levelInt = 2;
@@ -548,7 +549,7 @@ internal static class GolemEnergyTests
         world.Priorities[world.Hauling] = 0;
         world.Wake();
         Check.Equal(0, world.Priority(world.Hauling), "work turned off in an older save stays off");
-        Check.Equal(4, world.Priority(world.Cleaning), "other priorities of an older save stay");
+        Check.Equal(0, world.Priority(world.Cleaning), "work the golem type does not have goes off");
         Check.Equal(2, world.Priority(world.Cutting), "an upgrade made at rest before the update still unlocks its work");
 
         using var awake = new LoadedGolem();
@@ -557,6 +558,28 @@ internal static class GolemEnergyTests
         awake.Initialize();
         awake.Wake();
         Check.Equal(0, awake.Priority(awake.Cutting), "an awake golem's work turned off in an older save stays off");
+    }
+
+    // Older versions saved a colonist's work list for golems that were never awake
+    private static void OlderSaveNeverAwake(RuntimeFixture fixture)
+    {
+        using var world = new LoadedGolem();
+        world.Priorities[world.Hauling] = 0;
+        world.LoadResting(age: 0);
+        world.Wake();
+        Check.Equal(3, world.Priority(world.Hauling), "the first waking turns the golem's own work on");
+        Check.Equal(0, world.Priority(world.Cleaning), "and a colonist's work off");
+        Check.Equal(HostilityResponseMode.Attack, world.Golem.playerSettings.hostilityResponse, "it gets the default response");
+        world.Golem.workSettings.SetPriority(world.Hauling, 0);
+        world.LoadResting(age: 0);
+        world.Wake();
+        Check.Equal(0, world.Priority(world.Hauling), "settings made since the update stay");
+
+        using var used = new LoadedGolem();
+        used.Priorities[used.Hauling] = 0;
+        used.LoadResting(age: 2);
+        used.Wake();
+        Check.Equal(0, used.Priority(used.Hauling), "a golem that was awake even once keeps its settings");
     }
 
     private static void WindowAppliesChanges(RuntimeFixture fixture)
@@ -660,6 +683,13 @@ internal static class GolemEnergyTests
             Scribe.mode = LoadSaveMode.PostLoadInit;
             try { Comp.PostExposeData(); }
             finally { Scribe.mode = LoadSaveMode.Inactive; }
+        }
+
+        // What its workstation does at the end of a load
+        public void LoadResting(int age)
+        {
+            Comp.age = age;
+            Golem.ForgetWorkFromBeforeFirstWaking();
         }
 
         public void Initialize() => CallPrivate(Comp, "Initialize");
