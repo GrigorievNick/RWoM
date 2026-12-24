@@ -10,3 +10,6 @@
 [submodule "RWOM-Aether-Crystalloid"]
 	path = RWOM-Aether-Crystalloid
 	url = https://github.com/kelnmaari/RWOM-Aether-Crystalloid.git
+[submodule "RWOM-Metamagic"]
+	path = RWOM-Metamagic
+	url = https://github.com/kelnmaari/RWOM-Metamagic.git
