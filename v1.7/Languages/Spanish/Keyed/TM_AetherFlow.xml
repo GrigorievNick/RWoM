@@ -332,4 +332,9 @@ Haz clic para cambiar o cargar otro cristal (Puro = escudo de 110 PV que permite
   <TM_WildManaBloomMinSpacingDesc>Distancia mínima en casillas entre una nueva Flor de Cristal de Maná Salvaje y cualquier otra aún en crecimiento. Por defecto: 14.</TM_WildManaBloomMinSpacingDesc>
   <TM_WildManaBloomMinFullSpacing>Distancia mín. entre cristales salvajes (llenos):</TM_WildManaBloomMinFullSpacing>
   <TM_WildManaBloomMinFullSpacingDesc>Distancia mínima en casillas entre una nueva Flor de Cristal de Maná Salvaje y una llena (300 de Éter). Se limita automáticamente a la distancia de crecimiento. Por defecto: 11.</TM_WildManaBloomMinFullSpacingDesc>
+  <TM_ParacyteAccelerator_InspectActive>Activo: crecimiento de Paracyte x{0} en zona {1}x{1} ({2} cristal puro/día)</TM_ParacyteAccelerator_InspectActive>
+  <TM_ParacyteAccelerator_InspectNoFuel>Inactivo: necesita cristal de maná puro</TM_ParacyteAccelerator_InspectNoFuel>
+  <TM_ParacyteAccelerator_InspectOffline>Inactivo: apagado</TM_ParacyteAccelerator_InspectOffline>
+  <TM_ParacyteAccelerator_InspectBroken>Inactivo: averiado</TM_ParacyteAccelerator_InspectBroken>
+  <TM_ParacyteAccelerator_PlantBoosted>Acelerador de Paracyte: crecimiento x{0}</TM_ParacyteAccelerator_PlantBoosted>
 </LanguageData>

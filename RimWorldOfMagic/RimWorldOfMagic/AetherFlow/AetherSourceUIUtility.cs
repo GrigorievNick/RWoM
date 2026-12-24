@@ -494,7 +494,7 @@ namespace TorannMagic.AetherFlow
                     speedBonus, FormatPctRate(crImp), ImpurityName(crSlot));
                 string detailStr = TrFmt(
                     "TM_AetherSource_CrystalDesc",
-                    "Condensed from 100 pipe units in an Aether Crystallizer (or harvested from Wild Mana Blooms). Burning in a Mana Crucible grants +{0}% workbench speed while venting {1} Aether and {2} {3}.",
+                    "Condensed from 500 pipe units in an Aether Crystallizer (or harvested from Wild Mana Blooms). Burning in a Mana Crucible grants +{0}% workbench speed while venting {1} Aether and {2} {3}.",
                     speedBonus, FormatPctRate(crAether), FormatPctRate(crImp), ImpurityName(crSlot));
                 desc = new AetherSourceDescriptor(true, true, shortStr, detailStr);
                 return true;

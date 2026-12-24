@@ -89,4 +89,10 @@
   <Projectile_AetherBreeze.label>призыв узла эфирного бриза</Projectile_AetherBreeze.label>
   <SpellOf_AetherBreeze.label>Заклинание мага: Эфирный бриз</SpellOf_AetherBreeze.label>
   <SpellOf_AetherBreeze.description>Обучает любого мага призыву поддерживаемого узла «Эфирный бриз», который прогоняет потоки маны по коридорам, горным туннелям и средневековым мастерским без электричества.</SpellOf_AetherBreeze.description>
+  <TM_ParacyteAccelerator.label>ускоритель роста парацита</TM_ParacyteAccelerator.label>
+  <TM_ParacyteAccelerator.description>Точный кристаллический излучатель для оранжереи: сжигает 4 чистых манакристалла в сутки и удваивает скорость роста (x2.0) всего парацита в области 12x12 (не стакается). Не требует электричества; при окончании топлива растения просто возвращаются к обычной скорости роста.</TM_ParacyteAccelerator.description>
+  <TM_ParacyteAccelerator_Medieval.label>резонансная бадья парацита</TM_ParacyteAccelerator_Medieval.label>
+  <TM_ParacyteAccelerator_Medieval.description>Железная бадья под латунным колоколом: сжигает 2,5 чистых манакристалла в сутки и ускоряет рост парацита (x1.6) в области 10x10 (не стакается). Не требует электричества.</TM_ParacyteAccelerator_Medieval.description>
+  <TM_ParacyteAccelerator_Neolithic.label>руническая чаша парацита</TM_ParacyteAccelerator_Neolithic.label>
+  <TM_ParacyteAccelerator_Neolithic.description>Высеченная из камня чаша с ботаническими рунами: сжигает 1,5 чистых манакристалла в сутки и мягко ускоряет рост парацита (x1.35) в области 8x8 (не стакается). Не требует металла и электричества.</TM_ParacyteAccelerator_Neolithic.description>
 </LanguageData>

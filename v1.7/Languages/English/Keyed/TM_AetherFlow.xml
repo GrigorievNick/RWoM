@@ -334,4 +334,9 @@ Exclusively usable by non-gifted combatants (no magic/might class).</TM_AetherBe
   <TM_WildManaBloomMinSpacingDesc>Minimum distance in tiles between a newly forming Wild Mana Crystal Bloom and any still-growing bloom. Default: 14.</TM_WildManaBloomMinSpacingDesc>
   <TM_WildManaBloomMinFullSpacing>Min Wild Mana Bloom spacing (full):</TM_WildManaBloomMinFullSpacing>
   <TM_WildManaBloomMinFullSpacingDesc>Minimum distance in tiles between a newly forming Wild Mana Crystal Bloom and a full bloom (300 stored Aether). Automatically capped to the growing spacing. Default: 11.</TM_WildManaBloomMinFullSpacingDesc>
+  <TM_ParacyteAccelerator_InspectActive>Active: x{0} Paracyte growth in {1}x{1} area ({2} Pure Crystal/day)</TM_ParacyteAccelerator_InspectActive>
+  <TM_ParacyteAccelerator_InspectNoFuel>Inactive: needs Pure Mana Crystal</TM_ParacyteAccelerator_InspectNoFuel>
+  <TM_ParacyteAccelerator_InspectOffline>Inactive: switched off</TM_ParacyteAccelerator_InspectOffline>
+  <TM_ParacyteAccelerator_InspectBroken>Inactive: broken down</TM_ParacyteAccelerator_InspectBroken>
+  <TM_ParacyteAccelerator_PlantBoosted>Paracyte accelerator: x{0} growth speed</TM_ParacyteAccelerator_PlantBoosted>
 </LanguageData>

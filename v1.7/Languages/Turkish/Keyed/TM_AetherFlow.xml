@@ -334,4 +334,9 @@ Yalnızca yeteneksiz savaşçılar tarafından kullanılabilir (büyü/kudret s�
   <TM_WildManaBloomMinSpacingDesc>Yeni oluşan bir Yabani Mana Kristali Çiçeği ile hâlâ büyümekte olan herhangi bir çiçek arasındaki minimum kare mesafesi. Varsayılan: 14.</TM_WildManaBloomMinSpacingDesc>
   <TM_WildManaBloomMinFullSpacing>Min. yabani kristal aralığı (dolu):</TM_WildManaBloomMinFullSpacing>
   <TM_WildManaBloomMinFullSpacingDesc>Yeni oluşan bir Yabani Mana Kristali Çiçeği ile dolu bir çiçek (300 Eter) arasındaki minimum kare mesafesi. Otomatik olarak büyüme aralığını aşmayacak şekilde sınırlanır. Varsayılan: 11.</TM_WildManaBloomMinFullSpacingDesc>
+  <TM_ParacyteAccelerator_InspectActive>Etkin: {1}x{1} alanda Paracyte büyümesi x{0} (günde {2} Saf Kristal)</TM_ParacyteAccelerator_InspectActive>
+  <TM_ParacyteAccelerator_InspectNoFuel>Pasif: Saf Mana Kristali gerekli</TM_ParacyteAccelerator_InspectNoFuel>
+  <TM_ParacyteAccelerator_InspectOffline>Pasif: kapalı</TM_ParacyteAccelerator_InspectOffline>
+  <TM_ParacyteAccelerator_InspectBroken>Pasif: bozuk</TM_ParacyteAccelerator_InspectBroken>
+  <TM_ParacyteAccelerator_PlantBoosted>Paracyte hızlandırıcı: büyüme hızı x{0}</TM_ParacyteAccelerator_PlantBoosted>
 </LanguageData>

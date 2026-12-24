@@ -89,4 +89,10 @@
   <Projectile_AetherBreeze.label>エーテル微風ノード召喚</Projectile_AetherBreeze.label>
   <SpellOf_AetherBreeze.label>魔術書：エーテルの微風</SpellOf_AetherBreeze.label>
   <SpellOf_AetherBreeze.description>電力なしで坑道や中世工房にマナ気流を循環させる持続ノード「エーテルの微風」を習得します。</SpellOf_AetherBreeze.description>
+  <TM_ParacyteAccelerator.label>パラサイト成長加速器</TM_ParacyteAccelerator.label>
+  <TM_ParacyteAccelerator.description>精密な結晶温室エミッター。1日に純粋なマナクリスタルを4個消費し、12x12範囲内のパラサイトの成長速度を2倍（x2.0、重複不可）にします。電力不要。燃料切れの際は通常速度に戻るだけです。</TM_ParacyteAccelerator.description>
+  <TM_ParacyteAccelerator_Medieval.label>パラサイト共鳴槽</TM_ParacyteAccelerator_Medieval.label>
+  <TM_ParacyteAccelerator_Medieval.description>真鍮の鐘を冠した鉄製の培養槽。1日に純粋なマナクリスタルを2.5個消費し、10x10範囲内のパラサイトの成長速度をx1.6（重複不可）にします。電力不要。</TM_ParacyteAccelerator_Medieval.description>
+  <TM_ParacyteAccelerator_Neolithic.label>ルーンのパラサイト盤</TM_ParacyteAccelerator_Neolithic.label>
+  <TM_ParacyteAccelerator_Neolithic.description>植物ルーンを刻んだ石盤。1日に純粋なマナクリスタルを1.5個消費し、8x8範囲内のパラサイトの成長速度をx1.35（重複不可）にします。金属も電力も不要。</TM_ParacyteAccelerator_Neolithic.description>
 </LanguageData>

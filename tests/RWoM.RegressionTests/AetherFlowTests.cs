@@ -45,6 +45,7 @@ internal static class AetherFlowTests
         yield return new("AetherFlow.MedievalMountainCirculationWeathervaneDraftBrazierBreezeCantripLeyTapAndCarouselWindmill", MedievalMountainCirculationWeathervaneDraftBrazierBreezeCantripLeyTapAndCarouselWindmill);
         yield return new("AetherFlow.AetherTrapAndCrystallizer5xCost", AetherTrapAndCrystallizer5xCost);
         yield return new("AetherFlow.ExternalPipeConsumerAndToggleRegistration", ExternalPipeConsumerAndToggleRegistration);
+        yield return new("AetherFlow.ParacyteAcceleratorTiersReservoir1500AndPumpRadius", ParacyteAcceleratorTiersReservoir1500AndPumpRadius);
     }
 
     private sealed class AetherSandbox : IDisposable
@@ -2143,10 +2144,14 @@ internal static class AetherFlowTests
             pumpComp.SelectedFluid = AetherFluidSelection.PureManaOnly;
             pumpComp.MinIntakeManaDensity = 0.80f;
             sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(10, 10), 0.10f);
-            for (int k = 0; k < 5; k++)
+            for (int dz = -2; dz <= 2; dz++)
             {
-                IntVec3 c = new IntVec3(4, 0, 10) + (k == 0 ? IntVec3.Zero : GenAdj.CardinalDirections[k - 1]);
-                sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(c.x, c.z), 1.10f);
+                for (int dx = -2; dx <= 2; dx++)
+                {
+                    if (dx * dx + dz * dz > 4) continue;
+                    int distSq = dx * dx + dz * dz;
+                    sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(4 + dx, 10 + dz), distSq <= 1 ? 1.10f : 0.75f);
+                }
             }
             for (int s = 0; s < 28; s++)
                 pumpComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
@@ -4146,7 +4151,7 @@ internal static class AetherFlowTests
         Check.Equal(500f, GetCryst("TM_AetherCrystallizer", "unitsPerCrystal"), "Industrial crystallizer needs 500 units");
         Check.Equal(600f, GetCryst("TM_AetherCrystallizer_Medieval", "unitsPerCrystal"), "Medieval crystallizer needs 600 units");
         Check.Equal(700f, GetCryst("TM_AetherCrystallizer_Neolithic", "unitsPerCrystal"), "Neolithic crystallizer needs 700 units");
-        Check.Equal(60000f, GetCryst("TM_AetherCrystallizer", "formationTicks"), "Industrial crystallizer forms in 1 day");
+        Check.Equal(22500f, GetCryst("TM_AetherCrystallizer", "formationTicks"), "Industrial crystallizer forms in 9 hours (~1.0/day with 1 pump)");
         Check.Equal(60000f, GetCryst("TM_AetherCrystallizer_Medieval", "formationTicks"), "Medieval crystallizer forms in 1 day");
         Check.Equal(60000f, GetCryst("TM_AetherCrystallizer_Neolithic", "formationTicks"), "Neolithic crystallizer forms in 1 day");
 
@@ -4382,5 +4387,157 @@ internal static class AetherFlowTests
         Check.Equal(false, AetherFlowToggleUtility.IsAetherFlowDef(testDef), "Unregistered external def is not in AetherFlow set");
         AetherFlowToggleUtility.RegisterExternalAetherDef(testDef.defName);
         Check.Equal(true, AetherFlowToggleUtility.IsAetherFlowDef(testDef), "Registered external def participates in enableAetherFlow toggling");
+    }
+
+    private static void ParacyteAcceleratorTiersReservoir1500AndPumpRadius(RuntimeFixture f)
+    {
+        // 1. Paracyte yield = 10
+        var plantsDoc = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/ThingDefs/TM_Plants.xml"));
+        var paracyteDef = plantsDoc.Descendants("ThingDef").Single(e => e.Element("defName")?.Value == "TM_Plant_Paracyte");
+        Check.Equal("10", paracyteDef.Element("plant")?.Element("harvestYield")?.Value, "TM_Plant_Paracyte harvestYield buffed to 10");
+
+        // 2. Reservoir 1500, pumps buffed, Industrial crystallizer 9h (22500t)
+        var afDoc = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/AetherFlow/TM_AetherFlow_Defs.xml"));
+        var defs = afDoc.Descendants("ThingDef")
+            .Where(e => e.Element("defName") != null)
+            .ToDictionary(e => e.Element("defName")!.Value, e => e, StringComparer.Ordinal);
+
+        float GetCompFloat(string dn, string compClass, string field) =>
+            float.Parse(defs[dn].Element("comps")!.Elements("li")
+                .First(li => li.Attribute("Class")?.Value == compClass)
+                .Element(field)!.Value, System.Globalization.CultureInfo.InvariantCulture);
+
+        Check.Equal(1500f, GetCompFloat("TM_AetherReservoir", "TorannMagic.AetherFlow.CompProperties_AetherReservoir", "maxStoredAether"), "Reservoir XML capacity is 1500");
+        Check.Equal(1500f, new CompProperties_AetherReservoir().maxStoredAether, "Reservoir C# default capacity is 1500");
+
+        Check.Equal(0.28f, GetCompFloat("TM_AetherPump", "TorannMagic.AetherFlow.CompProperties_AetherPump", "transferRatePerStep"), "Industrial pump rate is 0.28");
+        Check.Equal(0.18f, GetCompFloat("TM_AetherPump_Medieval", "TorannMagic.AetherFlow.CompProperties_AetherPump", "transferRatePerStep"), "Medieval pump rate is 0.18");
+        Check.Equal(0.11f, GetCompFloat("TM_AetherPump_Neolithic", "TorannMagic.AetherFlow.CompProperties_AetherPump", "transferRatePerStep"), "Neolithic pump rate is 0.11");
+        Check.Equal(0.28f, new CompProperties_AetherPump().transferRatePerStep, "Pump C# default rate is 0.28");
+
+        Check.Equal(22500f, GetCompFloat("TM_AetherCrystallizer", "TorannMagic.AetherFlow.CompProperties_AetherCrystallizer", "formationTicks"), "Industrial crystallizer forms in 22500 ticks");
+
+        // 3. Paracyte Accelerator tiers XML + textures + toggle registration + 9-language parity
+        var specs = new (string defName, int halfExtent, float mult, float fuelRate, string tex)[]
+        {
+            ("TM_ParacyteAccelerator", 5, 2.0f, 4.0f, "ParacyteAccelerator.png"),
+            ("TM_ParacyteAccelerator_Medieval", 4, 1.6f, 2.5f, "ParacyteAccelerator_Medieval.png"),
+            ("TM_ParacyteAccelerator_Neolithic", 3, 1.35f, 1.5f, "ParacyteAccelerator_Neolithic.png"),
+        };
+
+        foreach (var s in specs)
+        {
+            Check.Equal(true, defs.ContainsKey(s.defName), $"{s.defName} exists in XML");
+            Check.Equal("TM_DD_ParacyteAccelerators", defs[s.defName].Element("designatorDropdown")?.Value, $"{s.defName} grouped in TM_DD_ParacyteAccelerators");
+            Check.Equal((float)s.halfExtent, GetCompFloat(s.defName, "TorannMagic.AetherFlow.CompProperties_ParacyteAccelerator", "halfExtent"), $"{s.defName} halfExtent");
+            Check.Equal(s.mult, GetCompFloat(s.defName, "TorannMagic.AetherFlow.CompProperties_ParacyteAccelerator", "growthMultiplier"), $"{s.defName} growthMultiplier");
+            Check.Equal(s.fuelRate, GetCompFloat(s.defName, "CompProperties_Refuelable", "fuelConsumptionRate"), $"{s.defName} fuelConsumptionRate");
+            Check.Equal("false", defs[s.defName].Element("comps")!.Elements("li")
+                .First(li => li.Attribute("Class")?.Value == "CompProperties_Refuelable")
+                .Element("consumeFuelOnlyWhenUsed")!.Value, $"{s.defName} consumes continuously when active (anti-exploit)");
+            Check.Equal(true, File.Exists(Path.Combine(f.Repository, "v1.7/Textures/Buildings/AetherFlow", s.tex)), $"{s.tex} exists");
+            Check.Equal(true, AetherFlowToggleUtility.IsAetherFlowDef(MakeHeadlessThingDef(s.defName, typeof(Building), 2, 2)), $"{s.defName} registered in AetherFlowToggleUtility");
+        }
+
+        string[] langs = ["ChineseSimplified", "English", "Japanese", "Portuguese", "PortugueseBrazilian", "Russian", "Spanish", "Turkish", "Ukrainian"];
+        string[] keyedKeys = ["TM_ParacyteAccelerator_InspectActive", "TM_ParacyteAccelerator_InspectNoFuel", "TM_ParacyteAccelerator_InspectOffline", "TM_ParacyteAccelerator_InspectBroken", "TM_ParacyteAccelerator_PlantBoosted"];
+        foreach (string lang in langs)
+        {
+            var kDoc = XDocument.Load(Path.Combine(f.Repository, "v1.7/Languages", lang, "Keyed/TM_AetherFlow.xml"));
+            foreach (string k in keyedKeys)
+                Check.Equal(true, !string.IsNullOrWhiteSpace(kDoc.Root!.Element(k)?.Value), $"{lang} has keyed {k}");
+            string tPath = Path.Combine(f.Repository, "v1.7/Languages", lang, "DefInjected/ThingDef/TM_AetherFlow_Defs.xml");
+            if (lang != "English")
+            {
+                var tDoc = XDocument.Load(tPath);
+                foreach (var s in specs)
+                {
+                    Check.Equal(true, !string.IsNullOrWhiteSpace(tDoc.Root!.Element(s.defName + ".label")?.Value), $"{lang} has {s.defName}.label");
+                    Check.Equal(true, !string.IsNullOrWhiteSpace(tDoc.Root!.Element(s.defName + ".description")?.Value), $"{lang} has {s.defName}.description");
+                }
+            }
+        }
+
+        // 4. Runtime r=2 pump intake respects blocking walls + Accelerator exact 12x12/10x10/8x8 non-stacking & fuel gating
+        using var sb = new AetherSandbox(25, 25);
+        ThingDef pumpDef = MakeHeadlessThingDef("TM_AetherPump", typeof(Building), 1, 1);
+        var pumpComp = new CompAetherPump { props = new CompProperties_AetherPump { transferRatePerStep = 0.28f }, SelectedFluid = AetherFluidSelection.PureManaOnly };
+        SpawnSandboxBuilding(sb, pumpDef, new IntVec3(12, 0, 12), [pumpComp]);
+
+        int r2Cell = sb.Flow.Solver.CellToIndex(14, 12);
+        int midCell = sb.Flow.Solver.CellToIndex(13, 12);
+        sb.Flow.Solver.SetDensityImmediate(r2Cell, 1.85f);
+        sb.Flow.Solver.Permeability[midCell] = 1f;
+        sb.Flow.Solver.Permeability[r2Cell] = 1f;
+        float sampleOpen = pumpComp.SampleLocalIntakeDensity(sb.Flow.Solver);
+        Check.Equal(true, Mathf.Abs(sampleOpen - 1.85f) < 0.01f, $"Pump samples open r=2 cell (got {sampleOpen:F2})");
+
+        sb.Flow.Solver.Permeability[midCell] = 0f; // Blocking wall between pump and r=2 cell
+        sb.Flow.Solver.DuctMask[midCell] = 0;
+        float sampleBlocked = pumpComp.SampleLocalIntakeDensity(sb.Flow.Solver);
+        Check.Equal(true, sampleBlocked < 1.0f, $"Pump does NOT sample r=2 cell through blocking wall (got {sampleBlocked:F2})");
+
+        // Accelerator areas and non-stacking multiplier + instant drop on 0 fuel
+        ThingDef accDef = MakeHeadlessThingDef("TM_ParacyteAccelerator", typeof(Building), 2, 2);
+        var accRefuel = new CompRefuelable { props = new CompProperties_Refuelable { fuelConsumptionRate = 4.0f, fuelCapacity = 20.0f } };
+        var accComp = new CompParacyteAccelerator { props = new CompProperties_ParacyteAccelerator { halfExtent = 5, growthMultiplier = 2.0f } };
+        SpawnSandboxBuilding(sb, accDef, new IntVec3(10, 0, 10), [accRefuel, accComp]);
+        Check.Equal(12, accComp.EffectRect.Width, "Industrial accelerator width is exact 12");
+        Check.Equal(12, accComp.EffectRect.Height, "Industrial accelerator height is exact 12");
+
+        ThingDef medDef = MakeHeadlessThingDef("TM_ParacyteAccelerator_Medieval", typeof(Building), 2, 2);
+        var medRefuel = new CompRefuelable { props = new CompProperties_Refuelable { fuelConsumptionRate = 2.5f, fuelCapacity = 15.0f } };
+        var medComp = new CompParacyteAccelerator { props = new CompProperties_ParacyteAccelerator { halfExtent = 4, growthMultiplier = 1.6f } };
+        SpawnSandboxBuilding(sb, medDef, new IntVec3(10, 0, 10), [medRefuel, medComp]);
+        Check.Equal(10, medComp.EffectRect.Width, "Medieval accelerator width is exact 10");
+
+        ThingDef neoDef = MakeHeadlessThingDef("TM_ParacyteAccelerator_Neolithic", typeof(Building), 2, 2);
+        var neoRefuel = new CompRefuelable { props = new CompProperties_Refuelable { fuelConsumptionRate = 1.5f, fuelCapacity = 10.0f } };
+        var neoComp = new CompParacyteAccelerator { props = new CompProperties_ParacyteAccelerator { halfExtent = 3, growthMultiplier = 1.35f } };
+        SpawnSandboxBuilding(sb, neoDef, new IntVec3(10, 0, 10), [neoRefuel, neoComp]);
+        Check.Equal(8, neoComp.EffectRect.Width, "Neolithic accelerator width is exact 8");
+
+        ParacyteAcceleratorRegistry.Register(sb.Map, accComp);
+        ParacyteAcceleratorRegistry.Register(sb.Map, medComp);
+        ParacyteAcceleratorRegistry.Register(sb.Map, neoComp);
+
+        // Unfueled -> inactive (1x)
+        Check.Equal(false, ParacyteAcceleratorRegistry.IsCellBoosted(sb.Map, new IntVec3(12, 0, 12), out float m0), "Unfueled accelerators do not boost");
+        Check.Equal(1.0f, m0, "Unfueled multiplier stays 1.0x");
+
+        // Fueled overlapping -> non-stacking best (2.0x, NOT 2.0 * 1.6 * 1.35!)
+        accRefuel.Refuel(4f);
+        medRefuel.Refuel(4f);
+        neoRefuel.Refuel(4f);
+        Check.Equal(true, ParacyteAcceleratorRegistry.IsCellBoosted(sb.Map, new IntVec3(5, 0, 5), out float mIn), "Edge cell inside 12x12 boosted");
+        Check.Equal(2.0f, mIn, "Overlapping accelerators pick best 2.0x without stacking");
+        Check.Equal(false, ParacyteAcceleratorRegistry.IsCellBoosted(sb.Map, new IntVec3(4, 0, 5), out _), "Cell just outside 12x12 is NOT boosted");
+
+        // Empty industrial -> cleanly falls back to Medieval 1.6x
+        accRefuel.ConsumeFuel(4f);
+        Check.Equal(true, ParacyteAcceleratorRegistry.IsCellBoosted(sb.Map, new IntVec3(12, 0, 12), out float mMed), "Falls back to Medieval 1.6x when industrial runs out");
+        Check.Equal(1.6f, mMed, "Fallback multiplier is exact 1.6x");
+
+        // Plant.GrowthRate postfix applies ONLY to TM_Plant_Paracyte
+        var plantDef = MakeHeadlessThingDef("TM_Plant_Paracyte", typeof(Plant), 1, 1);
+        var plant = (Plant)RuntimeHelpers.GetUninitializedObject(typeof(Plant));
+        plant.def = plantDef;
+        plant.SetPositionDirect(new IntVec3(12, 0, 12));
+        Set(plant, "mapIndexOrState", (sbyte)0);
+        float rate = 0.5f;
+        ParacyteAccelerator_PlantGrowthRate_Patch.Postfix(plant, ref rate);
+        Check.Equal(true, Mathf.Abs(rate - 0.8f) < 0.001f, $"Plant.GrowthRate postfix scales Paracyte by 1.6x (got {rate:F3})");
+
+        var otherPlant = (Plant)RuntimeHelpers.GetUninitializedObject(typeof(Plant));
+        otherPlant.def = MakeHeadlessThingDef("Plant_Rice", typeof(Plant), 1, 1);
+        otherPlant.SetPositionDirect(new IntVec3(12, 0, 12));
+        Set(otherPlant, "mapIndexOrState", (sbyte)0);
+        float riceRate = 0.5f;
+        ParacyteAccelerator_PlantGrowthRate_Patch.Postfix(otherPlant, ref riceRate);
+        Check.Equal(0.5f, riceRate, "Non-Paracyte plant is untouched");
+
+        ParacyteAcceleratorRegistry.Unregister(sb.Map, accComp);
+        ParacyteAcceleratorRegistry.Unregister(sb.Map, medComp);
+        ParacyteAcceleratorRegistry.Unregister(sb.Map, neoComp);
     }
 }

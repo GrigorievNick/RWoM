@@ -334,4 +334,9 @@
   <TM_WildManaBloomMinSpacingDesc>新しく生成される野生マナ結晶と、成長中の隣接結晶との最小タイル距離。デフォルト：14。</TM_WildManaBloomMinSpacingDesc>
   <TM_WildManaBloomMinFullSpacing>野生マナ結晶の最小間隔（満タン）：</TM_WildManaBloomMinFullSpacing>
   <TM_WildManaBloomMinFullSpacingDesc>新しく生成される野生マナ結晶と、満タン（エーテル300）の隣接結晶との最小タイル距離。自動的に成長中の間隔以下へ制限されます。デフォルト：11。</TM_WildManaBloomMinFullSpacingDesc>
+  <TM_ParacyteAccelerator_InspectActive>稼働中：{1}x{1}範囲のパラサイト成長速度 x{0}（純粋マナクリスタル {2}/日）</TM_ParacyteAccelerator_InspectActive>
+  <TM_ParacyteAccelerator_InspectNoFuel>停止中：純粋なマナクリスタルが必要</TM_ParacyteAccelerator_InspectNoFuel>
+  <TM_ParacyteAccelerator_InspectOffline>停止中：電源オフ</TM_ParacyteAccelerator_InspectOffline>
+  <TM_ParacyteAccelerator_InspectBroken>停止中：故障</TM_ParacyteAccelerator_InspectBroken>
+  <TM_ParacyteAccelerator_PlantBoosted>パラサイト加速器：成長速度 x{0}</TM_ParacyteAccelerator_PlantBoosted>
 </LanguageData>

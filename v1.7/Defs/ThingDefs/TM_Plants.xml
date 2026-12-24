@@ -561,7 +561,7 @@ NOTE: Paracyte plants will lower mana regen for all mages on the map if the numb
 	<altitudeLayer>Item</altitudeLayer>
     <plant>
       <harvestedThingDef>RawMagicyte</harvestedThingDef>
-      <harvestYield>7</harvestYield>
+      <harvestYield>10</harvestYield>
       <sowMinSkill>12</sowMinSkill>
       <growDays>16</growDays>
       <sowWork>1200</sowWork>

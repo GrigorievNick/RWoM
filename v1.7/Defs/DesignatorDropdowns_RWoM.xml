@@ -46,4 +46,9 @@
     <label>mana storage</label>
   </DesignatorDropdownGroupDef>
 
+  <DesignatorDropdownGroupDef>
+    <defName>TM_DD_ParacyteAccelerators</defName>
+    <label>paracyte accelerators</label>
+  </DesignatorDropdownGroupDef>
+
 </Defs>

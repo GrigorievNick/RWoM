@@ -102,7 +102,7 @@ namespace TorannMagic.AetherFlow
 
     public class CompProperties_AetherPump : CompProperties
     {
-        public float transferRatePerStep = 0.22f;
+        public float transferRatePerStep = 0.28f;
         public float maxTargetDensity = 2.45f;
 
         public CompProperties_AetherPump()
@@ -476,11 +476,46 @@ namespace TorannMagic.AetherFlow
         private static readonly IntVec3[] IntakeOffsets =
         {
             IntVec3.Zero,
-            IntVec3.North,
-            IntVec3.East,
-            IntVec3.South,
-            IntVec3.West
+            // Ring 1 (cardinal)
+            new IntVec3(0, 0, 1),
+            new IntVec3(1, 0, 0),
+            new IntVec3(0, 0, -1),
+            new IntVec3(-1, 0, 0),
+            // Ring 1 (diagonal)
+            new IntVec3(1, 0, 1),
+            new IntVec3(1, 0, -1),
+            new IntVec3(-1, 0, -1),
+            new IntVec3(-1, 0, 1),
+            // Ring 2 (cardinal) — gated by midpoint permeability so pumps never pull through blocking walls
+            new IntVec3(0, 0, 2),
+            new IntVec3(2, 0, 0),
+            new IntVec3(0, 0, -2),
+            new IntVec3(-2, 0, 0)
         };
+
+        private static bool TryGetReachableIntakeCellIndex(ViscousAetherSolver solver, IntVec3 origin, int k, out int idx)
+        {
+            IntVec3 off = IntakeOffsets[k];
+            IntVec3 ic = origin + off;
+            if (!solver.InBounds(ic.x, ic.z))
+            {
+                idx = -1;
+                return false;
+            }
+            idx = solver.CellToIndex(ic.x, ic.z);
+            if (k == 0) return true;
+            if (solver.Permeability[idx] <= 0.10f && solver.DuctMask[idx] == 0)
+                return false;
+            if (k >= 9)
+            {
+                IntVec3 mid = origin + new IntVec3(off.x / 2, 0, off.z / 2);
+                if (!solver.InBounds(mid.x, mid.z)) return false;
+                int midIdx = solver.CellToIndex(mid.x, mid.z);
+                if (solver.Permeability[midIdx] <= 0.10f && solver.DuctMask[midIdx] == 0)
+                    return false;
+            }
+            return true;
+        }
 
         public float SampleLocalMatchingImpurity(ViscousAetherSolver solver)
         {
@@ -489,10 +524,7 @@ namespace TorannMagic.AetherFlow
             float peak = 0f;
             for (int k = 0; k < IntakeOffsets.Length; k++)
             {
-                IntVec3 ic = origin + IntakeOffsets[k];
-                if (!solver.InBounds(ic.x, ic.z)) continue;
-                int idx = solver.CellToIndex(ic.x, ic.z);
-                if (k > 0 && solver.Permeability[idx] <= 0.10f && solver.DuctMask[idx] == 0)
+                if (!TryGetReachableIntakeCellIndex(solver, origin, k, out int idx))
                     continue;
                 LocalAetherCellSample s = solver.SampleIndex(idx);
                 for (int slot = 0; slot < TMAetherImpurityRegistry.ChannelCount; slot++)
@@ -511,10 +543,7 @@ namespace TorannMagic.AetherFlow
             float peak = 0f;
             for (int k = 0; k < IntakeOffsets.Length; k++)
             {
-                IntVec3 ic = origin + IntakeOffsets[k];
-                if (!solver.InBounds(ic.x, ic.z)) continue;
-                int idx = solver.CellToIndex(ic.x, ic.z);
-                if (k > 0 && solver.Permeability[idx] <= 0.10f && solver.DuctMask[idx] == 0)
+                if (!TryGetReachableIntakeCellIndex(solver, origin, k, out int idx))
                     continue;
                 peak = Mathf.Max(peak, solver.SampleIndex(idx).Density);
             }
@@ -525,7 +554,7 @@ namespace TorannMagic.AetherFlow
         {
             IntVec3 origin = parent.Position;
             outputPressurePaused = false;
-            // Sustained pipe throughput (~0.06..0.24 pipe units/step depending on ambient supply)
+            // Sustained pipe throughput (scaled by pump transferRatePerStep; slightly faster with 13-cell r=2 intake)
             float pipeBudget = Props.transferRatePerStep * 1.25f;
 
             // A. Extract selected impurities first if filter permits impurities
@@ -540,10 +569,7 @@ namespace TorannMagic.AetherFlow
 
                         for (int k = 0; k < IntakeOffsets.Length && pipeBudget > 0.001f; k++)
                         {
-                            IntVec3 ic = origin + IntakeOffsets[k];
-                            if (!solver.InBounds(ic.x, ic.z)) continue;
-                            int idx = solver.CellToIndex(ic.x, ic.z);
-                            if (k > 0 && solver.Permeability[idx] <= 0.10f && solver.DuctMask[idx] == 0)
+                            if (!TryGetReachableIntakeCellIndex(solver, origin, k, out int idx))
                                 continue;
 
                             float availConc = solver.SampleIndex(idx).GetImpurity(slot);
@@ -575,14 +601,11 @@ namespace TorannMagic.AetherFlow
                 float peakRho = SampleLocalIntakeDensity(solver);
                 if (!EvaluateIntakeReservePaused(peakRho))
                 {
-                    // Cap per-step pure mana draw so 1 pump + 1 crystallizer produces ~1.8–2.2 crystals/day in normal 100% air
-                    float pureBudget = Mathf.Min(pipeBudget, 0.065f);
+                    // Cap pure mana draw at 0.20/step (800 u/day) so 1 industrial pump + 1 crystallizer (500 u + 22500t) yields 1.0 Pure Crystal/day.
+                    float pureBudget = Mathf.Min(pipeBudget, 0.20f);
                     for (int k = 0; k < IntakeOffsets.Length && pureBudget > 0.001f; k++)
                     {
-                        IntVec3 ic = origin + IntakeOffsets[k];
-                        if (!solver.InBounds(ic.x, ic.z)) continue;
-                        int idx = solver.CellToIndex(ic.x, ic.z);
-                        if (k > 0 && solver.Permeability[idx] <= 0.10f && solver.DuctMask[idx] == 0)
+                        if (!TryGetReachableIntakeCellIndex(solver, origin, k, out int idx))
                             continue;
 
                         float availRho = solver.SampleIndex(idx).Density;
@@ -772,7 +795,7 @@ namespace TorannMagic.AetherFlow
 
     public class CompProperties_AetherReservoir : CompProperties
     {
-        public float maxStoredAether = 150f;
+        public float maxStoredAether = 1500f;
         public float transferPerStep = 0.35f;
 
         public CompProperties_AetherReservoir()

@@ -89,4 +89,10 @@
   <Projectile_AetherBreeze.label>召唤以太微风节点</Projectile_AetherBreeze.label>
   <SpellOf_AetherBreeze.label>法师法术：以太微风</SpellOf_AetherBreeze.label>
   <SpellOf_AetherBreeze.description>教导任何施法者召唤持续性的「以太微风」循环节点，无需电力即可在走廊、坑道与中世纪工坊内驱动魔力流。</SpellOf_AetherBreeze.description>
+  <TM_ParacyteAccelerator.label>寄生魔草生长加速器</TM_ParacyteAccelerator.label>
+  <TM_ParacyteAccelerator.description>精密晶体温室辐射器，每日消耗 4 枚纯净魔晶，使 12x12 范围内所有寄生魔草的生长速度翻倍（x2.0，不可叠加）。无需电力；燃料耗尽后植物仅恢复正常生长速度。</TM_ParacyteAccelerator.description>
+  <TM_ParacyteAccelerator_Medieval.label>寄生魔草共鸣槽</TM_ParacyteAccelerator_Medieval.label>
+  <TM_ParacyteAccelerator_Medieval.description>上方悬有黄铜铃的铁质培育槽，每日消耗 2.5 枚纯净魔晶，使 10x10 范围内寄生魔草的生长速度提升至 x1.6（不可叠加）。无需电力。</TM_ParacyteAccelerator_Medieval.description>
+  <TM_ParacyteAccelerator_Neolithic.label>符文寄生魔草石盆</TM_ParacyteAccelerator_Neolithic.label>
+  <TM_ParacyteAccelerator_Neolithic.description>刻有植物魔力符文的石盆，每日消耗 1.5 枚纯净魔晶，使 8x8 范围内寄生魔草的生长速度提升至 x1.35（不可叠加）。无需金属或电力。</TM_ParacyteAccelerator_Neolithic.description>
 </LanguageData>

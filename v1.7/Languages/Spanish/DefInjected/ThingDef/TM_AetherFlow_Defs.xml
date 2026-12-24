@@ -89,4 +89,10 @@
   <Projectile_AetherBreeze.label>invocar nodo de brisa etérea</Projectile_AetherBreeze.label>
   <SpellOf_AetherBreeze.label>Hechizo de mago: Brisa Etérea</SpellOf_AetherBreeze.label>
   <SpellOf_AetherBreeze.description>Enseña a cualquier mago a conjurar un nodo sostenido de Brisa Etérea que hace circular corrientes de maná por túneles y talleres medievales sin electricidad.</SpellOf_AetherBreeze.description>
+  <TM_ParacyteAccelerator.label>acelerador de crecimiento de paracyte</TM_ParacyteAccelerator.label>
+  <TM_ParacyteAccelerator.description>Emisor cristalino de invernadero que consume 4 cristales de maná puro al día para duplicar la velocidad de crecimiento (x2.0) de todo el paracyte en un área de 12x12 (no acumulable). No requiere electricidad; sin combustible las plantas vuelven a crecer normalmente.</TM_ParacyteAccelerator.description>
+  <TM_ParacyteAccelerator_Medieval.label>artesa de resonancia de paracyte</TM_ParacyteAccelerator_Medieval.label>
+  <TM_ParacyteAccelerator_Medieval.description>Artesa de hierro con campana de latón que consume 2,5 cristales de maná puro al día para acelerar el crecimiento del paracyte (x1.6) en un área de 10x10 (no acumulable). No requiere electricidad.</TM_ParacyteAccelerator_Medieval.description>
+  <TM_ParacyteAccelerator_Neolithic.label>cuenco rúnico de paracyte</TM_ParacyteAccelerator_Neolithic.label>
+  <TM_ParacyteAccelerator_Neolithic.description>Cuenco de piedra tallado con runas botánicas que consume 1,5 cristales de maná puro al día para acelerar suavemente el paracyte (x1.35) en un área de 8x8 (no acumulable). No requiere metal ni electricidad.</TM_ParacyteAccelerator_Neolithic.description>
 </LanguageData>

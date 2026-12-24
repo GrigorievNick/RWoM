@@ -85,4 +85,10 @@
   <Projectile_AetherBreeze.label>призов вузла ефірного бризу</Projectile_AetherBreeze.label>
   <SpellOf_AetherBreeze.label>Закляття мага: Ефірний бриз</SpellOf_AetherBreeze.label>
   <SpellOf_AetherBreeze.description>Навчає будь-якого мага створювати підтримуваний вузол «Ефірного бризу», що ганяє потоки мани коридорами, тунелями та середньовічними майстернями без електрики.</SpellOf_AetherBreeze.description>
+  <TM_ParacyteAccelerator.label>прискорювач росту парациту</TM_ParacyteAccelerator.label>
+  <TM_ParacyteAccelerator.description>Точний кристалічний випромінювач для оранжереї: спалює 4 чисті манакристали на добу і подвоює швидкість росту (x2.0) усього парациту в зоні 12x12 (не стакається). Не потребує електрики; без палива рослини просто повертаються до звичайної швидкості росту.</TM_ParacyteAccelerator.description>
+  <TM_ParacyteAccelerator_Medieval.label>резонансна баддя парациту</TM_ParacyteAccelerator_Medieval.label>
+  <TM_ParacyteAccelerator_Medieval.description>Залізна баддя під латунним дзвоном: спалює 2,5 чисті манакристали на добу й прискорює ріст парациту (x1.6) у зоні 10x10 (не стакається). Не потребує електрики.</TM_ParacyteAccelerator_Medieval.description>
+  <TM_ParacyteAccelerator_Neolithic.label>рунічна чаша парациту</TM_ParacyteAccelerator_Neolithic.label>
+  <TM_ParacyteAccelerator_Neolithic.description>Висічена з каменю чаша з ботанічними рунами: спалює 1,5 чисті манакристали на добу й м’яко прискорює ріст парациту (x1.35) у зоні 8x8 (не стакається). Не потребує металу й електрики.</TM_ParacyteAccelerator_Neolithic.description>
 </LanguageData>

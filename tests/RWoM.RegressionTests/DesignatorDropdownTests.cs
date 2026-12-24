@@ -65,7 +65,7 @@ internal static class DesignatorDropdownTests
         var odysseyGroups = LoadGroups(Path.Combine(repo, "v1.7/Odyssey/Defs/DesignatorDropdowns_Odyssey.xml"));
         var aaGroups = LoadGroups(Path.Combine(repo, "RWOM-Aether-Appliance/v1.7/Defs/TM_AetherAppliances_Defs.xml"));
 
-        Check.Equal(9, coreGroups.Count, "Expected 9 core RWoM DesignatorDropdownGroupDefs");
+        Check.Equal(10, coreGroups.Count, "Expected 10 core RWoM DesignatorDropdownGroupDefs");
         Check.Equal(1, odysseyGroups.Count, "Expected 1 Odyssey RWoM DesignatorDropdownGroupDef");
         Check.Equal(true, aaGroups.Count >= 3, "Expected at least 3 Aether Appliances DesignatorDropdownGroupDefs");
 

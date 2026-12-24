@@ -89,4 +89,10 @@
   <Projectile_AetherBreeze.label>eter esintisi düğümü çağrısı</Projectile_AetherBreeze.label>
   <SpellOf_AetherBreeze.label>Büyücü büyüsü: Eter Esintisi</SpellOf_AetherBreeze.label>
   <SpellOf_AetherBreeze.description>Herhangi bir büyücüye, elektrik olmadan koridorlar, dağ tünelleri ve ortaçağ atölyeleri boyunca mana akışlarını iten sürdürülebilir «Eter Esintisi» düğümünü çağırmayı öğretir.</SpellOf_AetherBreeze.description>
+  <TM_ParacyteAccelerator.label>paracyte büyüme hızlandırıcı</TM_ParacyteAccelerator.label>
+  <TM_ParacyteAccelerator.description>12x12 alandaki tüm paracyte çalılarının büyüme hızını iki katına (x2.0, birikmez) çıkarmak için günde 4 Saf Mana Kristali yakan hassas kristal sera yayıcısı. Elektrik gerektirmez; yakıt bittiğinde bitkiler normal hızına döner.</TM_ParacyteAccelerator.description>
+  <TM_ParacyteAccelerator_Medieval.label>paracyte rezonans teknesi</TM_ParacyteAccelerator_Medieval.label>
+  <TM_ParacyteAccelerator_Medieval.description>10x10 alanda paracyte büyümesini hızlandırmak (x1.6, birikmez) için günde 2,5 Saf Mana Kristali yakan pirinç çanlı demir yetiştirme teknesi. Elektrik gerektirmez.</TM_ParacyteAccelerator_Medieval.description>
+  <TM_ParacyteAccelerator_Neolithic.label>runik paracyte havzası</TM_ParacyteAccelerator_Neolithic.label>
+  <TM_ParacyteAccelerator_Neolithic.description>8x8 alanda paracyte büyümesini hafifçe hızlandırmak (x1.35, birikmez) için günde 1,5 Saf Mana Kristali yakan botanik runik taş havza. Metal veya elektrik gerektirmez.</TM_ParacyteAccelerator_Neolithic.description>
 </LanguageData>

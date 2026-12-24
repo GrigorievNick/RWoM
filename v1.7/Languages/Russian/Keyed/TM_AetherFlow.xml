@@ -334,4 +334,9 @@
   <TM_WildManaBloomMinSpacingDesc>Минимальное расстояние в клетках между новым диким кристаллом маны и ещё растущим соседним кристаллом. По умолчанию: 14.</TM_WildManaBloomMinSpacingDesc>
   <TM_WildManaBloomMinFullSpacing>Мин. дистанция между кристаллами (полными):</TM_WildManaBloomMinFullSpacing>
   <TM_WildManaBloomMinFullSpacingDesc>Минимальное расстояние в клетках между новым диким кристаллом маны и полностью заполненным соседом (300 ед. эфира). Автоматически не превышает дистанцию для растущих кристаллов. По умолчанию: 11.</TM_WildManaBloomMinFullSpacingDesc>
+  <TM_ParacyteAccelerator_InspectActive>Активен: рост парацита x{0} в зоне {1}x{1} ({2} чист. крист./сутки)</TM_ParacyteAccelerator_InspectActive>
+  <TM_ParacyteAccelerator_InspectNoFuel>Неактивен: нужен чистый кристалл маны</TM_ParacyteAccelerator_InspectNoFuel>
+  <TM_ParacyteAccelerator_InspectOffline>Неактивен: выключен</TM_ParacyteAccelerator_InspectOffline>
+  <TM_ParacyteAccelerator_InspectBroken>Неактивен: сломан</TM_ParacyteAccelerator_InspectBroken>
+  <TM_ParacyteAccelerator_PlantBoosted>Ускоритель парацита: скорость роста x{0}</TM_ParacyteAccelerator_PlantBoosted>
 </LanguageData>

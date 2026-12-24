@@ -791,7 +791,7 @@
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
       <li Class="TorannMagic.AetherFlow.CompProperties_AetherPump">
-        <transferRatePerStep>0.22</transferRatePerStep>
+        <transferRatePerStep>0.28</transferRatePerStep>
         <maxTargetDensity>2.45</maxTargetDensity>
       </li>
     </comps>
@@ -972,7 +972,7 @@
     <comps>
       <li Class="CompProperties_Flickable" />
       <li Class="TorannMagic.AetherFlow.CompProperties_AetherReservoir">
-        <maxStoredAether>150</maxStoredAether>
+        <maxStoredAether>1500</maxStoredAether>
         <transferPerStep>0.35</transferPerStep>
       </li>
     </comps>
@@ -1047,7 +1047,7 @@
     <defName>TM_AetherCrystallizer</defName>
     <designatorDropdown>TM_DD_AetherCrystallizers</designatorDropdown>
     <label>aether crystallizer</label>
-    <description>Cryogenic condensation vat connected to Aether Conduits. Precipitates 500 units of pumped pure mana or captured miasma into solid Pure Mana Crystals or specialized Impurity Crystals (1 in-game day to form each crystal) without requiring colonist labor.</description>
+    <description>Cryogenic condensation vat connected to Aether Conduits. Precipitates 500 units of pumped pure mana or captured miasma into solid Pure Mana Crystals or specialized Impurity Crystals (9 in-game hours to form each crystal; ~1.0 crystal/day with 1 industrial pump) without requiring colonist labor.</description>
     <thingClass>Building</thingClass>
     <category>Building</category>
     <size>(2,2)</size>
@@ -1106,7 +1106,7 @@
       <li Class="TorannMagic.AetherFlow.CompProperties_AetherCrystallizer">
         <unitsPerCrystal>500</unitsPerCrystal>
         <maxAcceptPerStep>2.40</maxAcceptPerStep>
-        <formationTicks>60000</formationTicks>
+        <formationTicks>22500</formationTicks>
       </li>
     </comps>
     <placeWorkers>
@@ -2663,7 +2663,7 @@
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
       <li Class="TorannMagic.AetherFlow.CompProperties_AetherPump">
-        <transferRatePerStep>0.14</transferRatePerStep>
+        <transferRatePerStep>0.18</transferRatePerStep>
         <maxTargetDensity>1.95</maxTargetDensity>
       </li>
     </comps>
@@ -2712,7 +2712,7 @@
     <comps>
       <li Class="CompProperties_Flickable" />
       <li Class="TorannMagic.AetherFlow.CompProperties_AetherPump">
-        <transferRatePerStep>0.08</transferRatePerStep>
+        <transferRatePerStep>0.11</transferRatePerStep>
         <maxTargetDensity>1.55</maxTargetDensity>
       </li>
     </comps>
@@ -3556,6 +3556,237 @@
         <colonyHeartLinkRadius>8.9</colonyHeartLinkRadius>
       </li>
     </comps>
+  </ThingDef>
+
+  <!-- ==================== 14. Paracyte Growth Accelerators (Industrial / Medieval / Neolithic) ==================== -->
+
+  <!-- Industrial Paracyte Growth Accelerator (12x12, x2.0 growth, 4 Pure Crystals/day) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_ParacyteAccelerator</defName>
+    <designatorDropdown>TM_DD_ParacyteAccelerators</designatorDropdown>
+    <label>paracyte growth accelerator</label>
+    <description>Precision crystalline greenhouse emitter that burns 4 Pure Mana Crystals per day to double the growth rate (x2.0) of all Paracyte thornbushes in a 12x12 area (non-stacking). Does not require electricity; if fuel runs out, plants simply return to normal growth speed.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/ParacyteAccelerator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.08,2.08)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData><volume>(1.45, 0.9, 1.45)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/ParacyteAccelerator</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Mass>32</Mass>
+      <Flammability>0.1</Flammability>
+      <Beauty>6</Beauty>
+    </statBases>
+    <costList>
+      <Steel>80</Steel>
+      <RawMagicyte>45</RawMagicyte>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <TM_ManaCrystal_Pure>2</TM_ManaCrystal_Pure>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites>
+      <li>TM_AetherEngineering</li>
+      <li>TM_PlantCultivation</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>4.0</fuelConsumptionRate>
+        <fuelCapacity>20.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>TM_ManaCrystal_Pure</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>false</consumeFuelOnlyWhenUsed>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>8</initialConfigurableTargetFuelLevel>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+        <functionsInVacuum>true</functionsInVacuum>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6.5</glowRadius>
+        <glowColor>(72, 232, 194, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_ParacyteAccelerator">
+        <halfExtent>5</halfExtent>
+        <growthMultiplier>2.0</growthMultiplier>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowParacyteAcceleratorArea</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- Medieval Paracyte Resonance Trough (10x10, x1.6 growth, 2.5 Pure Crystals/day) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_ParacyteAccelerator_Medieval</defName>
+    <designatorDropdown>TM_DD_ParacyteAccelerators</designatorDropdown>
+    <label>paracyte resonance trough</label>
+    <description>Iron cultivation trough crowned by a brass bell that burns 2.5 Pure Mana Crystals per day to boost Paracyte thornbush growth (x1.6) in a 10x10 area (non-stacking). Does not require electricity.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/ParacyteAccelerator_Medieval</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.08,2.08)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData><volume>(1.4, 0.85, 1.4)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/ParacyteAccelerator_Medieval</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>1900</WorkToBuild>
+      <Mass>34</Mass>
+      <Flammability>0.15</Flammability>
+      <Beauty>4</Beauty>
+    </statBases>
+    <costList>
+      <Steel>55</Steel>
+      <WoodLog>45</WoodLog>
+      <RawMagicyte>40</RawMagicyte>
+      <TM_ManaCrystal_Pure>1</TM_ManaCrystal_Pure>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites>
+      <li>TM_ManaStorage</li>
+      <li>TM_PlantCultivation</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>2.5</fuelConsumptionRate>
+        <fuelCapacity>15.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>TM_ManaCrystal_Pure</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>false</consumeFuelOnlyWhenUsed>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>6</initialConfigurableTargetFuelLevel>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+        <functionsInVacuum>true</functionsInVacuum>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5.2</glowRadius>
+        <glowColor>(68, 224, 184, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_ParacyteAccelerator">
+        <halfExtent>4</halfExtent>
+        <growthMultiplier>1.6</growthMultiplier>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowParacyteAcceleratorArea</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- Neolithic Runic Paracyte Basin (8x8, x1.35 growth, 1.5 Pure Crystals/day) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_ParacyteAccelerator_Neolithic</defName>
+    <designatorDropdown>TM_DD_ParacyteAccelerators</designatorDropdown>
+    <label>runic paracyte basin</label>
+    <description>Carved stone basin ringed with botanical mana runes that burns 1.5 Pure Mana Crystals per day to gently boost Paracyte thornbush growth (x1.35) in an 8x8 area (non-stacking). Requires no metal or electricity.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/ParacyteAccelerator_Neolithic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.08,2.08)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData><volume>(1.35, 0.7, 1.35)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/ParacyteAccelerator_Neolithic</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.50</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>65</costStuffCount>
+    <costList>
+      <RawMagicyte>35</RawMagicyte>
+    </costList>
+    <statBases>
+      <MaxHitPoints>240</MaxHitPoints>
+      <WorkToBuild>1500</WorkToBuild>
+      <Mass>40</Mass>
+      <Flammability>0.0</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites>
+      <li>TM_ArcaneConstruction</li>
+      <li>TM_PlantCultivation</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>1.5</fuelConsumptionRate>
+        <fuelCapacity>10.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>TM_ManaCrystal_Pure</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>false</consumeFuelOnlyWhenUsed>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>4</initialConfigurableTargetFuelLevel>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+        <functionsInVacuum>true</functionsInVacuum>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4.2</glowRadius>
+        <glowColor>(74, 226, 178, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_ParacyteAccelerator">
+        <halfExtent>3</halfExtent>
+        <growthMultiplier>1.35</growthMultiplier>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowParacyteAcceleratorArea</li>
+    </placeWorkers>
   </ThingDef>
 
 </Defs>
