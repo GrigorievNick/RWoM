@@ -681,11 +681,11 @@ internal static class GolemEnergyTests
     {
         using var world = new LoadedGolem();
         PawnColumnDef Column(string name) => new() { defName = name, workerClass = typeof(PawnColumnWorker_Gap) };
-        List<PawnColumnDef> all = [Column("Label"), Column("GapTiny"), Column("TM_GolemAge"), Column("GapSmall"), Column("TM_GolemNeeds"), Column("GapTiny"),
+        List<PawnColumnDef> all = [Column("Label"), Column("TM_GolemGrimoire"), Column("GapTiny"), Column("TM_GolemAge"), Column("GapSmall"), Column("TM_GolemNeeds"), Column("GapTiny"),
             Column("TM_GolemMaster"), Column("GapTiny"), .. PawnColumnWorker_GolemWork.MakeColumns([world.Golem.GolemDef]), Column("OtherMod"), Column("RemainingSpace")];
         string Names(bool work) => string.Join(",", MainTabWindow_Golems.TabColumns(all, work).Select(c => c.defName));
-        Check.Equal("Label,GapTiny,TM_GolemNeeds,GapTiny,TM_GolemWork_GolemLoadHauling,RemainingSpace", Names(true), "work tab: name, energy and work");
-        Check.Equal("Label,GapTiny,TM_GolemAge,GapSmall,TM_GolemNeeds,GapTiny,TM_GolemMaster,GapTiny,OtherMod,RemainingSpace", Names(false),
+        Check.Equal("Label,TM_GolemGrimoire,GapTiny,TM_GolemNeeds,GapTiny,TM_GolemWork_GolemLoadHauling,RemainingSpace", Names(true), "work tab: name, grimoire, energy and work");
+        Check.Equal("Label,TM_GolemGrimoire,GapTiny,TM_GolemAge,GapSmall,TM_GolemNeeds,GapTiny,TM_GolemMaster,GapTiny,OtherMod,RemainingSpace", Names(false),
             "settings tab: everything but work, columns of other mods included");
     }
 

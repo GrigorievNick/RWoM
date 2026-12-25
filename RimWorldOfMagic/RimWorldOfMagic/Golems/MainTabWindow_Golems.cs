@@ -175,7 +175,7 @@ namespace TorannMagic.Golems
         }
 
         // Both tabs are made from the columns of TM_Golems, so that columns added to it by others are shown too.
-        // Name and energy are on both.
+        // Name, grimoire button and energy are on both.
         public static List<PawnColumnDef> TabColumns(List<PawnColumnDef> columns, bool work)
         {
             if (!work) return columns.Where(c => !IsWork(c)).ToList();
@@ -183,7 +183,7 @@ namespace TorannMagic.Golems
             for (int i = 0; i < columns.Count; i++)
             {
                 PawnColumnDef column = columns[i];
-                bool shared = column.defName == "Label" || column.defName == "TM_GolemNeeds";
+                bool shared = column.defName == "Label" || column.defName == "TM_GolemGrimoire" || column.defName == "TM_GolemNeeds";
                 if (!shared && !IsWork(column) && column.defName != "RemainingSpace") continue;
                 result.Add(column);
                 // with the gap that follows it
